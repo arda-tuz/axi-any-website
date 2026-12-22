@@ -1,0 +1,42 @@
+{
+  "live_check_version": 1,
+  "row": "careers-companies",
+  "command": [
+    "pz-axi",
+    "careers",
+    "companies"
+  ],
+  "date": "2026-12-21",
+  "origin": "https://piazza.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 831,
+    "lines": 8,
+    "sha256": "0f879360224108274873adc92e2a6953ada89f7aa4e672257ee3cf84bbd659f7",
+    "shape": {
+      "view": "string",
+      "as_of": "string",
+      "notice": "string",
+      "heading": "string",
+      "companies": [
+        {
+          "name": "string",
+          "location": "string",
+          "employees": "string",
+          "views": "number",
+          "following": "string",
+          "link": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

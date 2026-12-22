@@ -1,0 +1,64 @@
+{
+  "fixture_version": 1,
+  "id": "instr-post-actions.content.set_config",
+  "feature": "instr-lock",
+  "captured_at": "2026-12-22T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "content.set_config"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "cid": "string",
+          "key": "string",
+          "val": "boolean|object"
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": "string",
+      "error": "null",
+      "aid": "string"
+    },
+    "body": {
+      "result": "text 1",
+      "error": null,
+      "aid": "text 2"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "written by hand from the qa bundle (read 2026-12-21): never sent live",
+    "endpoint": "POST piazza.com/logic/api method=content.set_config",
+    "effect_basis": "name",
+    "notes": [
+      "the post header's lock (component pa): {cid, key: \"locked\", val} with val true (Lock this post immediately), false (Unlock this post now) or {date: \"MM/DD/YYYY\", time: \"hh:mm am\", i: <ms>} (Schedule future lock date/time)",
+      "the answer is not read by the page (it only updates the post); post locks are a paid feature (licensing.allow_locking) in the test classes, so no answer was seen: result is a guess, the tool reads the post again instead"
+    ]
+  }
+}

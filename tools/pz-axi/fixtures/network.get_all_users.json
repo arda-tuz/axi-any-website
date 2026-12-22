@@ -1,0 +1,100 @@
+{
+  "fixture_version": 1,
+  "id": "network.get_all_users",
+  "feature": "every member of a class",
+  "captured_at": "2026-12-21T15:06:40.484Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "network.get_all_users"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "nid": "string"
+        }
+      }
+    },
+    "effect": "read"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": [
+        {
+          "role": "string",
+          "name": "string",
+          "endorser": {},
+          "admin": "boolean",
+          "photo": "null",
+          "id": "string",
+          "photo_url": "null",
+          "email": "string",
+          "us": "boolean",
+          "admin_permission?": "number",
+          "facebook_id": "null",
+          "class_sections?": [
+            "string"
+          ]
+        }
+      ],
+      "error": "null",
+      "aid": "string"
+    },
+    "body": {
+      "result": [
+        {
+          "role": "text 1",
+          "name": "text 2",
+          "endorser": {},
+          "admin": true,
+          "photo": null,
+          "id": "text 3",
+          "photo_url": null,
+          "email": "text 4",
+          "us": false,
+          "admin_permission": 5,
+          "facebook_id": null,
+          "class_sections": [
+            "text 6"
+          ]
+        }
+      ],
+      "error": null,
+      "aid": "text 7"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza request 269",
+    "endpoint": "POST piazza.com/logic/api method=network.get_all_users",
+    "effect_basis": "declared",
+    "notes": [
+      "response.shape is merged from 14 captured answers of this endpoint",
+      "admin_permission is optional: a student enrolled by address and not activated has none (seq 334's answer)",
+      "captured under instr-manage-general (seq 269); renamed for this group",
+      "class_sections (the member's groups) is absent on a member of no group; admin_permission on a student who has not activated (captured answers)",
+      "captured under instr-manage-general (seq 269); copied for this group",
+      "shared: one fixture for the groups that copied it (instr-roster.network.get_all_users, instr-groups.network.get_all_users, instr-posting.network.get_all_users), shapes merged on 2026-12-22"
+    ]
+  }
+}

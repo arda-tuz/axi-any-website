@@ -1,0 +1,64 @@
+{
+  "fixture_version": 1,
+  "id": "shelf-list",
+  "feature": "scaffold example: the shelves in the sidebar",
+  "captured_at": "2026-01-05T10:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "__ORIGIN__",
+    "query": {},
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "shelf.list"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {}
+      }
+    },
+    "path": "/api/rpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "result": {
+        "shelves": [
+          {
+            "id": "s-1",
+            "name": "Fiction",
+            "count": 128
+          },
+          {
+            "id": "s-2",
+            "name": "Nature",
+            "count": 84
+          }
+        ]
+      }
+    },
+    "shape": {
+      "result": {
+        "shelves": [
+          {
+            "id": "string",
+            "name": "string",
+            "count": "number"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "fixture_version": 1,
+  "id": "asset-app",
+  "feature": "scaffold example: the page's script bundle",
+  "captured_at": "2026-01-05T10:00:00Z",
+  "request": {
+    "method": "GET",
+    "origin": "__ORIGIN__",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "none",
+      "shape": null
+    },
+    "path": "/assets/{file}"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "text/javascript"
+    },
+    "body_kind": "text",
+    "body": "const api={me:()=>get(\"/api/me\"),books:(q)=>get(\"/api/books\",q),book:(id)=>get(\"/api/books/\"+id),rename:(id,t)=>patch(\"/api/books/\"+id,{title:t}),cover:(id,f)=>upload(\"/api/books/\"+id+\"/cover\",f),newsletter:(v)=>post(\"/account/newsletter\",v)};const rpc=(m,p)=>post(\"/api/rpc\",{method:m,params:p});rpc(\"shelf.list\",{});rpc(\"shelf.create\",{name:\"\"});gql(\"/graphql\",\"BookReviews\");gql(\"/graphql\",\"BookRatings\");",
+    "shape": null
+  }
+}

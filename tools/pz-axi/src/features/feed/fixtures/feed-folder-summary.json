@@ -1,0 +1,69 @@
+{
+  "fixture_version": 1,
+  "id": "feed-folder-summary",
+  "feature": "folder-summary",
+  "captured_at": "2026-12-21T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "network.summarize_folder"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "nid": "string",
+          "folder": "string"
+        }
+      }
+    },
+    "effect": "read"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": {
+        "text": "string",
+        "when?": "null|number|string",
+        "stale?": "boolean"
+      },
+      "error": "null",
+      "aid": "string"
+    },
+    "body": {
+      "result": {
+        "text": "text 1",
+        "when": "2001-02-03T04:05:06Z",
+        "stale": false
+      },
+      "error": null,
+      "aid": "text 2"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "hand-written from the qa bundle (network.summarize_folder {nid, folder}; the page keeps result.text, result.when, result.stale); never captured",
+    "effect_basis": "declared",
+    "notes": [
+      "no capture: no class of this account has summarize_folders on; the answer shape is a reading of the client code"
+    ]
+  }
+}

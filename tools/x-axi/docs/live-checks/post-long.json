@@ -1,0 +1,91 @@
+{
+  "live_check_version": 1,
+  "row": "post-long",
+  "command": [
+    "x-axi",
+    "post",
+    "<post>",
+    "--comments",
+    "20"
+  ],
+  "date": "2026-12-22",
+  "origin": "https://x.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "api"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 13772,
+    "lines": 46,
+    "sha256": "40da1645afbc30a66443912f53481115ac1085abc6224a42d724f8eb1f51fb86",
+    "shape": {
+      "view": "string",
+      "as_of": "string",
+      "post": {
+        "id": "string",
+        "url": "string",
+        "by": "string",
+        "at": "string",
+        "text": "string",
+        "attachments": [
+          {
+            "n": "number",
+            "kind": "string",
+            "size": "string",
+            "seconds": "number",
+            "alt": "string",
+            "url": "string"
+          }
+        ],
+        "counts": {
+          "replies": "number",
+          "reposts": "number",
+          "quotes": "number",
+          "likes": "number",
+          "bookmarks": "number",
+          "views": "number"
+        },
+        "you": "string"
+      },
+      "thread_goes_on": [
+        {
+          "id": "string",
+          "by": "string",
+          "at": "string",
+          "text": "string",
+          "attached": "string",
+          "replies": "number",
+          "reposts": "number",
+          "quotes": "number",
+          "likes": "number",
+          "views": "number",
+          "you": "string"
+        }
+      ],
+      "comments_shown": "string",
+      "comments": [
+        {
+          "id": "string",
+          "level": "number",
+          "answers": "string",
+          "by": "string",
+          "at": "string",
+          "text": "string",
+          "attached": "string",
+          "replies": "number",
+          "reposts": "number",
+          "quotes": "number",
+          "likes": "number",
+          "views": "number",
+          "you": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

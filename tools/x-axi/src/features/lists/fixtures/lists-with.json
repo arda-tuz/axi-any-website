@@ -1,0 +1,242 @@
+{
+ "fixture_version": 1,
+ "id": "lists-with",
+ "feature": "The lists a person stands in (made from a plain read, not from a capture)",
+ "captured_at": "2026-12-22T05:30:00.000Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://api.x.com",
+  "path": "/graphql/{token}/listsMembershipsQuery",
+  "query": {
+   "variables": "string"
+  },
+  "discriminator": null,
+  "headers": [
+   "authorization",
+   "content-type",
+   "timezone",
+   "x-client-transaction-id",
+   "x-csrf-token",
+   "x-twitter-active-user",
+   "x-twitter-auth-type",
+   "x-twitter-client-language"
+  ],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json",
+   "cache-control": "no-cache, no-store, max-age=0"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "user_result_by_screen_name": {
+     "id": "string",
+     "result": {
+      "__typename": "string",
+      "id": "string",
+      "memberships_timeline": {
+       "id": "string",
+       "timeline": {
+        "id": "string",
+        "instructions": [
+         {
+          "__typename": "string",
+          "direction?": "string",
+          "entries?": [
+           {
+            "content": {
+             "__typename": "string",
+             "client_event_info?": {
+              "component": "string",
+              "element": "string"
+             },
+             "itemContent?": {
+              "__isTimelineTimelineItemContent": "string",
+              "__typename": "string",
+              "list": {
+               "__typename": "string",
+               "accessibility": "string",
+               "following": "boolean",
+               "id": "string",
+               "name": "string",
+               "owner_results": {
+                "id": "string",
+                "result": {
+                 "__typename": "string",
+                 "avatar": {
+                  "image_url": "string"
+                 },
+                 "core": {
+                  "name": "string",
+                  "screen_name": "string"
+                 },
+                 "id": "string",
+                 "identity_profile_labels_highlighted_label": {},
+                 "privacy": {
+                  "protected": "boolean"
+                 },
+                 "profile_image_shape": "string",
+                 "super_followed_by": "boolean",
+                 "verification": {
+                  "is_blue_verified": "boolean"
+                 }
+                }
+               },
+               "pinning": "boolean",
+               "rest_id": "string",
+               "custom_banner_media_results?": {
+                "id": "string",
+                "result": {
+                 "__typename": "string",
+                 "id": "string",
+                 "media_info": {
+                  "__typename": "string",
+                  "original_img_height": "number",
+                  "original_img_url": "string",
+                  "original_img_width": "number",
+                  "salient_rect": {
+                   "height": "number",
+                   "left": "number",
+                   "top": "number",
+                   "width": "number"
+                  }
+                 }
+                }
+               },
+               "default_banner_media?": {
+                "id": "string",
+                "media_info": {
+                 "__typename": "string",
+                 "original_img_url": "string"
+                }
+               },
+               "facepile_urls?": [],
+               "members_context?": "string"
+              }
+             },
+             "cursor_type?": "string",
+             "value?": "string"
+            },
+            "entry_id": "string",
+            "sort_index": "string"
+           }
+          ]
+         }
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "user_result_by_screen_name": {
+     "id": "sample",
+     "result": {
+      "__typename": "sample",
+      "id": "sample",
+      "memberships_timeline": {
+       "id": "sample",
+       "timeline": {
+        "id": "sample",
+        "instructions": [
+         {
+          "__typename": "sample",
+          "direction": "sample",
+          "entries": [
+           {
+            "content": {
+             "__typename": "sample",
+             "client_event_info": {
+              "component": "sample",
+              "element": "sample"
+             },
+             "itemContent": {
+              "__isTimelineTimelineItemContent": "sample",
+              "__typename": "sample",
+              "list": {
+               "__typename": "sample",
+               "accessibility": "sample",
+               "default_banner_media": {
+                "id": "sample",
+                "media_info": {
+                 "__typename": "sample",
+                 "original_img_url": "sample"
+                }
+               },
+               "facepile_urls": [],
+               "following": false,
+               "id": "sample",
+               "members_context": "sample",
+               "name": "sample",
+               "owner_results": {
+                "id": "sample",
+                "result": {
+                 "__typename": "sample",
+                 "avatar": {
+                  "image_url": "sample"
+                 },
+                 "core": {
+                  "name": "sample",
+                  "screen_name": "sample"
+                 },
+                 "id": "sample",
+                 "identity_profile_labels_highlighted_label": {},
+                 "privacy": {
+                  "protected": false
+                 },
+                 "profile_image_shape": "sample",
+                 "super_followed_by": false,
+                 "verification": {
+                  "is_blue_verified": false
+                 }
+                }
+               },
+               "pinning": false,
+               "rest_id": "sample",
+               "custom_banner_media_results": {
+                "id": "sample",
+                "result": {
+                 "__typename": "sample",
+                 "id": "sample",
+                 "media_info": {
+                  "__typename": "sample",
+                  "original_img_height": 1,
+                  "original_img_url": "sample",
+                  "original_img_width": 1,
+                  "salient_rect": {
+                   "height": 1,
+                   "left": 1,
+                   "top": 1,
+                   "width": 1
+                  }
+                 }
+                }
+               }
+              }
+             },
+             "cursor_type": "sample",
+             "value": "sample"
+            },
+            "entry_id": "sample",
+            "sort_index": "sample"
+           }
+          ]
+         }
+        ]
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

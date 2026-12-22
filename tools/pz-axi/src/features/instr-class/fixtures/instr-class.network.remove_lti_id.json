@@ -1,0 +1,61 @@
+{
+  "fixture_version": 1,
+  "id": "instr-class.network.remove_lti_id",
+  "feature": "instr-lti",
+  "captured_at": "2026-12-21T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "network.remove_lti_id"
+    },
+    "headers": [
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "network_id": "string",
+          "lti_id": "string"
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": "string",
+      "error": "null|string",
+      "aid": "string",
+      "error_codes?": []
+    },
+    "body": {
+      "result": "OK",
+      "error": null,
+      "aid": "text 9"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "hand-written from the configure_classes bundle (LTI Settings, Unlink, confirm: network.remove_lti_id {network_id, lti_id}, then a reload)",
+    "effect_basis": "declared",
+    "notes": [
+      "never captured: the brief keeps it off the live site; the answer's shape is the part the page reads"
+    ]
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "live_check_version": 1,
+  "row": "post-actions-now",
+  "command": [
+    "pz-axi",
+    "post-read",
+    "view",
+    "<post>",
+    "--class",
+    "<class>"
+  ],
+  "date": "2026-12-22",
+  "origin": "https://piazza.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 4721,
+    "lines": 74,
+    "sha256": "52c07cb88b6cd5a65a6b0ff6403d6f3e6d3dafdc38e3fca6e7d6300727d54568",
+    "shape": {
+      "view": "string",
+      "as_of": "string",
+      "read_state": "string",
+      "post": {
+        "number": "string",
+        "id": "string",
+        "type": "string",
+        "url": "string",
+        "subject": "string",
+        "folders": "string",
+        "updated": "string",
+        "by": "string",
+        "created": "string",
+        "last_activity": "string",
+        "views": "string",
+        "visible_to": "string",
+        "good_question": "string",
+        "favorites": "number",
+        "endorsed": "string",
+        "following": "string"
+      },
+      "feed_place": {
+        "position": "string",
+        "above": "string",
+        "below": "string",
+        "around": "string"
+      },
+      "body": "string",
+      "answers": [
+        {
+          "slot": "string",
+          "text": "string",
+          "updated?": "string",
+          "by?": "string",
+          "endorsements?": "string",
+          "endorsed?": "string",
+          "versions?": "string"
+        }
+      ],
+      "followup_discussions": "string",
+      "followups": [
+        {
+          "ref": "string",
+          "state": "string",
+          "by": "string",
+          "when": "string",
+          "helpful": "string",
+          "endorsed": "string",
+          "text": "string",
+          "replies": [
+            {
+              "by": "string",
+              "when": "string",
+              "helpful": "number",
+              "text": "string"
+            }
+          ]
+        }
+      ],
+      "files": [
+        {
+          "name": "string",
+          "in": "string"
+        }
+      ],
+      "actions": [
+        {
+          "action": "string",
+          "command": "string"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "live_check_version": 1,
+  "row": "post-thread",
+  "command": [
+    "x-axi",
+    "post",
+    "thread",
+    "<post>"
+  ],
+  "date": "2026-12-22",
+  "origin": "https://x.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "api"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 18970,
+    "lines": 59,
+    "sha256": "610dddd248a364ed1d45b1ccbf9287c112828ec7a76bb6692177c80bfcf69c7c",
+    "shape": {
+      "view": "string",
+      "as_of": "string",
+      "count": "string",
+      "author": "string",
+      "posts": [
+        {
+          "n": "number",
+          "id": "string",
+          "at": "string",
+          "text": "string",
+          "attached": "string",
+          "replies": "number",
+          "reposts": "number",
+          "quotes": "number",
+          "likes": "number",
+          "views": "number",
+          "you": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

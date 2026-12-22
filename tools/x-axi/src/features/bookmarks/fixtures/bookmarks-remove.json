@@ -1,0 +1,57 @@
+{
+ "fixture_version": 1,
+ "id": "bookmarks-remove",
+ "feature": "post-repost",
+ "captured_at": "2026-12-21T22:42:25.820Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://api.x.com",
+  "path": "/graphql/{token}/BookmarkDelete",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "authorization",
+   "content-type",
+   "timezone",
+   "x-client-transaction-id",
+   "x-csrf-token",
+   "x-twitter-active-user",
+   "x-twitter-auth-type",
+   "x-twitter-client-language"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "queryId": "string",
+    "variables": {
+     "tweetId": "string"
+    }
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json",
+   "cache-control": "no-cache, no-store, max-age=0"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "tweet_bookmark_delete": "string"
+   }
+  },
+  "body": {
+   "data": {
+    "tweet_bookmark_delete": "text 1"
+   }
+  }
+ },
+ "x_recon": {
+  "values": "synthesized",
+  "source": "x request 1577",
+  "endpoint": "POST api.x.com/graphql/{token}/BookmarkDelete",
+  "effect_basis": "name"
+ }
+}

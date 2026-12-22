@@ -1,0 +1,282 @@
+{
+ "fixture_version": 1,
+ "id": "communities-members",
+ "feature": "Members of a community (made from a plain read, not from a capture)",
+ "captured_at": "2026-12-22T05:30:00.000Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://api.x.com",
+  "path": "/graphql/{token}/communityMembersQuery",
+  "query": {
+   "variables": "string"
+  },
+  "discriminator": null,
+  "headers": [
+   "authorization",
+   "content-type",
+   "timezone",
+   "x-client-transaction-id",
+   "x-csrf-token",
+   "x-twitter-active-user",
+   "x-twitter-auth-type",
+   "x-twitter-client-language"
+  ],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json",
+   "cache-control": "no-cache, no-store, max-age=0"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "community_results_by_rest_id": {
+     "id": "string",
+     "result": {
+      "__typename": "string",
+      "id": "string",
+      "members_timeline": {
+       "id": "string",
+       "timeline": {
+        "id": "string",
+        "instructions": [
+         {
+          "__typename": "string",
+          "entries?": [
+           {
+            "content": {
+             "__typename": "string",
+             "itemContent?": {
+              "__isTimelineTimelineItemContent": "string",
+              "__typename": "string",
+              "user_display_type": "string",
+              "user_results": {
+               "id": "string",
+               "rest_id": "string",
+               "result?": {
+                "__typename": "string",
+                "avatar?": {
+                 "image_url": "string"
+                },
+                "core?": {
+                 "name": "string",
+                 "screen_name": "string"
+                },
+                "follow_request_sent?": "boolean",
+                "grok_translated_bio_with_availability?": {
+                 "is_available": "boolean",
+                 "data?": {
+                  "entities": {
+                   "hashtags": [],
+                   "symbols": [],
+                   "urls": [],
+                   "user_mentions": []
+                  },
+                  "source_language": "string",
+                  "translation": "string"
+                 }
+                },
+                "id?": "string",
+                "identity_profile_labels_highlighted_label?": {},
+                "is_followed_by?": "boolean",
+                "is_following?": "boolean",
+                "privacy?": {
+                 "protected": "boolean"
+                },
+                "profile_bio?": {
+                 "description": "string",
+                 "entities": {
+                  "description": {
+                   "hashtags?": [
+                    {
+                     "indices": [
+                      "number"
+                     ],
+                     "text": "string"
+                    }
+                   ],
+                   "user_mentions?": [
+                    {
+                     "indices": [
+                      "number"
+                     ],
+                     "is_unmentioned": "boolean",
+                     "screen_name": "string"
+                    }
+                   ],
+                   "urls?": [
+                    {
+                     "display_url": "string",
+                     "expanded_url": "string",
+                     "indices": [
+                      "number"
+                     ],
+                     "url": "string"
+                    }
+                   ]
+                  }
+                 }
+                },
+                "profile_image_shape?": "string",
+                "relationship_perspectives?": {
+                 "blocking": "boolean",
+                 "followed_by": "boolean",
+                 "following": "boolean",
+                 "muting": "boolean"
+                },
+                "rest_id?": "string",
+                "super_follow_eligible?": "boolean",
+                "super_followed_by?": "boolean",
+                "super_following?": "boolean",
+                "verification?": {
+                 "is_blue_verified": "boolean"
+                },
+                "unavailable_reason?": "string"
+               }
+              }
+             },
+             "cursor_type?": "string",
+             "value?": "string"
+            },
+            "entry_id": "string",
+            "sort_index": "string"
+           }
+          ]
+         }
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "community_results_by_rest_id": {
+     "id": "sample",
+     "result": {
+      "__typename": "sample",
+      "id": "sample",
+      "members_timeline": {
+       "id": "sample",
+       "timeline": {
+        "id": "sample",
+        "instructions": [
+         {
+          "__typename": "sample",
+          "entries": [
+           {
+            "content": {
+             "__typename": "sample",
+             "itemContent": {
+              "__isTimelineTimelineItemContent": "sample",
+              "__typename": "sample",
+              "user_display_type": "sample",
+              "user_results": {
+               "id": "sample",
+               "rest_id": "sample",
+               "result": {
+                "__typename": "sample",
+                "avatar": {
+                 "image_url": "sample"
+                },
+                "core": {
+                 "name": "sample",
+                 "screen_name": "sample"
+                },
+                "follow_request_sent": false,
+                "grok_translated_bio_with_availability": {
+                 "is_available": false,
+                 "data": {
+                  "entities": {
+                   "hashtags": [],
+                   "symbols": [],
+                   "urls": [],
+                   "user_mentions": []
+                  },
+                  "source_language": "sample",
+                  "translation": "sample"
+                 }
+                },
+                "id": "sample",
+                "identity_profile_labels_highlighted_label": {},
+                "is_followed_by": false,
+                "is_following": false,
+                "privacy": {
+                 "protected": false
+                },
+                "profile_bio": {
+                 "description": "sample",
+                 "entities": {
+                  "description": {
+                   "hashtags": [
+                    {
+                     "indices": [
+                      1
+                     ],
+                     "text": "sample"
+                    }
+                   ],
+                   "user_mentions": [
+                    {
+                     "indices": [
+                      1
+                     ],
+                     "is_unmentioned": false,
+                     "screen_name": "sample"
+                    }
+                   ],
+                   "urls": [
+                    {
+                     "display_url": "sample",
+                     "expanded_url": "sample",
+                     "indices": [
+                      1
+                     ],
+                     "url": "sample"
+                    }
+                   ]
+                  }
+                 }
+                },
+                "profile_image_shape": "sample",
+                "relationship_perspectives": {
+                 "blocking": false,
+                 "followed_by": false,
+                 "following": false,
+                 "muting": false
+                },
+                "rest_id": "sample",
+                "super_follow_eligible": false,
+                "super_followed_by": false,
+                "super_following": false,
+                "verification": {
+                 "is_blue_verified": false
+                },
+                "unavailable_reason": "sample"
+               }
+              }
+             },
+             "cursor_type": "sample",
+             "value": "sample"
+            },
+            "entry_id": "sample",
+            "sort_index": "sample"
+           }
+          ]
+         }
+        ]
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

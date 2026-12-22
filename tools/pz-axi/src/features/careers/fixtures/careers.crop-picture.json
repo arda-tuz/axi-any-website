@@ -1,0 +1,83 @@
+{
+  "fixture_version": 1,
+  "id": "careers.crop-picture",
+  "feature": "careers-profile-picture",
+  "captured_at": "2026-12-22T03:30:00.000Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "generic.crop_profile_image"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "uid": "string",
+          "cropArea": {
+            "x": "number",
+            "y": "number",
+            "x2": "number",
+            "y2": "number",
+            "w": "number",
+            "h": "number"
+          },
+          "size": "number",
+          "visibleDimensions": {
+            "width": "number",
+            "height": "number"
+          },
+          "naturalDimensions": {
+            "width": "number",
+            "height": "number"
+          },
+          "ret_all": "boolean"
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "x_recon": {
+    "values": "invented",
+    "source": "added by hand from the page's code (image_cropper_modal.js: imageCropperModalCtrl); never sent (it edits the profile employers see)",
+    "endpoint": "POST piazza.com/logic/api method=generic.crop_profile_image",
+    "effect_basis": "declared",
+    "notes": []
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": {
+        "large": "string",
+        "original": "string"
+      },
+      "error": "null|string",
+      "aid": "string"
+    },
+    "body": {
+      "result": {
+        "large": "https://cdn-uploads.piazza.com/photos/ktest0000000001/large.png",
+        "original": "https://cdn-uploads.piazza.com/photos/ktest0000000001/original.png"
+      },
+      "error": null,
+      "aid": "kaid0000000009"
+    }
+  }
+}

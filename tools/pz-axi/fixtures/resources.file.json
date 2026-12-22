@@ -1,0 +1,41 @@
+{
+  "fixture_version": 1,
+  "id": "resources.file",
+  "feature": "resources-download",
+  "captured_at": "2026-12-21T18:59:44Z",
+  "request": {
+    "method": "GET",
+    "origin": "https://piazza.com",
+    "path": "/class_profile/get_resource/{nid}/{id}",
+    "query": {},
+    "discriminator": null,
+    "headers": [],
+    "body": {
+      "kind": "none",
+      "shape": null
+    },
+    "effect": "read"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/octet-stream",
+      "content-disposition": "attachment; filename=\"sample-notebook.ipynb\"; filename*=UTF-8''sample-notebook.ipynb",
+      "etag": "W/\"0123456789abcdef0123456789abcdef\"",
+      "cache-control": "private"
+    },
+    "body_kind": "text",
+    "body": "synthesized file bytes\n",
+    "shape": null
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "probe by the resources builder, 2026-12-21: GET of one file of the read class's Resources tab with the session",
+    "endpoint": "GET piazza.com/class_profile/get_resource/{nid}/{id}",
+    "effect_basis": "method",
+    "notes": [
+      "written by hand: the capture holds only HEAD requests of this route (requests 109 and 110, 200 application/pdf), and the commands GET it",
+      "live answer: 200 application/octet-stream, Content-Disposition attachment with the file's stored name (which can differ from the title the page shows), a weak ETag, Content-Length; an unknown id answers 404 with an HTML page"
+    ]
+  }
+}

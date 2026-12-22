@@ -1,0 +1,25 @@
+{
+  "live_check_version": 1,
+  "row": "bookmarks-folders",
+  "command": [
+    "x-axi",
+    "bookmarks",
+    "folders",
+    "--json"
+  ],
+  "date": "2026-12-22",
+  "origin": "https://x.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "api"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 1779,
+    "lines": 76,
+    "sha256": "ac30a306cb48d4e2592a80a514be938b59ccc7fb618f5f4f204a8beaef8a1270",
+    "shape": "text"
+  }
+}

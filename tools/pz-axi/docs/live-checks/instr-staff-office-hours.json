@@ -1,0 +1,45 @@
+{
+  "live_check_version": 1,
+  "row": "instr-staff-office-hours",
+  "command": [
+    "pz-axi",
+    "instr-resources",
+    "office-hours",
+    "--class",
+    "<id>",
+    "--when",
+    "<text>",
+    "--where",
+    "<text>"
+  ],
+  "date": "2026-12-21",
+  "origin": "https://piazza.com",
+  "exit_code": 0,
+  "requests": 5,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 345,
+    "lines": 8,
+    "sha256": "1c431600bafbbdfe0619dfbc86bf4b410c31f678877722b008327c931b8f9544",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "before": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

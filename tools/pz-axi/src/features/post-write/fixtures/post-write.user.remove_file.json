@@ -1,0 +1,61 @@
+{
+  "fixture_version": 1,
+  "id": "post-write.user.remove_file",
+  "feature": "post-write",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "user.remove_file"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "nid": "string",
+          "fid": "string"
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": "string",
+      "error": "null",
+      "aid": "string"
+    },
+    "body": {
+      "result": "text 1",
+      "error": null,
+      "aid": "text 2"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "hand-written (no capture)",
+    "endpoint": "POST piazza.com/logic/api method=user.remove_file",
+    "effect_basis": "declared",
+    "notes": [
+      "written by hand: no capture; the request is the client code's (`user.remove_file {nid, fid}` after confirm \"Are you sure you want to remove this file? (it will still be downloadable)\"), sent live with pz-axi api on 2026-12-21 in the write class: the file left user.get_files and its link still downloaded; a file id not in the list answers \"OK\" too"
+    ]
+  }
+}

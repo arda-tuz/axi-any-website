@@ -1,0 +1,42 @@
+{
+  "live_check_version": 1,
+  "row": "instr-enrollment-estimate",
+  "command": [
+    "pz-axi",
+    "instr-roster",
+    "estimate",
+    "<size>",
+    "--class",
+    "<id>"
+  ],
+  "date": "2026-12-21",
+  "origin": "https://piazza.com",
+  "exit_code": 0,
+  "requests": 3,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 372,
+    "lines": 7,
+    "sha256": "0a27d875cc78130477e243b1ea31f4aa562d6a58e3d92e4671dfe10631285599",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "before": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

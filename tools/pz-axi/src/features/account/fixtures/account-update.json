@@ -1,0 +1,1492 @@
+{
+  "fixture_version": 1,
+  "id": "account-update",
+  "feature": "account-notifications",
+  "captured_at": "2026-12-21T13:26:46.504Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "user.update"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "email_prefs?": {
+            "*": {
+              "auto_follow": "boolean|string",
+              "new": "string",
+              "throttle": "number",
+              "updates": "string",
+              "new_inst?": "boolean"
+            }
+          },
+          "push_prefs?": {
+            "*": {
+              "new": "boolean",
+              "updates": "boolean"
+            }
+          },
+          "addEmail?": "string",
+          "email?": "string",
+          "name?": "string",
+          "old_pass?": "string",
+          "pass?": "string"
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": {
+        "networks": [
+          {
+            "end_date": "null",
+            "syllabus": "string",
+            "folders": [
+              "string"
+            ],
+            "auth?": "string",
+            "created_at": "string",
+            "private_posts": "string",
+            "taxonomy": [],
+            "type": "string",
+            "my_name": "string",
+            "total_content_stud": "number",
+            "school_short": "string",
+            "school_id": "string",
+            "school": "string",
+            "anonymity": "string",
+            "term": "string",
+            "id": "string",
+            "create_date": "string",
+            "department": "string",
+            "school_ext": "string",
+            "lti_ids": [],
+            "licensing": {
+              "type": "string",
+              "how": {},
+              "licensed_by": [],
+              "donations_small": "boolean",
+              "donations": {
+                "amount3": "number",
+                "amount2": "number",
+                "amountMin": "number",
+                "amount1": "number"
+              },
+              "license_required": "boolean",
+              "days_to_expire": "number",
+              "show_contribution": "boolean",
+              "days_over?": "number",
+              "license_expired?": "boolean"
+            },
+            "term_key": "string",
+            "start_date": "null|string",
+            "school_disable_rostersync_choice": "boolean",
+            "office_hours": {
+              "*": {
+                "location": "string",
+                "time": "string"
+              }
+            },
+            "course_number": "string",
+            "profs": [
+              {
+                "role": "string",
+                "name": "string",
+                "endorser": {},
+                "admin": "boolean",
+                "photo": "null|string",
+                "id": "string",
+                "photo_url": "null|string",
+                "email?": "string",
+                "us": "boolean",
+                "admin_permission?": "number",
+                "facebook_id": "null",
+                "published?": "boolean",
+                "class_sections?": [
+                  "string"
+                ]
+              }
+            ],
+            "topics": [],
+            "school_ai_config": "null",
+            "enrollment": "number|string",
+            "prof_hash": {
+              "*": "number"
+            },
+            "isOpen": "boolean",
+            "school_emails": "string",
+            "short_number": "string",
+            "user_count": "number",
+            "name": "string",
+            "general_information": [
+              {
+                "label": "string",
+                "text": "string"
+              }
+            ],
+            "auto_join": "string",
+            "creator_name": "string",
+            "school_is_k12": "boolean",
+            "total_content_prof": "number",
+            "config": {
+              "show_dupes": "boolean",
+              "tips_tricks_nr": "number",
+              "get_familiar_nr": "number",
+              "introduce_piazza_nr": "number",
+              "reg_user_count": "number",
+              "roles": {
+                "professor": {
+                  "new_post": "boolean",
+                  "expert_answer_endorse": "boolean",
+                  "manage_group_info": "boolean",
+                  "question_edit": "boolean",
+                  "member_answer_endorse": "boolean",
+                  "member_answer_edit": "boolean",
+                  "manage_groups": "boolean",
+                  "expert_answer_edit": "boolean",
+                  "followup_edit": "boolean",
+                  "admin_roster": "boolean",
+                  "manage_folders": "boolean",
+                  "manage_resources": "boolean",
+                  "expert_answer_create": "boolean",
+                  "member_roster": "boolean",
+                  "new_followup": "boolean",
+                  "question_delete": "boolean"
+                },
+                "instructor": {
+                  "new_post": "boolean",
+                  "expert_answer_endorse": "boolean",
+                  "manage_group_info": "boolean",
+                  "question_edit": "boolean",
+                  "member_answer_endorse": "boolean",
+                  "member_answer_edit": "boolean",
+                  "manage_groups": "boolean",
+                  "expert_answer_edit": "boolean",
+                  "followup_edit": "boolean",
+                  "admin_roster": "boolean",
+                  "manage_folders": "boolean",
+                  "manage_resources": "boolean",
+                  "expert_answer_create": "boolean",
+                  "member_roster": "boolean",
+                  "new_followup": "boolean",
+                  "question_delete": "boolean"
+                },
+                "student": {
+                  "member_answer_create": "boolean",
+                  "new_post": "boolean",
+                  "expert_answer_endorse": "boolean",
+                  "can_post_anonymous_members": "boolean",
+                  "question_edit": "boolean",
+                  "member_answer_endorse": "boolean",
+                  "can_post_anonymous_all?": "boolean",
+                  "new_followup": "boolean",
+                  "member_answer_edit": "boolean"
+                },
+                "admin": {
+                  "new_post": "boolean",
+                  "expert_answer_endorse": "boolean",
+                  "manage_group_info": "boolean",
+                  "question_edit": "boolean",
+                  "member_answer_endorse": "boolean",
+                  "can_post_anonymous_all": "boolean",
+                  "member_answer_edit": "boolean",
+                  "manage_groups": "boolean",
+                  "expert_answer_edit": "boolean",
+                  "followup_edit": "boolean",
+                  "member_answer_create": "boolean",
+                  "admin_roster": "boolean",
+                  "manage_folders": "boolean",
+                  "manage_resources": "boolean",
+                  "expert_answer_create": "boolean",
+                  "can_post_anonymous_members": "boolean",
+                  "member_roster": "boolean",
+                  "new_followup": "boolean",
+                  "question_delete": "boolean"
+                },
+                "ta": {
+                  "new_post": "boolean",
+                  "expert_answer_endorse": "boolean",
+                  "manage_group_info": "boolean",
+                  "question_edit": "boolean",
+                  "member_answer_endorse": "boolean",
+                  "member_answer_edit": "boolean",
+                  "manage_groups": "boolean",
+                  "expert_answer_edit": "boolean",
+                  "followup_edit": "boolean",
+                  "admin_roster": "boolean",
+                  "manage_folders": "boolean",
+                  "manage_resources": "boolean",
+                  "expert_answer_create": "boolean",
+                  "member_roster": "boolean",
+                  "new_followup": "boolean",
+                  "question_delete": "boolean"
+                }
+              },
+              "seen_message": [
+                "string"
+              ],
+              "resource_sections": [
+                {
+                  "visibility": "boolean|null",
+                  "name": "string",
+                  "disabled_pagination?": "boolean",
+                  "date_title?": "string",
+                  "title": "string",
+                  "has_date": "boolean",
+                  "page_size?": "number",
+                  "ordering?": [
+                    "string"
+                  ],
+                  "order_settings?": {
+                    "sort_criteria?": "string",
+                    "sort_auto": "boolean",
+                    "sort_reverse?": "boolean"
+                  }
+                }
+              ],
+              "class_sections": {
+                "section_list": [
+                  {
+                    "name": "string",
+                    "id": "string"
+                  }
+                ],
+                "allow_enroll?": "number"
+              },
+              "public_visibility_settings?": {
+                "resource_sections": {
+                  "*": "boolean|null"
+                },
+                "announcements?": "boolean"
+              },
+              "cloned_from?": "string",
+              "difficulty?": "null|string",
+              "subject?": "string",
+              "category?": "string",
+              "onboard?": {
+                "*": "number"
+              },
+              "topics?": [
+                "string"
+              ],
+              "inactive_private?": "boolean",
+              "inactive_block?": "boolean",
+              "code_runner_disabled?": "boolean",
+              "default_coding_language?": "string",
+              "default_posts_to_private?": "boolean",
+              "disable_followup_resolve?": "boolean",
+              "disable_mentions?": "boolean",
+              "disable_student_polls?": "boolean",
+              "disable_syntax?": "boolean",
+              "disable_top?": "boolean",
+              "enable_context_paste?": "boolean",
+              "enable_mentions_students?": "boolean",
+              "locks?": [],
+              "must_read?": "boolean",
+              "private_posts_only?": "boolean",
+              "timer?": {},
+              "disable_folders?": "boolean|null",
+              "summarize_folders?": "boolean",
+              "summarize_followups?": "boolean",
+              "summarize_language?": "null",
+              "disable_student_edit_post?": "boolean"
+            },
+            "course_description": "string",
+            "status": "string",
+            "special_tags": [],
+            "noPrivatePosts?": "boolean",
+            "privatePostsOnly?": "boolean"
+          }
+        ],
+        "sid": "string",
+        "last_network": "string",
+        "emails": [
+          "string"
+        ],
+        "can_anonymize": "boolean",
+        "photo_original_url": "null",
+        "email_change": "string",
+        "new_questions": {
+          "*": "number"
+        },
+        "careers_at_a_glance_data": {
+          "nof_num_searches": "number",
+          "nof_num_companies": "number",
+          "nof_num_students_viewed": "number"
+        },
+        "need_password": "boolean",
+        "isPublic": "boolean",
+        "id": "string",
+        "photo_url": "null",
+        "email": "string",
+        "photo_original": "string",
+        "facebook": {},
+        "profile": {},
+        "photo": "string",
+        "last_content": {},
+        "feed_prefetch": {
+          "can_access_school_admin": "boolean",
+          "unseen_items": "number",
+          "more": "boolean",
+          "last_networks": [
+            "string"
+          ],
+          "drafts": {},
+          "sort": "string",
+          "avg_cnt": "null",
+          "users": "number",
+          "tags": {
+            "instructor": [
+              "string"
+            ],
+            "instructor_upd": {
+              "other": "number"
+            },
+            "popular_count": {
+              "other": "number"
+            },
+            "popular": [
+              "string"
+            ],
+            "instructor_count": {}
+          },
+          "feed": [
+            {
+              "fol": "string",
+              "m": "number",
+              "rq": "number",
+              "id": "string",
+              "my_post?": "boolean",
+              "log": [
+                {
+                  "t": "string",
+                  "u": "string",
+                  "n": "string"
+                }
+              ],
+              "unique_views": "number",
+              "score": "number",
+              "nid": "string",
+              "is_new": "boolean",
+              "version": "number",
+              "book?": "number",
+              "bucket_name": "string",
+              "bucket_order": "number",
+              "has_i?": "boolean",
+              "folders": [
+                "string"
+              ],
+              "nr": "number",
+              "main_version": "number",
+              "request_instructor": "number",
+              "subject": "string",
+              "no_answer_followup": "number",
+              "num_favorites": "number",
+              "type": "string",
+              "tags": [
+                "string"
+              ],
+              "gd_f": "number",
+              "content_snipet": "string",
+              "view_adjust": "number",
+              "no_answer?": "number",
+              "modified": "string",
+              "updated": "string",
+              "status": "string",
+              "feed_groups?": "string"
+            }
+          ],
+          "no_open_teammate_search": "number",
+          "avg": "null",
+          "t": "number",
+          "notification_subjects": {},
+          "token_data": {
+            "channels": "string",
+            "signature": "string",
+            "timestamp": "number"
+          },
+          "has_live_posts": "boolean",
+          "draft": {},
+          "users_7": "null",
+          "notifications": [],
+          "hof": {
+            "best_answer": [
+              {
+                "uid": "string",
+                "nr": "number",
+                "time": "number",
+                "text": "string",
+                "when": "number"
+              }
+            ]
+          },
+          "live": {}
+        },
+        "name": "string",
+        "can_admin": {
+          "*": "number"
+        },
+        "isUS": "boolean",
+        "isCA": "boolean",
+        "config": {
+          "seen_message": [
+            "string"
+          ],
+          "feed_details": "string",
+          "feed": {
+            "unresolved": "number",
+            "unread": "number",
+            "following": "number",
+            "updated": "number",
+            "sort": "string",
+            "icons": "number",
+            "followup_count": "number",
+            "compact_mode": "number"
+          },
+          "email_prefs": {
+            "*": {
+              "new?": "string",
+              "auto_follow?": "boolean|string",
+              "updates?": "string",
+              "throttle?": "number"
+            }
+          },
+          "enroll_time": {
+            "*": "number"
+          },
+          "in_roster": [
+            "string"
+          ],
+          "signup_flow": "string",
+          "last_networks": [
+            "string"
+          ],
+          "logins": "number",
+          "resume_dropdown_last_seen": "string",
+          "job_dropdowns_last_seen": "string",
+          "topbar_colors": {
+            "*": "string"
+          },
+          "class_list": {
+            "*": "number"
+          },
+          "email_throttle": {
+            "*": "number"
+          },
+          "email_throttle_last": {
+            "*": "number"
+          },
+          "default_editor": "string",
+          "hide_stats": "string",
+          "push_prefs": {
+            "*": {
+              "new": "boolean",
+              "updates": "boolean"
+            }
+          },
+          "roles": {
+            "*": "string"
+          },
+          "feed_groups": [],
+          "licensing": {
+            "type": "string"
+          }
+        }
+      },
+      "error": "null",
+      "aid": "string"
+    },
+    "body": {
+      "result": {
+        "networks": [
+          {
+            "end_date": null,
+            "syllabus": "",
+            "folders": [
+              "text 1",
+              "text 2",
+              "text 3"
+            ],
+            "auth": "text 4",
+            "created_at": "2001-02-03T04:05:06Z",
+            "private_posts": "",
+            "taxonomy": [],
+            "type": "text 6",
+            "my_name": "text 7",
+            "total_content_stud": 8,
+            "school_short": "text 9",
+            "school_id": "text 10",
+            "school": "text 11",
+            "anonymity": "text 12",
+            "term": "text 13",
+            "id": "text 14",
+            "create_date": "2001-02-03T04:05:06Z",
+            "department": "",
+            "school_ext": "text 15",
+            "lti_ids": [],
+            "licensing": {
+              "type": "text 16",
+              "how": {},
+              "licensed_by": [],
+              "donations_small": true,
+              "donations": {
+                "amount3": 17,
+                "amount2": 18,
+                "amountMin": 19,
+                "amount1": 21
+              },
+              "license_required": true,
+              "days_to_expire": 20,
+              "show_contribution": true
+            },
+            "term_key": "text 21",
+            "start_date": null,
+            "school_disable_rostersync_choice": false,
+            "office_hours": {},
+            "course_number": "text 22",
+            "profs": [
+              {
+                "role": "text 23",
+                "name": "text 24",
+                "endorser": {},
+                "admin": true,
+                "photo": null,
+                "id": "text 25",
+                "photo_url": null,
+                "email": "user26@example.test",
+                "us": false,
+                "admin_permission": 27,
+                "facebook_id": null
+              }
+            ],
+            "topics": null,
+            "school_ai_config": null,
+            "enrollment": 19,
+            "prof_hash": {
+              "key-28": 19
+            },
+            "isOpen": false,
+            "school_emails": "text 15",
+            "short_number": "text 29",
+            "user_count": 22,
+            "name": "text 30",
+            "general_information": [],
+            "auto_join": "text 31",
+            "creator_name": "",
+            "school_is_k12": false,
+            "total_content_prof": 32,
+            "config": {
+              "show_dupes": true,
+              "tips_tricks_nr": 18,
+              "get_familiar_nr": 17,
+              "introduce_piazza_nr": 8,
+              "reg_user_count": 19,
+              "roles": {
+                "professor": {
+                  "new_post": true,
+                  "expert_answer_endorse": true,
+                  "manage_group_info": true,
+                  "question_edit": true,
+                  "member_answer_endorse": true,
+                  "member_answer_edit": true,
+                  "manage_groups": true,
+                  "expert_answer_edit": true,
+                  "followup_edit": true,
+                  "admin_roster": false,
+                  "manage_folders": true,
+                  "manage_resources": true,
+                  "expert_answer_create": true,
+                  "member_roster": true,
+                  "new_followup": true,
+                  "question_delete": true
+                },
+                "instructor": {
+                  "new_post": true,
+                  "expert_answer_endorse": true,
+                  "manage_group_info": true,
+                  "question_edit": true,
+                  "member_answer_endorse": true,
+                  "member_answer_edit": true,
+                  "manage_groups": true,
+                  "expert_answer_edit": true,
+                  "followup_edit": true,
+                  "admin_roster": false,
+                  "manage_folders": true,
+                  "manage_resources": true,
+                  "expert_answer_create": true,
+                  "member_roster": true,
+                  "new_followup": true,
+                  "question_delete": true
+                },
+                "student": {
+                  "member_answer_create": true,
+                  "new_post": true,
+                  "expert_answer_endorse": true,
+                  "can_post_anonymous_members": true,
+                  "question_edit": true,
+                  "member_answer_endorse": true,
+                  "can_post_anonymous_all": true,
+                  "new_followup": true,
+                  "member_answer_edit": true
+                },
+                "admin": {
+                  "new_post": true,
+                  "expert_answer_endorse": true,
+                  "manage_group_info": true,
+                  "question_edit": true,
+                  "member_answer_endorse": true,
+                  "can_post_anonymous_all": true,
+                  "member_answer_edit": true,
+                  "manage_groups": true,
+                  "expert_answer_edit": true,
+                  "followup_edit": true,
+                  "member_answer_create": true,
+                  "admin_roster": true,
+                  "manage_folders": true,
+                  "manage_resources": true,
+                  "expert_answer_create": true,
+                  "can_post_anonymous_members": true,
+                  "member_roster": true,
+                  "new_followup": true,
+                  "question_delete": true
+                },
+                "ta": {
+                  "new_post": true,
+                  "expert_answer_endorse": true,
+                  "manage_group_info": true,
+                  "question_edit": true,
+                  "member_answer_endorse": true,
+                  "member_answer_edit": true,
+                  "manage_groups": true,
+                  "expert_answer_edit": true,
+                  "followup_edit": true,
+                  "admin_roster": false,
+                  "manage_folders": true,
+                  "manage_resources": true,
+                  "expert_answer_create": true,
+                  "member_roster": true,
+                  "new_followup": true,
+                  "question_delete": true
+                }
+              },
+              "seen_message": [],
+              "resource_sections": [],
+              "class_sections": {
+                "section_list": []
+              }
+            },
+            "course_description": "",
+            "status": "text 33",
+            "special_tags": []
+          },
+          {
+            "end_date": null,
+            "syllabus": "",
+            "folders": [
+              "text 34",
+              "text 35",
+              "text 36"
+            ],
+            "created_at": "2001-02-03T04:05:06Z",
+            "private_posts": "text 38",
+            "taxonomy": [],
+            "type": "text 6",
+            "noPrivatePosts": false,
+            "my_name": "text 39",
+            "total_content_stud": 40,
+            "school_short": "text 9",
+            "school_id": "text 10",
+            "school": "text 11",
+            "anonymity": "text 12",
+            "term": "text 41",
+            "id": "text 42",
+            "create_date": "2001-02-03T04:05:06Z",
+            "department": "",
+            "school_ext": "text 15",
+            "lti_ids": [],
+            "licensing": {
+              "type": "text 16",
+              "how": {},
+              "licensed_by": [],
+              "donations_small": true,
+              "donations": {
+                "amount3": 17,
+                "amount2": 18,
+                "amountMin": 19,
+                "amount1": 23
+              },
+              "license_required": true,
+              "days_to_expire": 0,
+              "days_over": 43,
+              "license_expired": true,
+              "show_contribution": true
+            },
+            "term_key": "text 44",
+            "start_date": "2001-02-03T04:05:06Z",
+            "school_disable_rostersync_choice": false,
+            "office_hours": {},
+            "course_number": "text 46",
+            "profs": [
+              {
+                "role": "text 23",
+                "name": "text 47",
+                "endorser": {},
+                "admin": true,
+                "photo": null,
+                "id": "text 48",
+                "photo_url": null,
+                "us": false,
+                "facebook_id": null
+              }
+            ],
+            "topics": [],
+            "school_ai_config": null,
+            "enrollment": "19",
+            "prof_hash": {
+              "key-50": 19
+            },
+            "isOpen": false,
+            "school_emails": "text 15",
+            "short_number": "text 51",
+            "user_count": 52,
+            "privatePostsOnly": false,
+            "name": "text 53",
+            "general_information": [],
+            "auto_join": "text 31",
+            "creator_name": "",
+            "school_is_k12": false,
+            "total_content_prof": 54,
+            "config": {
+              "show_dupes": true,
+              "tips_tricks_nr": 18,
+              "get_familiar_nr": 17,
+              "introduce_piazza_nr": 8,
+              "reg_user_count": 52,
+              "resource_sections": [
+                {
+                  "visibility": null,
+                  "name": "text 55",
+                  "disabled_pagination": false,
+                  "date_title": "text 56",
+                  "title": "text 57",
+                  "has_date": true,
+                  "page_size": 0
+                },
+                {
+                  "visibility": null,
+                  "name": "text 58",
+                  "disabled_pagination": false,
+                  "title": "text 59",
+                  "has_date": false,
+                  "page_size": 0
+                },
+                {
+                  "visibility": null,
+                  "name": "text 60",
+                  "disabled_pagination": false,
+                  "date_title": "text 61",
+                  "title": "text 62",
+                  "has_date": true,
+                  "page_size": 0
+                }
+              ],
+              "public_visibility_settings": {
+                "resource_sections": {},
+                "announcements": false
+              },
+              "cloned_from": "text 63",
+              "seen_message": [
+                "text 64"
+              ],
+              "roles": {
+                "professor": {
+                  "new_post": true,
+                  "expert_answer_endorse": true,
+                  "manage_group_info": true,
+                  "question_edit": true,
+                  "member_answer_endorse": true,
+                  "member_answer_edit": true,
+                  "manage_groups": true,
+                  "expert_answer_edit": true,
+                  "followup_edit": true,
+                  "admin_roster": false,
+                  "manage_folders": true,
+                  "manage_resources": true,
+                  "expert_answer_create": true,
+                  "member_roster": true,
+                  "new_followup": true,
+                  "question_delete": true
+                },
+                "instructor": {
+                  "new_post": true,
+                  "expert_answer_endorse": true,
+                  "manage_group_info": true,
+                  "question_edit": true,
+                  "member_answer_endorse": true,
+                  "member_answer_edit": true,
+                  "manage_groups": true,
+                  "expert_answer_edit": true,
+                  "followup_edit": true,
+                  "admin_roster": false,
+                  "manage_folders": true,
+                  "manage_resources": true,
+                  "expert_answer_create": true,
+                  "member_roster": true,
+                  "new_followup": true,
+                  "question_delete": true
+                },
+                "student": {
+                  "member_answer_create": true,
+                  "new_post": true,
+                  "expert_answer_endorse": true,
+                  "can_post_anonymous_members": true,
+                  "question_edit": true,
+                  "member_answer_endorse": true,
+                  "can_post_anonymous_all": true,
+                  "new_followup": true,
+                  "member_answer_edit": true
+                },
+                "admin": {
+                  "new_post": true,
+                  "expert_answer_endorse": true,
+                  "manage_group_info": true,
+                  "question_edit": true,
+                  "member_answer_endorse": true,
+                  "can_post_anonymous_all": true,
+                  "member_answer_edit": true,
+                  "manage_groups": true,
+                  "expert_answer_edit": true,
+                  "followup_edit": true,
+                  "member_answer_create": true,
+                  "admin_roster": true,
+                  "manage_folders": true,
+                  "manage_resources": true,
+                  "expert_answer_create": true,
+                  "can_post_anonymous_members": true,
+                  "member_roster": true,
+                  "new_followup": true,
+                  "question_delete": true
+                },
+                "ta": {
+                  "new_post": true,
+                  "expert_answer_endorse": true,
+                  "manage_group_info": true,
+                  "question_edit": true,
+                  "member_answer_endorse": true,
+                  "member_answer_edit": true,
+                  "manage_groups": true,
+                  "expert_answer_edit": true,
+                  "followup_edit": true,
+                  "admin_roster": false,
+                  "manage_folders": true,
+                  "manage_resources": true,
+                  "expert_answer_create": true,
+                  "member_roster": true,
+                  "new_followup": true,
+                  "question_delete": true
+                }
+              },
+              "class_sections": {
+                "section_list": []
+              }
+            },
+            "course_description": "",
+            "status": "text 33",
+            "special_tags": []
+          },
+          {
+            "end_date": null,
+            "syllabus": "text 65",
+            "folders": [
+              "text 66",
+              "text 34",
+              "text 36"
+            ],
+            "created_at": "2001-02-03T04:05:06Z",
+            "private_posts": "text 38",
+            "taxonomy": [],
+            "type": "text 6",
+            "noPrivatePosts": false,
+            "my_name": "text 68",
+            "total_content_stud": 69,
+            "school_short": "text 9",
+            "school_id": "text 10",
+            "school": "text 11",
+            "anonymity": "text 70",
+            "term": "text 71",
+            "id": "text 72",
+            "create_date": "2001-02-03T04:05:06Z",
+            "department": "",
+            "school_ext": "text 15",
+            "lti_ids": [],
+            "licensing": {
+              "type": "text 16",
+              "how": {},
+              "licensed_by": [],
+              "donations_small": true,
+              "donations": {
+                "amount3": 17,
+                "amount2": 18,
+                "amountMin": 19,
+                "amount1": 24
+              },
+              "license_required": true,
+              "days_to_expire": 0,
+              "days_over": 43,
+              "license_expired": true,
+              "show_contribution": true
+            },
+            "term_key": "text 73",
+            "start_date": "2001-02-03T04:05:06Z",
+            "school_disable_rostersync_choice": false,
+            "office_hours": {},
+            "course_number": "text 74",
+            "profs": [
+              {
+                "role": "text 23",
+                "name": "text 75",
+                "endorser": {},
+                "admin": true,
+                "photo": null,
+                "id": "text 76",
+                "photo_url": null,
+                "us": false,
+                "facebook_id": null
+              }
+            ],
+            "topics": [],
+            "school_ai_config": null,
+            "enrollment": "17",
+            "prof_hash": {
+              "key-78": 19
+            },
+            "isOpen": false,
+            "school_emails": "text 15",
+            "short_number": "text 79",
+            "user_count": 40,
+            "privatePostsOnly": false,
+            "name": "text 80",
+            "general_information": [
+              {
+                "label": "",
+                "text": "text 81"
+              }
+            ],
+            "auto_join": "text 31",
+            "creator_name": "",
+            "school_is_k12": false,
+            "total_content_prof": 82,
+            "config": {
+              "show_dupes": true,
+              "tips_tricks_nr": 18,
+              "get_familiar_nr": 17,
+              "introduce_piazza_nr": 8,
+              "reg_user_count": 40,
+              "resource_sections": [
+                {
+                  "visibility": null,
+                  "name": "text 60",
+                  "disabled_pagination": false,
+                  "date_title": "text 61",
+                  "title": "text 62",
+                  "has_date": true,
+                  "page_size": 0,
+                  "ordering": [
+                    "text 83",
+                    "text 84",
+                    "text 85"
+                  ]
+                },
+                {
+                  "has_date": true,
+                  "date_title": "text 86",
+                  "name": "text 87",
+                  "title": "text 88",
+                  "ordering": [
+                    "text 89",
+                    "text 90",
+                    "text 91"
+                  ],
+                  "visibility": null,
+                  "page_size": 0,
+                  "disabled_pagination": false
+                },
+                {
+                  "has_date": true,
+                  "date_title": "text 86",
+                  "name": "text 92",
+                  "title": "text 93",
+                  "ordering": [
+                    "text 94",
+                    "text 95",
+                    "text 96"
+                  ],
+                  "visibility": null,
+                  "page_size": 0,
+                  "disabled_pagination": false
+                }
+              ],
+              "public_visibility_settings": {
+                "resource_sections": {},
+                "announcements": false
+              },
+              "cloned_from": "text 97",
+              "roles": {
+                "professor": {
+                  "new_post": true,
+                  "expert_answer_endorse": true,
+                  "manage_group_info": true,
+                  "question_edit": true,
+                  "member_answer_endorse": true,
+                  "member_answer_edit": true,
+                  "manage_groups": true,
+                  "expert_answer_edit": true,
+                  "followup_edit": true,
+                  "admin_roster": false,
+                  "manage_folders": true,
+                  "manage_resources": true,
+                  "expert_answer_create": true,
+                  "member_roster": true,
+                  "new_followup": true,
+                  "question_delete": true
+                },
+                "instructor": {
+                  "new_post": true,
+                  "expert_answer_endorse": true,
+                  "manage_group_info": true,
+                  "question_edit": true,
+                  "member_answer_endorse": true,
+                  "member_answer_edit": true,
+                  "manage_groups": true,
+                  "expert_answer_edit": true,
+                  "followup_edit": true,
+                  "admin_roster": false,
+                  "manage_folders": true,
+                  "manage_resources": true,
+                  "expert_answer_create": true,
+                  "member_roster": true,
+                  "new_followup": true,
+                  "question_delete": true
+                },
+                "student": {
+                  "member_answer_create": true,
+                  "new_post": true,
+                  "expert_answer_endorse": true,
+                  "can_post_anonymous_members": true,
+                  "question_edit": true,
+                  "member_answer_endorse": true,
+                  "new_followup": true,
+                  "member_answer_edit": true
+                },
+                "admin": {
+                  "new_post": true,
+                  "expert_answer_endorse": true,
+                  "manage_group_info": true,
+                  "question_edit": true,
+                  "member_answer_endorse": true,
+                  "can_post_anonymous_all": true,
+                  "member_answer_edit": true,
+                  "manage_groups": true,
+                  "expert_answer_edit": true,
+                  "followup_edit": true,
+                  "member_answer_create": true,
+                  "admin_roster": true,
+                  "manage_folders": true,
+                  "manage_resources": true,
+                  "expert_answer_create": true,
+                  "can_post_anonymous_members": true,
+                  "member_roster": true,
+                  "new_followup": true,
+                  "question_delete": true
+                },
+                "ta": {
+                  "new_post": true,
+                  "expert_answer_endorse": true,
+                  "manage_group_info": true,
+                  "question_edit": true,
+                  "member_answer_endorse": true,
+                  "member_answer_edit": true,
+                  "manage_groups": true,
+                  "expert_answer_edit": true,
+                  "followup_edit": true,
+                  "admin_roster": false,
+                  "manage_folders": true,
+                  "manage_resources": true,
+                  "expert_answer_create": true,
+                  "member_roster": true,
+                  "new_followup": true,
+                  "question_delete": true
+                }
+              },
+              "seen_message": [],
+              "class_sections": {
+                "section_list": []
+              }
+            },
+            "course_description": "text 98",
+            "status": "text 33",
+            "special_tags": []
+          }
+        ],
+        "sid": "text 99",
+        "last_network": "text 14",
+        "emails": [
+          "user26@example.test",
+          "user100@example.test"
+        ],
+        "can_anonymize": false,
+        "photo_original_url": null,
+        "email_change": "text 101",
+        "new_questions": {
+          "key-102": 0,
+          "key-103": 0,
+          "key-104": 105
+        },
+        "careers_at_a_glance_data": {
+          "nof_num_searches": 27,
+          "nof_num_companies": 19,
+          "nof_num_students_viewed": 106
+        },
+        "need_password": true,
+        "isPublic": false,
+        "id": "text 25",
+        "photo_url": null,
+        "email": "user26@example.test",
+        "photo_original": "",
+        "facebook": {},
+        "profile": {},
+        "photo": "",
+        "last_content": {},
+        "feed_prefetch": {
+          "can_access_school_admin": false,
+          "unseen_items": 0,
+          "more": false,
+          "last_networks": [
+            "text 107",
+            "text 72",
+            "text 108"
+          ],
+          "drafts": {},
+          "sort": "",
+          "avg_cnt": null,
+          "users": 19,
+          "tags": {
+            "instructor": [
+              "text 1",
+              "text 2",
+              "text 3"
+            ],
+            "instructor_upd": {
+              "other": 981173106109
+            },
+            "popular_count": {
+              "other": 18
+            },
+            "popular": [
+              "text 36"
+            ],
+            "instructor_count": {}
+          },
+          "feed": [
+            {
+              "fol": "text 110",
+              "m": 981173106111,
+              "rq": 0,
+              "id": "text 112",
+              "my_post": true,
+              "log": [
+                {
+                  "t": "2001-02-03T04:05:06Z",
+                  "u": "text 25",
+                  "n": "text 114"
+                },
+                {
+                  "t": "2001-02-03T04:05:06Z",
+                  "u": "text 25",
+                  "n": "text 116"
+                },
+                {
+                  "t": "2001-02-03T04:05:06Z",
+                  "u": "text 25",
+                  "n": "text 118"
+                }
+              ],
+              "unique_views": 0,
+              "score": 0,
+              "nid": "text 14",
+              "is_new": false,
+              "version": 32,
+              "book": 19,
+              "bucket_name": "text 119",
+              "bucket_order": 17,
+              "has_i": true,
+              "folders": [
+                "text 36"
+              ],
+              "nr": 32,
+              "main_version": 33,
+              "request_instructor": 0,
+              "subject": "text 120",
+              "no_answer_followup": 25,
+              "num_favorites": 0,
+              "type": "text 121",
+              "tags": [
+                "text 122",
+                "text 36"
+              ],
+              "gd_f": 0,
+              "content_snipet": "text 123",
+              "view_adjust": 0,
+              "no_answer": 0,
+              "modified": "2001-02-03T04:05:06Z",
+              "updated": "2001-02-03T04:05:06Z",
+              "status": "text 33"
+            },
+            {
+              "fol": "text 110",
+              "m": 981173106125,
+              "rq": 0,
+              "id": "text 126",
+              "my_post": true,
+              "log": [
+                {
+                  "t": "2001-02-03T04:05:06Z",
+                  "u": "text 25",
+                  "n": "text 114"
+                }
+              ],
+              "unique_views": 0,
+              "score": 0,
+              "nid": "text 14",
+              "is_new": false,
+              "version": 19,
+              "book": 26,
+              "bucket_name": "text 119",
+              "bucket_order": 17,
+              "folders": [
+                "text 36"
+              ],
+              "nr": 106,
+              "main_version": 28,
+              "request_instructor": 0,
+              "subject": "text 128",
+              "no_answer_followup": 0,
+              "num_favorites": 0,
+              "type": "text 129",
+              "tags": [
+                "text 130",
+                "text 36"
+              ],
+              "gd_f": 0,
+              "content_snipet": "text 131",
+              "view_adjust": 0,
+              "modified": "2001-02-03T04:05:06Z",
+              "updated": "2001-02-03T04:05:06Z",
+              "status": "text 33"
+            },
+            {
+              "fol": "",
+              "m": 981173106132,
+              "rq": 0,
+              "id": "text 133",
+              "status": "text 134",
+              "log": [
+                {
+                  "t": "2001-02-03T04:05:06Z",
+                  "u": "text 136",
+                  "n": "text 114"
+                }
+              ],
+              "unique_views": 0,
+              "score": 0,
+              "nid": "text 14",
+              "is_new": false,
+              "version": 19,
+              "bucket_name": "text 119",
+              "bucket_order": 17,
+              "folders": [],
+              "nr": 105,
+              "main_version": 29,
+              "request_instructor": 0,
+              "subject": "text 137",
+              "no_answer_followup": 0,
+              "feed_groups": "text 138",
+              "num_favorites": 0,
+              "type": "text 129",
+              "tags": [
+                "text 139"
+              ],
+              "gd_f": 0,
+              "content_snipet": "",
+              "view_adjust": 0,
+              "modified": "2001-02-03T04:05:06Z",
+              "updated": "2001-02-03T04:05:06Z"
+            }
+          ],
+          "no_open_teammate_search": 0,
+          "avg": null,
+          "t": 981173106140,
+          "notification_subjects": {},
+          "token_data": {
+            "channels": "text 141",
+            "signature": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa142",
+            "timestamp": 981173249
+          },
+          "has_live_posts": false,
+          "draft": {},
+          "users_7": null,
+          "notifications": [],
+          "hof": {
+            "best_answer": [
+              {
+                "uid": "text 25",
+                "nr": 32,
+                "time": 20,
+                "text": "text 144",
+                "when": 981173251
+              }
+            ]
+          },
+          "live": {}
+        },
+        "name": "text 24",
+        "can_admin": {
+          "key-146": 27
+        },
+        "isUS": false,
+        "isCA": false,
+        "config": {
+          "seen_message": [
+            "text 147",
+            "text 148",
+            "text 149"
+          ],
+          "feed_details": "text 38",
+          "feed": {
+            "unresolved": 19,
+            "unread": 30,
+            "following": 31,
+            "updated": 34,
+            "sort": "text 150",
+            "icons": 35,
+            "followup_count": 0,
+            "compact_mode": 0
+          },
+          "email_prefs": {
+            "key-151": {
+              "new": "text 152",
+              "auto_follow": false,
+              "updates": "text 153"
+            },
+            "key-154": {
+              "new": "text 152",
+              "auto_follow": false,
+              "updates": "text 153"
+            },
+            "key-155": {
+              "new": "text 152",
+              "auto_follow": false,
+              "updates": "text 153"
+            }
+          },
+          "enroll_time": {
+            "key-151": 981173262,
+            "key-154": 981173263,
+            "key-155": 981173264
+          },
+          "in_roster": [
+            "text 159",
+            "text 160",
+            "text 161"
+          ],
+          "signup_flow": "text 162",
+          "last_networks": [
+            "text 107",
+            "text 72",
+            "text 108"
+          ],
+          "logins": 163,
+          "resume_dropdown_last_seen": "2001-02-03T04:05:06Z",
+          "job_dropdowns_last_seen": "2001-02-03T04:05:06Z",
+          "topbar_colors": {
+            "key-151": "text 166",
+            "key-167": ""
+          },
+          "class_list": {
+            "key-168": 19,
+            "key-169": 0,
+            "key-170": 18
+          },
+          "email_throttle": {
+            "key-151": 981173106171,
+            "key-172": 981173106173,
+            "key-174": 981173106175
+          },
+          "email_throttle_last": {
+            "key-151": 981173106176,
+            "key-172": 981173106177,
+            "key-174": 981173106178
+          },
+          "default_editor": "text 179",
+          "hide_stats": "text 38",
+          "push_prefs": {
+            "key-180": {
+              "new": true,
+              "updates": true
+            },
+            "key-181": {
+              "new": true,
+              "updates": true
+            }
+          },
+          "roles": {
+            "key-102": "text 139",
+            "key-103": "text 139",
+            "key-104": "text 139"
+          },
+          "feed_groups": [],
+          "licensing": {
+            "type": "text 182"
+          }
+        }
+      },
+      "error": null,
+      "aid": "text 183"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza request 249",
+    "endpoint": "POST piazza.com/logic/api method=user.update",
+    "effect_basis": "name",
+    "notes": [
+      "response.shape is merged from 2 captured answers of this endpoint",
+      "maps (keys are data: invented in the body, {\"*\": S} in the shape): $.result.networks[].office_hours, $.result.networks[].prof_hash, $.result.networks[].config.public_visibility_settings.resource_sections, $.result.networks[].config.onboard, $.result.new_questions, $.result.can_admin, $.result.config.email_prefs, $.result.config.enroll_time, $.result.config.topbar_colors, $.result.config.class_list, $.result.config.email_throttle, $.result.config.email_throttle_last, and 2 more",
+      "request maps (keys are data, {\"*\": S} in the shape): req$.params.email_prefs",
+      "request: email_prefs is the captured form (Class & Email Settings, Edit Notifications, Save; new_inst only with Real Time for Instructor posts, auto_follow false or \"follow\"); push_prefs goes with it in the installed app only",
+      "request: the other forms are the account bundle's, never captured: Personal Settings Save {addEmail: \"\", email, name, old_pass} (old_pass is the password when the email changes), Add Another Email {addEmail, old_pass} (no old_pass with a school login), Change Password {old_pass, pass}"
+    ]
+  }
+}

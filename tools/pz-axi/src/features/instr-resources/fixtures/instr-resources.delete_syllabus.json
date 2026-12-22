@@ -1,0 +1,55 @@
+{
+  "fixture_version": 1,
+  "id": "instr-resources.delete_syllabus",
+  "feature": "instr-syllabus",
+  "captured_at": "2026-12-21T15:47:23.527Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/class_profile/delete_syllabus",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "multipart",
+      "shape": {
+        "nid": "string"
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "max-age=0, private, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "error": "boolean",
+      "result": {
+        "nid": "string",
+        "syllabus": "string",
+        "syllabus_old": "string"
+      }
+    },
+    "body": {
+      "error": false,
+      "result": {
+        "nid": "text 1",
+        "syllabus": "",
+        "syllabus_old": "text 2"
+      }
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza request 435 (multipart)",
+    "endpoint": "POST piazza.com/class_profile/delete_syllabus",
+    "effect_basis": "name",
+    "notes": []
+  }
+}

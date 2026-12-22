@@ -1,0 +1,49 @@
+{
+  "live_check_version": 1,
+  "row": "home-tab",
+  "command": [
+    "x-axi",
+    "feed",
+    "--tab",
+    "AI"
+  ],
+  "date": "2026-12-22",
+  "origin": "https://x.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 0,
+  "hosts": [
+    "api"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 9770,
+    "lines": 38,
+    "sha256": "603551fa02bf5dbae205e2d3c987a33a04d0e9a9ffb6f5951b61a40792d0fe9d",
+    "shape": {
+      "view": "string",
+      "as_of": "string",
+      "count": "string",
+      "showing": "string",
+      "advertising_left_out": "number",
+      "posts": [
+        {
+          "id": "string",
+          "by": "string",
+          "at": "string",
+          "text": "string",
+          "has": "string",
+          "replies": "number",
+          "reposts": "number",
+          "likes": "number",
+          "views": "number",
+          "you": "string",
+          "context": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

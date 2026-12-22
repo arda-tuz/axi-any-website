@@ -1,0 +1,89 @@
+{
+  "fixture_version": 1,
+  "id": "class-extra.network.manage_users_to_sections",
+  "feature": "groups",
+  "captured_at": "2026-12-21T15:47:48.721Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "network.manage_users_to_sections"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "join?": "number",
+          "leave?": "number",
+          "section": "string",
+          "nid": "string"
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": {
+        "failed_to_add?": [],
+        "added?": [
+          "string"
+        ],
+        "users?": [
+          {
+            "role": "string",
+            "name": "string",
+            "endorser": {},
+            "admin": "boolean",
+            "photo": "null",
+            "id": "string",
+            "photo_url": "null",
+            "email": "string",
+            "us": "boolean",
+            "admin_permission": "number",
+            "facebook_id": "null",
+            "class_sections?": [
+              "string"
+            ]
+          }
+        ]
+      },
+      "error": "null",
+      "aid": "string"
+    },
+    "body": {
+      "result": {},
+      "error": null,
+      "aid": "text 1"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza request 436",
+    "endpoint": "POST piazza.com/logic/api method=network.manage_users_to_sections",
+    "effect_basis": "declared",
+    "notes": [
+      "response.shape is merged from 4 captured answers of this endpoint",
+      "renamed from recon id post-logic-api-network.manage_users_to_sections-86defd so that ids stay unique across feature groups",
+      "request params merged by hand from Drop Group (436, leave: 1) and Join (437, join: 1); both answered {} for the account itself (the instructors' add of other users answers added/users, the instr-groups rows)"
+    ]
+  }
+}

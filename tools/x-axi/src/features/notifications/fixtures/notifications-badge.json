@@ -1,0 +1,76 @@
+{
+ "fixture_version": 1,
+ "id": "notifications-badge",
+ "feature": "notifications-list",
+ "captured_at": "2026-12-21T22:37:18.345Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://api.x.com",
+  "path": "/graphql/{token}/fetchNotificationBadgeCountsQuery",
+  "query": {
+   "variables": "string"
+  },
+  "discriminator": null,
+  "headers": [
+   "authorization",
+   "content-type",
+   "timezone",
+   "x-client-transaction-id",
+   "x-csrf-token",
+   "x-twitter-active-user",
+   "x-twitter-auth-type",
+   "x-twitter-client-language"
+  ],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json",
+   "cache-control": "no-cache, no-store, max-age=0"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "viewer_v2": {
+     "user_results": {
+      "id": "string",
+      "result": {
+       "__typename": "string",
+       "badge_counts": {
+        "grok_bot_primary_unread_count": "number",
+        "grok_bot_unread_conversations": "number",
+        "ntab_unread_count": "number",
+        "xchat_unread_count": "number"
+       },
+       "id": "string"
+      }
+     }
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "viewer_v2": {
+     "user_results": {
+      "id": "sample",
+      "result": {
+       "__typename": "sample",
+       "badge_counts": {
+        "grok_bot_primary_unread_count": 1,
+        "grok_bot_unread_conversations": 1,
+        "ntab_unread_count": 1,
+        "xchat_unread_count": 1
+       },
+       "id": "sample"
+      }
+     }
+    }
+   }
+  }
+ }
+}

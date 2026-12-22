@@ -1,0 +1,46 @@
+{
+  "live_check_version": 1,
+  "row": "teammate-add",
+  "command": [
+    "pz-axi",
+    "class-extra",
+    "teammate-add",
+    "--class",
+    "<class>",
+    "--name",
+    "<text>",
+    "--email",
+    "<address>",
+    "--about",
+    "<text>"
+  ],
+  "date": "2026-12-22",
+  "origin": "https://piazza.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 574,
+    "lines": 12,
+    "sha256": "5ad03f5fef8ed2ebc3f91b86a5d7cf0a7b10d66c5dd48958dcee7a24b1443cc0",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

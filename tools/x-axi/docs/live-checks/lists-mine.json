@@ -1,0 +1,43 @@
+{
+  "live_check_version": 1,
+  "row": "lists-mine",
+  "command": [
+    "x-axi",
+    "lists",
+    "mine"
+  ],
+  "date": "2026-12-22",
+  "origin": "https://x.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "api"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 420,
+    "lines": 7,
+    "sha256": "9fb4a7adb1977e3b410242312e799bc5b911932adfd4d94a16967855c28dcfcb",
+    "shape": {
+      "view": "string",
+      "as_of": "string",
+      "count": "string",
+      "showing": "string",
+      "lists": [
+        {
+          "id": "string",
+          "name": "string",
+          "by": "string",
+          "visibility": "string",
+          "members": "string",
+          "followers": "string",
+          "you": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

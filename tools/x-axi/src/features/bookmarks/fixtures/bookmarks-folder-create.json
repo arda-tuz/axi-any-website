@@ -1,0 +1,63 @@
+{
+ "fixture_version": 1,
+ "id": "bookmarks-folder-create",
+ "feature": "bookmarks-folder-create",
+ "captured_at": "2026-12-21T22:42:57.641Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://api.x.com",
+  "path": "/graphql/{token}/bookmarksCreateFolderModalMutation",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "authorization",
+   "content-type",
+   "timezone",
+   "x-client-transaction-id",
+   "x-csrf-token",
+   "x-twitter-active-user",
+   "x-twitter-auth-type",
+   "x-twitter-client-language"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "queryId": "string",
+    "variables": {
+     "name": "string"
+    }
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json",
+   "cache-control": "no-cache, no-store, max-age=0"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "bookmark_collection_create": {
+     "id": "string",
+     "name": "string"
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "bookmark_collection_create": {
+     "id": "1000000000000000001",
+     "name": "text 2"
+    }
+   }
+  }
+ },
+ "x_recon": {
+  "values": "synthesized",
+  "source": "x request 1627",
+  "endpoint": "POST api.x.com/graphql/{token}/bookmarksCreateFolderModalMutation",
+  "effect_basis": "name"
+ }
+}

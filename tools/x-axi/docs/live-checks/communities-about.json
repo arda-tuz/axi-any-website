@@ -1,0 +1,47 @@
+{
+  "live_check_version": 1,
+  "row": "communities-about",
+  "command": [
+    "x-axi",
+    "communities",
+    "view",
+    "<community>"
+  ],
+  "date": "2026-12-22",
+  "origin": "https://x.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "api"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 763,
+    "lines": 16,
+    "sha256": "8b95a8384ff8027ef146afaa38ed72f692e50887e873d635867bf061f9335602",
+    "shape": {
+      "community": {
+        "id": "string",
+        "name": "string",
+        "url": "string",
+        "members": "number",
+        "you": "string",
+        "about": "string",
+        "topic": "string",
+        "created": "string",
+        "by": "string",
+        "joining": "string",
+        "you_and_joining": "string",
+        "pinned_to_home": "string",
+        "rules": [
+          "string"
+        ]
+      },
+      "as_of": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

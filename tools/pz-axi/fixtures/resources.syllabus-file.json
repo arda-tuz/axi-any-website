@@ -1,0 +1,48 @@
+{
+  "fixture_version": 1,
+  "id": "resources.syllabus-file",
+  "feature": "resources-syllabus",
+  "captured_at": "2026-12-21T18:59:45Z",
+  "request": {
+    "method": "GET",
+    "origin": "https://piazza-syllabus.s3.amazonaws.com",
+    "path": "/{nid}/{name}",
+    "query": {
+      "X-Amz-Algorithm": "string",
+      "X-Amz-Credential": "string",
+      "X-Amz-Date": "string",
+      "X-Amz-Expires": "string",
+      "X-Amz-Security-Token": "string",
+      "X-Amz-SignedHeaders": "string",
+      "X-Amz-Signature": "string"
+    },
+    "discriminator": null,
+    "headers": [],
+    "body": {
+      "kind": "none",
+      "shape": null
+    },
+    "effect": "read"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "etag": "\"0123456789abcdef0123456789abcdef\"",
+      "accept-ranges": "bytes"
+    },
+    "body_kind": "text",
+    "body": "synthesized syllabus bytes\n",
+    "shape": null
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "probe by the resources builder, 2026-12-21: the syllabus of the read class, fetched through its redirect",
+    "endpoint": "GET piazza-syllabus.s3.amazonaws.com/{nid}/{name}",
+    "effect_basis": "method",
+    "notes": [
+      "written by hand from the probe: the file is at piazza-syllabus.s3.amazonaws.com/<nid>/<file name> with a signed query, answered without cookies (200, the file's content type, ETag, Accept-Ranges bytes, Last-Modified)",
+      "the query keys are the signed address's, as the live redirect gives them; the fake's redirect carries the same keys"
+    ]
+  }
+}

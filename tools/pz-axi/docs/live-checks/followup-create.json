@@ -1,0 +1,45 @@
+{
+  "live_check_version": 1,
+  "row": "followup-create",
+  "command": [
+    "pz-axi",
+    "discussion",
+    "followup",
+    "<post>",
+    "--body",
+    "<text>",
+    "--attach",
+    "<path>",
+    "--class",
+    "<id>"
+  ],
+  "date": "2026-12-21",
+  "origin": "https://piazza.com",
+  "exit_code": 0,
+  "requests": 5,
+  "writes": 2,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 670,
+    "lines": 10,
+    "sha256": "b8a8d8b035a4a33a7befc00505fb24e73cb45a0ab04383f8de43ae29a375d36d",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

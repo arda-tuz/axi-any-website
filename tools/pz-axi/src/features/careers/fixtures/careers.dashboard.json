@@ -1,0 +1,309 @@
+{
+  "fixture_version": 1,
+  "id": "careers.dashboard",
+  "feature": "careers-companies",
+  "captured_at": "2026-12-21T22:30:00.000Z",
+  "request": {
+    "method": "GET",
+    "origin": "https://piazza.com",
+    "path": "/careers/dashboard",
+    "query": {},
+    "discriminator": null,
+    "headers": [],
+    "body": {
+      "kind": "none",
+      "shape": null
+    },
+    "effect": "read"
+  },
+  "x_recon": {
+    "values": "invented",
+    "source": "added by hand: GET piazza.com/careers/dashboard, read live by the CLI on 2026-12-22 (861 KB: the AngularJS app with its templates and these variables in its inline scripts)",
+    "endpoint": "GET piazza.com/careers/dashboard",
+    "effect_basis": "method",
+    "notes": [
+      "every value is invented; the variables' structure is the live page's (ALL_COMPANIES: 5 companies, 20 keys each; ACTIVE_COMPANIES; MY_PROFILE: the account's network profile; FOLLOWING; STUDENT_VISA_STATUSES, the page's own 4 choices, copied as they are)",
+      "maps (keys are data, {\"*\": S} in the shape): ALL_COMPANIES, ACTIVE_COMPANIES, their upcoming_event_counts, MY_PROFILE.all_classes, MY_PROFILE.company",
+      "from the page's code, not in the live profile: MY_PROFILE.preference (the companies page's filters), hidden (the companies the account hid), company.<id>.blocked, profile_settings.published, students_view_settings, companies_view_settings, last_saw_events, coding_since, status_what",
+      "the live page also carries a csrf token and a maps key: not here"
+    ]
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8"
+    },
+    "body_kind": "text",
+    "shape": null,
+    "body": "<!DOCTYPE html>\n<html><head><meta charset=\"utf-8\"><title>Piazza Careers</title></head>\n<body ng-app=\"piazzaCareers\"><div ui-view=\"main\"></div>\n<script type=\"text/javascript\">\n    var ALL_COMPANIES = {\"exampleco\":{\"image\":\"/redirect/s3?bucket=careers&prefix=logos%2Fexampleco.png\",\"internal_id\":\"exampleco\",\"preference\":{\"location\":{\"ny\":[{\"locality\":\"New York\",\"country\":\"United States\"}],\"other\":true},\"roles\":[],\"size\":{\"medium\":true},\"industry\":{\"finance\":true}},\"industry\":\"Finance\",\"photo_card\":\"/redirect/s3?bucket=careers&prefix=cards%2Fexampleco.jpg\",\"upcoming_event_counts\":{\"kevt0000000001\":2,\"all\":1},\"digest_whitelist\":false,\"share_count\":3,\"alumni_counts\":{},\"short_about\":\"Example Co is an invented company of the test fixtures.\",\"size\":\"1001-5000\",\"cobranding_info\":{},\"name\":\"Example Co\",\"location\":\"Example City, EX\",\"term\":\"term_0\",\"id\":\"co_kexample00001\",\"published_at\":1767225600000,\"show_profile\":true,\"num_following\":40,\"view_count\":120},\"sampleworks\":{\"image\":\"/redirect/s3?bucket=careers&prefix=logos%2Fsampleworks.png\",\"internal_id\":\"sampleworks\",\"preference\":{\"location\":{\"sf\":[{\"colloquial_area\":\"San Francisco Bay Area\",\"country\":\"United States\"}]},\"roles\":[],\"size\":{\"big\":true},\"industry\":{\"software_tech\":true}},\"industry\":\"Software/Tech\",\"photo_card\":\"/redirect/s3?bucket=careers&prefix=cards%2Fsampleworks.jpg\",\"upcoming_event_counts\":{\"kevt0000000001\":2,\"all\":1},\"digest_whitelist\":false,\"share_count\":null,\"alumni_counts\":{},\"short_about\":\"Sample Works is an invented company of the test fixtures.\",\"size\":\"700+\",\"cobranding_info\":{},\"name\":\"Sample Works\",\"location\":\"Sample Town, SA\",\"term\":\"term_0\",\"id\":\"co_ksample000001\",\"published_at\":1767225600000,\"show_profile\":true,\"num_following\":12,\"view_count\":75},\"quietlabs\":{\"image\":\"/redirect/s3?bucket=careers&prefix=logos%2Fquietlabs.png\",\"internal_id\":\"quietlabs\",\"preference\":{\"roles\":[],\"industry\":{\"biotech_healthcare\":true}},\"industry\":\"Biotech/Healthcare\",\"photo_card\":\"/redirect/s3?bucket=careers&prefix=cards%2Fquietlabs.jpg\",\"upcoming_event_counts\":{\"kevt0000000001\":2,\"all\":1},\"digest_whitelist\":false,\"share_count\":3,\"alumni_counts\":{},\"short_about\":\"Quiet Labs is an invented company of the test fixtures.\",\"size\":\"1-50 employees\",\"cobranding_info\":{},\"name\":\"Quiet Labs\",\"location\":\"Quiet Village, QV\",\"term\":\"term_0\",\"id\":\"co_kquiet0000001\",\"published_at\":1767225600000,\"show_profile\":true,\"num_following\":40,\"view_count\":9},\"draftco\":{\"image\":\"/redirect/s3?bucket=careers&prefix=logos%2Fdraftco.png\",\"internal_id\":\"draftco\",\"preference\":{\"location\":{\"ny\":[{\"locality\":\"New York\",\"country\":\"United States\"}],\"other\":true},\"roles\":[],\"size\":{\"medium\":true},\"industry\":{\"finance\":true}},\"industry\":null,\"photo_card\":\"/redirect/s3?bucket=careers&prefix=cards%2Fdraftco.jpg\",\"upcoming_event_counts\":{\"kevt0000000001\":2,\"all\":1},\"digest_whitelist\":false,\"share_count\":null,\"alumni_counts\":{},\"short_about\":\"Draft Co is an invented company of the test fixtures.\",\"size\":null,\"cobranding_info\":{},\"name\":\"Draft Co\",\"location\":null,\"term\":\"term_0\",\"id\":\"co_kdraft0000001\",\"published_at\":1767225600000,\"show_profile\":false,\"num_following\":40,\"view_count\":120},\"brandedco\":{\"image\":\"/redirect/s3?bucket=careers&prefix=logos%2Fbrandedco.png\",\"internal_id\":\"brandedco\",\"preference\":{\"location\":{\"ny\":[{\"locality\":\"New York\",\"country\":\"United States\"}],\"other\":true},\"roles\":[],\"size\":{\"medium\":true},\"industry\":{\"finance\":true}},\"industry\":\"Finance\",\"photo_card\":\"/redirect/s3?bucket=careers&prefix=cards%2Fbrandedco.jpg\",\"upcoming_event_counts\":{\"kevt0000000001\":2,\"all\":1},\"digest_whitelist\":false,\"share_count\":3,\"alumni_counts\":{},\"short_about\":\"Branded Co is an invented company of the test fixtures.\",\"size\":\"1001-5000\",\"cobranding_info\":{\"is_cobranded\":true,\"branded_schools\":[\"ksch0000000002\"],\"visible_all\":false},\"name\":\"Branded Co\",\"location\":\"Example City, EX\",\"term\":\"term_0\",\"id\":\"co_kbranded00001\",\"published_at\":1767225600000,\"show_profile\":true,\"num_following\":40,\"view_count\":120}};\n    var ACTIVE_COMPANIES = {\"activeco\":{\"image\":\"/redirect/s3?bucket=careers&prefix=logos%2Factiveco.png\",\"internal_id\":\"activeco\",\"preference\":{\"location\":{\"ny\":[{\"locality\":\"New York\",\"country\":\"United States\"}],\"other\":true},\"roles\":[],\"size\":{\"medium\":true},\"industry\":{\"finance\":true}},\"industry\":\"Finance\",\"photo_card\":\"/redirect/s3?bucket=careers&prefix=cards%2Factiveco.jpg\",\"upcoming_event_counts\":{\"kevt0000000001\":2,\"all\":1},\"digest_whitelist\":false,\"share_count\":3,\"alumni_counts\":{},\"short_about\":\"Active Co is an invented company of the test fixtures.\",\"size\":\"1001-5000\",\"cobranding_info\":{},\"name\":\"Active Co\",\"location\":\"Example City, EX\",\"term\":\"term_0\",\"id\":\"co_kactive000001\",\"published_at\":1767225600000,\"show_profile\":false,\"num_following\":40,\"view_count\":120}};\n    var MY_PROFILE = {\"_id\":\"kprofile0000001\",\"about_me\":null,\"academics\":{\"program\":\"Undergraduate\",\"major\":\"Sample Major\",\"minor\":\"\",\"grad_year\":\"2027\",\"grad_month\":\"6\"},\"all_classes\":{\"kcareers000001\":{\"student_count\":40,\"school_id\":\"ksch0000000001\",\"num\":\"CAR 101\",\"name\":\"Careers Sample\",\"term\":\"Spring 2027\",\"id\":\"kcareers000001\",\"instructors\":[],\"is_top\":true},\"kcareers000002\":{\"difficulty\":\"upper_level\",\"student_count\":12,\"school_id\":\"ksch0000000001\",\"subject\":\"text\",\"num\":\"CAR 201\",\"name\":\"Careers Upper\",\"term\":\"Fall 2026\",\"id\":\"kcareers000002\",\"category\":\"text\",\"job\":\"\",\"type\":\"class\",\"instructors\":[]}},\"alumni\":{},\"awards\":[],\"company\":{},\"connect\":{},\"contact\":{\"skype\":null,\"website\":null,\"phone\":null,\"email\":\"student@example.edu\"},\"email\":\"student@example.edu\",\"following\":[],\"links\":{\"twitter\":null,\"github\":null,\"facebook\":null,\"linkedin\":null,\"stackoverflow\":null},\"major\":\"Sample Major\",\"name\":\"Test Student\",\"photo\":null,\"profile_settings\":{\"company_profile\":true,\"company_see\":true,\"any_full\":false,\"any_see\":true,\"company_full\":false,\"any_profile\":true,\"view_count\":3,\"last_view_count_update\":\"2026-12-01T00:00:00Z\"},\"projects\":null,\"resume\":null,\"roles\":[],\"rsvpd\":[],\"school\":\"Example School\",\"school_id\":\"ksch0000000001\",\"skills\":[],\"status\":null,\"tags\":[\"competition\",\"i_am_ta\"],\"user_id\":\"ktest0000000001\",\"visa\":null,\"work_experience\":[],\"worked_at\":[],\"id\":\"ktest0000000001\"};\n    var FOLLOWING = [];\n</script>\n<script type=\"text/javascript\">\n    var STUDENT_ROLES = {\"roles\":[{\"sub\":[\"Full Stack (web)\",\"Backend (web)\",\"Data Science\",\"Mobile\"],\"min_sub\":[\"a\",\"b\",\"d\",\"e\"],\"name\":\"Engineering - Software\"},{\"sub\":[\"Product Design\",\"Product Management\"],\"min_sub\":[\"y\",\"z\"],\"name\":\"Product & Design\"}]};\n    var STUDENT_VISA_STATUSES = [{\"key\":\"us citizen\",\"val\":\"I am a US citizen\",\"val_short\":\"I am a US citizen\"},{\"key\":\"not required\",\"val\":\"To work in the US, I do not require sponsorship for an employment authorizing status or visa immediately, nor in the future\",\"val_short\":\"Visa not required, nor in the future\"},{\"key\":\"required later\",\"val\":\"To work in the US, I will require sponsorship for an employment authorizing status or visa in the future\",\"val_short\":\"Visa not required, will require in future\"},{\"key\":\"required\",\"val\":\"To work in the US, I will require sponsorship for an employment authorizing status or visa immediately\",\"val_short\":\"Visa required\"}];\n</script>\n</body></html>",
+    "page": {
+      "data": [
+        {
+          "from": {
+            "variable": "ALL_COMPANIES"
+          },
+          "shape": {
+            "*": {
+              "image": "string",
+              "internal_id": "string",
+              "preference": {
+                "location?": {},
+                "roles?": [],
+                "size?": {},
+                "industry?": {}
+              },
+              "industry": "null|string",
+              "photo_card": "string",
+              "upcoming_event_counts": {
+                "*": "number"
+              },
+              "digest_whitelist": "boolean",
+              "share_count": "null|number",
+              "alumni_counts": {},
+              "short_about": "string",
+              "size": "null|string",
+              "cobranding_info": {
+                "is_cobranded?": "boolean",
+                "branded_schools?": [
+                  "string"
+                ],
+                "is_holder?": "boolean",
+                "held_schools?": [
+                  "string"
+                ],
+                "visible_all?": "boolean"
+              },
+              "name": "string",
+              "location": "null|string",
+              "term": "string",
+              "id": "string",
+              "published_at": "number",
+              "show_profile": "boolean",
+              "num_following": "number",
+              "view_count": "number"
+            }
+          }
+        },
+        {
+          "from": {
+            "variable": "ACTIVE_COMPANIES"
+          },
+          "shape": {
+            "*": {
+              "image": "string",
+              "internal_id": "string",
+              "preference": {
+                "location?": {},
+                "roles?": [],
+                "size?": {},
+                "industry?": {}
+              },
+              "industry": "null|string",
+              "photo_card": "string",
+              "upcoming_event_counts": {
+                "*": "number"
+              },
+              "digest_whitelist": "boolean",
+              "share_count": "null|number",
+              "alumni_counts": {},
+              "short_about": "string",
+              "size": "null|string",
+              "cobranding_info": {
+                "is_cobranded?": "boolean",
+                "branded_schools?": [
+                  "string"
+                ],
+                "is_holder?": "boolean",
+                "held_schools?": [
+                  "string"
+                ],
+                "visible_all?": "boolean"
+              },
+              "name": "string",
+              "location": "null|string",
+              "term": "string",
+              "id": "string",
+              "published_at": "number",
+              "show_profile": "boolean",
+              "num_following": "number",
+              "view_count": "number"
+            }
+          }
+        },
+        {
+          "from": {
+            "variable": "MY_PROFILE"
+          },
+          "shape": {
+            "_id": "string",
+            "about_me": "null|string",
+            "academics": {
+              "program?": "string",
+              "major?": "string",
+              "minor?": "string",
+              "grad_year?": "string",
+              "grad_month?": "string"
+            },
+            "all_classes": {
+              "*": {
+                "student_count": "number",
+                "school_id": "string",
+                "num": "string",
+                "name": "string",
+                "term": "string",
+                "id": "string",
+                "instructors": [],
+                "is_top?": "boolean",
+                "is_ta?": "boolean",
+                "difficulty?": "null|string",
+                "subject?": "string",
+                "topics?": [],
+                "category?": "string",
+                "job?": "string",
+                "type?": "string"
+              }
+            },
+            "alumni": {},
+            "awards": [],
+            "company": {
+              "*": {
+                "blocked?": "boolean",
+                "has_viewed?": "number",
+                "shared_profile?": "number"
+              }
+            },
+            "connect": {},
+            "contact": {
+              "skype": "null|string",
+              "website": "null|string",
+              "phone": "null|string",
+              "email": "string"
+            },
+            "email": "string",
+            "following": [
+              "string"
+            ],
+            "links": {
+              "twitter": "null|string",
+              "github": "null|string",
+              "facebook": "null|string",
+              "linkedin": "null|string",
+              "stackoverflow": "null|string",
+              "website?": "null|string"
+            },
+            "major": "string",
+            "name": "string",
+            "photo": "null|string",
+            "profile_settings": {
+              "company_profile": "boolean",
+              "company_see": "boolean",
+              "any_full": "boolean",
+              "any_see": "boolean",
+              "company_full": "boolean",
+              "any_profile": "boolean",
+              "view_count": "number",
+              "last_view_count_update": "string",
+              "published?": "boolean",
+              "students_view_settings?": {
+                "view_mode": "number|string"
+              },
+              "companies_view_settings?": {
+                "view_mode": "number|string"
+              },
+              "last_saw_events?": "string",
+              "resume_visible_to_students?": "boolean"
+            },
+            "projects": "null|string",
+            "resume": "null|string",
+            "roles": [
+              "string"
+            ],
+            "rsvpd": [
+              "string"
+            ],
+            "school": "string",
+            "school_id": "string",
+            "skills": [
+              {
+                "name": "string",
+                "level?": "number"
+              }
+            ],
+            "status": "null|string",
+            "tags": [
+              "string"
+            ],
+            "user_id": "string",
+            "visa": "null|string",
+            "work_experience": [
+              {
+                "company": "string",
+                "role?": "string",
+                "type?": "string",
+                "year?": "number|string",
+                "quarter?": "string",
+                "start_year?": "number|string",
+                "start_month?": "number|string",
+                "end_year?": "number|string",
+                "end_month?": "number|string"
+              }
+            ],
+            "worked_at": [
+              "string"
+            ],
+            "id": "string",
+            "preference?": {
+              "size?": {},
+              "location?": {},
+              "industry?": {},
+              "company?": {}
+            },
+            "hidden?": [
+              "string"
+            ],
+            "coding_since?": "null|number",
+            "status_what?": "null|string"
+          }
+        },
+        {
+          "from": {
+            "variable": "FOLLOWING"
+          },
+          "shape": [
+            "string"
+          ]
+        },
+        {
+          "from": {
+            "variable": "STUDENT_VISA_STATUSES"
+          },
+          "shape": [
+            {
+              "key": "string",
+              "val": "string",
+              "val_short": "string"
+            }
+          ]
+        },
+        {
+          "from": {
+            "variable": "STUDENT_ROLES"
+          },
+          "shape": {
+            "roles": [
+              {
+                "sub": [
+                  "string"
+                ],
+                "min_sub": [
+                  "string"
+                ],
+                "name": "string"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

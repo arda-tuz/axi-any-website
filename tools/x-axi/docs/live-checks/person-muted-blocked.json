@@ -1,0 +1,41 @@
+{
+  "live_check_version": 1,
+  "row": "person-muted-blocked",
+  "command": [
+    "x-axi",
+    "people",
+    "blocked"
+  ],
+  "date": "2026-12-22",
+  "origin": "https://x.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "api"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 1368,
+    "lines": 14,
+    "sha256": "7f8056973d65abff69852b68423aecbda12bf5cecf10a377a840ffe47977790c",
+    "shape": {
+      "view": "string",
+      "as_of": "string",
+      "count": "string",
+      "showing": "string",
+      "accounts": [
+        {
+          "user": "string",
+          "name": "string",
+          "bio": "string",
+          "verified": "string",
+          "you": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

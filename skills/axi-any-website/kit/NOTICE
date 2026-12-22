@@ -1,0 +1,42 @@
+kit: notices
+
+This folder contains no code copied from another project. It was written for this project, and two kinds
+of earlier work shaped it.
+
+1. Dependencies (used as published packages, not vendored into the source):
+
+   axi-sdk-js 0.1.14 (MIT, https://github.com/kunchenguid/axi)
+     The CLI runner (`runAxiCli`), the `--version` fast path (`tryFastPath`) and the `AxiError` class.
+     The AXI principles the kit implements (TOON output, content-first home view, structured errors on
+     stdout, exit codes, strict flags, generated skills) come from the same project's AXI skill.
+
+   @toon-format/toon 2.3.1 (MIT)
+     Encoding of every output.
+
+2. Ideas adapted from repositories studied for this project (no source text was taken):
+
+   cli-printing-press (MIT)
+     - verify-skill: a generated skill may only name commands and flags that exist, and must name every command.
+     - The check for a request parameter that the page sends and the generated CLI silently drops, which
+       became verify-params.
+     - A live-check matrix in which a skipped check carries a reason from a closed list, which became the
+       status `built: <reason>` of a feature row.
+     - A phase ledger a later session can resume from, which became PROGRESS.md in the template.
+
+   api-anything (MIT)
+     - An error contract that carries a class, a retry hint and a next step with every error.
+     - A write counts as applied only after it was read back.
+
+   yt-dlp (Unlicense)
+     - Reading a site's cookies from the profile of a signed-in browser (`--cookies-from-browser`), which
+       became `auth import --browser`. How Chromium on Linux encrypts cookie values (the `v10` and `v11`
+       prefixes, the key derivation, the host hash of newer databases), the unit of Firefox's expiry and
+       the KWallet query were checked against its `cookies.py`.
+
+   OpenCLI (Apache-2.0)
+     - Typed failure codes for a site adapter, and "an empty result is not a broken command".
+     - Reporting an unconfirmed write as its own outcome instead of as success or failure.
+
+The generic parts of the kit follow the design of an earlier single-site CLI by the same author (its command
+and flag declarations, its error taxonomy, its write protocol, its drift reports and its end-to-end harness).
+Nothing specific to that site is in this folder.

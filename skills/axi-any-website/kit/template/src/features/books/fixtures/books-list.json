@@ -1,0 +1,74 @@
+{
+  "fixture_version": 1,
+  "id": "books-list",
+  "feature": "scaffold example: the catalogue list",
+  "captured_at": "2026-01-05T10:00:00Z",
+  "request": {
+    "method": "GET",
+    "origin": "__ORIGIN__",
+    "query": {
+      "limit": "string",
+      "offset": "string"
+    },
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "cookie"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "none",
+      "shape": null
+    },
+    "path": "/api/books"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "total": 3,
+      "items": [
+        {
+          "id": "b-101",
+          "title": "The Glass Orchard",
+          "author": "Mara Lindqvist",
+          "year": 2019,
+          "price_cents": 1499,
+          "in_stock": true
+        },
+        {
+          "id": "b-102",
+          "title": "A Field Guide to Quiet Rivers",
+          "author": "Tomas Arell",
+          "year": 2021,
+          "price_cents": 2250,
+          "in_stock": true
+        },
+        {
+          "id": "b-103",
+          "title": "Lanterns for the Long Night",
+          "author": "Ines Corvo",
+          "year": 2008,
+          "price_cents": 990,
+          "in_stock": false
+        }
+      ]
+    },
+    "shape": {
+      "total": "number",
+      "items": [
+        {
+          "id": "string",
+          "title": "string",
+          "author": "string",
+          "year": "number",
+          "price_cents": "number",
+          "in_stock": "boolean"
+        }
+      ]
+    }
+  }
+}

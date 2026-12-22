@@ -1,0 +1,38 @@
+{
+  "live_check_version": 1,
+  "row": "instr-syllabus",
+  "command": [
+    "pz-axi",
+    "instr-resources",
+    "syllabus-delete",
+    "--class",
+    "<id>"
+  ],
+  "date": "2026-12-21",
+  "origin": "https://piazza.com",
+  "exit_code": 0,
+  "requests": 5,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 233,
+    "lines": 6,
+    "sha256": "87242d7e12862fc1392fbefed73c698236d19cc30da09173ef13918b264155b6",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "before": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string"
+    }
+  }
+}

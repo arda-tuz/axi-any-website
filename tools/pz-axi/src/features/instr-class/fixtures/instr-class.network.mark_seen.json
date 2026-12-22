@@ -1,0 +1,59 @@
+{
+  "fixture_version": 1,
+  "id": "instr-class.network.mark_seen",
+  "feature": "instr-setup-welcome-post",
+  "captured_at": "2026-12-21T15:15:34.833Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "network.mark_seen"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "nid": "string",
+          "message": "string"
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": "string",
+      "error": "null",
+      "aid": "string"
+    },
+    "body": {
+      "result": "text 1",
+      "error": null,
+      "aid": "text 2"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza request 330",
+    "endpoint": "POST piazza.com/logic/api method=network.mark_seen",
+    "effect_basis": "name"
+  }
+}

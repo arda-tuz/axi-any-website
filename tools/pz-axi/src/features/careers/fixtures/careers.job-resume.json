@@ -1,0 +1,45 @@
+{
+  "fixture_version": 1,
+  "id": "careers.job-resume",
+  "feature": "careers-jobs-apply",
+  "captured_at": "2026-12-22T03:30:00.000Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/careers/upload_resume_open_role",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "multipart",
+      "shape": {
+        "file": "file",
+        "role_id": "string",
+        "type": "string",
+        "update_profile?": "string"
+      }
+    },
+    "effect": "write"
+  },
+  "x_recon": {
+    "values": "invented",
+    "source": "added by hand from the page's code (job_posting_upload_resume.js); never sent (it applies for a job)",
+    "endpoint": "POST piazza.com/careers/upload_resume_open_role",
+    "effect_basis": "declared",
+    "notes": []
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "text/plain;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "text",
+    "shape": null,
+    "body": "OK"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "fixture_version": 1,
+  "id": "instr-stats.class_statistics_zip",
+  "feature": "instr-stats-export",
+  "captured_at": "2026-12-21T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/class_statistics_zip",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "text",
+      "shape": null
+    },
+    "effect": "read"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/zip",
+      "content-disposition": "attachment; filename=\"text_1_general.zip\""
+    },
+    "body_kind": "base64",
+    "body": "UEsDBHN5bnRoZXNpemVkIHppcCBieXRlcwABAg==",
+    "shape": null
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "hand-written from the qa bundle: every exporter of Statistics, Export but two posts JSON.stringify({api, name, nid, params}) to /class_statistics_zip with the CSRF-Token header and no Content-Type (an XHR string body, text/plain;charset=UTF-8), responseType blob; a 200 is saved under the Content-Disposition file name, any other status shows alert(<answer text>); never captured (a paid feature in this class)",
+    "effect_basis": "declared",
+    "notes": [
+      "the request body is JSON sent as text: {api: network.export_stats | network.export_views, name: general | view | folder | thread | live | poll, nid, params: {nid, export_type: \"once\", tally_type: unique | sum, timezone, include: {...}, export_from_date?, export_from_time?, export_from?, export_to_date?, export_to_time?, export_to?, folders?, all_folders?, post_nrs?, subjects?, live_map?, live?}}",
+      "the answer was never seen: a zip file is a guess from the route's name; the file name is invented"
+    ]
+  }
+}

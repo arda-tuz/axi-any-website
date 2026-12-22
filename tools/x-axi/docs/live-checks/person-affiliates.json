@@ -1,0 +1,44 @@
+{
+  "live_check_version": 1,
+  "row": "person-affiliates",
+  "command": [
+    "x-axi",
+    "people",
+    "affiliates",
+    "<person>",
+    "--limit",
+    "<value>"
+  ],
+  "date": "2026-12-22",
+  "origin": "https://x.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 0,
+  "hosts": [
+    "api"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 4479,
+    "lines": 31,
+    "sha256": "69301244d226313bfeee12f1f1ff8c105ce3c5c19f27dd62c4e3a83d7061240f",
+    "shape": {
+      "view": "string",
+      "as_of": "string",
+      "count": "string",
+      "showing": "string",
+      "accounts": [
+        {
+          "user": "string",
+          "name": "string",
+          "bio": "string",
+          "verified": "string",
+          "you": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "fixture_version": 1,
+  "id": "feed-pref-unset",
+  "feature": "feed-view-options",
+  "captured_at": "2026-12-21T13:09:23.112Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "user.unset"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "stat": "string"
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": "string",
+      "error": "null",
+      "aid": "string"
+    },
+    "body": {
+      "result": "text 1",
+      "error": null,
+      "aid": "text 2"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza request 98",
+    "endpoint": "POST piazza.com/logic/api method=user.unset",
+    "effect_basis": "declared",
+    "notes": [
+      "response.shape is merged from 2 captured answers of this endpoint",
+      "renamed from recon id post-logic-api-user.unset-b9a2ed so that ids stay unique across feature groups"
+    ]
+  }
+}

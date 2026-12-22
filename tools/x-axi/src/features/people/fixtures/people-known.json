@@ -1,0 +1,378 @@
+{
+  "fixture_version": 1,
+  "id": "people-known",
+  "feature": "person-view",
+  "captured_at": "2026-12-21T22:35:13.129Z",
+  "request": {
+    "method": "GET",
+    "origin": "https://api.x.com",
+    "path": "/1.1/friends/following/list.json",
+    "query": {
+      "screen_name": "string",
+      "count": "string",
+      "with_total_count": "string",
+      "skip_status": "string"
+    },
+    "discriminator": null,
+    "headers": [
+      "authorization",
+      "timezone",
+      "x-client-transaction-id",
+      "x-csrf-token",
+      "x-twitter-active-user",
+      "x-twitter-auth-type",
+      "x-twitter-client-language"
+    ],
+    "body": {
+      "kind": "none",
+      "shape": null
+    },
+    "effect": "read"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, must-revalidate, pre-check=0, post-check=0"
+    },
+    "body_kind": "json",
+    "shape": {
+      "users": [
+        {
+          "id": "number",
+          "id_str": "string",
+          "name": "string",
+          "screen_name": "string",
+          "location": "string",
+          "description": "string",
+          "url": "null|string",
+          "entities": {
+            "url?": {
+              "urls": [
+                {
+                  "url": "string",
+                  "expanded_url": "string",
+                  "display_url": "string",
+                  "indices": [
+                    "number"
+                  ]
+                }
+              ]
+            },
+            "description": {
+              "urls": []
+            }
+          },
+          "protected": "boolean",
+          "followers_count": "number",
+          "fast_followers_count": "number",
+          "normal_followers_count": "number",
+          "friends_count": "number",
+          "listed_count": "number",
+          "created_at": "string",
+          "favourites_count": "number",
+          "utc_offset": "null",
+          "time_zone": "null",
+          "geo_enabled": "boolean",
+          "verified": "boolean",
+          "statuses_count": "number",
+          "media_count": "number",
+          "lang": "null",
+          "contributors_enabled": "boolean",
+          "is_translator": "boolean",
+          "is_translation_enabled": "boolean",
+          "profile_background_color": "string",
+          "profile_background_image_url": "null",
+          "profile_background_image_url_https": "null",
+          "profile_background_tile": "boolean",
+          "profile_image_url": "string",
+          "profile_image_url_https": "string",
+          "profile_banner_url?": "string",
+          "profile_link_color": "string",
+          "profile_sidebar_border_color": "string",
+          "profile_sidebar_fill_color": "string",
+          "profile_text_color": "string",
+          "profile_use_background_image": "boolean",
+          "has_extended_profile": "boolean",
+          "default_profile": "boolean",
+          "default_profile_image": "boolean",
+          "pinned_tweet_ids": [
+            "number"
+          ],
+          "pinned_tweet_ids_str": [
+            "string"
+          ],
+          "has_custom_timelines": "boolean",
+          "can_media_tag": "boolean",
+          "followed_by": "boolean",
+          "following": "boolean",
+          "live_following": "boolean",
+          "follow_request_sent": "boolean",
+          "notifications": "boolean",
+          "muting": "boolean",
+          "blocking": "boolean",
+          "blocked_by": "boolean",
+          "advertiser_account_type": "string",
+          "advertiser_account_service_levels": [],
+          "business_profile_state": "string",
+          "translator_type": "string",
+          "withheld_in_countries": [],
+          "require_some_consent": "boolean"
+        }
+      ],
+      "next_cursor": "number",
+      "next_cursor_str": "string",
+      "previous_cursor": "number",
+      "previous_cursor_str": "string",
+      "total_count": "number"
+    },
+    "body": {
+      "users": [
+        {
+          "id": 1,
+          "id_str": "1000000000000000002",
+          "name": "text 3",
+          "screen_name": "text 4",
+          "location": "text 5",
+          "description": "text 6",
+          "url": "https://example.test/synthesized/7",
+          "entities": {
+            "url": {
+              "urls": [
+                {
+                  "url": "https://example.test/synthesized/7",
+                  "expanded_url": "https://example.test/synthesized/8",
+                  "display_url": "text 9",
+                  "indices": [
+                    0,
+                    10
+                  ]
+                }
+              ]
+            },
+            "description": {
+              "urls": []
+            }
+          },
+          "protected": false,
+          "followers_count": 11,
+          "fast_followers_count": 0,
+          "normal_followers_count": 14,
+          "friends_count": 12,
+          "listed_count": 13,
+          "created_at": "text 14",
+          "favourites_count": 15,
+          "utc_offset": null,
+          "time_zone": null,
+          "geo_enabled": false,
+          "verified": false,
+          "statuses_count": 16,
+          "media_count": 17,
+          "lang": null,
+          "contributors_enabled": false,
+          "is_translator": false,
+          "is_translation_enabled": false,
+          "profile_background_color": "text 18",
+          "profile_background_image_url": null,
+          "profile_background_image_url_https": null,
+          "profile_background_tile": false,
+          "profile_image_url": "https://example.test/synthesized/19",
+          "profile_image_url_https": "https://example.test/synthesized/20",
+          "profile_banner_url": "https://example.test/synthesized/21",
+          "profile_link_color": "text 22",
+          "profile_sidebar_border_color": "text 23",
+          "profile_sidebar_fill_color": "text 24",
+          "profile_text_color": "100025",
+          "profile_use_background_image": true,
+          "has_extended_profile": true,
+          "default_profile": true,
+          "default_profile_image": false,
+          "pinned_tweet_ids": [],
+          "pinned_tweet_ids_str": [],
+          "has_custom_timelines": false,
+          "can_media_tag": true,
+          "followed_by": false,
+          "following": true,
+          "live_following": false,
+          "follow_request_sent": false,
+          "notifications": false,
+          "muting": false,
+          "blocking": false,
+          "blocked_by": false,
+          "advertiser_account_type": "text 26",
+          "advertiser_account_service_levels": [],
+          "business_profile_state": "text 26",
+          "translator_type": "text 26",
+          "withheld_in_countries": [],
+          "require_some_consent": false
+        },
+        {
+          "id": 27,
+          "id_str": "1000000000000000028",
+          "name": "text 29",
+          "screen_name": "text 30",
+          "location": "text 31",
+          "description": "text 32",
+          "url": "https://example.test/synthesized/33",
+          "entities": {
+            "url": {
+              "urls": [
+                {
+                  "url": "https://example.test/synthesized/33",
+                  "expanded_url": "https://example.test/synthesized/34",
+                  "display_url": "text 35",
+                  "indices": [
+                    0,
+                    10
+                  ]
+                }
+              ]
+            },
+            "description": {
+              "urls": []
+            }
+          },
+          "protected": false,
+          "followers_count": 36,
+          "fast_followers_count": 0,
+          "normal_followers_count": 39,
+          "friends_count": 37,
+          "listed_count": 38,
+          "created_at": "text 39",
+          "favourites_count": 40,
+          "utc_offset": null,
+          "time_zone": null,
+          "geo_enabled": false,
+          "verified": false,
+          "statuses_count": 41,
+          "media_count": 42,
+          "lang": null,
+          "contributors_enabled": false,
+          "is_translator": false,
+          "is_translation_enabled": false,
+          "profile_background_color": "text 18",
+          "profile_background_image_url": null,
+          "profile_background_image_url_https": null,
+          "profile_background_tile": false,
+          "profile_image_url": "https://example.test/synthesized/43",
+          "profile_image_url_https": "https://example.test/synthesized/44",
+          "profile_banner_url": "https://example.test/synthesized/45",
+          "profile_link_color": "text 22",
+          "profile_sidebar_border_color": "text 23",
+          "profile_sidebar_fill_color": "text 24",
+          "profile_text_color": "100025",
+          "profile_use_background_image": true,
+          "has_extended_profile": true,
+          "default_profile": true,
+          "default_profile_image": false,
+          "pinned_tweet_ids": [
+            46
+          ],
+          "pinned_tweet_ids_str": [
+            "1000000000000000047"
+          ],
+          "has_custom_timelines": false,
+          "can_media_tag": true,
+          "followed_by": false,
+          "following": true,
+          "live_following": false,
+          "follow_request_sent": false,
+          "notifications": false,
+          "muting": false,
+          "blocking": false,
+          "blocked_by": false,
+          "advertiser_account_type": "text 26",
+          "advertiser_account_service_levels": [],
+          "business_profile_state": "text 26",
+          "translator_type": "text 26",
+          "withheld_in_countries": [],
+          "require_some_consent": false
+        },
+        {
+          "id": 48,
+          "id_str": "1000000000000000049",
+          "name": "text 50",
+          "screen_name": "text 51",
+          "location": "text 52",
+          "description": "text 53",
+          "url": null,
+          "entities": {
+            "description": {
+              "urls": []
+            }
+          },
+          "protected": false,
+          "followers_count": 54,
+          "fast_followers_count": 0,
+          "normal_followers_count": 57,
+          "friends_count": 55,
+          "listed_count": 56,
+          "created_at": "text 57",
+          "favourites_count": 58,
+          "utc_offset": null,
+          "time_zone": null,
+          "geo_enabled": false,
+          "verified": false,
+          "statuses_count": 59,
+          "media_count": 60,
+          "lang": null,
+          "contributors_enabled": false,
+          "is_translator": false,
+          "is_translation_enabled": false,
+          "profile_background_color": "text 18",
+          "profile_background_image_url": null,
+          "profile_background_image_url_https": null,
+          "profile_background_tile": false,
+          "profile_image_url": "https://example.test/synthesized/61",
+          "profile_image_url_https": "https://example.test/synthesized/62",
+          "profile_banner_url": "https://example.test/synthesized/63",
+          "profile_link_color": "text 22",
+          "profile_sidebar_border_color": "text 23",
+          "profile_sidebar_fill_color": "text 24",
+          "profile_text_color": "100025",
+          "profile_use_background_image": true,
+          "has_extended_profile": true,
+          "default_profile": true,
+          "default_profile_image": false,
+          "pinned_tweet_ids": [
+            64
+          ],
+          "pinned_tweet_ids_str": [
+            "1000000000000000065"
+          ],
+          "has_custom_timelines": false,
+          "can_media_tag": true,
+          "followed_by": false,
+          "following": true,
+          "live_following": false,
+          "follow_request_sent": false,
+          "notifications": false,
+          "muting": false,
+          "blocking": false,
+          "blocked_by": false,
+          "advertiser_account_type": "text 26",
+          "advertiser_account_service_levels": [],
+          "business_profile_state": "text 26",
+          "translator_type": "text 26",
+          "withheld_in_countries": [],
+          "require_some_consent": false
+        }
+      ],
+      "next_cursor": 0,
+      "next_cursor_str": "6",
+      "previous_cursor": 0,
+      "previous_cursor_str": "6",
+      "total_count": 67
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "x request 1083",
+    "endpoint": "GET api.x.com/{text}/friends/following/list.json",
+    "effect_basis": "method",
+    "notes": [
+      "response.shape is merged from 3 captured answers of this endpoint",
+      "1 path segment that could be content (not a plain word) written as {text}"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "live_check_version": 1,
+  "row": "post-followup-summary",
+  "command": [
+    "pz-axi",
+    "post-read",
+    "summarize",
+    "<post>",
+    "--class",
+    "<id>",
+    "--json"
+  ],
+  "date": "2026-12-22",
+  "origin": "https://piazza.com",
+  "exit_code": 0,
+  "requests": 4,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 1015,
+    "lines": 19,
+    "sha256": "0863dfaa76f2b4f3227076967709778036021ff39a55f175181dd0feae262484",
+    "shape": "text"
+  }
+}

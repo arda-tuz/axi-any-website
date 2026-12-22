@@ -1,0 +1,15 @@
+# post: One post, completely
+
+| ID | Feature | Where on the page | Command | Status | Evidence |
+|---|---|---|---|---|---|
+| post-view | Read a post: text, author, time, counts, links | a post's page | `x-axi post <post>` | covered | fixtures: post-page; test: "post prints a long post in full: every word, link target, attachment, note and mark"; live: 2026-12-22; left out on purpose: the short codes of links (the target is printed), the questions of the feedback menu, and the fixed heading of a community note |
+| post-long | Read a long post in full | a post's page, Show more | `x-axi post <post>` | covered | fixtures: post-page; test: "post prints a long post in full: every word, link target, attachment, note and mark"; live: 2026-12-22 |
+| post-quote | See the quoted post | a post's page, the box inside | `x-axi post <post>` | covered | fixtures: post-page, post-one; test: "post prints the quoted post and the post that one quotes, and says so when a quoted post is gone"; live: 2026-12-22 |
+| post-poll | See a poll and its votes | a post's page | `x-axi post <post>` | covered | fixtures: post-page; test: "post prints a poll with its votes, a poll of pictures, and the box of a link"; live: 2026-12-22 |
+| post-thread | Read a whole thread of the author | a post's page, the connected posts | `x-axi post thread <post>` | covered | fixtures: post-page; test: "post thread reads all parts from any of them, also behind the second request"; live: 2026-12-22 |
+| post-media | List the attachments | a post's page, its pictures and videos | `x-axi post <post>` | covered | fixtures: post-page; test: "post prints a long post in full: every word, link target, attachment, note and mark"; live: 2026-12-22 |
+| post-download | Download the attachments | a post's page, a picture or video | `x-axi post download <post> --out <folder>` | covered | fixtures: post-one, post-picture, post-video; test: "post download saves every file of the post and its quotes once, the best video, and goes on after a cut"; live: 2026-12-22 |
+| post-look | See the pictures and watch the videos | a post's page, a picture or video opened | `x-axi post look <post>` | covered | fixtures: post-one, post-picture, post-video, post-playlist, post-subtitle-list, post-subtitles; test: "post look puts the pictures and video frames of a post and its quotes on one labelled sheet, with X's own subtitles"; live: 2026-12-22 |
+| post-quotes | See who quoted it | a post, View quotes | `x-axi post quotes <post>` | covered | fixtures: post-quotes; test: "post quotes pages through the quotes in both orders"; live: 2026-12-22 |
+| post-reposters | See who reposted it | a post, View reposts | `x-axi post reposters <post>` | covered | fixtures: post-reposters; test: "post reposters lists the people, or says that there are none"; live: 2026-12-22 |
+| post-history | See earlier versions of an edited post | a post, its edit mark, `/status/<id>/history` | `x-axi post history <post>` | covered | fixtures: post-history; test: "post history shows the versions of an edited post, and says when there is only one"; live: 2026-12-22 |

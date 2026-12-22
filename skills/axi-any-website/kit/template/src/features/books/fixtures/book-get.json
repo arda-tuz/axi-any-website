@@ -1,0 +1,51 @@
+{
+  "fixture_version": 1,
+  "id": "book-get",
+  "feature": "scaffold example: one book",
+  "captured_at": "2026-01-05T10:00:00Z",
+  "request": {
+    "method": "GET",
+    "origin": "__ORIGIN__",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "cookie"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "none",
+      "shape": null
+    },
+    "path": "/api/books/{id}"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "id": "b-101",
+      "title": "The Glass Orchard",
+      "author": "Mara Lindqvist",
+      "year": 2019,
+      "price_cents": 1499,
+      "in_stock": true,
+      "description": "A family of glassblowers keeps an orchard that only fruits in winter. A slow, warm novel about craft, weather and what is handed down.",
+      "shelf_id": "s-1",
+      "sample_url": "https://static.bookshop.example/samples/b-101.pdf"
+    },
+    "shape": {
+      "id": "string",
+      "title": "string",
+      "author": "string",
+      "year": "number",
+      "price_cents": "number",
+      "in_stock": "boolean",
+      "description": "string",
+      "shelf_id": "string",
+      "sample_url": "string"
+    }
+  }
+}

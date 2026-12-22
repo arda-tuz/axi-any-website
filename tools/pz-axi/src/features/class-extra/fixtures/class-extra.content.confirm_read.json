@@ -1,0 +1,62 @@
+{
+  "fixture_version": 1,
+  "id": "class-extra.content.confirm_read",
+  "feature": "reading-list",
+  "captured_at": "2026-12-21T18:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "content.confirm_read"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "cid": "string",
+          "ver?": "number"
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": "string",
+      "error": "null",
+      "aid": "string"
+    },
+    "body": {
+      "result": "OK",
+      "error": null,
+      "aid": "text 1"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "the qa bundle (the open post's I've read this {cid, ver: config.must_read_version} and Add back to reading list bin {cid})",
+    "endpoint": "POST piazza.com/logic/api method=content.confirm_read",
+    "effect_basis": "declared",
+    "notes": [
+      "seen live in the write class on 2026-12-21: {cid, ver: 1} answered \"OK\" and the Reading List filter then gave the post mru 1 (= mr: confirmed); {cid} alone answered \"OK\" and left mru 0 (not confirmed again)"
+    ]
+  }
+}

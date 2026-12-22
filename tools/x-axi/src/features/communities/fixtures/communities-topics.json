@@ -1,0 +1,74 @@
+{
+ "fixture_version": 1,
+ "id": "communities-topics",
+ "feature": "Topics of communities (made from a plain read, not from a capture)",
+ "captured_at": "2026-12-22T05:30:00.000Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://api.x.com",
+  "path": "/graphql/{token}/communitiesExploreTopicsQuery",
+  "query": {
+   "variables": "string"
+  },
+  "discriminator": null,
+  "headers": [
+   "authorization",
+   "content-type",
+   "timezone",
+   "x-client-transaction-id",
+   "x-csrf-token",
+   "x-twitter-active-user",
+   "x-twitter-auth-type",
+   "x-twitter-client-language"
+  ],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json",
+   "cache-control": "no-cache, no-store, max-age=0"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "fetch_user_community_topics": {
+     "community_topics": [
+      {
+       "subtopics": [
+        {
+         "topic_id": "string",
+         "topic_name": "string"
+        }
+       ],
+       "topic_id": "string",
+       "topic_name": "string"
+      }
+     ]
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "fetch_user_community_topics": {
+     "community_topics": [
+      {
+       "subtopics": [
+        {
+         "topic_id": "sample",
+         "topic_name": "sample"
+        }
+       ],
+       "topic_id": "sample",
+       "topic_name": "sample"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

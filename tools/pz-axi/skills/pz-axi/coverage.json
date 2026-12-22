@@ -1,0 +1,1565 @@
+{
+  "coverage_version": 1,
+  "site": "Piazza",
+  "bin": "pz-axi",
+  "counts": {
+    "covered": 172,
+    "built": 68,
+    "needs-role": 1,
+    "needs-browser": 1,
+    "open": 0
+  },
+  "rows": [
+    {
+      "id": "account-settings",
+      "feature": "Account settings: name, preferred and other emails, profile picture, classes with notification summary (read)",
+      "status": "covered",
+      "command": "pz-axi account settings"
+    },
+    {
+      "id": "classes-list",
+      "feature": "The account's classes (active, and inactive on request) with term (read)",
+      "status": "covered",
+      "command": "pz-axi account classes"
+    },
+    {
+      "id": "classes-manage",
+      "feature": "Reorder the class menu (write)",
+      "status": "covered",
+      "command": "pz-axi account move-class"
+    },
+    {
+      "id": "class-make-inactive",
+      "feature": "Make a class inactive in the class menu (write)",
+      "status": "built",
+      "command": "pz-axi account make-inactive",
+      "reason": "account-change"
+    },
+    {
+      "id": "account-notifications",
+      "feature": "Email notification settings per class (new posts: real time, daily digest, smart digest, none; followed posts; follow everything) (write)",
+      "status": "covered",
+      "command": "pz-axi account notifications"
+    },
+    {
+      "id": "account-name-email",
+      "feature": "Change name or preferred email (write)",
+      "status": "built",
+      "command": "pz-axi account name",
+      "reason": "account-change"
+    },
+    {
+      "id": "account-add-email",
+      "feature": "Add another email (merge accounts), with password check (write)",
+      "status": "built",
+      "command": "pz-axi account add-email",
+      "reason": "account-change"
+    },
+    {
+      "id": "account-remove-email",
+      "feature": "Unlink another email (write)",
+      "status": "built",
+      "command": "pz-axi account remove-email",
+      "reason": "account-change"
+    },
+    {
+      "id": "account-password",
+      "feature": "Change password (write)",
+      "status": "built",
+      "command": "pz-axi account password",
+      "reason": "account-change"
+    },
+    {
+      "id": "account-photo",
+      "feature": "Upload or remove the profile picture (write)",
+      "status": "built",
+      "command": "pz-axi account photo, pz-axi account remove-photo",
+      "reason": "account-change"
+    },
+    {
+      "id": "account-drop-class",
+      "feature": "Drop a class (write)",
+      "status": "built",
+      "command": "pz-axi account drop",
+      "reason": "account-change"
+    },
+    {
+      "id": "account-join-class",
+      "feature": "Join another class (write)",
+      "status": "built",
+      "command": "pz-axi account find-classes, pz-axi account join",
+      "reason": "account-change"
+    },
+    {
+      "id": "account-find-classes",
+      "feature": "The classes of the school that can be joined, by term and search (read)",
+      "status": "covered",
+      "command": "pz-axi account find-classes [<text>] [--term <term>]"
+    },
+    {
+      "id": "account-theme",
+      "feature": "Dark mode / light mode (write)",
+      "status": "covered",
+      "command": "pz-axi account theme"
+    },
+    {
+      "id": "account-compact",
+      "feature": "Compact mode (write)",
+      "status": "covered",
+      "command": "pz-axi account compact"
+    },
+    {
+      "id": "account-class-color",
+      "feature": "Topbar colour per class (write)",
+      "status": "covered",
+      "command": "pz-axi account color"
+    },
+    {
+      "id": "account-push",
+      "feature": "Push notification settings (mobile and browser) (write)",
+      "status": "covered",
+      "command": "pz-axi account push"
+    },
+    {
+      "id": "account-careers-optin",
+      "feature": "Join or leave the Piazza Network (careers) and accept its terms; event emails (write)",
+      "status": "built",
+      "command": "pz-axi account network",
+      "reason": "reaches-people"
+    },
+    {
+      "id": "account-unread-messages",
+      "feature": "Unread message count (careers messages) (read)",
+      "status": "covered",
+      "command": "pz-axi account messages"
+    },
+    {
+      "id": "account-logout",
+      "feature": "Log out (write)",
+      "status": "built",
+      "command": "pz-axi account logout",
+      "reason": "account-change"
+    },
+    {
+      "id": "account-delete",
+      "feature": "Delete the account (write)",
+      "status": "built",
+      "command": "pz-axi account delete",
+      "reason": "reaches-people"
+    },
+    {
+      "id": "account-bug-report",
+      "feature": "Report a bug to the site (write)",
+      "status": "built",
+      "command": "pz-axi account bug-report",
+      "reason": "reaches-people"
+    },
+    {
+      "id": "account-licence",
+      "feature": "Pay a financial contribution for a class licence ($1/$2/$3) (write)",
+      "status": "built",
+      "command": "pz-axi account contribute",
+      "reason": "reaches-people"
+    },
+    {
+      "id": "careers-menu",
+      "feature": "Employers menu: Piazza Employer Network, Edit Employer Network Profile, Messages, Upcoming Events (read)",
+      "status": "covered",
+      "command": "pz-axi careers menu, pz-axi careers"
+    },
+    {
+      "id": "careers-companies",
+      "feature": "Companies of the employer network, its Employees, Location and Industry filters, Show hidden companies (read)",
+      "status": "covered",
+      "command": "pz-axi careers companies"
+    },
+    {
+      "id": "careers-profile",
+      "feature": "The employer network profile: read it; edit visa, academics, coding since, projects and links; who can see it; blocked companies (write)",
+      "status": "built",
+      "command": "pz-axi careers profile, pz-axi careers profile-set <section>, pz-axi careers profile-privacy, pz-axi careers profile-unblock <company>",
+      "reason": "account-change: every write edits the network profile that employers see once it is published, so none was sent; the privacy box needs a published profile (joining is fake-only)"
+    },
+    {
+      "id": "careers-profile-preferences",
+      "feature": "Company Preferences: sizes, locations, industries, roles, only matching companies (write)",
+      "status": "built",
+      "command": "pz-axi careers profile-preferences",
+      "reason": "account-change: it edits the network profile that employers see, so it was never sent"
+    },
+    {
+      "id": "careers-profile-badges",
+      "feature": "Badges and Additional Profile Attributes (write)",
+      "status": "built",
+      "command": "pz-axi careers profile-badges",
+      "reason": "account-change: it edits the network profile that employers see, so it was never sent"
+    },
+    {
+      "id": "careers-profile-work",
+      "feature": "Headed to and Worked At: add, edit, delete (write)",
+      "status": "built",
+      "command": "pz-axi careers profile-headed-to, pz-axi careers profile-worked-at <action>",
+      "reason": "account-change: it edits the network profile that employers see, so it was never sent"
+    },
+    {
+      "id": "careers-profile-skills",
+      "feature": "Skills and their levels (write)",
+      "status": "built",
+      "command": "pz-axi careers profile-skills",
+      "reason": "account-change: it edits the network profile that employers see, so it was never sent"
+    },
+    {
+      "id": "careers-profile-status",
+      "feature": "Job Status (write)",
+      "status": "built",
+      "command": "pz-axi careers profile-status <type>",
+      "reason": "account-change: it edits the network profile that employers see, so it was never sent"
+    },
+    {
+      "id": "careers-profile-roles",
+      "feature": "Roles Interested In (write)",
+      "status": "built",
+      "command": "pz-axi careers profile-roles <roles>",
+      "reason": "account-change: it edits the network profile that employers see, so it was never sent"
+    },
+    {
+      "id": "careers-profile-resume",
+      "feature": "Resume: upload, update, delete, visible to students or not (write)",
+      "status": "built",
+      "command": "pz-axi careers resume <action>",
+      "reason": "account-change: it edits the network profile that employers see, so it was never sent"
+    },
+    {
+      "id": "careers-profile-picture",
+      "feature": "Profile picture: upload and crop (write)",
+      "status": "built",
+      "command": "pz-axi careers picture <file>",
+      "reason": "account-change: it edits the network profile that employers see, so it was never sent"
+    },
+    {
+      "id": "careers-network",
+      "feature": "Network tab: All, Classes, Worked At, Added by me; search my network or all of Piazza (read)",
+      "status": "built",
+      "command": "pz-axi careers network",
+      "reason": "reaches-people: it shows other students, so it was never sent"
+    },
+    {
+      "id": "careers-student",
+      "feature": "A student's network profile; View Profile As Student or Company (read)",
+      "status": "built",
+      "command": "pz-axi careers student",
+      "reason": "reaches-people: it shows other students, so it was never sent"
+    },
+    {
+      "id": "careers-connect",
+      "feature": "Ask a student to connect, accept a request (write)",
+      "status": "built",
+      "command": "pz-axi careers connect <id>",
+      "reason": "reaches-people: the student gets the request, so it was never sent"
+    },
+    {
+      "id": "careers-messages",
+      "feature": "Messages from employers (read)",
+      "status": "built",
+      "command": "pz-axi careers messages",
+      "reason": "no-live-instance: the account has no conversation with an employer (the Inbox and Outbox are empty on the site)"
+    },
+    {
+      "id": "careers-events",
+      "feature": "Upcoming employer events (read)",
+      "status": "built",
+      "command": "pz-axi careers events",
+      "reason": "no-live-instance: the network has no upcoming event for this account (the events answer is empty on the site)"
+    },
+    {
+      "id": "careers-company",
+      "feature": "A company's page: details, about, culture, recruiters, employees' stories and their upvotes, product, news, links (read; the upvote is a write)",
+      "status": "built",
+      "command": "pz-axi careers company <company>, pz-axi careers company-upvote <company> <story>",
+      "reason": "reaches-people: the company is told who viewed its page and the upvote is public, so it was never sent"
+    },
+    {
+      "id": "careers-company-marks",
+      "feature": "Follow a company or stop; hide a company from the list or show it again (write)",
+      "status": "built",
+      "command": "pz-axi careers company-follow <company>, pz-axi careers company-hide <company>",
+      "reason": "reaches-people: the company sees who follows it, so it was never sent"
+    },
+    {
+      "id": "careers-events-rsvp",
+      "feature": "RSVP to an employer event, Un-RSVP (write)",
+      "status": "built",
+      "command": "pz-axi careers rsvp <event>",
+      "reason": "reaches-people: the company and the other attendees see the name, so it was never sent"
+    },
+    {
+      "id": "careers-messages-act",
+      "feature": "In a conversation: reply with or without a file, mark read, mark as spam or unmark, block the company or allow it again (write)",
+      "status": "built",
+      "command": "pz-axi careers message-reply <key>, pz-axi careers message-read <key>, pz-axi careers message-spam <key>, pz-axi careers message-block <key>",
+      "reason": "reaches-people: a reply, a spam mark and a block reach the employer, and the account has no conversation"
+    },
+    {
+      "id": "careers-student-message",
+      "feature": "Send a message to a connected student (write)",
+      "status": "built",
+      "command": "pz-axi careers student-message <id>",
+      "reason": "reaches-people: the student gets the message, so it was never sent"
+    },
+    {
+      "id": "careers-jobs",
+      "feature": "Job Postings: Your Matches, All Postings, by type and company; Submit resume (read; the resume is a write)",
+      "status": "built",
+      "command": "pz-axi careers jobs, pz-axi careers job-resume <job> <file>",
+      "reason": "reaches-people: a submitted resume reaches the company; the screen was built from the page's code and never opened live"
+    },
+    {
+      "id": "stats-class",
+      "feature": "Class statistics (read)",
+      "status": "built",
+      "command": "pz-axi class-extra stats --class <id>",
+      "reason": "no-live-instance: paid feature in this class"
+    },
+    {
+      "id": "groups",
+      "feature": "Class groups: post to your group, join a group, hide group posts (read)",
+      "status": "covered",
+      "command": "pz-axi class-extra groups --class <id>, pz-axi class-extra group-join <group> --class <id>, pz-axi class-extra group-leave <group> --class <id>, pz-axi post-write create --to group:<name> --summary <text> --body <text> --folders <a,b> --class <id>"
+    },
+    {
+      "id": "polls-vote",
+      "feature": "Vote in a poll / in-class response (write)",
+      "status": "built",
+      "command": "pz-axi class-extra poll-vote <post> <choice> --class <id>, pz-axi class-extra poll <post> --class <id>",
+      "reason": "no-live-instance: paid feature in this class"
+    },
+    {
+      "id": "reading-list",
+      "feature": "Must-read posts (reading list) and confirming one is read (write)",
+      "status": "covered",
+      "command": "pz-axi class-extra reading-confirm <post> --class <id>, pz-axi class-extra reading-unconfirm <post> --class <id>, pz-axi class-extra reading-list --class <id>"
+    },
+    {
+      "id": "live-qa-upvote",
+      "feature": "Upvote a question in a live Q&A session (write)",
+      "status": "covered",
+      "command": "pz-axi class-extra live-upvote <post> --class <id>"
+    },
+    {
+      "id": "live-qa",
+      "feature": "Live Q&A sessions in the feed (read)",
+      "status": "covered",
+      "command": "pz-axi class-extra live --class <id>"
+    },
+    {
+      "id": "teammate-search",
+      "feature": "Search for teammates: answer the teammate post, remove an answer (write)",
+      "status": "covered",
+      "command": "pz-axi class-extra teammate-respond <request> --text <text> --class <id>, pz-axi class-extra teammate-unrespond <request> <response> --class <id>, pz-axi class-extra teammates --class <id>, pz-axi class-extra teammate-status <request> <status> --class <id>, pz-axi class-extra teammate-edit <request> --about <text> --class <id>, pz-axi class-extra teammate-add --about <text> --class <id>"
+    },
+    {
+      "id": "teammate-add",
+      "feature": "Post a teammate-search request, then close it (write)",
+      "status": "covered",
+      "command": "pz-axi class-extra teammate-add --about <text> --class <id>, pz-axi class-extra teammate-status <request> closed --class <id>"
+    },
+    {
+      "id": "answer-student",
+      "feature": "Write or edit the students' answer (wiki-style, one shared answer) (write)",
+      "status": "built",
+      "command": "pz-axi discussion answer <post>",
+      "reason": "no-live-instance"
+    },
+    {
+      "id": "answer-student-edit",
+      "feature": "Open the answer editor (write)",
+      "status": "covered",
+      "command": "pz-axi discussion answer-edit <post>, pz-axi discussion answer-edit <post> --cancel"
+    },
+    {
+      "id": "followup-create",
+      "feature": "Start a followup discussion (write)",
+      "status": "covered",
+      "command": "pz-axi discussion followup <post>"
+    },
+    {
+      "id": "followup-reply",
+      "feature": "Reply to a followup (write)",
+      "status": "covered",
+      "command": "pz-axi discussion reply <followup>"
+    },
+    {
+      "id": "followup-edit",
+      "feature": "Edit own followup or reply (write)",
+      "status": "covered",
+      "command": "pz-axi discussion edit <followup>, pz-axi discussion edit <followup> --reply <n>"
+    },
+    {
+      "id": "followup-resolve",
+      "feature": "Mark a followup resolved or unresolved (write)",
+      "status": "covered",
+      "command": "pz-axi discussion resolve <followup>, pz-axi discussion unresolve <followup>"
+    },
+    {
+      "id": "followup-delete",
+      "feature": "Delete a followup or reply (write)",
+      "status": "covered",
+      "command": "pz-axi discussion delete <followup>, pz-axi discussion delete <followup> --reply <n>"
+    },
+    {
+      "id": "followup-draft",
+      "feature": "Save or discard the draft of a followup, a reply, an answer or an edit (write)",
+      "status": "covered",
+      "command": "pz-axi discussion draft <target>, pz-axi discussion draft <target> --discard"
+    },
+    {
+      "id": "instr-answer",
+      "feature": "Write or edit the instructors' answer of a question (write)",
+      "status": "covered",
+      "command": "pz-axi discussion answer <post> --instructors --body <text>"
+    },
+    {
+      "id": "instr-followup-create",
+      "feature": "Start a followup discussion as an instructor (write)",
+      "status": "covered",
+      "command": "pz-axi discussion followup <post> --body <text>"
+    },
+    {
+      "id": "instr-followup-visibility",
+      "feature": "Start a followup that only instructors see (write)",
+      "status": "covered",
+      "command": "pz-axi discussion followup <post> --instructors-only --body <text>"
+    },
+    {
+      "id": "feed-list",
+      "feature": "The class feed: posts grouped by week (Pinned, Today, Last Week, Week m/d - m/d), newest first, with unread, private, instructor, answered and followup marks (read)",
+      "status": "covered",
+      "command": "pz-axi feed list"
+    },
+    {
+      "id": "feed-filter",
+      "feature": "Feed filters: All, Unread, Updated, Unanswered Questions, Unresolved, Due for answer, Following, Archived, My Public Posts, Instructor Posts, Hide Group Posts (read)",
+      "status": "covered",
+      "command": "pz-axi feed list --filter"
+    },
+    {
+      "id": "feed-folder",
+      "feature": "Filter the feed by a folder (folder bar; unread count per folder) (read)",
+      "status": "covered",
+      "command": "pz-axi feed folders, pz-axi feed list --folder"
+    },
+    {
+      "id": "feed-sort",
+      "feature": "Sort the feed: Date - Newest, Date - Oldest, Last Updated, Most Activity, Least Activity (saved as a preference) (write)",
+      "status": "covered",
+      "command": "pz-axi feed sort, pz-axi feed list --sort"
+    },
+    {
+      "id": "feed-view-options",
+      "feature": "Feed view options: Show Descriptions, Show Helper Icons, Show Followup Count, Show Tooltips (saved preferences) (write)",
+      "status": "covered",
+      "command": "pz-axi feed options, pz-axi feed set-option"
+    },
+    {
+      "id": "feed-search",
+      "feature": "Search the class posts by text, with result count and an empty state (read)",
+      "status": "covered",
+      "command": "pz-axi feed search"
+    },
+    {
+      "id": "feed-paging",
+      "feature": "More of the feed than one page (offset/limit, more flag) (read)",
+      "status": "covered",
+      "command": "pz-axi feed list --offset --limit"
+    },
+    {
+      "id": "feed-span",
+      "feature": "Posts of a span of time: dates, times, ages (2d, 3h) (read)",
+      "status": "covered",
+      "command": "pz-axi feed list --since <when> --until <when>, pz-axi feed search <text> --since <when>"
+    },
+    {
+      "id": "feed-around",
+      "feature": "A post with its neighbours in the feed (read)",
+      "status": "covered",
+      "command": "pz-axi feed list --around <post>"
+    },
+    {
+      "id": "feed-reading-list",
+      "feature": "The Reading List filter (read)",
+      "status": "covered",
+      "command": "pz-axi feed list --filter reading-list"
+    },
+    {
+      "id": "feed-mark-all-read",
+      "feature": "Mark all posts of a class read (write)",
+      "status": "covered",
+      "command": "pz-axi feed mark-all-read"
+    },
+    {
+      "id": "feed-drafts-list",
+      "feature": "The Drafts bucket of the feed: saved post drafts with delete (read)",
+      "status": "covered",
+      "command": "pz-axi feed drafts"
+    },
+    {
+      "id": "class-landing",
+      "feature": "Class at a Glance: needs attention, unanswered questions and followups, total posts, contributions, students enrolled, licence status, instructor engagement, student participation (read)",
+      "status": "covered",
+      "command": "pz-axi feed glance"
+    },
+    {
+      "id": "folder-summary",
+      "feature": "Summary of a folder's posts (offered for folders with more than 5 posts) (read)",
+      "status": "covered",
+      "command": "pz-axi feed folder-summary"
+    },
+    {
+      "id": "class-online-users",
+      "feature": "Number of people online in the class (read)",
+      "status": "covered",
+      "command": "pz-axi feed glance"
+    },
+    {
+      "id": "files-list",
+      "feature": "Every file of a class in one list: posts, answers, followups, replies, Resources, syllabus (read)",
+      "status": "covered",
+      "command": "pz-axi files list"
+    },
+    {
+      "id": "files-view",
+      "feature": "Open one file of a class wherever it hangs: a post, an answer, a followup, Resources, the syllabus (read)",
+      "status": "covered",
+      "command": "pz-axi files view"
+    },
+    {
+      "id": "files-download",
+      "feature": "Download of all files of a class, nested as on the site, resumable (read)",
+      "status": "covered",
+      "command": "pz-axi files download"
+    },
+    {
+      "id": "instr-manage-page",
+      "feature": "Open Manage Class and list its sections (read)",
+      "status": "covered",
+      "command": "pz-axi instr-class manage"
+    },
+    {
+      "id": "instr-settings-general",
+      "feature": "Read the General Settings: course number, name, term, start date, licence, sign-up and direct links, self-enrolment, access code, class status, scheduled locks (read)",
+      "status": "covered",
+      "command": "pz-axi instr-class settings"
+    },
+    {
+      "id": "instr-class-info",
+      "feature": "Change the course number or the course name (write)",
+      "status": "covered",
+      "command": "pz-axi instr-class info"
+    },
+    {
+      "id": "instr-licence",
+      "feature": "Choose the licence type of the class: instructor licence, contribution-supported, non-class, K-12 or waived (write)",
+      "status": "built",
+      "command": "pz-axi instr-class licence, pz-axi instr-class licence-code",
+      "reason": "no-live-instance: paid feature in this class"
+    },
+    {
+      "id": "instr-signup-link",
+      "feature": "Read the class sign-up link and direct link (read)",
+      "status": "covered",
+      "command": "pz-axi instr-class settings"
+    },
+    {
+      "id": "instr-access-code",
+      "feature": "Set or remove the class access code (write)",
+      "status": "covered",
+      "command": "pz-axi instr-class access-code"
+    },
+    {
+      "id": "instr-self-signup",
+      "feature": "Allow or block self-enrolment of students and of instructors (write)",
+      "status": "covered",
+      "command": "pz-axi instr-class self-signup"
+    },
+    {
+      "id": "instr-class-status",
+      "feature": "Make the class inactive (no posts, only private posts to instructors, or no access) or active again (write)",
+      "status": "built",
+      "command": "pz-axi instr-class status",
+      "reason": "account-change: would shut down the test area"
+    },
+    {
+      "id": "instr-class-lock",
+      "feature": "Lock the class now from the class page: block new posts, block access, or allow only private posts; unlock it (write)",
+      "status": "built",
+      "command": "pz-axi instr-class lock",
+      "reason": "account-change: would shut down the test area"
+    },
+    {
+      "id": "instr-class-lock-schedule",
+      "feature": "Schedule future periods in which the class is inactive (write)",
+      "status": "built",
+      "command": "pz-axi instr-class lock-schedule",
+      "reason": "account-change: would shut down the test area"
+    },
+    {
+      "id": "instr-import-settings",
+      "feature": "Import Q&A settings, folders, resources and course information from an earlier class (write)",
+      "status": "built",
+      "command": "pz-axi instr-class import-settings",
+      "reason": "no-live-instance: the account teaches no other class, so the page shows no Import Settings"
+    },
+    {
+      "id": "instr-lti",
+      "feature": "Unlink the LMS course or sync the roster from the LMS (write)",
+      "status": "built",
+      "command": "pz-axi instr-class lti-unlink, pz-axi instr-class lti-sync",
+      "reason": "no-live-instance: the class is not linked to an LMS"
+    },
+    {
+      "id": "instr-network-settings",
+      "feature": "Read the Piazza Network settings: the intro post's state and the Top Student badge (read)",
+      "status": "covered",
+      "command": "pz-axi instr-class network"
+    },
+    {
+      "id": "instr-network-badge",
+      "feature": "Turn the Top Student badge on or off (write)",
+      "status": "covered",
+      "command": "pz-axi instr-class badge"
+    },
+    {
+      "id": "instr-network-intro-post",
+      "feature": "Publish the Piazza Network intro note to the students (write)",
+      "status": "covered",
+      "command": "pz-axi instr-class intro-post"
+    },
+    {
+      "id": "instr-setup",
+      "feature": "The setup page of a new class: introduce Piazza, add a welcome post, a syllabus blurb, enrol students (read)",
+      "status": "covered",
+      "command": "pz-axi instr-class setup"
+    },
+    {
+      "id": "instr-setup-welcome-post",
+      "feature": "Add the welcome post from the setup page (write)",
+      "status": "built",
+      "command": "pz-axi instr-class welcome-post",
+      "reason": "no-live-instance: the setup page already shows \"Welcome post added!\" and offers no form"
+    },
+    {
+      "id": "instr-class-menu",
+      "feature": "The class menu: the account's classes, inactive classes, Create a New Class, Join Another Class, Clone This Class (read)",
+      "status": "covered",
+      "command": "pz-axi instr-class menu"
+    },
+    {
+      "id": "instr-user-menu",
+      "feature": "The instructor's user menu: Account Settings, theme, Piazza License Portal, Support, Report Bug, Create a New Class, Join Another Class, Clone This Class, Log Out (read)",
+      "status": "covered",
+      "command": "pz-axi instr-class user-menu"
+    },
+    {
+      "id": "instr-create-class",
+      "feature": "Create a new class (write)",
+      "status": "built",
+      "command": "pz-axi instr-class create-class",
+      "reason": "account-change: membership (it adds a class to the account)"
+    },
+    {
+      "id": "instr-clone-class",
+      "feature": "Clone this class into a new class (write)",
+      "status": "built",
+      "command": "pz-axi instr-class clone-class",
+      "reason": "account-change: membership (it adds a class to the account)"
+    },
+    {
+      "id": "instr-demo-link",
+      "feature": "Copy the class demo link, a read-only anonymised view for colleagues (read)",
+      "status": "covered",
+      "command": "pz-axi instr-class demo-link"
+    },
+    {
+      "id": "instr-licence-portal",
+      "feature": "Open the Piazza License Portal: licences, invoices, admins, waivers (read)",
+      "status": "covered",
+      "command": "pz-axi instr-class licence-portal"
+    },
+    {
+      "id": "instr-licence-manage",
+      "feature": "Buy a licence (own, several, a department), its tax, certificate, discount request, invoice; then give, extend or revoke the licences bought and name other licence administrators (write)",
+      "status": "needs-browser",
+      "command": ""
+    },
+    {
+      "id": "instr-school-admin",
+      "feature": "The school's Admin Dashboard (`/classes/school_export`) (read)",
+      "status": "needs-role",
+      "command": "",
+      "reason": "school administrators only (`feed_prefetch.can_access_school_admin` is false for this account, and its user menu has no such item)"
+    },
+    {
+      "id": "instr-folders",
+      "feature": "List the folders in their order, with subfolders (read)",
+      "status": "covered",
+      "command": "pz-axi instr-folders show"
+    },
+    {
+      "id": "instr-folder-add",
+      "feature": "Add a folder, or numbered folders at once (write)",
+      "status": "covered",
+      "command": "pz-axi instr-folders add"
+    },
+    {
+      "id": "instr-folder-rename",
+      "feature": "Rename a folder (write)",
+      "status": "covered",
+      "command": "pz-axi instr-folders rename"
+    },
+    {
+      "id": "instr-folder-subfolder",
+      "feature": "Add a subfolder under a folder (write)",
+      "status": "covered",
+      "command": "pz-axi instr-folders subfolder"
+    },
+    {
+      "id": "instr-folder-reorder",
+      "feature": "Reorder folders by dragging (write)",
+      "status": "covered",
+      "command": "pz-axi instr-folders move"
+    },
+    {
+      "id": "instr-folder-delete",
+      "feature": "Delete a folder (write)",
+      "status": "covered",
+      "command": "pz-axi instr-folders delete"
+    },
+    {
+      "id": "instr-folders-disable",
+      "feature": "Turn folders off for the class, or on again (write)",
+      "status": "covered",
+      "command": "pz-axi instr-folders disable, pz-axi instr-folders enable"
+    },
+    {
+      "id": "instr-groups-list",
+      "feature": "List the class groups with their member counts (read)",
+      "status": "covered",
+      "command": "pz-axi instr-groups list, pz-axi instr-groups members"
+    },
+    {
+      "id": "instr-groups-create",
+      "feature": "Create a group (write)",
+      "status": "covered",
+      "command": "pz-axi instr-groups create"
+    },
+    {
+      "id": "instr-groups-numbered",
+      "feature": "Create several numbered groups at once (write)",
+      "status": "covered",
+      "command": "pz-axi instr-groups create --numbered <n>"
+    },
+    {
+      "id": "instr-groups-rename",
+      "feature": "Rename a group (write)",
+      "status": "covered",
+      "command": "pz-axi instr-groups rename"
+    },
+    {
+      "id": "instr-groups-delete",
+      "feature": "Delete a group (write)",
+      "status": "covered",
+      "command": "pz-axi instr-groups delete"
+    },
+    {
+      "id": "instr-groups-allow-join",
+      "feature": "Allow students to join groups themselves (write)",
+      "status": "covered",
+      "command": "pz-axi instr-groups allow-join"
+    },
+    {
+      "id": "instr-groups-members",
+      "feature": "Add or remove instructors and students of a group (write)",
+      "status": "covered",
+      "command": "pz-axi instr-groups members-add, pz-axi instr-groups members-remove"
+    },
+    {
+      "id": "instr-groups-csv",
+      "feature": "Create groups and assign members from a CSV file (write)",
+      "status": "built",
+      "command": "pz-axi instr-groups csv",
+      "reason": "no-live-instance: never uploaded, and the class has no student to assign"
+    },
+    {
+      "id": "instr-teammates-visibility",
+      "feature": "Make the teammate-search post public or private (write)",
+      "status": "built",
+      "command": "pz-axi instr-groups teammates-visibility",
+      "reason": "no-live-instance: the class's only teammate post (@5) keeps its audience"
+    },
+    {
+      "id": "instr-teammates-close-all",
+      "feature": "Mark all teammate requests as closed (write)",
+      "status": "covered",
+      "command": "pz-axi instr-groups teammates-close-all"
+    },
+    {
+      "id": "instr-live-qa",
+      "feature": "Start a Live Q&A session for 1, 2, 3, 24 or 168 hours, or stop it (write)",
+      "status": "covered",
+      "command": "pz-axi instr-live session --class <id>, pz-axi instr-live start [--hours 1|2|3|24|168] --class <id>, pz-axi instr-live stop --class <id>"
+    },
+    {
+      "id": "instr-live-question",
+      "feature": "Post a question into the running session (write)",
+      "status": "covered",
+      "command": "pz-axi instr-live ask --summary <text> --body <text> --folders <a,b> --class <id>"
+    },
+    {
+      "id": "instr-live-close-upvotes",
+      "feature": "Close upvotes on a live question (write)",
+      "status": "covered",
+      "command": "pz-axi instr-live close-upvotes <post> --class <id>"
+    },
+    {
+      "id": "instr-live-to-feed",
+      "feature": "Move a live question to the class feed (write)",
+      "status": "covered",
+      "command": "pz-axi instr-live to-feed <post> --class <id>"
+    },
+    {
+      "id": "instr-post-actions-menu",
+      "feature": "The instructor's post menu: Convert Question to Note, Mark as Duplicate, Add to Reading List, Open User Ban Console, Archive, Delete (from everyone's feed), Pin (to top of everyone's feed), Mark as Unread (read)",
+      "status": "covered",
+      "command": "pz-axi instr-post-actions menu <post>"
+    },
+    {
+      "id": "instr-feed-item-menu",
+      "feature": "The instructor's feed item menu: Copy \"@N\", Archive, Delete, Pin, Stop Following, Mark as Unread; \"Copy to Another Class...\" when the account teaches another class (read)",
+      "status": "covered",
+      "command": "pz-axi instr-post-actions menu <post> (feed_item_menu)"
+    },
+    {
+      "id": "instr-pin",
+      "feature": "Pin a post to the top of everyone's feed, or unpin it (write)",
+      "status": "covered",
+      "command": "pz-axi instr-post-actions pin <post>, pz-axi instr-post-actions unpin <post>"
+    },
+    {
+      "id": "instr-reading-list-add",
+      "feature": "Add an existing post to the students' reading lists (write)",
+      "status": "covered",
+      "command": "pz-axi instr-post-actions reading-list <post> [--until <time>] [--read-to-post] [--remove]"
+    },
+    {
+      "id": "instr-timer",
+      "feature": "Set, change or clear the timer that hides the instructors' answer from students for a while (write)",
+      "status": "covered",
+      "command": "pz-axi instr-post-actions timer <question> [--length 30m|2h|4h|8h|24h|off]"
+    },
+    {
+      "id": "instr-lock",
+      "feature": "Lock a post now or at a date and time, or unlock it (write)",
+      "status": "built",
+      "command": "pz-axi instr-post-actions lock <post> [--at <time>] [--off]",
+      "reason": "no-live-instance: post locks are a paid feature in this class"
+    },
+    {
+      "id": "instr-delete-post",
+      "feature": "Delete any post from everyone's feed (write)",
+      "status": "covered",
+      "command": "pz-axi instr-post-actions delete <post>"
+    },
+    {
+      "id": "instr-ban-console",
+      "feature": "Ban a student from posting for 1 day, 1 week, 2 weeks or indefinitely, or lift a ban (write)",
+      "status": "built",
+      "command": "pz-axi instr-post-actions ban <post> --entry <n> --days <1|7|14|indefinitely>, pz-axi instr-post-actions ban <post> --entry <n> --lift",
+      "reason": "no-live-instance: nobody to ban"
+    },
+    {
+      "id": "instr-clone-post",
+      "feature": "Copy a post to another class the account teaches, as a private post (write)",
+      "status": "built",
+      "command": "pz-axi instr-post-actions copy <post> --to <class>",
+      "reason": "no-live-instance: the account teaches no other active class"
+    },
+    {
+      "id": "instr-reset-answer",
+      "feature": "Reset the students' answer of a question (write)",
+      "status": "built",
+      "command": "pz-axi instr-post-actions reset-answer <question>",
+      "reason": "no-live-instance: no students' answer in the class"
+    },
+    {
+      "id": "instr-endorse",
+      "feature": "Endorse a question, note or answer as an instructor (\"An instructor thinks this is a good question\") (write)",
+      "status": "covered",
+      "command": "pz-axi instr-post-actions endorse <post> [--answer instructors|students], pz-axi instr-post-actions unendorse <post> [--answer instructors|students]"
+    },
+    {
+      "id": "instr-student-feed",
+      "feature": "Show the class feed as a student sees it, and back (read)",
+      "status": "covered",
+      "command": "pz-axi instr-post-actions student-feed"
+    },
+    {
+      "id": "instr-post-form",
+      "feature": "The instructor's New Post form: Post Type (Question, Note, Poll/In-Class Response), Post To (Entire Class, Class Group, Individual Student(s) / Instructor(s), Live Q&A session while live), folders, Posting Options (read)",
+      "status": "covered",
+      "command": "pz-axi instr-posting form [--type note|question|poll]"
+    },
+    {
+      "id": "instr-post-create",
+      "feature": "Post a question or note as an instructor (write)",
+      "status": "covered",
+      "command": "pz-axi instr-posting create --summary <text> --body <text> --folders <a,b> [--type note|question] [--editor md|rte|plain]"
+    },
+    {
+      "id": "instr-post-announcement",
+      "feature": "Make a note an announcement: it also appears on the course page (write)",
+      "status": "built",
+      "command": "pz-axi instr-posting create --announcement --type note ...",
+      "reason": "reaches-people: an announcement notifies every member; the one allowed in the write class was spent (@26)"
+    },
+    {
+      "id": "instr-post-email-now",
+      "feature": "Send a post's email notifications at once, bypassing the students' email settings (write)",
+      "status": "built",
+      "command": "pz-axi instr-posting create --email-now ...",
+      "reason": "reaches-people: email now notifies every member at once, bypassing their email settings; spent in the write class"
+    },
+    {
+      "id": "instr-post-reading-list",
+      "feature": "Post a note straight onto the students' reading lists, removed manually or after a date (write)",
+      "status": "covered",
+      "command": "pz-axi instr-posting create --reading-list [--reading-list-until <time>] ..."
+    },
+    {
+      "id": "instr-post-read-to-post",
+      "feature": "Require students to read a post before they can post (write)",
+      "status": "covered",
+      "command": "pz-axi instr-posting create --reading-list --read-to-post ..."
+    },
+    {
+      "id": "instr-post-schedule",
+      "feature": "Schedule a post for a later date and time (write)",
+      "status": "covered",
+      "command": "pz-axi instr-posting create --schedule <YYYY-MM-DD HH:MM> ..."
+    },
+    {
+      "id": "instr-scheduled-list",
+      "feature": "List the scheduled posts (read)",
+      "status": "covered",
+      "command": "pz-axi instr-posting scheduled"
+    },
+    {
+      "id": "instr-post-unschedule",
+      "feature": "Cancel a scheduled post (back to a draft), or delete it (write)",
+      "status": "covered",
+      "command": "pz-axi instr-posting unschedule <draft>"
+    },
+    {
+      "id": "instr-post-to-group",
+      "feature": "Post to one class group (write)",
+      "status": "covered",
+      "command": "pz-axi instr-posting create --to group:<name> ..."
+    },
+    {
+      "id": "instr-post-audience",
+      "feature": "Post to, or change a post's audience to, individual students or instructors (write)",
+      "status": "covered",
+      "command": "pz-axi instr-posting audience <post> --to class|instructors|me|<ids> (or --to group:<name>); a new post: pz-axi instr-posting create --to instructors,<ids> ..."
+    },
+    {
+      "id": "instr-poll-create",
+      "feature": "Post a poll: choices, one or several answers, anonymity, close date, when results show, revotes, visible now or later (write)",
+      "status": "built",
+      "command": "pz-axi instr-posting create --type poll --choice <text> [--choice <text>...] [--multiple] [--close-after 2h|6h|1d|2d|7d|never] [--results before-vote|after-vote|after-close|never] [--revotes] [--poll-names hidden|shown|instructors] [--visible-later] ...",
+      "reason": "no-live-instance: polls are a paid feature in this class"
+    },
+    {
+      "id": "instr-settings-qa",
+      "feature": "Read every Q&A setting of the class (read)",
+      "status": "covered",
+      "command": "pz-axi instr-qa-settings show"
+    },
+    {
+      "id": "instr-qa-anonymity",
+      "feature": "Set posting anonymously: off, anonymous to classmates, or anonymous to everyone (write)",
+      "status": "covered",
+      "command": "pz-axi instr-qa-settings anonymity"
+    },
+    {
+      "id": "instr-qa-private-posts",
+      "feature": "Allow or forbid private posts to instructors (write)",
+      "status": "covered",
+      "command": "pz-axi instr-qa-settings private-posts"
+    },
+    {
+      "id": "instr-qa-private-default",
+      "feature": "Make new posts private by default (write)",
+      "status": "covered",
+      "command": "pz-axi instr-qa-settings private-default"
+    },
+    {
+      "id": "instr-qa-private-only",
+      "feature": "Allow only private posts (write)",
+      "status": "covered",
+      "command": "pz-axi instr-qa-settings private-only"
+    },
+    {
+      "id": "instr-qa-copy-paste",
+      "feature": "Turn context-aware copy-paste on or off (quoting copies \"X wrote:\") (write)",
+      "status": "covered",
+      "command": "pz-axi instr-qa-settings copy-paste"
+    },
+    {
+      "id": "instr-qa-syntax",
+      "feature": "Turn syntax highlighting in pre blocks on or off (write)",
+      "status": "covered",
+      "command": "pz-axi instr-qa-settings syntax"
+    },
+    {
+      "id": "instr-qa-tagging",
+      "feature": "Allow tagging instructors in posts, and whether students may tag them (write)",
+      "status": "covered",
+      "command": "pz-axi instr-qa-settings tagging, pz-axi instr-qa-settings student-tagging"
+    },
+    {
+      "id": "instr-qa-student-edit",
+      "feature": "Let students edit each other's questions, notes and polls (write)",
+      "status": "covered",
+      "command": "pz-axi instr-qa-settings student-edit"
+    },
+    {
+      "id": "instr-qa-student-polls",
+      "feature": "Let students post polls (write)",
+      "status": "covered",
+      "command": "pz-axi instr-qa-settings student-polls"
+    },
+    {
+      "id": "instr-qa-code-runner",
+      "feature": "Turn runnable code snippets on or off; choose the default programming language of code snippets (write)",
+      "status": "covered",
+      "command": "pz-axi instr-qa-settings code-runner, pz-axi instr-qa-settings code-language"
+    },
+    {
+      "id": "instr-qa-duplicates",
+      "feature": "Turn duplicate post suggestions on or off (write)",
+      "status": "covered",
+      "command": "pz-axi instr-qa-settings duplicates"
+    },
+    {
+      "id": "instr-qa-followup-resolve",
+      "feature": "Turn the resolved/unresolved toggle on followups on or off (write)",
+      "status": "covered",
+      "command": "pz-axi instr-qa-settings followup-resolve"
+    },
+    {
+      "id": "instr-qa-reading-list",
+      "feature": "Turn the reading list on or off (write)",
+      "status": "built",
+      "command": "pz-axi instr-qa-settings reading-list",
+      "reason": "reaches-people: the brief keeps the Reading List on while other builders check the student reading-list rows live in this class (@23, @24); off is tested against the fake only"
+    },
+    {
+      "id": "instr-qa-timer",
+      "feature": "Set the timer delays: the default delay and whether every instructor answer starts with a timer (write)",
+      "status": "covered",
+      "command": "pz-axi instr-qa-settings timer"
+    },
+    {
+      "id": "instr-qa-ai-summaries",
+      "feature": "Turn AI summaries of followups and of folders on or off, and choose the summary language (write)",
+      "status": "covered",
+      "command": "pz-axi instr-qa-settings followup-summaries, pz-axi instr-qa-settings folder-summaries, pz-axi instr-qa-settings summary-language"
+    },
+    {
+      "id": "instr-resources-page",
+      "feature": "Open the course page with its edit controls: Add Syllabus, Course Information, Staff, Resources, Groups, Edit Resource Sections (read)",
+      "status": "covered",
+      "command": "pz-axi instr-resources page"
+    },
+    {
+      "id": "instr-course-description",
+      "feature": "Add, change or clear the class description (write)",
+      "status": "covered",
+      "command": "pz-axi instr-resources description"
+    },
+    {
+      "id": "instr-course-general-info",
+      "feature": "Edit the General Information blocks of the course page (write)",
+      "status": "covered",
+      "command": "pz-axi instr-resources general-info"
+    },
+    {
+      "id": "instr-staff-office-hours",
+      "feature": "Set the office hours and place of a staff member (write)",
+      "status": "covered",
+      "command": "pz-axi instr-resources office-hours"
+    },
+    {
+      "id": "instr-announcement-remove",
+      "feature": "Take an announcement off the course page (write)",
+      "status": "built",
+      "command": "pz-axi instr-resources announcement-remove",
+      "reason": "no-live-instance: the write class has no announcement, and making one to remove is not allowed (an announcement reaches every member)"
+    },
+    {
+      "id": "instr-course-page-settings",
+      "feature": "Set how many resources a section shows and which course page parts students see (write)",
+      "status": "covered",
+      "command": "pz-axi instr-resources page-settings"
+    },
+    {
+      "id": "instr-resource-sections",
+      "feature": "Add, rename, delete resource sections, and turn a section's date column on or off (write)",
+      "status": "covered",
+      "command": "pz-axi instr-resources section-add, pz-axi instr-resources section-edit, pz-axi instr-resources section-move, pz-axi instr-resources section-delete"
+    },
+    {
+      "id": "instr-resource-link",
+      "feature": "Add a link to a section, for everyone or instructors only (write)",
+      "status": "covered",
+      "command": "pz-axi instr-resources link-add"
+    },
+    {
+      "id": "instr-resource-file",
+      "feature": "Upload files to a section (write)",
+      "status": "covered",
+      "command": "pz-axi instr-resources file-add"
+    },
+    {
+      "id": "instr-resource-visibility",
+      "feature": "Make a resource visible to everyone or to instructors only (write)",
+      "status": "covered",
+      "command": "pz-axi instr-resources visibility"
+    },
+    {
+      "id": "instr-resource-edit",
+      "feature": "Rename a resource (write)",
+      "status": "covered",
+      "command": "pz-axi instr-resources rename"
+    },
+    {
+      "id": "instr-resource-update",
+      "feature": "Replace a link's address or a file's content (write)",
+      "status": "covered",
+      "command": "pz-axi instr-resources update"
+    },
+    {
+      "id": "instr-resource-date",
+      "feature": "Give a resource a date (write)",
+      "status": "covered",
+      "command": "pz-axi instr-resources date"
+    },
+    {
+      "id": "instr-resource-sort",
+      "feature": "Sort a section manually or automatically by date added, date modified, file name or the date column, newest or oldest first (write)",
+      "status": "covered",
+      "command": "pz-axi instr-resources sort, pz-axi instr-resources move"
+    },
+    {
+      "id": "instr-resource-post-note",
+      "feature": "Write a class note about a resource (write)",
+      "status": "covered",
+      "command": "pz-axi instr-resources post-note"
+    },
+    {
+      "id": "instr-resource-delete",
+      "feature": "Delete a resource (write)",
+      "status": "covered",
+      "command": "pz-axi instr-resources delete"
+    },
+    {
+      "id": "instr-syllabus",
+      "feature": "Upload, replace or delete the syllabus (write)",
+      "status": "covered",
+      "command": "pz-axi instr-resources syllabus-upload, pz-axi instr-resources syllabus-delete"
+    },
+    {
+      "id": "instr-roster-students",
+      "feature": "List the enrolled students, activated or not (read)",
+      "status": "covered",
+      "command": "pz-axi instr-roster students"
+    },
+    {
+      "id": "instr-roster-instructors",
+      "feature": "List the enrolled professors and TAs (read)",
+      "status": "covered",
+      "command": "pz-axi instr-roster instructors"
+    },
+    {
+      "id": "instr-enroll-students",
+      "feature": "Enrol students by email address (write)",
+      "status": "built",
+      "command": "pz-axi instr-roster enroll",
+      "reason": "reaches-people: every address gets the welcome email at the first request"
+    },
+    {
+      "id": "instr-roster-add-drop",
+      "feature": "Add and drop students against a pasted or uploaded roster (write)",
+      "status": "built",
+      "command": "pz-axi instr-roster add-drop, pz-axi instr-roster add-drop-confirm",
+      "reason": "reaches-people: the confirm enrols and drops people; the check was never sent either"
+    },
+    {
+      "id": "instr-roster-upload",
+      "feature": "Enrol students from an uploaded file (write)",
+      "status": "built",
+      "command": "pz-axi instr-roster enroll --file <path>, pz-axi instr-roster add-drop --file <path>",
+      "reason": "reaches-people: an uploaded file enrols every address in it"
+    },
+    {
+      "id": "instr-roster-remove",
+      "feature": "Un-enroll selected students (write)",
+      "status": "built",
+      "command": "pz-axi instr-roster remove",
+      "reason": "no-live-instance: the class has no student, and enrolling one emails a person"
+    },
+    {
+      "id": "instr-roster-download",
+      "feature": "Download the student roster as CSV (read)",
+      "status": "covered",
+      "command": "pz-axi instr-roster download"
+    },
+    {
+      "id": "instr-enrollment-estimate",
+      "feature": "Set the estimated class size (write)",
+      "status": "covered",
+      "command": "pz-axi instr-roster estimate"
+    },
+    {
+      "id": "instr-resend-activation",
+      "feature": "Re-send the welcome email to students who have not activated (write)",
+      "status": "built",
+      "command": "pz-axi instr-roster resend-activation",
+      "reason": "reaches-people: the welcome email goes again to every student who has not activated"
+    },
+    {
+      "id": "instr-enroll-instructors",
+      "feature": "Enrol professors or TAs by email address (write)",
+      "status": "built",
+      "command": "pz-axi instr-roster enroll-instructors",
+      "reason": "reaches-people: every new address gets the welcome email"
+    },
+    {
+      "id": "instr-role-change",
+      "feature": "Change an instructor between Professor and TA (write)",
+      "status": "built",
+      "command": "pz-axi instr-roster enroll-instructors --professor <address>, pz-axi instr-roster enroll-instructors --ta <address>",
+      "reason": "account-change: the account is the only instructor"
+    },
+    {
+      "id": "instr-remove-instructor",
+      "feature": "Un-enroll selected instructors (write)",
+      "status": "built",
+      "command": "pz-axi instr-roster remove-instructor",
+      "reason": "account-change: membership"
+    },
+    {
+      "id": "instr-glance",
+      "feature": "Read the instructor's Class at a Glance: unread posts, unanswered questions, unanswered followups (\"Needs Attention\"), total posts, total contributions, average response time, students enrolled, licence status, instructor and student responses (read)",
+      "status": "covered",
+      "command": "pz-axi instr-stats glance, pz-axi instr-stats"
+    },
+    {
+      "id": "instr-stats",
+      "feature": "Read the class statistics (read)",
+      "status": "built",
+      "command": "pz-axi instr-stats stats",
+      "reason": "no-live-instance: paid feature in this class"
+    },
+    {
+      "id": "instr-stats-export",
+      "feature": "Export statistics: activity breakdown, participation by folder, Live Q&A participation, post views, poll timestamps, all class data (read)",
+      "status": "built",
+      "command": "pz-axi instr-stats export <what>, pz-axi instr-stats export-class",
+      "reason": "no-live-instance: paid feature in this class"
+    },
+    {
+      "id": "instr-stats-report",
+      "feature": "Open the class report page (read)",
+      "status": "built",
+      "command": "pz-axi instr-stats report",
+      "reason": "no-live-instance: paid feature in this class"
+    },
+    {
+      "id": "post-upvote",
+      "feature": "Mark a post as a good question / thank a note (count shown) (write)",
+      "status": "covered",
+      "command": "pz-axi post-marks good <post>, pz-axi post-marks undo-good <post>"
+    },
+    {
+      "id": "post-follow",
+      "feature": "Follow or stop following a post (write)",
+      "status": "covered",
+      "command": "pz-axi post-marks follow <post>, pz-axi post-marks unfollow <post>"
+    },
+    {
+      "id": "post-favorite",
+      "feature": "Add a post to or remove it from favorites (write)",
+      "status": "covered",
+      "command": "pz-axi post-marks favorite <post>, pz-axi post-marks unfavorite <post>"
+    },
+    {
+      "id": "post-archive",
+      "feature": "Archive a post (hide from own feed) and unarchive (write)",
+      "status": "covered",
+      "command": "pz-axi post-marks archive <post>, pz-axi post-marks unarchive <post>"
+    },
+    {
+      "id": "answer-helpful",
+      "feature": "Mark an answer helpful (and undo) (write)",
+      "status": "covered",
+      "command": "pz-axi post-marks good <post> --answer <instructors|students>, pz-axi post-marks undo-good <post> --answer <instructors|students>"
+    },
+    {
+      "id": "followup-helpful",
+      "feature": "Mark a followup helpful (and undo) (write)",
+      "status": "covered",
+      "command": "pz-axi post-marks good <followup>, pz-axi post-marks undo-good <followup>"
+    },
+    {
+      "id": "feedback-helpful",
+      "feature": "Mark a followup reply helpful (and undo) (write)",
+      "status": "covered",
+      "command": "pz-axi post-marks good <followup> --reply <n>, pz-axi post-marks undo-good <followup> --reply <n>"
+    },
+    {
+      "id": "post-flag",
+      "feature": "Flag a post, an answer or a followup as inappropriate (write)",
+      "status": "built",
+      "command": "pz-axi post-marks flag <target>, pz-axi post-marks flag <target> --answer students",
+      "reason": "reaches-people"
+    },
+    {
+      "id": "post-view",
+      "feature": "One post: summary, body, folders, author and time, views, good-question count, students' and instructors' answers, followup discussions with replies and resolved state (read)",
+      "status": "covered",
+      "command": "pz-axi post-read view <post>"
+    },
+    {
+      "id": "post-history",
+      "feature": "Question History: earlier versions of the post and who edited it (read)",
+      "status": "covered",
+      "command": "pz-axi post-read history <post>"
+    },
+    {
+      "id": "post-answer-history",
+      "feature": "Earlier versions of an answer, with who changed what (read)",
+      "status": "covered",
+      "command": "pz-axi post-read history <post> --answer students, pz-axi post-read history <post> --answer instructors"
+    },
+    {
+      "id": "post-timeline",
+      "feature": "Every change and reply of a post in time order, with the last activity (read)",
+      "status": "covered",
+      "command": "pz-axi post-read timeline <post>"
+    },
+    {
+      "id": "post-draw",
+      "feature": "A post drawn as one HTML file that opens without network: formulas typeset, code coloured, pictures inside; PDF and PNG by a browser of the machine (read)",
+      "status": "covered",
+      "command": "pz-axi post-read draw <post> --out <file.html>, pz-axi post-read draw <post> --out <file.html> --pdf --png"
+    },
+    {
+      "id": "post-actions-now",
+      "feature": "What this account can do with a post now, each as a command, its place in the feed, its favorites, endorsers, own \"good\" mark and audience (read)",
+      "status": "covered",
+      "command": "pz-axi post-read view <post>"
+    },
+    {
+      "id": "post-link",
+      "feature": "A post's id and URL (Copy Post ID, Copy Post URL, followup id and URL) (read)",
+      "status": "covered",
+      "command": "pz-axi post-read link <post> [--followups]"
+    },
+    {
+      "id": "post-attachment-download",
+      "feature": "Download a file attached to a post or followup (read)",
+      "status": "covered",
+      "command": "pz-axi post-read download <post> [names...] --out <folder>"
+    },
+    {
+      "id": "post-mark-unread",
+      "feature": "Mark a post unread (write)",
+      "status": "covered",
+      "command": "pz-axi post-read mark-unread <post>"
+    },
+    {
+      "id": "post-mark-read",
+      "feature": "Mark a post read without showing it (write)",
+      "status": "covered",
+      "command": "pz-axi post-read mark-read <post>"
+    },
+    {
+      "id": "post-followup-summary",
+      "feature": "Summary of a post's followup discussions (read)",
+      "status": "covered",
+      "command": "pz-axi post-read summarize <post>"
+    },
+    {
+      "id": "post-similar",
+      "feature": "Similar posts suggested while writing a question or answer (duplicate suggestions) (read)",
+      "status": "covered",
+      "command": "pz-axi post-read similar <text> [--post <nr>]"
+    },
+    {
+      "id": "post-create",
+      "feature": "Post a new question or note to the entire class, with folders, summary, details, editor type and anonymity (own name, anonymous to classmates, anonymous to everyone) (write)",
+      "status": "covered",
+      "command": "pz-axi post-write create --summary <text> --folders <a,b> [--body <text>] [--type note] [--anonymous stud] [--attach <file>] [--draft <id>]"
+    },
+    {
+      "id": "post-create-text",
+      "feature": "Post in plain text: every character arrives as typed (write)",
+      "status": "covered",
+      "command": "pz-axi post-write create --text <text> --summary <text> --folders <a,b>"
+    },
+    {
+      "id": "post-create-private",
+      "feature": "Post privately to instructors or chosen people (recipients box) (write)",
+      "status": "covered",
+      "command": "pz-axi post-write create --to instructors[,<user id>] --summary <text> --folders <a,b>"
+    },
+    {
+      "id": "post-edit",
+      "feature": "Edit own post (summary, body, folders) as a new revision (write)",
+      "status": "covered",
+      "command": "pz-axi post-write edit <post> [--summary <text>] [--body <text>] [--folders <a,b>] [--attach <file>]"
+    },
+    {
+      "id": "post-delete",
+      "feature": "Delete own post (write)",
+      "status": "covered",
+      "command": "pz-axi post-write delete <post>"
+    },
+    {
+      "id": "post-draft-save",
+      "feature": "Save a post draft and keep it in the Drafts bucket (write)",
+      "status": "covered",
+      "command": "pz-axi post-write draft-save --summary <text> [--body <text>] [--folders <a,b>] [--to instructors] [--draft <id>]"
+    },
+    {
+      "id": "post-draft-send",
+      "feature": "Post a saved draft: the draft opens in the New Post form and is sent from there (write)",
+      "status": "covered",
+      "command": "pz-axi post-write create --draft <id>"
+    },
+    {
+      "id": "post-draft-delete",
+      "feature": "Delete a saved draft (write)",
+      "status": "covered",
+      "command": "pz-axi post-write draft-delete <draft id>"
+    },
+    {
+      "id": "post-autosave",
+      "feature": "Editor draft of an edit in progress, kept by the server and discarded on cancel (write)",
+      "status": "covered",
+      "command": "pz-axi post-write edit-draft <post> --body <text> [--for followup]; pz-axi post-write edit-draft <post> --discard"
+    },
+    {
+      "id": "post-attach",
+      "feature": "Attach a file or image to a post, answer or followup (write)",
+      "status": "covered",
+      "command": "pz-axi post-write upload <file>; pz-axi post-write create ... --attach <file>; pz-axi post-write edit <post> --attach <file>"
+    },
+    {
+      "id": "post-history-hide",
+      "feature": "Hide or show the edit history of own post (write)",
+      "status": "covered",
+      "command": "pz-axi post-write history <post> --hide; pz-axi post-write history <post> --show"
+    },
+    {
+      "id": "post-files",
+      "feature": "Earlier uploaded files: list and remove (write)",
+      "status": "covered",
+      "command": "pz-axi post-write files; pz-axi post-write file-remove <file id or name>"
+    },
+    {
+      "id": "post-convert-to-note",
+      "feature": "Convert own question to a note (and back) (write)",
+      "status": "covered",
+      "command": "pz-axi post-write convert <post> --to note; pz-axi post-write convert <post> --to question"
+    },
+    {
+      "id": "post-duplicate",
+      "feature": "Mark own question as a duplicate of another post (merges it into that post, cannot be undone) (write)",
+      "status": "covered",
+      "command": "pz-axi post-write duplicate <post> --of <post> [--message <text>]"
+    },
+    {
+      "id": "resources-list",
+      "feature": "Class resources by section (lecture notes, homework, custom sections) with files and links (read)",
+      "status": "covered",
+      "command": "pz-axi resources list"
+    },
+    {
+      "id": "resources-course-info",
+      "feature": "Course information: description, general information, announcements (Show all) (read)",
+      "status": "covered",
+      "command": "pz-axi resources info"
+    },
+    {
+      "id": "resources-staff",
+      "feature": "Staff and office hours (read)",
+      "status": "covered",
+      "command": "pz-axi resources staff"
+    },
+    {
+      "id": "resources-view",
+      "feature": "Open one file, link or the syllabus of the Resources tab (read)",
+      "status": "covered",
+      "command": "pz-axi resources view"
+    },
+    {
+      "id": "resources-download",
+      "feature": "Download a resource file (read)",
+      "status": "covered",
+      "command": "pz-axi resources download"
+    },
+    {
+      "id": "resources-syllabus",
+      "feature": "Download the syllabus (read)",
+      "status": "covered",
+      "command": "pz-axi resources syllabus"
+    },
+    {
+      "id": "sync-run",
+      "feature": "Mirror of a class on disk: posts as Markdown with answers, followups and files; a second run fetches only what changed (read)",
+      "status": "covered",
+      "command": "pz-axi sync run"
+    }
+  ],
+  "needs_role": [
+    {
+      "id": "instr-school-admin",
+      "feature": "The school's Admin Dashboard (`/classes/school_export`) (read)",
+      "reason": "school administrators only (`feed_prefetch.can_access_school_admin` is false for this account, and its user menu has no such item)"
+    }
+  ],
+  "needs_browser": [
+    {
+      "id": "instr-licence-manage",
+      "feature": "Buy a licence (own, several, a department), its tax, certificate, discount request, invoice; then give, extend or revoke the licences bought and name other licence administrators (write)",
+      "where": "https://piazza.com/license_portal (user menu, Piazza License Portal)",
+      "why": "the card is typed into the payment provider's own frame (the page loads js.stripe.com/v3), which hands the page a token made in the browser; no request of the site takes card data. The lists that give, extend or revoke licences show only what was bought there",
+      "steps": [
+        "Run `pz-axi instr-class licence-portal` to see the prices, the school's terms and the licences the account has.",
+        "Open https://piazza.com/license_portal in a browser that is signed in to the account.",
+        "Choose the licence type (Individual, Multiple or Department), the class size and the term, and check the price and the tax it shows.",
+        "Let the account's owner type the card or ask for an invoice, and confirm the purchase: never do this for them.",
+        "For a licence that was bought, use its row in the same page to give it to other instructors, change its term, revoke it, or add an administrator."
+      ],
+      "inputs": "the licence type, the class size, the term, the payment by the account's owner; for a given licence the instructors' email addresses",
+      "verify": "`pz-axi instr-class licence-portal` lists the licence, and `pz-axi instr-class settings` shows the class's licence",
+      "axi_help": "`pz-axi instr-class licence-portal` before and after; `pz-axi instr-class licence-code <code>` uses a department's licence code on a class"
+    }
+  ],
+  "built_reasons": {
+    "no-live-instance": "the site has no instance of it that this account can reach (nothing to compare with)",
+    "account-change": "it would change the account itself: name, email address, password, membership",
+    "reaches-people": "it would notify or affect real people outside the test area"
+  }
+}

@@ -1,0 +1,69 @@
+{
+ "fixture_version": 1,
+ "id": "lists-create",
+ "feature": "lists-create (written by hand from the client code: the page was never captured sending it)",
+ "request": {
+  "method": "POST",
+  "origin": "https://api.x.com",
+  "path": "/graphql/{token}/ListCreate",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "authorization",
+   "content-type",
+   "timezone",
+   "x-client-transaction-id",
+   "x-csrf-token",
+   "x-twitter-active-user",
+   "x-twitter-auth-type",
+   "x-twitter-client-language"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "queryId": "string",
+    "variables": {
+     "name": "string",
+     "description": "null|string",
+     "isPrivate": "boolean",
+     "__relay_internal__pv__xclientsfeaturesappviewerisloggedinrelayprovider": "boolean"
+    }
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json",
+   "cache-control": "no-cache, no-store, max-age=0"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "list_create_v2": {
+     "rest_id": "string",
+     "name": "string",
+     "accessibility": "string",
+     "members_context": "string",
+     "followers_context": "string",
+     "following": "boolean",
+     "pinning": "boolean"
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "list_create_v2": {
+     "rest_id": "1",
+     "name": "a",
+     "accessibility": "Private",
+     "members_context": "0 members",
+     "followers_context": "0 followers",
+     "following": false,
+     "pinning": false
+    }
+   }
+  }
+ }
+}

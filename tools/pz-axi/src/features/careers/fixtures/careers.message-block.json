@@ -1,0 +1,65 @@
+{
+  "fixture_version": 1,
+  "id": "careers.message-block",
+  "feature": "careers-messages-act",
+  "captured_at": "2026-12-22T03:30:00.000Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "company.block_unblock"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "user_id": "string",
+          "company_user_id": "string",
+          "company_id": "string",
+          "status": "string",
+          "campaign_id?": "string"
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "x_recon": {
+    "values": "invented",
+    "source": "added by hand from the page's code (messages.js: blockCompany, unblockCompany); never sent (companies or students see it)",
+    "endpoint": "POST piazza.com/logic/api method=company.block_unblock",
+    "effect_basis": "declared",
+    "notes": [
+      "the page reads nothing of the answer"
+    ]
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": "string",
+      "error": "null|string",
+      "aid": "string"
+    },
+    "body": {
+      "result": "OK",
+      "error": null,
+      "aid": "kaid0000000009"
+    }
+  }
+}

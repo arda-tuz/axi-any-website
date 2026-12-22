@@ -1,0 +1,50 @@
+{
+  "fixture_version": 1,
+  "id": "careers.message-attachment",
+  "feature": "careers-messages-act",
+  "captured_at": "2026-12-22T03:30:00.000Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/careers/upload_messaging_attachment",
+    "query": {
+      "uid": "string"
+    },
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "multipart",
+      "shape": {
+        "attach": "file"
+      }
+    },
+    "effect": "write"
+  },
+  "x_recon": {
+    "values": "invented",
+    "source": "added by hand from the page's code (messages.js: uploadAttachment, alias attach); never sent (it goes with a message to an employer)",
+    "endpoint": "POST piazza.com/careers/upload_messaging_attachment",
+    "effect_basis": "declared",
+    "notes": []
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "attachment_url": "string",
+      "attachment_name": "string"
+    },
+    "body": {
+      "attachment_url": "/redirect/s3?bucket=uploads&prefix=attach%2Fdeneme.pdf",
+      "attachment_name": "deneme.pdf"
+    }
+  }
+}

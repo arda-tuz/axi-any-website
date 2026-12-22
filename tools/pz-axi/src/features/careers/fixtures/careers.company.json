@@ -1,0 +1,230 @@
+{
+  "fixture_version": 1,
+  "id": "careers.company",
+  "feature": "careers-company",
+  "captured_at": "2026-12-22T03:30:00.000Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "company.get_profile_for_student"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "internal_id": "string"
+        }
+      }
+    },
+    "effect": "read"
+  },
+  "x_recon": {
+    "values": "invented",
+    "source": "added by hand from the page's code (company_profile.js: loadProfile, prepareProfile); never sent (companies or students see it)",
+    "endpoint": "POST piazza.com/logic/api method=company.get_profile_for_student",
+    "effect_basis": "declared",
+    "notes": [
+      "the answer's fields are those the page's code reads"
+    ]
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": {
+        "id": "string",
+        "internal_id": "string",
+        "name": "string",
+        "location": "string",
+        "size": "string",
+        "key_details": {
+          "location": "string",
+          "offices": "string",
+          "size": "string",
+          "industry": "string",
+          "visa": "string",
+          "hiring": "string",
+          "positions": "string"
+        },
+        "social_links": {
+          "website": "string",
+          "facebook": "string",
+          "twitter": "string",
+          "youtube": "string"
+        },
+        "about": "string",
+        "culture": "string",
+        "what_recruiters_say": [
+          {
+            "q": "string",
+            "a": "string"
+          }
+        ],
+        "requirements": "string",
+        "product": "string",
+        "alumni": {
+          "*": {
+            "id": "string",
+            "name": "string",
+            "title": "string",
+            "school": "string",
+            "my_school": "boolean",
+            "answers": [
+              {
+                "q": "string",
+                "a": "string",
+                "upvotes": "number",
+                "upvoted_users": [
+                  "string"
+                ]
+              }
+            ]
+          }
+        },
+        "links": [
+          {
+            "text": "string",
+            "blob": "string",
+            "url": "string"
+          }
+        ],
+        "quora": [
+          {
+            "title": "string",
+            "summary": "string",
+            "link": "string"
+          }
+        ],
+        "images": [
+          "string"
+        ],
+        "videos": [
+          {
+            "id": "string",
+            "title": "string"
+          }
+        ],
+        "company_stats": {
+          "stat_value": "number",
+          "count": "number"
+        }
+      },
+      "error": "null|string",
+      "aid": "string"
+    },
+    "body": {
+      "result": {
+        "id": "co_kexample00001",
+        "internal_id": "exampleco",
+        "name": "Example Co",
+        "location": "Example City, EX",
+        "size": "1001-5000",
+        "key_details": {
+          "location": "Example City, EX",
+          "offices": "Sample Town, SA",
+          "size": "1001-5000",
+          "industry": "Finance",
+          "visa": "Yes",
+          "hiring": "Interns",
+          "positions": "Engineers"
+        },
+        "social_links": {
+          "website": "https://example.com/",
+          "facebook": "",
+          "twitter": "",
+          "youtube": ""
+        },
+        "about": "<p>Example Co is invented.</p><ul><li>First point</li><li>Second &amp; last point</li></ul>",
+        "culture": "<p>Quiet rooms.</p>",
+        "what_recruiters_say": [
+          {
+            "q": "What do you look for?",
+            "a": "<p>Curiosity.</p>"
+          }
+        ],
+        "requirements": "<p>Care.</p>",
+        "product": "<p>Invented tools.</p>",
+        "alumni": {
+          "kalum0001": {
+            "id": "kalum0001",
+            "name": "Employee Zed",
+            "title": "Engineer",
+            "school": "Other School",
+            "my_school": false,
+            "answers": [
+              {
+                "q": "A day at work?",
+                "a": "<p>Meetings.</p>",
+                "upvotes": 4,
+                "upvoted_users": [
+                  "kstud000000002"
+                ]
+              }
+            ]
+          },
+          "kalum0002": {
+            "id": "kalum0002",
+            "name": "Employee Own",
+            "title": "Analyst",
+            "school": "Example School",
+            "my_school": true,
+            "answers": [
+              {
+                "q": "Why here?",
+                "a": "",
+                "upvotes": 0,
+                "upvoted_users": []
+              },
+              {
+                "q": "What surprised you?",
+                "a": "<p>The view.</p>",
+                "upvotes": 1,
+                "upvoted_users": []
+              }
+            ]
+          }
+        },
+        "links": [
+          {
+            "text": "Example Co opens an office",
+            "blob": "An invented article.",
+            "url": "https://example.com/news"
+          }
+        ],
+        "quora": [],
+        "images": [
+          "/redirect/s3?bucket=careers&prefix=photos%2Fexampleco-1.jpg"
+        ],
+        "videos": [
+          {
+            "id": "vexample01",
+            "title": "Our office"
+          }
+        ],
+        "company_stats": {
+          "stat_value": 1,
+          "count": 121
+        }
+      },
+      "error": null,
+      "aid": "kaid0000000009"
+    }
+  }
+}

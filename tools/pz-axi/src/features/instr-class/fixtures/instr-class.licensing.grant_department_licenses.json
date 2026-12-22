@@ -1,0 +1,61 @@
+{
+  "fixture_version": 1,
+  "id": "instr-class.licensing.grant_department_licenses",
+  "feature": "instr-licence",
+  "captured_at": "2026-12-21T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "licensing.grant_department_licenses"
+    },
+    "headers": [
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "access_code": "string",
+          "nid": "string"
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": "string",
+      "error": "null|string",
+      "aid": "string",
+      "error_codes?": []
+    },
+    "body": {
+      "result": "OK",
+      "error": null,
+      "aid": "text 9"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "hand-written from the configure_classes bundle (General Settings, Piazza License, licence code Submit: licensing.grant_department_licenses {access_code, nid}, then \"Code accepted\" and a reload)",
+    "effect_basis": "declared",
+    "notes": [
+      "never captured: the brief keeps it off the live site; the answer's shape is the part the page reads"
+    ]
+  }
+}

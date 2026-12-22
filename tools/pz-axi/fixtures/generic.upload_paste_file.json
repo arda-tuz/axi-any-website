@@ -1,0 +1,71 @@
+{
+  "fixture_version": 1,
+  "id": "generic.upload_paste_file",
+  "feature": "the editor's Insert file",
+  "captured_at": "2026-12-21T13:23:52.420Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "generic.upload_paste_file"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "file": "string",
+          "type": "string",
+          "name": "string",
+          "nid": "string"
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": {
+        "name": "string",
+        "url": "string"
+      },
+      "error": "null",
+      "aid": "string"
+    },
+    "body": {
+      "result": {
+        "name": "text 1",
+        "url": "/synthesized/2"
+      },
+      "error": null,
+      "aid": "text 3"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza request 238",
+    "endpoint": "POST piazza.com/logic/api method=generic.upload_paste_file",
+    "effect_basis": "name",
+    "notes": [
+      "the editor's Insert file: a followup with an uploaded deneme.txt was captured on own @7 (seq 240 links the file seq 238 uploaded)",
+      "shared: one fixture for the groups that copied it (post-write.generic.upload_paste_file, discussion.generic.upload_paste_file), shapes merged on 2026-12-22"
+    ]
+  }
+}

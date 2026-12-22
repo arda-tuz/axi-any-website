@@ -1,0 +1,10 @@
+{
+  "allow": [
+    {
+      "fixture": "account-set",
+      "key": "body.params.val",
+      "kind": "type",
+      "reason": "the class menu's order: user.set {stat: \"class_list\", val: {<class id>: <place>}} sends an object (the account bundle's Manage class dropdown, onSortEnd); the captured user.set calls (dark mode, feed options) sent numbers and strings"
+    }
+  ]
+}

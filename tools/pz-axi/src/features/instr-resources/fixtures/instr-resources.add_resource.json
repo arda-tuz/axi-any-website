@@ -1,0 +1,89 @@
+{
+  "fixture_version": 1,
+  "id": "instr-resources.add_resource",
+  "feature": "instr-resource-file",
+  "captured_at": "2026-12-21T15:45:59.481Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/class_profile/add_resource",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "multipart",
+      "shape": {
+        "name": "string",
+        "nid": "string",
+        "section": "string",
+        "visibility": "string",
+        "file": "file"
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "max-age=0, private, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": {
+        "anon": "string",
+        "folders": [],
+        "data": "null",
+        "subject": "string",
+        "created": "string",
+        "bucket_order": "number",
+        "bucket_name": "string",
+        "type": "string",
+        "uid_a": "string",
+        "children": [],
+        "id": "string",
+        "updated": "string",
+        "config": {
+          "resource_type": "string",
+          "section": "string",
+          "visibility": "string",
+          "date": "string"
+        }
+      }
+    },
+    "body": {
+      "result": {
+        "anon": "",
+        "folders": [],
+        "data": null,
+        "subject": "text 1",
+        "created": "2001-02-03T04:05:06Z",
+        "bucket_order": 3,
+        "bucket_name": "text 4",
+        "type": "text 5",
+        "uid_a": "text 6",
+        "children": [],
+        "id": "text 7",
+        "updated": "2001-02-03T04:05:06Z",
+        "config": {
+          "resource_type": "text 8",
+          "section": "text 9",
+          "visibility": "text 10",
+          "date": ""
+        }
+      }
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza requests 424, 526 (multipart, small invented files)",
+    "endpoint": "POST piazza.com/class_profile/add_resource",
+    "effect_basis": "name",
+    "notes": [
+      "response.shape is merged from 2 captured answers of this endpoint"
+    ]
+  }
+}

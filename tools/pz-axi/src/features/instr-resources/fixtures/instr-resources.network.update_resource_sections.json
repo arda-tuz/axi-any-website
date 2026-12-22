@@ -1,0 +1,163 @@
+{
+  "fixture_version": 1,
+  "id": "instr-resources.network.update_resource_sections",
+  "feature": "instr-resource-sections",
+  "captured_at": "2026-12-21T16:13:29.474Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "network.update_resource_sections"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "nid": "string",
+          "info": [
+            {
+              "has_date": "boolean",
+              "date_title": "string",
+              "name": "string",
+              "title": "string",
+              "ordering": [
+                "string"
+              ],
+              "needs_id?": "boolean",
+              "visibility?": "boolean|null",
+              "order_settings?": {
+                "sort_auto": "boolean",
+                "sort_criteria?": "string",
+                "sort_reverse?": "boolean"
+              },
+              "page_size?": "number",
+              "disabled_pagination?": "boolean"
+            }
+          ]
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": {
+        "resources": [
+          {
+            "subject": "string",
+            "created": "string",
+            "id": "string",
+            "config": {
+              "section": "string",
+              "date": "string",
+              "resource_type": "string",
+              "visibility": "string"
+            },
+            "updated": "string",
+            "content": "string"
+          }
+        ],
+        "resource_section_info": [
+          {
+            "has_date": "boolean",
+            "date_title": "string",
+            "name": "string",
+            "title": "string",
+            "ordering": [
+              "string"
+            ],
+            "visibility": "boolean",
+            "order_settings?": {
+              "sort_auto": "boolean",
+              "sort_criteria?": "string",
+              "sort_reverse?": "boolean"
+            },
+            "page_size?": "number",
+            "disabled_pagination?": "boolean"
+          }
+        ]
+      },
+      "error": "null",
+      "aid": "string"
+    },
+    "body": {
+      "result": {
+        "resources": [
+          {
+            "subject": "text 1",
+            "created": "2001-02-03T04:05:06Z",
+            "id": "text 3",
+            "config": {
+              "section": "text 4",
+              "date": "text 5",
+              "resource_type": "text 6",
+              "visibility": "text 7"
+            },
+            "updated": "2001-02-03T04:05:06Z",
+            "content": "https://example.test/synthesized/9"
+          },
+          {
+            "subject": "text 10",
+            "created": "2001-02-03T04:05:06Z",
+            "id": "text 12",
+            "config": {
+              "resource_type": "text 13",
+              "section": "text 4",
+              "visibility": "text 7",
+              "date": ""
+            },
+            "updated": "2001-02-03T04:05:06Z",
+            "content": "text 10"
+          }
+        ],
+        "resource_section_info": [
+          {
+            "has_date": true,
+            "date_title": "text 15",
+            "name": "text 4",
+            "title": "text 16",
+            "ordering": [
+              "text 12",
+              "text 3"
+            ],
+            "visibility": true,
+            "order_settings": {
+              "sort_auto": true,
+              "sort_criteria": "text 17"
+            }
+          }
+        ]
+      },
+      "error": null,
+      "aid": "text 18"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza requests 421, 523 (a new section: needs_id and a temporary name), 423, 425, 525, 527 (ordering after an add), 531, 532 (order_settings), 533 (renamed, date column off), 430, 432, 536, 538 (ordering after a delete), 433, 539 (info [])",
+    "endpoint": "POST piazza.com/logic/api method=network.update_resource_sections",
+    "effect_basis": "name",
+    "notes": [
+      "request: the WHOLE section list, each entry as the page holds it; sort_reverse (Oldest to newest) and page_size, disabled_pagination (written by the Course Page settings of Manage Class) from the class profile and Manage Class bundles",
+      "response: the resources and the sections as saved: the read-back of every section write"
+    ]
+  }
+}

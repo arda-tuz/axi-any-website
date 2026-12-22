@@ -1,0 +1,32 @@
+{
+  "live_check_version": 1,
+  "row": "messages-requests",
+  "command": [
+    "x-axi",
+    "messages",
+    "requests"
+  ],
+  "date": "2026-12-22",
+  "origin": "https://x.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 0,
+  "hosts": [
+    "api"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 186,
+    "lines": 5,
+    "sha256": "5d4fc5fdab5d4373af591c5b7bd9c9e1592ab7f13ead8747547d6c1b9b5811b2",
+    "shape": {
+      "view": "string",
+      "as_of": "string",
+      "count": "string",
+      "requests": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

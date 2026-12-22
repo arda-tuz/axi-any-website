@@ -1,0 +1,60 @@
+{
+  "live_check_version": 1,
+  "row": "communities-read",
+  "command": [
+    "x-axi",
+    "communities",
+    "read",
+    "<community>",
+    "--sort",
+    "latest",
+    "--limit",
+    "<value>"
+  ],
+  "date": "2026-12-22",
+  "origin": "https://x.com",
+  "exit_code": 0,
+  "requests": 3,
+  "writes": 0,
+  "hosts": [
+    "api"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 8205,
+    "lines": 37,
+    "sha256": "90798c55194ff2ebbdf30ed6bae1d3f4f0ad93254b92d3742d58e9230aca4630",
+    "shape": {
+      "view": "string",
+      "as_of": "string",
+      "count": "string",
+      "showing": "string",
+      "community": {
+        "id": "string",
+        "name": "string",
+        "url": "string",
+        "members": "number",
+        "you": "string"
+      },
+      "posts": [
+        {
+          "id": "string",
+          "by": "string",
+          "at": "string",
+          "text": "string",
+          "has": "string",
+          "replies": "number",
+          "reposts": "number",
+          "quotes": "number",
+          "likes": "number",
+          "views": "number",
+          "you": "string",
+          "context": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

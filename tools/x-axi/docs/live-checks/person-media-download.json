@@ -1,0 +1,50 @@
+{
+  "live_check_version": 1,
+  "row": "person-media-download",
+  "command": [
+    "x-axi",
+    "people",
+    "download",
+    "@NASA",
+    "--videos",
+    "--limit",
+    "1",
+    "--out",
+    "<folder>"
+  ],
+  "date": "2026-12-22",
+  "origin": "https://x.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 0,
+  "hosts": [
+    "api",
+    "videos"
+  ],
+  "downloads": 1,
+  "output": {
+    "bytes": 575,
+    "lines": 8,
+    "sha256": "d592164744698f15762d550d7202bc9527ae0d6a5f714f08b9f35e36c2ac28fc",
+    "shape": {
+      "view": "string",
+      "as_of": "string",
+      "result": "string",
+      "folder": "string",
+      "files": [
+        {
+          "path": "string",
+          "status": "string",
+          "bytes": "number",
+          "post": "string",
+          "kind": "string",
+          "size": "string"
+        }
+      ],
+      "manifest": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

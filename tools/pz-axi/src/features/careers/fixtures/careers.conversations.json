@@ -1,0 +1,182 @@
+{
+  "fixture_version": 1,
+  "id": "careers.conversations",
+  "feature": "careers-messages",
+  "captured_at": "2026-12-21T22:30:00.000Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "memo.get_my_conversations_student"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "box_type": "string",
+          "limit": "number",
+          "updated_before?": "number"
+        }
+      }
+    },
+    "effect": "read"
+  },
+  "x_recon": {
+    "values": "invented",
+    "source": "added by hand: the live answer for this account is {total: 0, unread: 0, conversations: []} (inbox and outbox, 2026-12-22); a conversation's fields are those the page's code and template read (messages.js, messages.html)",
+    "endpoint": "POST piazza.com/logic/api method=memo.get_my_conversations_student",
+    "effect_basis": "declared",
+    "notes": [
+      "never seen with a conversation: dates are numbers (the page formats date_long and passes last_other/last_mine back as updated_before), date is the list's ready-made text"
+    ]
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": {
+        "total": "number",
+        "unread": "number",
+        "conversations": [
+          {
+            "conversation_key": "string",
+            "primary_user_id": "string",
+            "secondary_user_id": "string",
+            "secondary_user": {
+              "name": "string",
+              "affiliation": "string",
+              "thumbnail": "null|string",
+              "internal_id?": "string",
+              "company_id?": "string"
+            },
+            "type?": "string",
+            "copy": "string",
+            "date": "string",
+            "unread": "boolean",
+            "deleted?": "boolean",
+            "can_message?": "string",
+            "campaign?": "string",
+            "spam?": "boolean",
+            "company_id?": "string",
+            "no_reply?": "boolean",
+            "messages": [
+              {
+                "user_id": "string",
+                "name": "string",
+                "affiliation": "string",
+                "content": "string",
+                "mine?": "boolean",
+                "date_long": "number",
+                "thumbnail?": "null|string",
+                "attachment_url?": "string",
+                "attachment_name?": "string",
+                "optional_message?": "string",
+                "anon?": "boolean"
+              }
+            ],
+            "last_other?": "number",
+            "last_mine?": "number"
+          }
+        ]
+      },
+      "error": "null|string",
+      "aid": "string",
+      "error_codes?": []
+    },
+    "body": {
+      "result": {
+        "total": 2,
+        "unread": 1,
+        "conversations": [
+          {
+            "conversation_key": "kconv00000001",
+            "primary_user_id": "ktest0000000001",
+            "secondary_user_id": "cu_k00000001",
+            "secondary_user": {
+              "name": "Recruiter One",
+              "affiliation": "Example Co",
+              "thumbnail": null,
+              "internal_id": "exampleco",
+              "company_id": "co_kexample00001"
+            },
+            "type": "company_user",
+            "copy": "<p>Hello, we would like to talk about an invented role.</p>",
+            "date": "Jan 5",
+            "unread": true,
+            "can_message": "yes",
+            "messages": [
+              {
+                "user_id": "cu_k00000001",
+                "name": "Recruiter One",
+                "affiliation": "Example Co",
+                "content": "<p>Hello, we would like to talk about an invented role.</p>",
+                "mine": false,
+                "date_long": 4102444800000,
+                "thumbnail": null
+              }
+            ],
+            "last_other": 4102444800000,
+            "last_mine": 4102358400000
+          },
+          {
+            "conversation_key": "kconv00000002",
+            "primary_user_id": "ktest0000000001",
+            "secondary_user_id": "cu_k00000002",
+            "secondary_user": {
+              "name": "Recruiter Two",
+              "affiliation": "Sample Works",
+              "thumbnail": null,
+              "internal_id": "sampleworks",
+              "company_id": "co_ksample000001"
+            },
+            "type": "company_user",
+            "copy": "<p>Thank you, deneme reply.</p>",
+            "date": "Jan 3",
+            "unread": false,
+            "can_message": "yes",
+            "messages": [
+              {
+                "user_id": "cu_k00000001",
+                "name": "Recruiter Two",
+                "affiliation": "Sample Works",
+                "content": "<p>Thanks for your interest.</p>",
+                "mine": false,
+                "date_long": 4102272000000,
+                "thumbnail": null
+              },
+              {
+                "user_id": "ktest0000000001",
+                "name": "Test Student",
+                "affiliation": "Example School",
+                "content": "<p>Thank you, deneme reply.</p>",
+                "mine": true,
+                "date_long": 4102358400000,
+                "thumbnail": null
+              }
+            ],
+            "last_other": 4102272000000,
+            "last_mine": 4102358400000
+          }
+        ]
+      },
+      "error": null,
+      "aid": "kaid0000000002"
+    }
+  }
+}

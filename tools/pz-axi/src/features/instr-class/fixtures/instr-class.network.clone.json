@@ -1,0 +1,77 @@
+{
+  "fixture_version": 1,
+  "id": "instr-class.network.clone",
+  "feature": "instr-clone-class",
+  "captured_at": "2026-12-21T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "network.clone"
+    },
+    "headers": [
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "new_course_name": "string",
+          "new_course_number": "string",
+          "anonymity": "string",
+          "old_course_id": "string",
+          "status": "string",
+          "new_term": "string",
+          "join_code": "string",
+          "private_posts": "string",
+          "start_date": "string",
+          "auto_join": "string",
+          "enrollment": "string",
+          "good": "boolean",
+          "favorites": "boolean",
+          "notes": "boolean",
+          "clone_tags?": "number",
+          "clone_content": "string",
+          "clone_resources": "boolean",
+          "clone_info": "boolean"
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": "string",
+      "error": "null|string",
+      "aid": "string",
+      "error_codes?": []
+    },
+    "body": {
+      "result": "/class/text1",
+      "error": null,
+      "aid": "text 9"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "hand-written from the inline script of /clone-class/<term>/<course> (clone(): network.clone {...}; the answer is the address the page opens next)",
+    "effect_basis": "declared",
+    "notes": [
+      "never captured: the brief keeps it off the live site; the answer's shape is the part the page reads"
+    ]
+  }
+}

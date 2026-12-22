@@ -1,0 +1,103 @@
+{
+  "fixture_version": 1,
+  "id": "careers.profiles",
+  "feature": "careers-network",
+  "captured_at": "2026-12-22T03:30:00.000Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "student_careers.get_profiles_for_referrals"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "uids": [
+            "string"
+          ],
+          "common_classes_only": "boolean"
+        }
+      }
+    },
+    "effect": "read"
+  },
+  "x_recon": {
+    "values": "invented",
+    "source": "added by hand from the page's code (student_profile.js: loadMoreProfiles); never sent (it shows or reaches other students)",
+    "endpoint": "POST piazza.com/logic/api method=student_careers.get_profiles_for_referrals",
+    "effect_basis": "declared",
+    "notes": [
+      "the fields are those the page's template and code read (student_profile_network.html, student_profile_network.js)"
+    ]
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": [
+        {
+          "user_id": "string",
+          "name": "string",
+          "school": "string",
+          "academics": {
+            "program": "string",
+            "major": "string",
+            "grad_year": "string",
+            "grad_month": "string"
+          },
+          "tags": [
+            "string"
+          ],
+          "all_classes": {
+            "*": {
+              "num": "string",
+              "name": "string"
+            }
+          },
+          "photo_url": "null|string"
+        }
+      ],
+      "error": "null|string",
+      "aid": "string"
+    },
+    "body": {
+      "result": [
+        {
+          "user_id": "kstud000000003",
+          "name": "Sample Student Three",
+          "school": "Example School",
+          "academics": {
+            "program": "Undergraduate",
+            "major": "Sample Major",
+            "grad_year": "2027",
+            "grad_month": "6"
+          },
+          "tags": [
+            "competition"
+          ],
+          "all_classes": {},
+          "photo_url": null
+        }
+      ],
+      "error": null,
+      "aid": "kaid0000000009"
+    }
+  }
+}

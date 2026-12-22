@@ -1,0 +1,39 @@
+{
+  "fixture_version": 1,
+  "id": "instr-stats.bulk_poll_statistics",
+  "feature": "instr-stats-export",
+  "captured_at": "2026-12-21T00:00:00Z",
+  "request": {
+    "method": "GET",
+    "origin": "https://piazza.com",
+    "path": "/bulk_poll_statistics/{token}",
+    "query": {
+      "day": "string"
+    },
+    "discriminator": null,
+    "headers": [],
+    "body": {
+      "kind": "none",
+      "shape": null
+    },
+    "effect": "read"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "text/csv",
+      "content-disposition": "attachment; filename=\"text_1_polls.csv\""
+    },
+    "body_kind": "text",
+    "body": "text 2,text 3\ntext 4,text 5\n",
+    "shape": null
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "hand-written from the qa bundle: Statistics, Export, Export Poll Participation is a link GET /bulk_poll_statistics/<nid>?day=<MMM-DD of today> that the page opens in a new tab; never captured (a paid feature in this class)",
+    "effect_basis": "method",
+    "notes": [
+      "the answer was never seen: a CSV attachment is a guess; its columns and file name are invented"
+    ]
+  }
+}

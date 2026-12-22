@@ -1,0 +1,70 @@
+{
+  "fixture_version": 1,
+  "id": "class-extra.network.update_group",
+  "feature": "teammate-search",
+  "captured_at": "2026-12-21T18:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "network.update_group"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "group_id": "string",
+          "group": {
+            "seekers": "number",
+            "status": "number",
+            "about_me?": "string",
+            "about_us?": "string",
+            "teammates": "string",
+            "name": "string",
+            "email": "string"
+          }
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": "string",
+      "error": "null",
+      "aid": "string"
+    },
+    "body": {
+      "result": "OK",
+      "error": null,
+      "aid": "text 1"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "the qa bundle (a request's Edit, Update: the whole request, name and email too)",
+    "endpoint": "POST piazza.com/logic/api method=network.update_group",
+    "effect_basis": "declared",
+    "notes": [
+      "seen live in the write class on 2026-12-21: the whole request, as the page's Update sends it, answered \"OK\""
+    ]
+  }
+}

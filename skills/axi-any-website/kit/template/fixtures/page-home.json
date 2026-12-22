@@ -1,0 +1,31 @@
+{
+  "fixture_version": 1,
+  "id": "page-home",
+  "feature": "scaffold example: the start page (its script bundle is the API surface)",
+  "captured_at": "2026-01-05T10:00:00Z",
+  "request": {
+    "method": "GET",
+    "origin": "__ORIGIN__",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "cookie"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "none",
+      "shape": null
+    },
+    "path": "/"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8"
+    },
+    "body_kind": "text",
+    "body": "<!doctype html><html><head><title>Bookshop</title><script src=\"/assets/app-3f9a1c.js\"></script></head><body><div id=\"app\" data-build=\"2026.01\"></div></body></html>",
+    "shape": null
+  }
+}

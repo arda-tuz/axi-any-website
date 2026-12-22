@@ -1,0 +1,58 @@
+{
+ "fixture_version": 1,
+ "id": "bookmarks-take",
+ "feature": "bookmarks-folder-remove",
+ "captured_at": "2026-12-21T22:43:30.353Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://api.x.com",
+  "path": "/graphql/{token}/shareButtonRemoveFromFolderMutation",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "authorization",
+   "content-type",
+   "timezone",
+   "x-client-transaction-id",
+   "x-csrf-token",
+   "x-twitter-active-user",
+   "x-twitter-auth-type",
+   "x-twitter-client-language"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "queryId": "string",
+    "variables": {
+     "folderId": "string",
+     "tweetId": "string"
+    }
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json",
+   "cache-control": "no-cache, no-store, max-age=0"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "done": "string"
+   }
+  },
+  "body": {
+   "data": {
+    "done": "text 1"
+   }
+  }
+ },
+ "x_recon": {
+  "values": "synthesized",
+  "source": "x request 1647",
+  "endpoint": "POST api.x.com/graphql/{token}/shareButtonRemoveFromFolderMutation",
+  "effect_basis": "name"
+ }
+}

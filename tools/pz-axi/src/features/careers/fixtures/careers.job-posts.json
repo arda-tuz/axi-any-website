@@ -1,0 +1,81 @@
+{
+  "fixture_version": 1,
+  "id": "careers.job-posts",
+  "feature": "careers-jobs",
+  "captured_at": "2026-12-22T03:30:00.000Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "company_job_posting.get_open_job_posts"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {}
+      }
+    },
+    "effect": "read"
+  },
+  "x_recon": {
+    "values": "invented",
+    "source": "added by hand from the page's code (students_jobs.js); never sent (companies or students see it)",
+    "endpoint": "POST piazza.com/logic/api method=company_job_posting.get_open_job_posts",
+    "effect_basis": "declared",
+    "notes": [
+      "the answer's fields are those the page's code reads"
+    ]
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": [
+        {
+          "id": "string",
+          "internal_id": "string",
+          "company_name": "string",
+          "job_title": "string",
+          "job_type": "string",
+          "job_location": "string",
+          "job_url": "string",
+          "created_at": "string"
+        }
+      ],
+      "error": "null|string",
+      "aid": "string"
+    },
+    "body": {
+      "result": [
+        {
+          "id": "kpost000001",
+          "internal_id": "sampleworks",
+          "company_name": "Sample Works",
+          "job_title": "deneme Analyst",
+          "job_type": "Full Time",
+          "job_location": "Sample Town, SA",
+          "job_url": "example.com/jobs/3",
+          "created_at": "11/30/2098"
+        }
+      ],
+      "error": null,
+      "aid": "kaid0000000009"
+    }
+  }
+}

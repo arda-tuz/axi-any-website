@@ -1,0 +1,287 @@
+{
+  "fixture_version": 1,
+  "id": "instr-post-actions.content.update",
+  "feature": "instr-reading-list-add",
+  "captured_at": "2026-12-21T15:35:20.271Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "content.update"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "cid": "string",
+          "type": "string",
+          "subject": "string",
+          "content": "string",
+          "anonymous": "string",
+          "editor": "string",
+          "revision": "number",
+          "must_read": "boolean",
+          "config": {},
+          "folders": [
+            "string"
+          ],
+          "visibility": "string",
+          "must_read_reset?": "boolean",
+          "must_read_to_post?": "boolean",
+          "must_read_expire?": "number"
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": {
+        "history_size?": "number",
+        "folders?": [
+          "string"
+        ],
+        "nr?": "number",
+        "data?": {
+          "embed_links": [],
+          "upvotes?": [
+            "string"
+          ]
+        },
+        "created": "string",
+        "bucket_order?": "number",
+        "no_answer_followup?": "number",
+        "change_log?": [
+          {
+            "anon": "string",
+            "uid": "string",
+            "data?": "string",
+            "v?": "string",
+            "type": "string",
+            "when": "string",
+            "to?": "string",
+            "cid?": "string"
+          }
+        ],
+        "bucket_name?": "string",
+        "history?": [
+          {
+            "anon": "string",
+            "uid": "string",
+            "subject": "string",
+            "created": "string",
+            "content": "string"
+          }
+        ],
+        "type?": "string",
+        "anon_map?": {},
+        "tags?": [
+          "string"
+        ],
+        "tag_good?": [],
+        "unique_views?": "number",
+        "children?": [
+          {
+            "anon?": "string",
+            "folders": [],
+            "data": {
+              "embed_links": []
+            },
+            "subject?": "string",
+            "created": "string",
+            "bucket_order": "number",
+            "bucket_name": "string",
+            "type": "string",
+            "tag_good?": [],
+            "uid?": "string",
+            "children": [],
+            "tag_good_arr?": [],
+            "id": "string",
+            "updated?": "string",
+            "config": {
+              "editor": "string"
+            },
+            "history_size?": "number",
+            "tag_endorse?": [],
+            "history?": [
+              {
+                "anon": "string",
+                "uid": "string",
+                "subject": "string",
+                "created": "string",
+                "content": "string"
+              }
+            ],
+            "tag_endorse_arr?": [],
+            "is_tag_endorse?": "boolean",
+            "no_upvotes?": "number",
+            "no_answer?": "number"
+          }
+        ],
+        "followup_summary?": {},
+        "tag_good_arr?": [],
+        "no_answer?": "number",
+        "anon_icons?": "boolean",
+        "id": "string",
+        "config": {
+          "has_emails_sent?": "number",
+          "must_read_version?": "number",
+          "editor?": "string",
+          "must_read?": "boolean",
+          "section?": "string",
+          "date?": "string",
+          "resource_type?": "string",
+          "visibility?": "string",
+          "feed_groups?": "string",
+          "live_closed?": "boolean",
+          "must_read_to_post?": "boolean",
+          "must_read_expire?": "number"
+        },
+        "status?": "string",
+        "drafts?": {},
+        "request_instructor?": "number",
+        "request_instructor_me?": "boolean",
+        "bookmarked?": "number",
+        "num_favorites?": "number",
+        "my_favorite?": "boolean",
+        "is_bookmarked?": "boolean",
+        "is_pinned?": "boolean",
+        "is_tag_good?": "boolean",
+        "q_edits?": [],
+        "i_edits?": [],
+        "s_edits?": [],
+        "t?": "number",
+        "default_anonymity?": "string",
+        "my_post?": "boolean",
+        "anon?": "string",
+        "no_upvotes?": "number",
+        "subject?": "string",
+        "uid?": "string",
+        "updated?": "string",
+        "network_id?": "string"
+      },
+      "error": "null|string",
+      "aid": "string",
+      "error_codes?": []
+    },
+    "body": {
+      "result": {
+        "history_size": 1,
+        "folders": [
+          "text 2"
+        ],
+        "nr": 3,
+        "data": {
+          "embed_links": []
+        },
+        "created": "2001-02-03T04:05:06Z",
+        "bucket_order": 5,
+        "no_answer_followup": 0,
+        "change_log": [
+          {
+            "anon": "text 6",
+            "uid": "text 7",
+            "data": "text 8",
+            "v": "text 9",
+            "type": "text 10",
+            "when": "2001-02-03T04:05:06Z"
+          },
+          {
+            "anon": "text 6",
+            "uid": "text 7",
+            "data": "text 11",
+            "v": "text 9",
+            "type": "text 12",
+            "when": "2001-02-03T04:05:06Z"
+          }
+        ],
+        "bucket_name": "text 14",
+        "history": [
+          {
+            "anon": "text 6",
+            "uid": "text 7",
+            "subject": "text 15",
+            "created": "2001-02-03T04:05:06Z",
+            "content": "text 16"
+          },
+          {
+            "anon": "text 6",
+            "uid": "text 7",
+            "subject": "text 15",
+            "created": "2001-02-03T04:05:06Z",
+            "content": "text 16"
+          }
+        ],
+        "type": "text 17",
+        "anon_map": {},
+        "tags": [
+          "text 2",
+          "text 18",
+          "text 19"
+        ],
+        "tag_good": [],
+        "unique_views": 0,
+        "children": [],
+        "followup_summary": {},
+        "tag_good_arr": [],
+        "no_answer": 20,
+        "anon_icons": true,
+        "id": "text 21",
+        "config": {
+          "has_emails_sent": 20,
+          "must_read_version": 21,
+          "editor": "text 22",
+          "must_read": true
+        },
+        "status": "text 23",
+        "drafts": {},
+        "request_instructor": 0,
+        "request_instructor_me": false,
+        "bookmarked": 22,
+        "num_favorites": 0,
+        "my_favorite": false,
+        "is_bookmarked": true,
+        "is_pinned": false,
+        "is_tag_good": false,
+        "q_edits": [],
+        "i_edits": [],
+        "s_edits": [],
+        "t": 981173106024,
+        "default_anonymity": "text 6",
+        "my_post": true
+      },
+      "error": null,
+      "aid": "text 25"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza request 378",
+    "endpoint": "POST piazza.com/logic/api method=content.update",
+    "effect_basis": "name",
+    "notes": [
+      "response.shape is merged from 14 captured answers of this endpoint",
+      "renamed from recon id post-logic-api-content.update-3ae7ea so that ids stay unique across feature groups (seq 378)",
+      "params must_read_reset (now optional), must_read_to_post? and must_read_expire? from the qa bundle's edit (onSave): Manually sends must_read_reset, Schedule sends must_read_expire (ms), Require students to read sends must_read_to_post; must_read: false (no other reading-list key) takes the post off the list",
+      "response config keys must_read_to_post? and must_read_expire? added by hand for the same options"
+    ]
+  }
+}

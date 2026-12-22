@@ -1,0 +1,42 @@
+{
+  "live_check_version": 1,
+  "row": "bookmarks-folder-move",
+  "command": [
+    "x-axi",
+    "bookmarks",
+    "move",
+    "<post>",
+    "--to",
+    "<name>"
+  ],
+  "date": "2026-12-22",
+  "origin": "https://x.com",
+  "exit_code": 0,
+  "requests": 6,
+  "writes": 2,
+  "hosts": [
+    "api"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 526,
+    "lines": 7,
+    "sha256": "836370fe0c547d8049279ec27363c492fe41d3ff749eefb14ac2a47ca4e8a6ef",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "before": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

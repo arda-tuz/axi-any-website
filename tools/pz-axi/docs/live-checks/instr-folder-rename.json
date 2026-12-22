@@ -1,0 +1,43 @@
+{
+  "live_check_version": 1,
+  "row": "instr-folder-rename",
+  "command": [
+    "pz-axi",
+    "instr-folders",
+    "rename",
+    "<folder>",
+    "<name>",
+    "--class",
+    "<id>"
+  ],
+  "date": "2026-12-21",
+  "origin": "https://piazza.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 513,
+    "lines": 10,
+    "sha256": "f7fff849143693e7f78709da0959067859c6f1099adf9d8aea4c2e7d5fcea043",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "before": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

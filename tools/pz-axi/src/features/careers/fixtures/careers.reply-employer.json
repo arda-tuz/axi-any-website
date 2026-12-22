@@ -1,0 +1,132 @@
+{
+  "fixture_version": 1,
+  "id": "careers.reply-employer",
+  "feature": "careers-messages-act",
+  "captured_at": "2026-12-22T03:30:00.000Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "memo.send_message_student_cu"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "secondary_id": "string",
+          "content": "string",
+          "share_contact?": "boolean",
+          "attachment_url?": "string",
+          "attachment_name?": "string"
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "x_recon": {
+    "values": "invented",
+    "source": "added by hand from the page's code (messages.js: sendMessage; the answer is the conversation); never sent (companies or students see it)",
+    "endpoint": "POST piazza.com/logic/api method=memo.send_message_student_cu",
+    "effect_basis": "declared",
+    "notes": [
+      "the answer's fields are those the page's code reads"
+    ]
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": {
+        "conversation_key": "string",
+        "primary_user_id": "string",
+        "secondary_user_id": "string",
+        "secondary_user": {
+          "name": "string",
+          "affiliation": "string",
+          "thumbnail": "null|string",
+          "internal_id?": "string",
+          "company_id?": "string"
+        },
+        "type?": "string",
+        "copy": "string",
+        "date": "string",
+        "unread": "boolean",
+        "deleted?": "boolean",
+        "can_message?": "string",
+        "campaign?": "string",
+        "spam?": "boolean",
+        "company_id?": "string",
+        "no_reply?": "boolean",
+        "messages": [
+          {
+            "user_id": "string",
+            "name": "string",
+            "affiliation": "string",
+            "content": "string",
+            "mine?": "boolean",
+            "date_long": "number",
+            "thumbnail?": "null|string",
+            "attachment_url?": "string",
+            "attachment_name?": "string",
+            "optional_message?": "string",
+            "anon?": "boolean"
+          }
+        ],
+        "last_other?": "number",
+        "last_mine?": "number"
+      },
+      "error": "null|string",
+      "aid": "string"
+    },
+    "body": {
+      "result": {
+        "conversation_key": "kconv00000001",
+        "primary_user_id": "ktest0000000001",
+        "secondary_user_id": "cu_k00000001",
+        "secondary_user": {
+          "name": "Recruiter One",
+          "affiliation": "Example Co",
+          "thumbnail": null,
+          "internal_id": "exampleco",
+          "company_id": "co_kexample00001"
+        },
+        "type": "company_user",
+        "copy": "<p>Hello, we would like to talk about an invented role.</p>",
+        "date": "Jan 5",
+        "unread": true,
+        "can_message": "yes",
+        "messages": [
+          {
+            "user_id": "cu_k00000001",
+            "name": "Recruiter One",
+            "affiliation": "Example Co",
+            "content": "<p>Hello, we would like to talk about an invented role.</p>",
+            "mine": false,
+            "date_long": 4102444800000,
+            "thumbnail": null
+          }
+        ],
+        "last_other": 4102444800000,
+        "last_mine": 4102358400000
+      },
+      "error": null,
+      "aid": "kaid0000000009"
+    }
+  }
+}

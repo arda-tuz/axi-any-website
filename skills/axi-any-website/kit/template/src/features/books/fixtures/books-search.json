@@ -1,0 +1,59 @@
+{
+  "fixture_version": 1,
+  "id": "books-search",
+  "feature": "scaffold example: the catalogue list, searched",
+  "captured_at": "2026-01-05T10:00:00Z",
+  "request": {
+    "method": "GET",
+    "origin": "__ORIGIN__",
+    "query": {
+      "limit": "string",
+      "offset": "string",
+      "q": "string"
+    },
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "cookie"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "none",
+      "shape": null
+    },
+    "path": "/api/books"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "total": 1,
+      "items": [
+        {
+          "id": "b-102",
+          "title": "A Field Guide to Quiet Rivers",
+          "author": "Tomas Arell",
+          "year": 2021,
+          "price_cents": 2250,
+          "in_stock": true
+        }
+      ]
+    },
+    "shape": {
+      "total": "number",
+      "items": [
+        {
+          "id": "string",
+          "title": "string",
+          "author": "string",
+          "year": "number",
+          "price_cents": "number",
+          "in_stock": "boolean"
+        }
+      ]
+    }
+  }
+}

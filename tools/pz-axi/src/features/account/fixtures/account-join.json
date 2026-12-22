@@ -1,0 +1,73 @@
+{
+  "fixture_version": 1,
+  "id": "account-join",
+  "feature": "account-join-class",
+  "captured_at": "2026-12-21T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "network.join"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "email": "string",
+          "nids": [
+            "string"
+          ],
+          "nids_ta": [
+            "string"
+          ],
+          "nids_prof": [
+            "string"
+          ],
+          "codes": {
+            "*?": "string"
+          },
+          "uid": "string"
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": "string",
+      "error": "null",
+      "aid": "string"
+    },
+    "body": {
+      "result": "IS_REG",
+      "error": null,
+      "aid": "text 2"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "hand-written from the account bundle (join.js: network.join {email, nids, nids_ta, nids_prof, codes, uid}; the answer is IS_REG, FUTURE_REG or another word); never captured: the request changes the account (built, not sent live)",
+    "effect_basis": "declared",
+    "notes": [
+      "the page goes to the dashboard on IS_REG and thanks on FUTURE_REG"
+    ]
+  }
+}

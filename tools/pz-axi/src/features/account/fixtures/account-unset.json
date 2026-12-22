@@ -1,0 +1,61 @@
+{
+  "fixture_version": 1,
+  "id": "account-unset",
+  "feature": "account-theme",
+  "captured_at": "2026-12-21T13:25:17.774Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "user.unset"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "stat": "string"
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": "string",
+      "error": "null",
+      "aid": "string"
+    },
+    "body": {
+      "result": "text 1",
+      "error": null,
+      "aid": "text 2"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza request 246",
+    "endpoint": "POST piazza.com/logic/api method=user.unset",
+    "effect_basis": "declared",
+    "notes": [
+      "response.shape is merged from 2 captured answers of this endpoint"
+    ]
+  }
+}

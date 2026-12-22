@@ -1,0 +1,12 @@
+{
+  "allow": [
+    {
+      "fixture": "*",
+      "key": "header.x-client-transaction-id",
+      "kind": "missing",
+      "reason": "X's page computes this header against automation. The tool does not imitate it: it sends its requests openly without it (docs/api-notes.md, The page-computed header)."
+    }
+  ],
+  "unused": [],
+  "unbacked": []
+}

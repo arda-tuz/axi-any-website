@@ -1,0 +1,10 @@
+{
+  "allow": [
+    {
+      "fixture": "instr-post-actions.network.get_my_feed",
+      "key": "body.params.student_view",
+      "kind": "missing",
+      "reason": "the fixture is the feed with \"Display student feed\" on; the same call without it is the ordinary feed, which a write reads once for the title of the post it names (src/names.ts)"
+    }
+  ]
+}

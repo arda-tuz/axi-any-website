@@ -1,0 +1,31 @@
+{
+  "live_check_version": 1,
+  "row": "scheduled-list",
+  "command": [
+    "x-axi",
+    "drafts",
+    "scheduled"
+  ],
+  "date": "2026-12-22",
+  "origin": "https://x.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "api"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 209,
+    "lines": 4,
+    "sha256": "6fca2249c2b81e011c0e9940ae69f65c8514569477b43d5e92cddf6ccb78e045",
+    "shape": {
+      "view": "string",
+      "as_of": "string",
+      "scheduled": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

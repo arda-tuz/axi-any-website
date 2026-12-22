@@ -1,0 +1,214 @@
+{
+  "fixture_version": 1,
+  "id": "discussion.content.update",
+  "feature": "followup-edit",
+  "captured_at": "2026-12-21T13:21:34.028Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "content.update"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "cid": "string",
+          "subject": "string",
+          "editor": "string"
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": {
+        "anon?": "string",
+        "folders": [
+          "string"
+        ],
+        "data": {
+          "embed_links": []
+        },
+        "no_upvotes?": "number",
+        "subject?": "string",
+        "created": "string",
+        "bucket_order": "number",
+        "bucket_name": "string",
+        "type": "string",
+        "tag_good": [],
+        "uid?": "string",
+        "children": [
+          {
+            "anon?": "string",
+            "folders": [],
+            "data": {
+              "embed_links": []
+            },
+            "subject?": "string",
+            "created": "string",
+            "bucket_order": "number",
+            "bucket_name": "string",
+            "type": "string",
+            "tag_good?": [],
+            "uid?": "string",
+            "children": [],
+            "tag_good_arr?": [],
+            "id": "string",
+            "updated?": "string",
+            "config": {
+              "editor": "string"
+            },
+            "history_size?": "number",
+            "tag_endorse?": [],
+            "history?": [
+              {
+                "anon": "string",
+                "uid": "string",
+                "subject": "string",
+                "created": "string",
+                "content": "string"
+              }
+            ],
+            "tag_endorse_arr?": [],
+            "is_tag_endorse?": "boolean",
+            "no_upvotes?": "number",
+            "no_answer?": "number"
+          }
+        ],
+        "tag_good_arr": [],
+        "no_answer?": "number",
+        "id": "string",
+        "updated?": "string",
+        "config": {
+          "editor": "string",
+          "has_emails_sent?": "number"
+        },
+        "history_size?": "number",
+        "nr?": "number",
+        "no_answer_followup?": "number",
+        "change_log?": [
+          {
+            "anon": "string",
+            "uid": "string",
+            "data?": "string",
+            "v?": "string",
+            "type": "string",
+            "when": "string",
+            "to?": "string",
+            "cid?": "string"
+          }
+        ],
+        "history?": [
+          {
+            "anon": "string",
+            "uid": "string",
+            "subject": "string",
+            "created": "string",
+            "content": "string"
+          }
+        ],
+        "anon_map?": {},
+        "tags?": [
+          "string"
+        ],
+        "unique_views?": "number",
+        "anon_icons?": "boolean",
+        "status?": "string",
+        "drafts?": {},
+        "request_instructor?": "number",
+        "request_instructor_me?": "boolean",
+        "bookmarked?": "number",
+        "num_favorites?": "number",
+        "my_favorite?": "boolean",
+        "is_bookmarked?": "boolean",
+        "is_pinned?": "boolean",
+        "is_tag_good?": "boolean",
+        "q_edits?": [],
+        "i_edits?": [],
+        "s_edits?": [],
+        "t?": "number",
+        "default_anonymity?": "string",
+        "my_post?": "boolean"
+      },
+      "error": "null|string",
+      "aid": "string",
+      "error_codes?": []
+    },
+    "body": {
+      "result": {
+        "anon": "text 1",
+        "folders": [],
+        "data": null,
+        "no_upvotes": 0,
+        "subject": "<p>synthesized text 2</p>",
+        "created": "2001-02-03T04:05:06Z",
+        "bucket_order": 4,
+        "bucket_name": "text 5",
+        "type": "text 6",
+        "tag_good": [],
+        "uid": "text 7",
+        "children": [
+          {
+            "anon": "text 1",
+            "folders": [],
+            "data": null,
+            "subject": "<p>synthesized text 8</p>",
+            "created": "2001-02-03T04:05:06Z",
+            "bucket_order": 4,
+            "bucket_name": "text 5",
+            "type": "text 10",
+            "tag_good": [],
+            "uid": "text 7",
+            "children": [],
+            "tag_good_arr": [],
+            "id": "text 11",
+            "updated": "2001-02-03T04:05:06Z",
+            "config": {
+              "editor": "text 12"
+            }
+          }
+        ],
+        "tag_good_arr": [],
+        "no_answer": 0,
+        "id": "text 13",
+        "updated": "2001-02-03T04:05:06Z",
+        "config": {
+          "editor": "text 12"
+        }
+      },
+      "error": null,
+      "aid": "text 15"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza request 216",
+    "endpoint": "POST piazza.com/logic/api method=content.update",
+    "effect_basis": "name",
+    "notes": [
+      "response.shape is merged from 5 captured answers of this endpoint",
+      "renamed from recon id post-logic-api-content.update-37e1a8 so that ids stay unique across feature groups",
+      "no_answer marked optional by hand: the edit of a reply answers the reply, which has no no_answer (probed live 2026-12-21)"
+    ]
+  }
+}

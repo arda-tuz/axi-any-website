@@ -1,0 +1,502 @@
+{
+  "fixture_version": 1,
+  "id": "instr-post-actions.network.get_my_feed",
+  "feature": "instr-student-feed",
+  "captured_at": "2026-12-21T16:01:27.011Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "network.get_my_feed"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "nid": "string",
+          "student_view": "boolean",
+          "sort": "string",
+          "offset": "number",
+          "limit": "number"
+        }
+      }
+    },
+    "effect": "read"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": {
+        "can_access_school_admin?": "boolean",
+        "unseen_items?": "number",
+        "more": "boolean",
+        "last_networks?": [
+          "string"
+        ],
+        "folder_data?": {
+          "*": {
+            "summary?": {
+              "used_all?": "boolean",
+              "text?": "string",
+              "used?": [
+                "string"
+              ],
+              "when?": "string",
+              "stale?": "boolean"
+            },
+            "post_count": "number"
+          }
+        },
+        "drafts?": {
+          "*": {
+            "content": "string",
+            "editorType": "string",
+            "selectedPrivateUsers": {
+              "*": "null|number"
+            },
+            "folders": [
+              "string"
+            ],
+            "btn": {
+              "post_type_note": "boolean",
+              "post_type_poll": "boolean",
+              "post_type_question": "boolean",
+              "class_live": "boolean",
+              "entire_group": "boolean",
+              "class_subgroup": "boolean",
+              "individual_members": "boolean",
+              "selections_allowed_one": "boolean",
+              "selections_allowed_more": "boolean",
+              "poll_close_date_after": "boolean",
+              "poll_close_date_never": "number",
+              "show_poll_results_before_member_votes": "boolean",
+              "show_poll_results_after_member_votes": "boolean",
+              "show_poll_results_after_poll_closes": "boolean",
+              "show_poll_results_keep_private": "boolean",
+              "revotes_no": "boolean",
+              "revotes_yes": "boolean",
+              "poll_anonymity_everyone": "boolean",
+              "poll_anonymity_nobody": "boolean",
+              "poll_anonymity_students": "boolean",
+              "publish_later": "boolean",
+              "publish_now": "boolean",
+              "posting_options_bypass_email": "boolean",
+              "notify_mobile_update_input": "boolean",
+              "must_read": "boolean|number",
+              "must_read_manual": "boolean",
+              "must_read_to_post": "boolean",
+              "must_read_expire": "null",
+              "schedule_later": "boolean",
+              "schedule_later_time": "null|number"
+            },
+            "txt": {
+              "subgroup_dropdown": "string",
+              "post_summary": "string",
+              "input_poll_explanation": "string",
+              "poll_close_date_menu": "number",
+              "new_post_anonymity": "string"
+            },
+            "questions": [
+              {
+                "answers": [],
+                "explanation": "string"
+              }
+            ],
+            "id": "string",
+            "created_at": "string",
+            "scheduled?": "number"
+          }
+        },
+        "sort": "string",
+        "avg_cnt?": "null",
+        "users?": "number",
+        "tags?": {
+          "instructor": [
+            "string"
+          ],
+          "instructor_upd": {
+            "*": "number"
+          },
+          "popular_count": {
+            "*": "number"
+          },
+          "popular": [
+            "string"
+          ],
+          "instructor_count": {
+            "*": "null|number"
+          }
+        },
+        "feed": [
+          {
+            "fol": "string",
+            "m": "number",
+            "rq": "number",
+            "id": "string",
+            "my_post?": "boolean",
+            "unique_views": "number",
+            "score": "number",
+            "nid": "string",
+            "is_new": "boolean",
+            "version?": "number",
+            "book?": "number",
+            "bucket_name": "string",
+            "bucket_order": "number",
+            "folders": [
+              "string"
+            ],
+            "nr": "number",
+            "main_version": "number",
+            "request_instructor": "number",
+            "log": [
+              {
+                "*": "string"
+              }
+            ],
+            "subject": "string",
+            "no_answer_followup": "number",
+            "num_favorites": "number",
+            "type": "string",
+            "tags": [
+              "string"
+            ],
+            "gd_f": "number",
+            "content_snipet": "string",
+            "view_adjust": "number",
+            "modified": "string",
+            "updated": "string",
+            "status": "string",
+            "no_answer?": "number",
+            "mr?": "number",
+            "has_i?": "boolean",
+            "feed_groups?": "string",
+            "gd_a?": "number",
+            "has_s?": "boolean",
+            "gd?": "number",
+            "d-bucket?": "string",
+            "upvotes?": "number",
+            "l?": "string",
+            "live?": "string"
+          }
+        ],
+        "no_open_teammate_search?": "number",
+        "avg?": "null|number",
+        "t": "number",
+        "notification_subjects?": {
+          "*": "null|string"
+        },
+        "token_data?": {
+          "channels": "string",
+          "signature": "string",
+          "timestamp": "number"
+        },
+        "has_live_posts?": "boolean",
+        "draft?": {},
+        "users_7?": "null|number",
+        "notifications?": [
+          {
+            "t": "string",
+            "u": "string",
+            "n": "string",
+            "cid": "string",
+            "w": "string"
+          }
+        ],
+        "hof?": {
+          "best_answer": [
+            {
+              "uid": "string",
+              "nr": "number",
+              "time": "number",
+              "text": "string",
+              "when": "number"
+            }
+          ]
+        },
+        "live?": {
+          "sessions?": {
+            "*": {
+              "uid": "string",
+              "start": "string",
+              "end": "number",
+              "id": "string"
+            }
+          },
+          "current?": "string"
+        }
+      },
+      "error": "null",
+      "aid": "string"
+    },
+    "body": {
+      "result": {
+        "can_access_school_admin": false,
+        "unseen_items": -1,
+        "more": false,
+        "last_networks": [
+          "text 2",
+          "text 3",
+          "text 4"
+        ],
+        "folder_data": {
+          "key-5": {
+            "summary": {
+              "used_all": false,
+              "text": "text 6",
+              "used": [
+                "text 7",
+                "text 8",
+                "text 9"
+              ],
+              "when": "2001-02-03T04:05:06Z"
+            },
+            "post_count": 11
+          },
+          "key-12": {
+            "summary": {
+              "stale": true
+            },
+            "post_count": 13
+          },
+          "key-14": {
+            "post_count": 0
+          }
+        },
+        "drafts": {},
+        "sort": "text 15",
+        "avg_cnt": null,
+        "users": 16,
+        "tags": {
+          "instructor": [
+            "text 17",
+            "text 18",
+            "text 19"
+          ],
+          "instructor_upd": {
+            "key-12": 981173106020,
+            "key-5": 981173106021,
+            "key-22": 981173106022
+          },
+          "popular_count": {
+            "key-12": 23,
+            "key-5": 11,
+            "key-24": 16
+          },
+          "popular": [
+            "text 25",
+            "text 26",
+            "text 27"
+          ],
+          "instructor_count": {}
+        },
+        "feed": [
+          {
+            "fol": "text 28",
+            "m": 981173106021,
+            "rq": 0,
+            "id": "text 7",
+            "my_post": true,
+            "unique_views": 0,
+            "score": 0,
+            "nid": "text 29",
+            "is_new": false,
+            "version": 16,
+            "book": 17,
+            "bucket_name": "text 30",
+            "bucket_order": 31,
+            "folders": [
+              "text 25"
+            ],
+            "nr": 32,
+            "main_version": 18,
+            "request_instructor": 0,
+            "log": [
+              {
+                "key-33": "2001-02-03T04:05:06Z",
+                "key-35": "text 36",
+                "key-37": "text 38"
+              }
+            ],
+            "subject": "text 39",
+            "no_answer_followup": 0,
+            "num_favorites": 0,
+            "type": "text 40",
+            "tags": [
+              "text 25",
+              "text 41"
+            ],
+            "gd_f": 0,
+            "content_snipet": "text 42",
+            "view_adjust": 0,
+            "modified": "2001-02-03T04:05:06Z",
+            "updated": "2001-02-03T04:05:06Z",
+            "status": "text 43"
+          },
+          {
+            "fol": "text 28",
+            "m": 981173106044,
+            "rq": 0,
+            "id": "text 45",
+            "my_post": true,
+            "unique_views": 0,
+            "score": 0,
+            "nid": "text 29",
+            "is_new": false,
+            "version": 16,
+            "book": 19,
+            "bucket_name": "text 30",
+            "bucket_order": 31,
+            "folders": [
+              "text 25"
+            ],
+            "nr": 46,
+            "main_version": 20,
+            "request_instructor": 0,
+            "log": [
+              {
+                "key-33": "2001-02-03T04:05:06Z",
+                "key-35": "text 36",
+                "key-37": "text 38"
+              }
+            ],
+            "subject": "text 47",
+            "no_answer_followup": 0,
+            "num_favorites": 0,
+            "type": "text 40",
+            "tags": [
+              "text 25",
+              "text 41"
+            ],
+            "gd_f": 0,
+            "content_snipet": "text 48",
+            "view_adjust": 0,
+            "modified": "2001-02-03T04:05:06Z",
+            "updated": "2001-02-03T04:05:06Z",
+            "status": "text 43"
+          },
+          {
+            "fol": "text 28",
+            "m": 981173106049,
+            "rq": 0,
+            "id": "text 50",
+            "my_post": true,
+            "unique_views": 0,
+            "score": 0,
+            "nid": "text 29",
+            "is_new": false,
+            "version": 16,
+            "bucket_name": "text 30",
+            "bucket_order": 31,
+            "folders": [
+              "text 25"
+            ],
+            "nr": 51,
+            "main_version": 21,
+            "request_instructor": 0,
+            "log": [
+              {
+                "key-33": "2001-02-03T04:05:06Z",
+                "key-35": "text 36",
+                "key-37": "text 38"
+              }
+            ],
+            "subject": "text 53",
+            "no_answer_followup": 0,
+            "num_favorites": 0,
+            "type": "text 54",
+            "tags": [
+              "text 25",
+              "text 55",
+              "text 27"
+            ],
+            "gd_f": 0,
+            "content_snipet": "text 56",
+            "view_adjust": 0,
+            "no_answer": 22,
+            "modified": "2001-02-03T04:05:06Z",
+            "updated": "2001-02-03T04:05:06Z",
+            "status": "text 43"
+          }
+        ],
+        "no_open_teammate_search": 24,
+        "avg": null,
+        "t": 981173106057,
+        "notification_subjects": {},
+        "token_data": {
+          "channels": "text 58",
+          "signature": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa59",
+          "timestamp": 981173166
+        },
+        "has_live_posts": true,
+        "draft": {},
+        "users_7": null,
+        "notifications": [],
+        "hof": {
+          "best_answer": [
+            {
+              "uid": "text 36",
+              "nr": 61,
+              "time": 62,
+              "text": "text 63",
+              "when": 981173170
+            },
+            {
+              "uid": "text 36",
+              "nr": 65,
+              "time": 66,
+              "text": "text 67",
+              "when": 981173174
+            }
+          ]
+        },
+        "live": {
+          "sessions": {
+            "key-69": {
+              "uid": "text 36",
+              "start": "2001-02-03T04:05:06Z",
+              "end": 981173106071,
+              "id": "text 72"
+            },
+            "key-73": {
+              "uid": "text 36",
+              "start": "2001-02-03T04:05:06Z",
+              "end": 981173106075,
+              "id": "text 76"
+            }
+          }
+        }
+      },
+      "error": null,
+      "aid": "text 77"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza request 484",
+    "endpoint": "POST piazza.com/logic/api method=network.get_my_feed",
+    "effect_basis": "declared",
+    "notes": [
+      "response.shape is merged from 49 captured answers of this endpoint",
+      "maps (keys are data: invented in the body, {\"*\": S} in the shape): $.result.folder_data, $.result.drafts, $.result.drafts{}.selectedPrivateUsers, $.result.tags.instructor_upd, $.result.tags.popular_count, $.result.tags.instructor_count, $.result.feed[].log[], $.result.notification_subjects, $.result.live.sessions",
+      "renamed from recon id post-logic-api-network.get_my_feed-bed5da so that ids stay unique across feature groups (seq 484, student_view: true)",
+      "result keys other than feed, more, sort and t marked optional by hand (a page after the first carries fewer, as the post-write and instr-posting groups' copies say)"
+    ]
+  }
+}

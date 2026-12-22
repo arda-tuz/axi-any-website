@@ -1,0 +1,216 @@
+{
+ "fixture_version": 1,
+ "id": "search-suggestions",
+ "feature": "Suggestions while typing into the search box (made from a plain read, not from a capture)",
+ "captured_at": "2026-12-22T05:30:00.000Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://api.x.com",
+  "path": "/graphql/{token}/globalSearchTypeaheadQuery",
+  "query": {
+   "variables": "string"
+  },
+  "discriminator": null,
+  "headers": [
+   "authorization",
+   "content-type",
+   "timezone",
+   "x-client-transaction-id",
+   "x-csrf-token",
+   "x-twitter-active-user",
+   "x-twitter-auth-type",
+   "x-twitter-client-language"
+  ],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json",
+   "cache-control": "no-cache, no-store, max-age=0"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "viewer": {
+     "search_search_by_raw_query": {
+      "global_search_typeahead": {
+       "__typename": "string",
+       "items": [
+        {
+         "__isTypeaheadItem": "string",
+         "__typename": "string",
+         "query?": "string",
+         "user_results?": {
+          "id": "string",
+          "result": {
+           "__typename": "string",
+           "avatar": {
+            "image_url": "string"
+           },
+           "core": {
+            "name": "string",
+            "screen_name": "string"
+           },
+           "id": "string",
+           "identity_profile_labels_highlighted_label": {
+            "label?": {
+             "badge": {
+              "url": "string"
+             },
+             "description": "string",
+             "url": {
+              "url": "string"
+             },
+             "user_label_display_type": "string",
+             "user_label_type": "string"
+            }
+           },
+           "is_following": "boolean",
+           "privacy": {
+            "protected": "boolean"
+           },
+           "profile_image_shape": "string",
+           "relationship_perspectives": {
+            "followed_by": "boolean"
+           },
+           "rest_id": "string",
+           "super_followed_by": "boolean",
+           "verification": {
+            "is_blue_verified": "boolean",
+            "verified_type?": "string"
+           }
+          }
+         }
+        }
+       ]
+      },
+      "id": "string"
+     }
+    },
+    "finance_search_tags?": {
+     "suggestions": [
+      {
+       "asset": {
+        "logo_url": "string",
+        "name": "string",
+        "quote": {
+         "change_24h_percent": "number",
+         "market_cap": {
+          "currency_code": "string",
+          "nanos": "number",
+          "units": "string"
+         },
+         "price": {
+          "currency_code": "string",
+          "nanos": "number",
+          "units": "string"
+         }
+        },
+        "smart_tag": "string",
+        "stock": {
+         "currency": "string",
+         "exchange_short_name": "string"
+        },
+        "ticker": "string"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "viewer": {
+     "search_search_by_raw_query": {
+      "global_search_typeahead": {
+       "__typename": "sample",
+       "items": [
+        {
+         "__isTypeaheadItem": "sample",
+         "__typename": "sample",
+         "query": "sample",
+         "user_results": {
+          "id": "sample",
+          "result": {
+           "__typename": "sample",
+           "avatar": {
+            "image_url": "sample"
+           },
+           "core": {
+            "name": "sample",
+            "screen_name": "sample"
+           },
+           "id": "sample",
+           "identity_profile_labels_highlighted_label": {
+            "label": {
+             "badge": {
+              "url": "sample"
+             },
+             "description": "sample",
+             "url": {
+              "url": "sample"
+             },
+             "user_label_display_type": "sample",
+             "user_label_type": "sample"
+            }
+           },
+           "is_following": false,
+           "privacy": {
+            "protected": false
+           },
+           "profile_image_shape": "sample",
+           "relationship_perspectives": {
+            "followed_by": false
+           },
+           "rest_id": "sample",
+           "super_followed_by": false,
+           "verification": {
+            "is_blue_verified": false,
+            "verified_type": "sample"
+           }
+          }
+         }
+        }
+       ]
+      },
+      "id": "sample"
+     }
+    },
+    "finance_search_tags": {
+     "suggestions": [
+      {
+       "asset": {
+        "logo_url": "sample",
+        "name": "sample",
+        "quote": {
+         "change_24h_percent": 1,
+         "market_cap": {
+          "currency_code": "sample",
+          "nanos": 1,
+          "units": "sample"
+         },
+         "price": {
+          "currency_code": "sample",
+          "nanos": 1,
+          "units": "sample"
+         }
+        },
+        "smart_tag": "sample",
+        "stock": {
+         "currency": "sample",
+         "exchange_short_name": "sample"
+        },
+        "ticker": "sample"
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

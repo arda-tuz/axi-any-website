@@ -1,0 +1,50 @@
+{
+  "live_check_version": 1,
+  "row": "instr-post-read-to-post",
+  "command": [
+    "pz-axi",
+    "instr-posting",
+    "create",
+    "--class",
+    "<id>",
+    "--type",
+    "question",
+    "--reading-list",
+    "--read-to-post",
+    "--summary",
+    "<text>",
+    "--body",
+    "<text>",
+    "--folders",
+    "<a,b>"
+  ],
+  "date": "2026-12-21",
+  "origin": "https://piazza.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 774,
+    "lines": 15,
+    "sha256": "047a425d94ab4b22ce5eb8308ab46db26d9f29e2e28a57cd0590233467d3f5d5",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

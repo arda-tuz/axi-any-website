@@ -1,0 +1,107 @@
+{
+  "fixture_version": 1,
+  "id": "instr-groups.network.set_class_sections",
+  "feature": "instr-groups-create",
+  "captured_at": "2026-12-21T15:19:40.616Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "network.set_class_sections"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "nid": "string",
+          "class_sections": {
+            "section_list": [
+              {
+                "id": "string",
+                "name": "string"
+              }
+            ],
+            "allow_enroll?": "number"
+          }
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": [
+        {
+          "role": "string",
+          "name": "string",
+          "endorser": {},
+          "admin": "boolean",
+          "photo": "null",
+          "id": "string",
+          "photo_url": "null",
+          "email": "string",
+          "us": "boolean",
+          "admin_permission?": "number",
+          "facebook_id": "null",
+          "class_sections?": [
+            "string"
+          ]
+        }
+      ],
+      "error": "null|string",
+      "aid": "string",
+      "error_codes?": []
+    },
+    "body": {
+      "result": [
+        {
+          "role": "text 1",
+          "name": "text 2",
+          "endorser": {},
+          "admin": true,
+          "photo": null,
+          "id": "text 3",
+          "photo_url": null,
+          "email": "text 4",
+          "us": false,
+          "admin_permission": 5,
+          "facebook_id": null,
+          "class_sections": [
+            "text 6"
+          ]
+        }
+      ],
+      "error": null,
+      "aid": "text 7"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza request 337",
+    "endpoint": "POST piazza.com/logic/api method=network.set_class_sections",
+    "effect_basis": "name",
+    "notes": [
+      "response.shape is merged from 8 captured answers of this endpoint",
+      "merged from seq 336-341, 356, 357 (create, allow-join, rename, delete): allow_enroll is sent as the class has it, absent when the class never had one (seq 336)",
+      "the answer is the roster of the class (with each member's class_sections), never the list of groups"
+    ]
+  }
+}

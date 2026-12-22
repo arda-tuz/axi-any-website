@@ -1,0 +1,42 @@
+{
+  "live_check_version": 1,
+  "row": "communities-explore",
+  "command": [
+    "x-axi",
+    "communities",
+    "find",
+    "<words>"
+  ],
+  "date": "2026-12-22",
+  "origin": "https://x.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "api"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 1154,
+    "lines": 19,
+    "sha256": "86b2d4d9a8dcac5ba8ba44a83f0c0036a3f7d806f198cedd73ff4d12c398f7c4",
+    "shape": {
+      "view": "string",
+      "as_of": "string",
+      "count": "string",
+      "showing": "string",
+      "communities": [
+        {
+          "id": "string",
+          "name": "string",
+          "topic": "string",
+          "members": "number",
+          "marks": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

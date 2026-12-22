@@ -1,0 +1,78 @@
+{
+  "fixture_version": 1,
+  "id": "account-signup-page",
+  "feature": "account-join-class",
+  "captured_at": "2026-12-21T00:00:00Z",
+  "request": {
+    "method": "GET",
+    "origin": "https://piazza.com",
+    "path": "/signup/{school}",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "cookie"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "none",
+      "shape": null
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8"
+    },
+    "body_kind": "text",
+    "body": "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><title>synthesized</title></head><body><p>Selected Term: <a class=\"change_link\"><span id=\"term\">Spring 2027</span></a><span id=\"term_change\"><select id=\"term_select\" class=\"input-medium\"><option id=\"select_term_option\">Select a Term</option><option >\n Fall 2026\n</option><option selected>\n Spring 2027\n</option><option >\n Other\n</option></select></span></p><script type=\"text/javascript\">var schoolEmails = [\"example.edu\"];\nvar allClassesData = {\"result\":[{\"terms\":{\"Spring 2027\":{\"short_number\":\"text1\",\"cnt\":10,\"name\":\"text 2\",\"auto_join\":\"all\",\"id\":\"kfakesign0001\",\"prof\":\"text 3\"}},\"cn\":\"text 4\",\"n\":\"text 5\"},{\"cn\":\"text 6\",\"n\":\"text 7\"}],\"error\":null,\"aid\":\"text 8\"};\nselectedTerm = \"Spring 2027\";</script></body></html>",
+    "shape": null,
+    "page": {
+      "data": [
+        {
+          "from": {
+            "variable": "allClassesData"
+          },
+          "shape": {
+            "result": [
+              {
+                "cn": "string",
+                "n": "string",
+                "terms?": {
+                  "*": {
+                    "short_number": "string",
+                    "cnt": "number",
+                    "name": "string",
+                    "auto_join": "string",
+                    "id": "string",
+                    "prof": "string"
+                  }
+                }
+              }
+            ],
+            "error": "null",
+            "aid": "string"
+          }
+        },
+        {
+          "from": {
+            "variable": "schoolEmails"
+          },
+          "shape": [
+            "string"
+          ]
+        }
+      ]
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "hand-written from the school's join page (Join Another Class, https://piazza.com/signup/<school>) read once with the CLI's session (2026-12-21, read only) and its script join.js",
+    "effect_basis": "method",
+    "notes": [
+      "the shapes are those of the page read (343 courses, 42 with terms; every term entry has short_number, cnt, name, auto_join, id, prof)",
+      "the page also sets selectedTerm = \"<term>\"; (a string, so no spot: the CLI reads it and the term select from the same HTML)",
+      "the page's calls go through its legacy helper, which adds aid=<random> to the query of /logic/api; the CLI's RPC does not"
+    ]
+  }
+}

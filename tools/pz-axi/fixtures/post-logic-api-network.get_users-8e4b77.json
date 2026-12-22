@@ -1,0 +1,85 @@
+{
+  "fixture_version": 1,
+  "id": "post-logic-api-network.get_users-8e4b77",
+  "feature": "class-landing",
+  "captured_at": "2026-12-21T12:54:32.928Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "network.get_users"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "ids": [
+            "string"
+          ],
+          "nid": "string"
+        }
+      }
+    },
+    "effect": "read"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": [
+        {
+          "role": "string",
+          "name": "string",
+          "endorser": {},
+          "admin": "boolean",
+          "photo": "null",
+          "id": "string",
+          "photo_url": "null",
+          "us": "boolean",
+          "facebook_id": "null"
+        }
+      ],
+      "error": "null",
+      "aid": "string"
+    },
+    "body": {
+      "result": [
+        {
+          "role": "student",
+          "name": "Sample Student",
+          "endorser": {},
+          "admin": false,
+          "photo": null,
+          "id": "ktest0000000001",
+          "photo_url": null,
+          "us": false,
+          "facebook_id": null
+        }
+      ],
+      "error": null,
+      "aid": "text 4"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza request 9",
+    "endpoint": "POST piazza.com/logic/api method=network.get_users",
+    "effect_basis": "declared"
+  }
+}

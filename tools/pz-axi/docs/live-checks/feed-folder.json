@@ -1,0 +1,39 @@
+{
+  "live_check_version": 1,
+  "row": "feed-folder",
+  "command": [
+    "pz-axi",
+    "feed",
+    "folders",
+    "--class",
+    "<id>"
+  ],
+  "date": "2026-12-21",
+  "origin": "https://piazza.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 352,
+    "lines": 15,
+    "sha256": "6eb258770f170606cf0a30f823e434f13f12a82673e031cb04a8416cf54ac342",
+    "shape": {
+      "view": "string",
+      "as_of": "string",
+      "count": "string",
+      "folders": [
+        {
+          "folder": "string",
+          "unread": "number"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

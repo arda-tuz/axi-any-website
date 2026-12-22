@@ -1,0 +1,60 @@
+{
+  "fixture_version": 1,
+  "id": "instr-stats.network.export_class",
+  "feature": "instr-stats-export",
+  "captured_at": "2026-12-21T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "network.export_class"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "nid": "string"
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": "boolean|null|number|string",
+      "error": "null|string",
+      "aid": "string"
+    },
+    "body": {
+      "result": "OK",
+      "error": null,
+      "aid": "text 1"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "hand-written from the qa bundle: Statistics, Export, Export Class Content sends network.export_class {nid} and then shows \"Export started. A link to the export file will be sent to your email: <address>\"; never captured (a paid feature in this class)",
+    "effect_basis": "declared",
+    "notes": [
+      "the page does not read the answer: its shape here is a guess (the other one-step RPC writes of the site answer a string such as \"OK\")"
+    ]
+  }
+}

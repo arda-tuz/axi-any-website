@@ -1,0 +1,127 @@
+{
+ "fixture_version": 1,
+ "id": "messages-chat",
+ "feature": "dm-list",
+ "captured_at": "2026-12-21T22:37:43.677Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://api.x.com",
+  "path": "/graphql/{token}/GetInitialXChatPageQuery",
+  "query": {
+   "variables": "string",
+   "features": "string"
+  },
+  "discriminator": null,
+  "headers": [
+   "accept",
+   "apollo-require-preflight",
+   "authorization",
+   "x-client-transaction-id",
+   "x-csrf-token",
+   "x-twitter-auth-type"
+  ],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json",
+   "cache-control": "no-cache, no-store, max-age=0"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "get_initial_chat_page": {
+     "__typename": "string",
+     "cursor": {
+      "__typename": "string",
+      "pull_finished": "boolean"
+     },
+     "enabled_grok_bot_in_x_chat": "boolean",
+     "encoded_message_events": [],
+     "grok_bot_prompt": {
+      "__typename": "string",
+      "onboarding": {
+       "__typename": "string",
+       "consent_ask": "string",
+       "greeting": "string",
+       "name_options": [
+        "string"
+       ],
+       "name_question": "string",
+       "name_reply": "string",
+       "terms": "string",
+       "terms_agree_label": "string",
+       "terms_agreed_label": "string",
+       "terms_nudge": "string"
+      },
+      "preview": "string",
+      "title": "string",
+      "unread_badge": "boolean"
+     },
+     "message_requests_count": "number",
+     "message_requests_info": {
+      "__typename": "string",
+      "unseen_count": "number"
+     },
+     "username_change_warning_body": "string",
+     "username_change_warning_header": "string",
+     "username_change_warning_text": "string"
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "get_initial_chat_page": {
+     "__typename": "text 1",
+     "cursor": {
+      "__typename": "text 2",
+      "pull_finished": true
+     },
+     "enabled_grok_bot_in_x_chat": false,
+     "encoded_message_events": [],
+     "grok_bot_prompt": {
+      "__typename": "text 3",
+      "onboarding": {
+       "__typename": "text 4",
+       "consent_ask": "text 5",
+       "greeting": "text 6",
+       "name_options": [
+        "text 7",
+        "text 8",
+        "text 9"
+       ],
+       "name_question": "text 10",
+       "name_reply": "text 11",
+       "terms": "text 12",
+       "terms_agree_label": "text 13",
+       "terms_agreed_label": "text 14",
+       "terms_nudge": "text 15"
+      },
+      "preview": "text 16",
+      "title": "text 17",
+      "unread_badge": true
+     },
+     "message_requests_count": 0,
+     "message_requests_info": {
+      "__typename": "text 18",
+      "unseen_count": 0
+     },
+     "username_change_warning_body": "text 19",
+     "username_change_warning_header": "text 20",
+     "username_change_warning_text": "text 21"
+    }
+   }
+  }
+ },
+ "x_recon": {
+  "values": "synthesized",
+  "source": "x request 1483",
+  "endpoint": "GET api.x.com/graphql/{token}/GetInitialXChatPageQuery",
+  "effect_basis": "method"
+ }
+}

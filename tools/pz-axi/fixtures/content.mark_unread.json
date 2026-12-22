@@ -1,0 +1,65 @@
+{
+  "fixture_version": 1,
+  "id": "content.mark_unread",
+  "feature": "Mark as Unread; the read guard",
+  "captured_at": "2026-12-21T13:21:46.984Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "content.mark_unread"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "cid": "string"
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": "null|string",
+      "error": "null|string",
+      "aid": "string",
+      "error_codes?": []
+    },
+    "body": {
+      "result": "text 1",
+      "error": null,
+      "aid": "text 2"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza request 219",
+    "endpoint": "POST piazza.com/logic/api method=content.mark_unread",
+    "effect_basis": "name",
+    "notes": [
+      "response.shape is merged from 4 captured answers of this endpoint",
+      "the read guard of `poll` and `live-upvote` sends it before and after it opens an unread post",
+      "sent only to put back the unread mark that reading the post took away (the read guard)",
+      "shared: one fixture for the groups that copied it (class-extra.content.mark_unread, discussion.content.mark_unread, instr-post-actions.content.mark_unread, post-marks.content.mark_unread, post-read.content.mark_unread), shapes merged on 2026-12-22"
+    ]
+  }
+}

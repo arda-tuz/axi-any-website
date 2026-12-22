@@ -1,0 +1,30 @@
+{
+  "name": "axi-any-website-kit",
+  "version": "0.5.0",
+  "private": true,
+  "description": "The reusable foundation of every website AXI: the axi-site-kit library, its honesty checks, a project template and its scaffolder",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "bin": {
+    "create-site-axi": "bin/create-site-axi"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "npm run build -w axi-site-kit",
+    "typecheck": "tsc -p tsconfig.check.json",
+    "test": "npm run build && node --test test/e2e/01-scaffold.test.ts && node --test --test-concurrency=5 test/e2e/0[2-9]-*.test.ts test/e2e/1*.test.ts && node --test test/e2e/99-cleanup.test.ts",
+    "check": "npm run build && npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "7.0.2"
+  },
+  "dependencies": {
+    "@toon-format/toon": "2.3.1",
+    "axi-site-kit": "0.5.0"
+  }
+}

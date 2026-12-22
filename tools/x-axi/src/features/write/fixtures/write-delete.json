@@ -1,0 +1,52 @@
+{
+ "fixture_version": 1,
+ "id": "write-delete",
+ "feature": "Delete an own post (written by hand from the shape of the other writes: the page's request was not captured)",
+ "request": {
+  "method": "POST",
+  "origin": "https://api.x.com",
+  "path": "/graphql/{token}/deleteTweetMutation",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "authorization",
+   "content-type",
+   "timezone",
+   "x-csrf-token",
+   "x-twitter-active-user",
+   "x-twitter-auth-type",
+   "x-twitter-client-language"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "queryId": "string",
+    "variables": {
+     "tweetId": "string"
+    }
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json"
+  },
+  "body_kind": "json",
+  "body": {
+   "data": {
+    "delete_tweet": {
+     "tweet_results": {}
+    }
+   }
+  },
+  "shape": {
+   "data": {
+    "delete_tweet": {
+     "tweet_results": {}
+    }
+   }
+  }
+ }
+}

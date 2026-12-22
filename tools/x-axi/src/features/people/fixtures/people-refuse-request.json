@@ -1,0 +1,54 @@
+{
+ "fixture_version": 1,
+ "id": "people-refuse-request",
+ "feature": "people-refuse-request (written by hand from the client code: the page was never captured sending it)",
+ "request": {
+  "method": "POST",
+  "origin": "https://api.x.com",
+  "path": "/graphql/{token}/denyFollowRequestMutation",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "authorization",
+   "content-type",
+   "timezone",
+   "x-client-transaction-id",
+   "x-csrf-token",
+   "x-twitter-active-user",
+   "x-twitter-auth-type",
+   "x-twitter-client-language"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "queryId": "string",
+    "variables": {
+     "userId": "string"
+    }
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json",
+   "cache-control": "no-cache, no-store, max-age=0"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "deny_follow_request": {
+     "__typename": "string"
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "deny_follow_request": {
+     "__typename": "UserResults"
+    }
+   }
+  }
+ }
+}

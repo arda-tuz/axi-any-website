@@ -1,0 +1,270 @@
+{
+ "fixture_version": 1,
+ "id": "write-community",
+ "feature": "What a community is (made from a plain read, not from a capture)",
+ "captured_at": "2026-12-22T05:30:00.000Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://api.x.com",
+  "path": "/graphql/{token}/CommunityByRestId",
+  "query": {
+   "variables": "string"
+  },
+  "discriminator": null,
+  "headers": [
+   "authorization",
+   "content-type",
+   "timezone",
+   "x-client-transaction-id",
+   "x-csrf-token",
+   "x-twitter-active-user",
+   "x-twitter-auth-type",
+   "x-twitter-client-language"
+  ],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json",
+   "cache-control": "no-cache, no-store, max-age=0"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "community_results_by_rest_id": {
+     "id": "string",
+     "result": {
+      "__typename": "string",
+      "actions": {
+       "id": "string",
+       "join_action_result": {
+        "__typename": "string"
+       },
+       "leave_action_result": {
+        "__typename": "string",
+        "reason": "string"
+       }
+      },
+      "created_at": "number",
+      "creator_results": {
+       "id": "string",
+       "result": {
+        "__typename": "string",
+        "core": {
+         "name": "string",
+         "screen_name": "string"
+        },
+        "id": "string",
+        "is_blue_verified": "boolean",
+        "rest_id": "string"
+       }
+      },
+      "custom_banner_media_results": {
+       "id": "string",
+       "result": {
+        "__typename": "string",
+        "id": "string",
+        "media_info": {
+         "__typename": "string",
+         "original_img_height": "number",
+         "original_img_url": "string",
+         "original_img_width": "number"
+        }
+       }
+      },
+      "default_banner_media_results": {
+       "id": "string",
+       "result": {
+        "__typename": "string",
+        "id": "string",
+        "media_info": {
+         "__typename": "string",
+         "original_img_height": "number",
+         "original_img_url": "string",
+         "original_img_width": "number"
+        }
+       }
+      },
+      "description": "string",
+      "id": "string",
+      "invites_result": {
+       "__typename": "string"
+      },
+      "is_nsfw": "boolean",
+      "is_pinned": "boolean",
+      "join_policy": "string",
+      "member_count": "number",
+      "members_facepile_results": [
+       {
+        "id": "string",
+        "result": {
+         "__typename": "string",
+         "avatar": {
+          "image_url": "string"
+         },
+         "core": {
+          "screen_name": "string"
+         },
+         "id": "string",
+         "profile_image_shape": "string",
+         "rest_id": "string"
+        }
+       }
+      ],
+      "name": "string",
+      "notification_settings": [
+       {
+        "notification_setting": "string",
+        "notification_type": "string"
+       }
+      ],
+      "primary_community_topic": {
+       "topic_name": "string"
+      },
+      "question": "string",
+      "rest_id": "string",
+      "rules": [
+       {
+        "__typename": "string",
+        "id": "string",
+        "name": "string",
+        "rest_id": "string"
+       }
+      ],
+      "trending_hashtags_slice": {
+       "items": []
+      },
+      "viewer_relationship": {
+       "id": "string",
+       "moderation_state": {
+        "__typename": "string"
+       },
+       "role": "string"
+      }
+     }
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "community_results_by_rest_id": {
+     "id": "sample",
+     "result": {
+      "__typename": "sample",
+      "actions": {
+       "id": "sample",
+       "join_action_result": {
+        "__typename": "sample"
+       },
+       "leave_action_result": {
+        "__typename": "sample",
+        "reason": "sample"
+       }
+      },
+      "created_at": 1,
+      "creator_results": {
+       "id": "sample",
+       "result": {
+        "__typename": "sample",
+        "core": {
+         "name": "sample",
+         "screen_name": "sample"
+        },
+        "id": "sample",
+        "is_blue_verified": false,
+        "rest_id": "sample"
+       }
+      },
+      "custom_banner_media_results": {
+       "id": "sample",
+       "result": {
+        "__typename": "sample",
+        "id": "sample",
+        "media_info": {
+         "__typename": "sample",
+         "original_img_height": 1,
+         "original_img_url": "sample",
+         "original_img_width": 1
+        }
+       }
+      },
+      "default_banner_media_results": {
+       "id": "sample",
+       "result": {
+        "__typename": "sample",
+        "id": "sample",
+        "media_info": {
+         "__typename": "sample",
+         "original_img_height": 1,
+         "original_img_url": "sample",
+         "original_img_width": 1
+        }
+       }
+      },
+      "description": "sample",
+      "id": "sample",
+      "invites_result": {
+       "__typename": "sample"
+      },
+      "is_nsfw": false,
+      "is_pinned": false,
+      "join_policy": "sample",
+      "member_count": 1,
+      "members_facepile_results": [
+       {
+        "id": "sample",
+        "result": {
+         "__typename": "sample",
+         "avatar": {
+          "image_url": "sample"
+         },
+         "core": {
+          "screen_name": "sample"
+         },
+         "id": "sample",
+         "profile_image_shape": "sample",
+         "rest_id": "sample"
+        }
+       }
+      ],
+      "name": "sample",
+      "notification_settings": [
+       {
+        "notification_setting": "sample",
+        "notification_type": "sample"
+       }
+      ],
+      "primary_community_topic": {
+       "topic_name": "sample"
+      },
+      "question": "sample",
+      "rest_id": "sample",
+      "rules": [
+       {
+        "__typename": "sample",
+        "id": "sample",
+        "name": "sample",
+        "rest_id": "sample"
+       }
+      ],
+      "trending_hashtags_slice": {
+       "items": []
+      },
+      "viewer_relationship": {
+       "id": "sample",
+       "moderation_state": {
+        "__typename": "sample"
+       },
+       "role": "sample"
+      }
+     }
+    }
+   }
+  }
+ }
+}

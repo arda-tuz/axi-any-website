@@ -1,0 +1,61 @@
+{
+  "fixture_version": 1,
+  "id": "instr-roster.network.resend_activate",
+  "feature": "instr-resend-activation",
+  "captured_at": "2026-12-21T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "network.resend_activate"
+    },
+    "headers": [
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "id": "string"
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": "string",
+      "error": "null|string",
+      "aid": "string",
+      "error_codes?": []
+    },
+    "body": {
+      "result": "OK",
+      "error": null,
+      "aid": "text 9"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "hand-written from the configure_classes_react bundle (Students Roster, \"Resend activation email?\", popover Yes: network.resend_activate {id})",
+    "endpoint": "POST piazza.com/logic/api method=network.resend_activate",
+    "effect_basis": "declared",
+    "notes": [
+      "never captured: the brief keeps every request that mails people off the live site; the page ignores the answer"
+    ]
+  }
+}

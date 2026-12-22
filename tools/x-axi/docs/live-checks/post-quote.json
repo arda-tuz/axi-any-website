@@ -1,0 +1,88 @@
+{
+  "live_check_version": 1,
+  "row": "post-quote",
+  "command": [
+    "x-axi",
+    "post",
+    "<post>"
+  ],
+  "date": "2026-12-22",
+  "origin": "https://x.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "api"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 3465,
+    "lines": 41,
+    "sha256": "9971b9059a5e2a75d09739004b4857d5972cf966f4d72729bba8a038513997f2",
+    "shape": {
+      "view": "string",
+      "as_of": "string",
+      "post": {
+        "id": "string",
+        "url": "string",
+        "by": "string",
+        "at": "string",
+        "text": "string",
+        "quoted": {
+          "id": "string",
+          "url": "string",
+          "by": "string",
+          "at": "string",
+          "text": "string",
+          "attachments": [
+            {
+              "n": "number",
+              "kind": "string",
+              "size": "string",
+              "seconds": "number",
+              "alt": "string",
+              "url": "string"
+            }
+          ],
+          "counts": {
+            "replies": "number",
+            "reposts": "number",
+            "quotes": "number",
+            "likes": "number",
+            "views": "number"
+          }
+        },
+        "counts": {
+          "replies": "number",
+          "reposts": "number",
+          "quotes": "number",
+          "likes": "number",
+          "bookmarks": "number",
+          "views": "number"
+        },
+        "you": "string"
+      },
+      "comments_shown": "string",
+      "comments": [
+        {
+          "id": "string",
+          "level": "number",
+          "answers": "string",
+          "by": "string",
+          "at": "string",
+          "text": "string",
+          "attached": "string",
+          "replies": "number",
+          "reposts": "number",
+          "quotes": "number",
+          "likes": "number",
+          "views": "number",
+          "you": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

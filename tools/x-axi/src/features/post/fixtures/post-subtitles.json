@@ -1,0 +1,29 @@
+{
+ "fixture_version": 1,
+ "id": "post-subtitles",
+ "feature": "Subtitles of a video",
+ "request": {
+  "method": "GET",
+  "origin": "https://video.twimg.com",
+  "path": "/subtitles/amplify_video/{id}/{part}/{file}",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "accept"
+  ],
+  "effect": "read",
+  "body": {
+   "kind": "none",
+   "shape": null
+  }
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "text/vtt"
+  },
+  "body_kind": "text",
+  "body": "WEBVTT\n\n00:00:01.000 --> 00:00:04.000\nFirst we dig\n\n00:00:04.500 --> 00:00:08.000\n<b>a hole</b>\nfor the pond.\n\n00:00:31.000 --> 00:00:33.000\nThen comes the water.\n",
+  "shape": null
+ }
+}

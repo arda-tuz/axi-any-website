@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.recon/
+.site-kit/
+.cache/
+*.tsbuildinfo
+*.har
+.DS_Store

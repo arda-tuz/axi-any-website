@@ -1,0 +1,147 @@
+{
+ "fixture_version": 1,
+ "id": "drafts-list",
+ "feature": "the drafts (made from a plain read, not from a capture)",
+ "captured_at": "2026-12-22T05:30:00.000Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://api.x.com",
+  "path": "/graphql/{token}/draftPostsQuery",
+  "query": {
+   "variables": "string"
+  },
+  "discriminator": null,
+  "headers": [
+   "authorization",
+   "content-type",
+   "timezone",
+   "x-client-transaction-id",
+   "x-csrf-token",
+   "x-twitter-active-user",
+   "x-twitter-auth-type",
+   "x-twitter-client-language"
+  ],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json",
+   "cache-control": "no-cache, no-store, max-age=0"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "viewer_v2": {
+     "draft_list": {
+      "response_data": [
+       {
+        "id": "string",
+        "rest_id": "string",
+        "tweet_create_request": {
+         "__typename": "string",
+         "status": "string",
+         "in_reply_to_status_id?": "string",
+         "media_ids?": [
+          "string"
+         ],
+         "attachment_url?": "string",
+         "exclude_reply_user_ids?": [
+          "string"
+         ],
+         "possibly_sensitive?": "boolean",
+         "thread_tweets?": [
+          {
+           "__typename": "string"
+          }
+         ],
+         "content_disclosure_options?": {},
+         "richtext_options?": {
+          "richtext_tags": [
+           {
+            "__typename": "string"
+           }
+          ]
+         }
+        },
+        "replied_tweet_results?": {
+         "id": "string",
+         "rest_id": "string",
+         "result?": {
+          "__typename": "string",
+          "core": {
+           "user_results": {
+            "id": "string",
+            "result": {
+             "__typename": "string",
+             "core": {
+              "screen_name": "string"
+             },
+             "id": "string",
+             "rest_id": "string"
+            }
+           }
+          },
+          "id": "string",
+          "media_entities2": [],
+          "mention_entities": []
+         }
+        },
+        "media_entities_results?": [
+         {}
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "viewer_v2": {
+     "draft_list": {
+      "response_data": [
+       {
+        "id": "sample",
+        "replied_tweet_results": {
+         "id": "sample",
+         "rest_id": "sample",
+         "result": {
+          "__typename": "sample",
+          "core": {
+           "user_results": {
+            "id": "sample",
+            "result": {
+             "__typename": "sample",
+             "core": {
+              "screen_name": "sample"
+             },
+             "id": "sample",
+             "rest_id": "sample"
+            }
+           }
+          },
+          "id": "sample",
+          "media_entities2": [],
+          "mention_entities": []
+         }
+        },
+        "rest_id": "sample",
+        "tweet_create_request": {
+         "__typename": "sample",
+         "in_reply_to_status_id": "sample",
+         "media_ids": [],
+         "status": "sample"
+        }
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

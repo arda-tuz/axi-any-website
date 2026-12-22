@@ -1,0 +1,61 @@
+{
+  "fixture_version": 1,
+  "id": "post-write.content.show_hide_history",
+  "feature": "post-write",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "content.show_hide_history"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "cid": "string",
+          "hide": "string"
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": "string",
+      "error": "null",
+      "aid": "string"
+    },
+    "body": {
+      "result": "text 1",
+      "error": null,
+      "aid": "text 2"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "hand-written (no capture)",
+    "endpoint": "POST piazza.com/logic/api method=content.show_hide_history",
+    "effect_basis": "declared",
+    "notes": [
+      "written by hand: no capture; the request is the client code's (`content.show_hide_history {cid: e.id, hide: m ? \"yes\" : \"no\"}`), sent live with pz-axi api on 2026-12-21 to own test post @8 of the write class: hide yes adds the tag no_history, hide no removes it; both answer \"OK\"; a post number is \"cannot be found\""
+    ]
+  }
+}

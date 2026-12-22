@@ -1,0 +1,54 @@
+{
+ "fixture_version": 1,
+ "id": "manage-unhighlight",
+ "feature": "manage-unhighlight (written by hand from the client code: the page was never captured sending it)",
+ "request": {
+  "method": "POST",
+  "origin": "https://api.x.com",
+  "path": "/graphql/{token}/highlightItemUndoMutation",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "authorization",
+   "content-type",
+   "timezone",
+   "x-client-transaction-id",
+   "x-csrf-token",
+   "x-twitter-active-user",
+   "x-twitter-auth-type",
+   "x-twitter-client-language"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "queryId": "string",
+    "variables": {
+     "tweetId": "string"
+    }
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json",
+   "cache-control": "no-cache, no-store, max-age=0"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "tweet_highlights_delete": {
+     "success": "boolean"
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "tweet_highlights_delete": {
+     "success": true
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,57 @@
+{
+  "live_check_version": 1,
+  "row": "live-qa",
+  "command": [
+    "pz-axi",
+    "class-extra",
+    "live",
+    "--class",
+    "<id>"
+  ],
+  "date": "2026-12-21",
+  "origin": "https://piazza.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 1395,
+    "lines": 15,
+    "sha256": "f2cf829d32cf1f1c492c68f090257849e03bff042ddac0234eedddba7fad31ca",
+    "shape": {
+      "view": "string",
+      "as_of": "string",
+      "page": "string",
+      "session": "string",
+      "count": "string",
+      "sessions": [
+        {
+          "heading": "string",
+          "questions": [
+            {
+              "post": "string",
+              "type": "string",
+              "subject": "string",
+              "upvotes": "string",
+              "upvoting": "string",
+              "marks": "string",
+              "by": "string",
+              "updated": "string",
+              "snippet": "string"
+            }
+          ]
+        }
+      ],
+      "sessions_without_questions": [
+        "string"
+      ],
+      "session_count": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

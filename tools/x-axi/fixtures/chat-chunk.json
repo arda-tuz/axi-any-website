@@ -1,0 +1,30 @@
+{
+  "fixture_version": 1,
+  "id": "chat-chunk",
+  "feature": "the file of Chat's client code that names its operations",
+  "captured_at": "2026-12-22T00:00:00Z",
+  "request": {
+    "method": "GET",
+    "origin": "https://abs.twimg.com",
+    "path": "/x-web/xchat/embed/assets/{file}",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "none",
+      "shape": null
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "text/javascript"
+    },
+    "body_kind": "text",
+    "body": "/* the operations are written by the harness, from src/operation-table.ts */",
+    "shape": null
+  }
+}

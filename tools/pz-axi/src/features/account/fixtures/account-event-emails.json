@@ -1,0 +1,60 @@
+{
+  "fixture_version": 1,
+  "id": "account-event-emails",
+  "feature": "account-careers-optin",
+  "captured_at": "2026-12-21T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "company_event.toggle_event_emails"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "turn_off": "boolean"
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": "string",
+      "error": "null",
+      "aid": "string"
+    },
+    "body": {
+      "result": "text 1",
+      "error": null,
+      "aid": "text 2"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "hand-written from the account bundle (Event Digests, Save: company_event.toggle_event_emails {turn_off: <the switch>}; the page then sets config.email_prefs.careers.no_events); never captured: the request changes the account (built, not sent live)",
+    "effect_basis": "declared",
+    "notes": [
+      "the page does not read the answer"
+    ]
+  }
+}

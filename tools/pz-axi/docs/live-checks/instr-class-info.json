@@ -1,0 +1,43 @@
+{
+  "live_check_version": 1,
+  "row": "instr-class-info",
+  "command": [
+    "pz-axi",
+    "instr-class",
+    "info",
+    "--name",
+    "<course name>",
+    "--class",
+    "<id>"
+  ],
+  "date": "2026-12-21",
+  "origin": "https://piazza.com",
+  "exit_code": 0,
+  "requests": 3,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 421,
+    "lines": 7,
+    "sha256": "5fbece1c9334ffd2dc636f6ec39f128c356f0139036b14affe840ea37bda15a1",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "before": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "live_check_version": 1,
+  "row": "account-find-classes",
+  "command": [
+    "pz-axi",
+    "account",
+    "find-classes",
+    "<text>",
+    "--term",
+    "<term>"
+  ],
+  "date": "2026-12-22",
+  "origin": "https://piazza.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 780,
+    "lines": 10,
+    "sha256": "3b4fee627f246c0ee1e48fb79f9baac58c4b15d0d1827090681eb4eba30c1f0c",
+    "shape": {
+      "view": "string",
+      "as_of": "string",
+      "count": "string",
+      "classes": [
+        {
+          "class": "string",
+          "course": "string",
+          "enrolled": "string",
+          "instructors": "string",
+          "access_code": "string",
+          "roles": "string"
+        }
+      ],
+      "already_joined": [
+        {
+          "class": "string",
+          "course": "string",
+          "as": "string"
+        }
+      ],
+      "terms": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

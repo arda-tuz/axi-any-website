@@ -1,0 +1,66 @@
+{
+  "fixture_version": 1,
+  "id": "careers.update-tags",
+  "feature": "careers-profile-badges",
+  "captured_at": "2026-12-22T03:30:00.000Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "user_profile.update_profile_tags"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "add": [
+            "string"
+          ],
+          "pull": [
+            "string"
+          ]
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "x_recon": {
+    "values": "invented",
+    "source": "added by hand from the page's code (student_profile.js: the badges dialog, uploadResume, deleteResume, resumeVisibleToStudentsClick); never sent (it edits the profile employers see)",
+    "endpoint": "POST piazza.com/logic/api method=user_profile.update_profile_tags",
+    "effect_basis": "declared",
+    "notes": [
+      "the answer is not seen: the page ignores it"
+    ]
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": "null|string",
+      "error": "null|string",
+      "aid": "string"
+    },
+    "body": {
+      "result": "OK",
+      "error": null,
+      "aid": "kaid0000000009"
+    }
+  }
+}

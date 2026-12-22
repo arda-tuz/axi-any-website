@@ -1,0 +1,118 @@
+{
+  "fixture_version": 1,
+  "id": "instr-groups.network.manage_users_to_sections",
+  "feature": "instr-groups-members",
+  "captured_at": "2026-12-21T15:28:02.988Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "network.manage_users_to_sections"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "nid": "string",
+          "section": "string",
+          "add_emails?": "string",
+          "is_prof?": "number",
+          "remove_ids?": [
+            "string"
+          ]
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": {
+        "failed_to_add?": [
+          "string"
+        ],
+        "added?": [
+          "string"
+        ],
+        "users?": [
+          {
+            "role": "string",
+            "name": "string",
+            "endorser": {},
+            "admin": "boolean",
+            "photo": "null",
+            "id": "string",
+            "photo_url": "null",
+            "email": "string",
+            "us": "boolean",
+            "admin_permission?": "number",
+            "facebook_id": "null",
+            "class_sections?": [
+              "string"
+            ]
+          }
+        ]
+      },
+      "error": "null|string",
+      "aid": "string",
+      "error_codes?": []
+    },
+    "body": {
+      "result": {
+        "failed_to_add": [],
+        "added": [
+          "user1@example.test"
+        ],
+        "users": [
+          {
+            "role": "text 2",
+            "name": "text 3",
+            "endorser": {},
+            "admin": true,
+            "photo": null,
+            "id": "text 4",
+            "photo_url": null,
+            "email": "text 5",
+            "us": false,
+            "class_sections": [
+              "text 6"
+            ],
+            "admin_permission": 7,
+            "facebook_id": null
+          }
+        ]
+      },
+      "error": null,
+      "aid": "text 8"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza request 355",
+    "endpoint": "POST piazza.com/logic/api method=network.manage_users_to_sections",
+    "effect_basis": "declared",
+    "notes": [
+      "response.shape is merged from 4 captured answers of this endpoint",
+      "merged from seq 354 (remove_ids) and 355 (add_emails, is_prof: 1); the students box sends add_emails without is_prof (code)",
+      "users is the roster after the change (class_sections absent on a member of no group)"
+    ]
+  }
+}

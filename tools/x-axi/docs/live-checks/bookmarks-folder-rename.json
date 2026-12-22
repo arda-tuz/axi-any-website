@@ -1,0 +1,41 @@
+{
+  "live_check_version": 1,
+  "row": "bookmarks-folder-rename",
+  "command": [
+    "x-axi",
+    "bookmarks",
+    "rename-folder",
+    "deneme",
+    "deneme 2"
+  ],
+  "date": "2026-12-22",
+  "origin": "https://x.com",
+  "exit_code": 0,
+  "requests": 3,
+  "writes": 1,
+  "hosts": [
+    "api"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 310,
+    "lines": 7,
+    "sha256": "1217e31d57670f3b13c4d0b6d7064148afa5320d5e351acb1086cf3e0eed3a66",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "before": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

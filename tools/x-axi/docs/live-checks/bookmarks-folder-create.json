@@ -1,0 +1,40 @@
+{
+  "live_check_version": 1,
+  "row": "bookmarks-folder-create",
+  "command": [
+    "x-axi",
+    "bookmarks",
+    "create-folder",
+    "deneme"
+  ],
+  "date": "2026-12-22",
+  "origin": "https://x.com",
+  "exit_code": 0,
+  "requests": 3,
+  "writes": 1,
+  "hosts": [
+    "api"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 372,
+    "lines": 8,
+    "sha256": "9bf5a0c78cd4a02d2648ba2d4aa2d41617748d96b8624ed6d19f0ff7ae0e9562",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "before": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "fixture_version": 1,
+  "id": "discussion.content.edit",
+  "feature": "answer-student-edit",
+  "captured_at": "2026-12-21T13:20:46.921Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "content.edit"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "cid": "string",
+          "type": "string"
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": "null|string",
+      "error": "null|string",
+      "aid": "string",
+      "error_codes?": []
+    },
+    "body": {
+      "result": "text 1",
+      "error": null,
+      "aid": "text 2"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza request 206",
+    "endpoint": "POST piazza.com/logic/api method=content.edit",
+    "effect_basis": "name",
+    "notes": [
+      "response.shape is merged from 5 captured answers of this endpoint",
+      "renamed from recon id post-logic-api-content.edit-0d6932 so that ids stay unique across feature groups",
+      "the success capture of the write class (seq 206, the editor of the instructors' answer); seq 128 is the test class refusing it (\"Class is no longer active\")",
+      "type s_answer from the professor account is accepted too (probed live 2026-12-21): the answer is a new id each time; the account's own edit is not listed in s_edits / i_edits of content.get"
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "fixture_version": 1,
+  "id": "post-read.file-bytes",
+  "feature": "post-attachment-download",
+  "captured_at": "2026-12-21T14:12:00Z",
+  "request": {
+    "method": "GET",
+    "origin": "https://cdn-uploads.piazza.com",
+    "path": "/paste/{user}/{hash}/{name}",
+    "query": {},
+    "discriminator": null,
+    "headers": [],
+    "body": {
+      "kind": "none",
+      "shape": null
+    },
+    "effect": "read"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "text/plain",
+      "etag": "\"0123456789abcdef0123456789abcdef\""
+    },
+    "body_kind": "text",
+    "body": "synthesized file text\n",
+    "shape": null
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "probe by the post-read builder, 2026-12-21: the Location of /redirect/s3 for an own file of the write class, fetched without a cookie (200 text/plain, ETag, no accept-ranges)",
+    "notes": [
+      "written by hand: the page's capture ends at the redirect (status 0, opaque), so the file host's answer was never recorded by recon"
+    ]
+  }
+}

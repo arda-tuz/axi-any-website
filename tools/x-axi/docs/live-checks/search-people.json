@@ -1,0 +1,45 @@
+{
+  "live_check_version": 1,
+  "row": "search-people",
+  "command": [
+    "x-axi",
+    "search",
+    "people",
+    "<words>",
+    "<words>"
+  ],
+  "date": "2026-12-22",
+  "origin": "https://x.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "api"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 4290,
+    "lines": 27,
+    "sha256": "edfaa5170e9a69644cce12eaa91414ddde079d4bb18eb7b866b1974eeeb5c652",
+    "shape": {
+      "view": "string",
+      "as_of": "string",
+      "count": "string",
+      "showing": "string",
+      "searched_for": "string",
+      "accounts": [
+        {
+          "user": "string",
+          "name": "string",
+          "bio": "string",
+          "verified": "string",
+          "you": "string",
+          "context": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

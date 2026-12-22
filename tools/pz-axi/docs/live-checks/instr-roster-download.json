@@ -1,0 +1,39 @@
+{
+  "live_check_version": 1,
+  "row": "instr-roster-download",
+  "command": [
+    "pz-axi",
+    "instr-roster",
+    "download",
+    "--out",
+    "<folder>",
+    "--class",
+    "<id>"
+  ],
+  "date": "2026-12-21",
+  "origin": "https://piazza.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 468,
+    "lines": 8,
+    "sha256": "031fecebdaa378da8fcf132554a96707fade96ffb618d046b2f8ee870139f33e",
+    "shape": {
+      "view": "string",
+      "as_of": "string",
+      "result": "string",
+      "file": "string",
+      "size": "string",
+      "columns": "string",
+      "rows": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

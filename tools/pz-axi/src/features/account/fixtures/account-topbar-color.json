@@ -1,0 +1,61 @@
+{
+  "fixture_version": 1,
+  "id": "account-topbar-color",
+  "feature": "account-class-color",
+  "captured_at": "2026-12-21T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "user.set_network_topbar_color"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "network_id": "string",
+          "color": "string"
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": "string",
+      "error": "null",
+      "aid": "string"
+    },
+    "body": {
+      "result": "text 1",
+      "error": null,
+      "aid": "text 2"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "hand-written from the account bundle (colour picker: user.set_network_topbar_color {network_id, color}, sent when the colour changes)",
+    "effect_basis": "declared",
+    "notes": [
+      "the page does not read the answer; the live check of account-class-color (2026-12-21) answered the text OK, as the shape says; a reset to Default Blue saves the empty string, so the class's key stays in topbar_colors with \"\""
+    ]
+  }
+}

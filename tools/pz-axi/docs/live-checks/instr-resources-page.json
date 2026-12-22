@@ -1,0 +1,39 @@
+{
+  "live_check_version": 1,
+  "row": "instr-resources-page",
+  "command": [
+    "pz-axi",
+    "instr-resources",
+    "page",
+    "--class",
+    "<id>"
+  ],
+  "date": "2026-12-21",
+  "origin": "https://piazza.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 1097,
+    "lines": 10,
+    "sha256": "6a92091aed4fb131c3828ed19232963510770e8e7b7c739f7d71bd6a9be7263b",
+    "shape": {
+      "view": "string",
+      "as_of": "string",
+      "class": "string",
+      "your_role": "string",
+      "syllabus": "string",
+      "course_information": "string",
+      "staff": "string",
+      "page_settings": "string",
+      "sections": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

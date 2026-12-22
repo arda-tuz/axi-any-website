@@ -1,0 +1,81 @@
+{
+  "fixture_version": 1,
+  "id": "book-reviews",
+  "feature": "scaffold example: the reviews under a book",
+  "captured_at": "2026-01-05T10:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "__ORIGIN__",
+    "query": {},
+    "discriminator": {
+      "in": "body",
+      "key": "operationName",
+      "value": "BookReviews"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "operationName": "string",
+        "query": "string",
+        "variables": {
+          "bookId": "string",
+          "first": "number"
+        }
+      }
+    },
+    "path": "/graphql"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "data": {
+        "book": {
+          "reviews": {
+            "total": 2,
+            "nodes": [
+              {
+                "id": "r-1",
+                "stars": 5,
+                "text": "Read it in one sitting.",
+                "by": "a reader"
+              },
+              {
+                "id": "r-2",
+                "stars": 4,
+                "text": "Slow start, lovely ending.",
+                "by": "another reader"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "shape": {
+      "data": {
+        "book": {
+          "reviews": {
+            "total": "number",
+            "nodes": [
+              {
+                "id": "string",
+                "stars": "number",
+                "text": "string",
+                "by": "string"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

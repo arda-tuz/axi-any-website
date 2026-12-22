@@ -1,0 +1,72 @@
+{
+  "fixture_version": 1,
+  "id": "careers.update-settings",
+  "feature": "careers-profile",
+  "captured_at": "2026-12-21T22:30:00.000Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "student_careers.update_profile_settings"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "students_view_settings?": {
+            "view_mode": "number|string",
+            "same_classes?": "boolean",
+            "same_major?": "boolean",
+            "same_grad_year?": "boolean",
+            "same_school?": "boolean",
+            "same_major_all_schools?": "boolean"
+          },
+          "companies_view_settings?": {
+            "view_mode": "number|string"
+          },
+          "resume_visible_to_students?": "boolean"
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "x_recon": {
+    "values": "invented",
+    "source": "added by hand from the page's code (student_profile.js, profileSettingsChanged: both settings whole; resumeVisibleToStudentsClick and the badges dialog: resume_visible_to_students alone); never sent (the account is not in the network and the box is shown only to a published profile)",
+    "endpoint": "POST piazza.com/logic/api method=student_careers.update_profile_settings",
+    "effect_basis": "declared",
+    "notes": [
+      "the answer is not seen: the page ignores it"
+    ]
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": "null|string",
+      "error": "null|string",
+      "aid": "string"
+    },
+    "body": {
+      "result": "OK",
+      "error": null,
+      "aid": "kaid0000000004"
+    }
+  }
+}

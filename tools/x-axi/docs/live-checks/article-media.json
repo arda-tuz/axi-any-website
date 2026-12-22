@@ -1,0 +1,60 @@
+{
+  "live_check_version": 1,
+  "row": "article-media",
+  "command": [
+    "x-axi",
+    "article",
+    "download",
+    "<post>",
+    "--out",
+    "<folder>"
+  ],
+  "date": "2026-12-22",
+  "origin": "https://x.com",
+  "exit_code": 0,
+  "requests": 18,
+  "writes": 0,
+  "hosts": [
+    "api",
+    "pictures",
+    "videos"
+  ],
+  "downloads": 13,
+  "output": {
+    "bytes": 2678,
+    "lines": 31,
+    "sha256": "c3cf5e6e8b0fd2e226a932d108635baf9b451171a80782ccc11188cc8856bf6e",
+    "shape": {
+      "view": "string",
+      "as_of": "string",
+      "article": {
+        "id": "string",
+        "url": "string",
+        "title": "string",
+        "by": "string",
+        "published": "string",
+        "holds": "string"
+      },
+      "result": "string",
+      "folder": "string",
+      "text": {
+        "path": "string",
+        "status": "string",
+        "characters": "number",
+        "lines": "number"
+      },
+      "files": [
+        {
+          "path": "string",
+          "status": "string",
+          "bytes": "number",
+          "n": "number",
+          "kind": "string",
+          "size": "string",
+          "caption": "string"
+        }
+      ],
+      "manifest": "string"
+    }
+  }
+}

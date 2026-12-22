@@ -1,0 +1,70 @@
+{
+  "live_check_version": 1,
+  "row": "account-settings",
+  "command": [
+    "pz-axi",
+    "account",
+    "settings",
+    "--inactive"
+  ],
+  "date": "2026-12-21",
+  "origin": "https://piazza.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 5258,
+    "lines": 76,
+    "sha256": "20cb9645946d9dd7b10d93cf0c9594bb69a041ed28a6b6e05a9f66257d4634fa",
+    "shape": {
+      "view": "string",
+      "as_of": "string",
+      "personal_settings": {
+        "full_name": "string",
+        "preferred_email": "string",
+        "other_emails": [
+          "string"
+        ],
+        "profile_picture": "string"
+      },
+      "class_and_email_settings": {
+        "count": "string",
+        "classes": [
+          {
+            "class": "string",
+            "course": "string",
+            "term": "string",
+            "email_notifications": "string",
+            "new_post_option": "string",
+            "auto_follow": "string",
+            "theme": "string"
+          }
+        ]
+      },
+      "inactive_classes": {
+        "count": "string",
+        "rows": [
+          {
+            "course_no": "string",
+            "course_name": "string",
+            "term": "string",
+            "class": "string"
+          }
+        ]
+      },
+      "push_notifications": "string",
+      "piazza_network": "string",
+      "interface_settings": {
+        "dark_mode": "string",
+        "compact_mode": "string"
+      },
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

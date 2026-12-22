@@ -1,0 +1,40 @@
+{
+  "live_check_version": 1,
+  "row": "person-follow",
+  "command": [
+    "x-axi",
+    "people",
+    "follow",
+    "@esa"
+  ],
+  "date": "2026-12-22",
+  "origin": "https://x.com",
+  "exit_code": 0,
+  "requests": 3,
+  "writes": 1,
+  "hosts": [
+    "api"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 245,
+    "lines": 7,
+    "sha256": "2a3c1549ac66885798850397c15da554e7ea51b4232998ba1a7f9fbc1792fc79",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "before": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

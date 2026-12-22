@@ -1,0 +1,25 @@
+{
+  "live_check_version": 1,
+  "row": "notifications-mentions",
+  "command": [
+    "x-axi",
+    "notifications",
+    "mentions",
+    "--json"
+  ],
+  "date": "2026-12-22",
+  "origin": "https://x.com",
+  "exit_code": 0,
+  "requests": 3,
+  "writes": 0,
+  "hosts": [
+    "api"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 2270,
+    "lines": 73,
+    "sha256": "b207e46ed61ef9d0fb8e87c5d7cbfc25e28034901064f0da4f8b13267034772b",
+    "shape": "text"
+  }
+}

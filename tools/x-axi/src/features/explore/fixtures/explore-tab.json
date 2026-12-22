@@ -1,0 +1,276 @@
+{
+ "fixture_version": 1,
+ "id": "explore-tab",
+ "feature": "One tab of Explore (made from a plain read, not from a capture)",
+ "captured_at": "2026-12-22T05:30:00.000Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://api.x.com",
+  "path": "/graphql/{token}/genericTimelineQuery",
+  "query": {
+   "variables": "string"
+  },
+  "discriminator": null,
+  "headers": [
+   "authorization",
+   "content-type",
+   "timezone",
+   "x-client-transaction-id",
+   "x-csrf-token",
+   "x-twitter-active-user",
+   "x-twitter-auth-type",
+   "x-twitter-client-language"
+  ],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json",
+   "cache-control": "no-cache, no-store, max-age=0"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "timeline": {
+     "id": "string",
+     "timeline": {
+      "id": "string",
+      "instructions": [
+       {
+        "__typename": "string",
+        "direction?": "string",
+        "entries?": [
+         {
+          "content": {
+           "__typename": "string",
+           "client_event_info?": {
+            "component": "string",
+            "details?": {
+             "timelines_details": {
+              "controller_data": "string"
+             }
+            }
+           },
+           "display_type?": "string",
+           "items?": [
+            {
+             "entry_id": "string",
+             "item": {
+              "__typename": "string",
+              "client_event_info": {
+               "component": "string",
+               "element": "string",
+               "details?": {
+                "timelines_details": {
+                 "controller_data": "string"
+                }
+               }
+              },
+              "itemContent": {
+               "__isTimelineTimelineItemContent": "string",
+               "__typename": "string",
+               "is_ai_trend?": "boolean",
+               "name": "string",
+               "social_context?": {
+                "__typename": "string",
+                "context_image_urls": [
+                 "string"
+                ],
+                "text": "string"
+               },
+               "thumbnail_image?": {
+                "original_img_height": "number",
+                "original_img_url": "string",
+                "original_img_width": "number"
+               },
+               "trend_metadata": {
+                "domain_context?": "string",
+                "meta_description?": "string"
+               },
+               "url": {
+                "url": "string",
+                "url_type": "string",
+                "urt_endpoint_options?": {}
+               },
+               "rank?": "string",
+               "grouped_trends?": [
+                {
+                 "name": "string",
+                 "url": {
+                  "url": "string",
+                  "url_type": "string",
+                  "urt_endpoint_options": {}
+                 }
+                }
+               ]
+              },
+              "feedback_info?": {
+               "client_event_info": {
+                "action": "string",
+                "component": "string",
+                "element": "string"
+               },
+               "feedback_keys": [
+                "string"
+               ],
+               "feedback_metadata": "string"
+              }
+             }
+            }
+           ],
+           "header?": {
+            "text": "string"
+           },
+           "cursor_type?": "string",
+           "value?": "string"
+          },
+          "entry_id": "string",
+          "sort_index": "string"
+         }
+        ]
+       }
+      ],
+      "response_objects": {
+       "feedback_actions": [
+        {
+         "key": "string",
+         "value": {
+          "confirmation": "string",
+          "feedback_type": "string",
+          "feedback_url": "string",
+          "has_undo_action": "boolean",
+          "prompt": "string"
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "timeline": {
+     "id": "sample",
+     "timeline": {
+      "id": "sample",
+      "instructions": [
+       {
+        "__typename": "sample",
+        "direction": "sample",
+        "entries": [
+         {
+          "content": {
+           "__typename": "sample",
+           "client_event_info": {
+            "component": "sample",
+            "details": {
+             "timelines_details": {
+              "controller_data": "sample"
+             }
+            }
+           },
+           "display_type": "sample",
+           "items": [
+            {
+             "entry_id": "sample",
+             "item": {
+              "__typename": "sample",
+              "client_event_info": {
+               "component": "sample",
+               "element": "sample",
+               "details": {
+                "timelines_details": {
+                 "controller_data": "sample"
+                }
+               }
+              },
+              "itemContent": {
+               "__isTimelineTimelineItemContent": "sample",
+               "__typename": "sample",
+               "is_ai_trend": false,
+               "name": "sample",
+               "social_context": {
+                "__typename": "sample",
+                "context_image_urls": [
+                 "sample"
+                ],
+                "text": "sample"
+               },
+               "thumbnail_image": {
+                "original_img_height": 1,
+                "original_img_url": "sample",
+                "original_img_width": 1
+               },
+               "trend_metadata": {
+                "domain_context": "sample",
+                "meta_description": "sample"
+               },
+               "url": {
+                "url": "sample",
+                "url_type": "sample",
+                "urt_endpoint_options": {}
+               },
+               "rank": "sample",
+               "grouped_trends": [
+                {
+                 "name": "sample",
+                 "url": {
+                  "url": "sample",
+                  "url_type": "sample",
+                  "urt_endpoint_options": {}
+                 }
+                }
+               ]
+              },
+              "feedback_info": {
+               "client_event_info": {
+                "action": "sample",
+                "component": "sample",
+                "element": "sample"
+               },
+               "feedback_keys": [
+                "sample"
+               ],
+               "feedback_metadata": "sample"
+              }
+             }
+            }
+           ],
+           "header": {
+            "text": "sample"
+           },
+           "cursor_type": "sample",
+           "value": "sample"
+          },
+          "entry_id": "sample",
+          "sort_index": "sample"
+         }
+        ]
+       }
+      ],
+      "response_objects": {
+       "feedback_actions": [
+        {
+         "key": "sample",
+         "value": {
+          "confirmation": "sample",
+          "feedback_type": "sample",
+          "feedback_url": "sample",
+          "has_undo_action": false,
+          "prompt": "sample"
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ }
+}

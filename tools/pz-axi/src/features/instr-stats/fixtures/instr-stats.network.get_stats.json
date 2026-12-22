@@ -1,0 +1,199 @@
+{
+  "fixture_version": 1,
+  "id": "instr-stats.network.get_stats",
+  "feature": "instr-stats",
+  "captured_at": "2026-12-21T18:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "network.get_stats"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "nid": "string"
+        }
+      }
+    },
+    "effect": "read"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": {
+        "network?": {
+          "total_content_stud?": "number"
+        },
+        "total?": {
+          "questions?": "number",
+          "posts?": "number",
+          "anon_pool?": "number",
+          "i_answers?": "number",
+          "response_time?": "number"
+        },
+        "daily?": [
+          {
+            "raw_day": "string",
+            "users": "number",
+            "posts": "number"
+          }
+        ],
+        "top_users?": [
+          {
+            "name": "string",
+            "posts": "number",
+            "days": "number"
+          }
+        ],
+        "top_askers?": [
+          {
+            "name": "string",
+            "email": "string",
+            "asks": "number"
+          }
+        ],
+        "top_good_q?": [
+          {
+            "name": "string",
+            "email": "string",
+            "good_q": "number"
+          }
+        ],
+        "top_answerers?": [
+          {
+            "name": "string",
+            "email": "string",
+            "answers": "number"
+          }
+        ],
+        "top_good_a?": [
+          {
+            "name": "string",
+            "email": "string",
+            "good_a": "number"
+          }
+        ],
+        "top_listeners?": [
+          {
+            "name": "string",
+            "email": "string",
+            "views": "number"
+          }
+        ],
+        "profs?": [
+          {
+            "name": "string",
+            "email": "string",
+            "days": "number",
+            "views": "number",
+            "posts": "number"
+          }
+        ],
+        "users?": [
+          {
+            "name": "string",
+            "email": "string",
+            "days": "number",
+            "views": "number",
+            "posts": "number"
+          }
+        ]
+      },
+      "error": "null",
+      "aid": "string"
+    },
+    "body": {
+      "result": {
+        "network": {
+          "total_content_stud": 1
+        },
+        "total": {
+          "questions": 1,
+          "posts": 2,
+          "anon_pool": 0,
+          "i_answers": 1,
+          "response_time": 60
+        },
+        "daily": [
+          {
+            "raw_day": "20010203",
+            "users": 1,
+            "posts": 1
+          }
+        ],
+        "top_users": [
+          {
+            "name": "text 1",
+            "posts": 1,
+            "days": 1
+          }
+        ],
+        "top_askers": [
+          {
+            "name": "text 1",
+            "email": "text 2",
+            "asks": 1
+          }
+        ],
+        "top_good_q": [],
+        "top_answerers": [],
+        "top_good_a": [],
+        "top_listeners": [
+          {
+            "name": "text 1",
+            "email": "text 2",
+            "views": 1
+          }
+        ],
+        "profs": [
+          {
+            "name": "text 3",
+            "email": "text 4",
+            "days": 1,
+            "views": 1,
+            "posts": 1
+          }
+        ],
+        "users": [
+          {
+            "name": "text 1",
+            "email": "text 2",
+            "days": 1,
+            "views": 1,
+            "posts": 1
+          }
+        ]
+      },
+      "error": null,
+      "aid": "text 5"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "copy of class-extra.network.get_stats (hand-written from the qa bundle: the Statistics tab reads network.get_stats {nid}); never captured, statistics are a paid feature in every class of this account",
+    "endpoint": "POST piazza.com/logic/api method=network.get_stats",
+    "effect_basis": "declared",
+    "notes": [
+      "every member is optional: the page gives each one a default when the answer lacks it"
+    ]
+  }
+}

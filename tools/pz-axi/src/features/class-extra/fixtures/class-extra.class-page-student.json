@@ -1,0 +1,39 @@
+{
+  "fixture_version": 1,
+  "id": "class-extra.class-page-student",
+  "feature": "groups",
+  "captured_at": "2026-12-21T18:00:00Z",
+  "request": {
+    "method": "GET",
+    "origin": "https://piazza.com",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "cookie"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "none",
+      "shape": null
+    },
+    "path": "/class/kcxstudclass1"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8"
+    },
+    "body_kind": "text",
+    "body": "<!DOCTYPE html>\n<html><head>\n  <meta name=\"csrf_token\" content=\"0123456789abcdef0123456789abcdef0123456789abcdef\" />\n<script src=\"https://piazza.com/packs/js/runtime~qa-0a1b2c3d4e5f60718293.js\"></script>\n<script src=\"https://piazza.com/packs/js/qa-0a1b2c3d4e5f60718293.chunk.js\"></script>\n</head><body><div id=\"react-root\"></div></body></html>",
+    "shape": null
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "copy of the site fixture page-class (invented values), as the feed group's feed-class-page is",
+    "notes": [
+      "the path names the class where the test account is a student (statistics licence, groups students may join, polls, a reading list, a running Live Q&A session, teammate requests), so this copy wins over page-class for that class alone",
+      "fake.ts adds the page's `USER = {...};` script (the account's classes with their groups and licence, its role and groups) to this document"
+    ]
+  }
+}

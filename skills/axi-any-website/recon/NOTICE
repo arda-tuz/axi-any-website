@@ -1,0 +1,75 @@
+recon: notices
+
+recon was written for the axi-any-website project. No file of another project is vendored here. Earlier work
+shaped it in three ways.
+
+1. Dependencies (used as published packages)
+
+   axi-sdk-js 0.1.14 (MIT, https://github.com/kunchenguid/axi)
+     The CLI runner and the `--version` fast path. The AXI conventions recon follows (TOON output, home view,
+     counts with totals, definitive empty states, structured errors on stdout, exit codes, strict flags) come
+     from the same project's AXI skill.
+
+   @toon-format/toon 2.3.1 (MIT)
+     Encoding of every output.
+
+   esbuild 0.28.2 (MIT), development only
+     Minifies the in-page shim into `shim.js`.
+
+2. Code adapted from a sibling project of the same author
+
+   piazza-axi
+     `src/args.ts` (flag parsing and generated help) and `src/command.ts` (command dispatch) started as copies
+     of that project's files and were changed for recon. Nothing in them, or anywhere else in recon, knows
+     about that site.
+
+3. Lists and ideas adapted from repositories studied for this project
+
+   OpenTabs (MIT, Copyright (c) 2026-present OpenTabs Contributors, https://github.com/opentabs-dev/opentabs)
+     - The list of request headers that carry credentials, which is the base of `CRED_HEADERS` in
+       `src/core/core.ts` (merged with the other sources below and widened).
+     - The lists of static file extensions and resource types, which are the base of `STATIC_EXT` and
+       `STATIC_TYPES` in `src/analysis/noise.ts`.
+     - Its in-page analysis of how a site authenticates (wrapping `fetch` inside the page) informed the shim's
+       wrappers and its report of where the page obtains each credential. No source text was taken for these.
+
+   agent-browser (Apache-2.0, Copyright 2025 Vercel Inc., https://github.com/vercel-labs/agent-browser)
+     - The classes of headers and parameters that carry credentials, part of the name rules in
+       `src/core/core.ts`.
+     - The classes of headers a browser sets by itself, the base of `BROWSER_SET` in `src/ledger/ingest.ts`
+       (used when a HAR is ingested).
+     - The telemetry path markers, the base of `TELEMETRY_SEGMENTS` in `src/analysis/noise.ts`.
+     - `link_requests`: tracing a request value to the earlier response that supplied it, which became
+       `recon link` (`src/analysis/link.ts`).
+     These were rewritten for recon and changed: the lists are merged with others and extended, and the
+     linking works on redaction ordinals and slot paths of the ledger.
+
+   OpenCLI (Apache-2.0, Copyright 2025 jackwener, https://github.com/jackwener/OpenCLI)
+     - The pattern of field names that hold credentials (words such as token, secret, password, session inside
+       a longer name), part of the name rules in `src/core/core.ts`.
+
+   api-anything (MIT, Copyright (c) 2026 Tianjun Zheng, https://github.com/goodnight000/api-anything)
+     - The held-out example: a third capture that the inferred parameters and constants must also explain,
+       which became the third argument of `recon diff` (`src/analysis/diff.ts`). No source text was taken.
+
+Licenses
+
+   The Apache License, Version 2.0 is available at http://www.apache.org/licenses/LICENSE-2.0. The adapted
+   parts named above are used under it and were modified as described.
+
+   The MIT-licensed work named above is used under these terms:
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+   documentation files (the "Software"), to deal in the Software without restriction, including without
+   limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the
+   Software, and to permit persons to whom the Software is furnished to do so, subject to the following
+   conditions:
+
+   The above copyright notice and this permission notice shall be included in all copies or substantial portions
+   of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+   TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+   THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+   CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+   DEALINGS IN THE SOFTWARE.

@@ -1,0 +1,32 @@
+{
+ "fixture_version": 1,
+ "id": "post-playlist",
+ "feature": "The playlist of a video: it names the subtitles",
+ "request": {
+  "method": "GET",
+  "origin": "https://video.twimg.com",
+  "path": "/amplify_video/{id}/pl/{file}",
+  "query": {
+   "tag?": "string",
+   "v?": "string"
+  },
+  "discriminator": null,
+  "headers": [
+   "accept"
+  ],
+  "effect": "read",
+  "body": {
+   "kind": "none",
+   "shape": null
+  }
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/x-mpegURL"
+  },
+  "body_kind": "text",
+  "body": "#EXTM3U\n#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID=\"subs\",NAME=\"film.en.srt\",DEFAULT=NO,FORCED=NO,URI=\"/amplify_video/1/pl/s0/sample.m3u8\",LANGUAGE=\"EN\",AUTOSELECT=YES\n#EXT-X-MEDIA:NAME=\"Audio\",TYPE=AUDIO,GROUP-ID=\"audio-32000\",AUTOSELECT=YES,URI=\"/amplify_video/1/pl/mp4a/32000/sample.m3u8\"\n",
+  "shape": null
+ }
+}

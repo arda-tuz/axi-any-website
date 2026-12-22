@@ -1,0 +1,49 @@
+{
+  "live_check_version": 1,
+  "row": "class-online-users",
+  "command": [
+    "pz-axi",
+    "feed",
+    "glance",
+    "--class",
+    "<class>"
+  ],
+  "date": "2026-12-22",
+  "origin": "https://piazza.com",
+  "exit_code": 0,
+  "requests": 3,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 1005,
+    "lines": 18,
+    "sha256": "13c94e57c76d934bdfa98aeacf8d7bf42fe367b1dfd048afc3dd957cf878788c",
+    "shape": {
+      "view": "string",
+      "as_of": "string",
+      "class": "string",
+      "attention": [
+        {
+          "state": "string",
+          "what": "string"
+        }
+      ],
+      "total_posts": "number",
+      "total_contributions": "number",
+      "avg_response": "string",
+      "students_enrolled": "number",
+      "license_status": "string",
+      "instructor_engagement": "string",
+      "student_participation": "string",
+      "online_now": "string",
+      "contribution_prompt": "string",
+      "folder_summary": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

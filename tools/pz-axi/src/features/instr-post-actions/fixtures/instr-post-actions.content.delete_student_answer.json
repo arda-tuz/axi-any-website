@@ -1,0 +1,62 @@
+{
+  "fixture_version": 1,
+  "id": "instr-post-actions.content.delete_student_answer",
+  "feature": "instr-reset-answer",
+  "captured_at": "2026-12-22T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "content.delete_student_answer"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "cid": "string"
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": "null|string",
+      "error": "null",
+      "aid": "string"
+    },
+    "body": {
+      "result": "text 1",
+      "error": null,
+      "aid": "text 2"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "written by hand from the qa bundle (read 2026-12-21): never sent live",
+    "endpoint": "POST piazza.com/logic/api method=content.delete_student_answer",
+    "effect_basis": "name",
+    "notes": [
+      "the students' answer menu's Reset Students' Answer, after the modal (component dc): {cid: the question's id} (resetAnswerId is the root post's id, r.id of Zo), then the page reads the question again",
+      "the answer is not read by the page; no students' answer exists in the test classes, so none was seen: result is a guess"
+    ]
+  }
+}

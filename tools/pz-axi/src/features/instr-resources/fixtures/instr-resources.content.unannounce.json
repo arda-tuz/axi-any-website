@@ -1,0 +1,59 @@
+{
+  "fixture_version": 1,
+  "id": "instr-resources.content.unannounce",
+  "feature": "instr-announcement-remove",
+  "captured_at": "2026-12-21T15:44:03.284Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/main/api",
+    "query": {},
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "content.unannounce"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "cid": "string"
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "max-age=0, private, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "aid": "string",
+      "result": "string",
+      "error": "null",
+      "needs_refresh": "null"
+    },
+    "body": {
+      "aid": "text 1",
+      "result": "text 2",
+      "error": null,
+      "needs_refresh": null
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza request 418 (call_rb: /main/api with the method in the body only)",
+    "endpoint": "POST piazza.com/main/api method=content.unannounce",
+    "effect_basis": "declared",
+    "notes": []
+  }
+}

@@ -1,0 +1,302 @@
+{
+  "fixture_version": 1,
+  "id": "network.filter_feed",
+  "feature": "the class feed with one filter",
+  "captured_at": "2026-12-21T13:08:27.745Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "network.filter_feed"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "nid": "string",
+          "sort": "string",
+          "unread?": "number",
+          "updated?": "number",
+          "hidden?": "number|string",
+          "following?": "number",
+          "live?": "number",
+          "must-reads?": "number",
+          "instructors?": "number",
+          "hide_group_posts?": "number",
+          "my_posts?": "number",
+          "unresolved?": "number",
+          "due?": "number",
+          "folder?": "number",
+          "filter_folder?": "string"
+        }
+      }
+    },
+    "effect": "read"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": {
+        "feed": [
+          {
+            "fol": "string",
+            "m": "number",
+            "rq": "number",
+            "id": "string",
+            "unique_views": "number",
+            "score": "number",
+            "nid": "string",
+            "is_new": "boolean",
+            "bucket_name": "string",
+            "bucket_order": "number",
+            "folders": [
+              "string"
+            ],
+            "nr": "number",
+            "main_version": "number",
+            "request_instructor": "number",
+            "log": [
+              {
+                "t": "string",
+                "n": "string",
+                "u?": "string"
+              }
+            ],
+            "subject": "string",
+            "no_answer_followup": "number",
+            "type": "string",
+            "gd_a?": "number",
+            "content_snipet": "string",
+            "modified": "string",
+            "gd?": "number",
+            "has_i?": "boolean",
+            "num_favorites": "number",
+            "tags": [
+              "string"
+            ],
+            "gd_f": "number",
+            "view_adjust": "number",
+            "no_answer?": "number",
+            "updated": "string",
+            "status": "string",
+            "d-bucket?": "string",
+            "my_post?": "boolean",
+            "version?": "number",
+            "book?": "number",
+            "feed_groups?": "string",
+            "has_s?": "boolean",
+            "hidden?": "number",
+            "upvotes?": "number",
+            "l?": "string",
+            "live?": "string",
+            "mr?": "number",
+            "mrp?": "null|number",
+            "mrx?": "null|number",
+            "mru?": "null|number",
+            "live_closed?": "boolean|null"
+          }
+        ],
+        "t": "number",
+        "more": "boolean",
+        "sort": "string",
+        "live": {
+          "sessions?": {
+            "*": {
+              "uid": "string",
+              "start": "string",
+              "end": "number",
+              "id": "string"
+            }
+          },
+          "current?": "string"
+        }
+      },
+      "error": "null",
+      "aid": "string"
+    },
+    "body": {
+      "result": {
+        "feed": [
+          {
+            "fol": "text 1",
+            "m": 981173106002,
+            "rq": 0,
+            "id": "text 3",
+            "unique_views": 4,
+            "score": 5,
+            "nid": "text 5",
+            "is_new": true,
+            "bucket_name": "text 6",
+            "bucket_order": 7,
+            "folders": [
+              "text 8"
+            ],
+            "nr": 9,
+            "main_version": 10,
+            "request_instructor": 0,
+            "log": [
+              {
+                "t": "2001-02-03T04:05:06Z",
+                "n": "text 12"
+              },
+              {
+                "t": "2001-02-03T04:05:06Z",
+                "u": "text 14",
+                "n": "text 15"
+              }
+            ],
+            "subject": "text 16",
+            "no_answer_followup": 0,
+            "type": "text 17",
+            "gd_a": 18,
+            "content_snipet": "text 19",
+            "modified": "2001-02-03T04:05:06Z",
+            "gd": 20,
+            "has_i": true,
+            "num_favorites": 0,
+            "tags": [
+              "text 8",
+              "text 21"
+            ],
+            "gd_f": 0,
+            "view_adjust": 0,
+            "no_answer": 0,
+            "updated": "2001-02-03T04:05:06Z",
+            "status": "text 22"
+          },
+          {
+            "fol": "text 23",
+            "m": 981173106024,
+            "rq": 0,
+            "id": "text 25",
+            "unique_views": 26,
+            "score": 27,
+            "nid": "text 5",
+            "is_new": true,
+            "bucket_name": "text 27",
+            "bucket_order": 28,
+            "folders": [
+              "text 29"
+            ],
+            "nr": 30,
+            "main_version": 10,
+            "request_instructor": 0,
+            "log": [
+              {
+                "t": "2001-02-03T04:05:06Z",
+                "n": "text 12"
+              },
+              {
+                "t": "2001-02-03T04:05:06Z",
+                "u": "text 14",
+                "n": "text 15"
+              }
+            ],
+            "subject": "text 33",
+            "no_answer_followup": 0,
+            "type": "text 17",
+            "gd_a": 18,
+            "content_snipet": "text 34",
+            "modified": "2001-02-03T04:05:06Z",
+            "gd": 19,
+            "has_i": true,
+            "num_favorites": 0,
+            "tags": [
+              "text 29",
+              "text 21"
+            ],
+            "gd_f": 0,
+            "view_adjust": 0,
+            "no_answer": 0,
+            "updated": "2001-02-03T04:05:06Z",
+            "status": "text 22"
+          },
+          {
+            "fol": "text 1",
+            "m": 981173106035,
+            "rq": 0,
+            "id": "text 36",
+            "unique_views": 37,
+            "score": 39,
+            "nid": "text 5",
+            "is_new": true,
+            "bucket_name": "text 27",
+            "bucket_order": 28,
+            "folders": [
+              "text 8"
+            ],
+            "nr": 38,
+            "main_version": 18,
+            "request_instructor": 0,
+            "log": [
+              {
+                "t": "2001-02-03T04:05:06Z",
+                "u": "text 14",
+                "n": "text 12"
+              }
+            ],
+            "subject": "text 40",
+            "no_answer_followup": 0,
+            "num_favorites": 0,
+            "type": "text 41",
+            "tags": [
+              "text 42",
+              "text 8"
+            ],
+            "gd_f": 0,
+            "content_snipet": "text 43",
+            "view_adjust": 0,
+            "modified": "2001-02-03T04:05:06Z",
+            "d-bucket": "text 44",
+            "gd": 45,
+            "updated": "2001-02-03T04:05:06Z",
+            "status": "text 22"
+          }
+        ],
+        "t": 981173106046,
+        "more": false,
+        "sort": "text 47",
+        "live": {}
+      },
+      "error": null,
+      "aid": "text 48"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza request 64",
+    "endpoint": "POST piazza.com/logic/api method=network.filter_feed",
+    "effect_basis": "declared",
+    "notes": [
+      "response.shape is merged from 13 captured answers of this endpoint",
+      "params widened by the post-read builder: the same request is the feed's Updated filter with `updated: 1` and no `hidden` (piazza request 65: it lists the unread posts too, and read posts changed since they were read, `version` below `main_version`); post-read sends both filters",
+      "copied from post-marks.network.filter_feed (request params merged by hand from the Unread 64 and Updated 65 filter forms): the read guard asks the Unread and Updated lists before it reads a post",
+      "response.shape is merged from 18 captured answers of this endpoint",
+      "maps (keys are data: invented in the body, {\"*\": S} in the shape): $.result.live.sessions",
+      "request params merged by hand with seq 65 (recon id -c6f7de, the Updated filter {nid, sort, updated: 1}): the read guard of shared.ts asks both lists before it reads a post",
+      "request params merged by hand from 4 captured filter forms (Unread 64, Updated 65, Following 68, Archived 69): the group asks Unread and Updated to keep read marks",
+      "request params merged by hand from the filter forms this group sends: Live Q&A (461, live: 1), Reading List (the qa bundle's must-reads: 1, read live on 2026-12-21 with pz-axi api), and the Unread and Updated lists of the read guard (unread: 1, hidden: both; updated: 1)",
+      "feed items: mr?, mrp?, mrx?, mru? (the reading list: the entry's version, required, expiry and the version this account confirmed; mr 1 and the others null seen live) and live_closed? (seen null live) added by hand",
+      "feed items: live_closed? added by hand (a question whose upvotes were closed; seen live by this group)",
+      "shared: one fixture for the groups that copied it (post-read.network.filter_feed-unread, discussion.network.filter_feed, instr-post-actions.network.filter_feed, post-marks.network.filter_feed, class-extra.network.filter_feed, instr-live.network.filter_feed), shapes merged on 2026-12-22",
+      "request params instructors, hide_group_posts, my_posts, unresolved, due, folder, filter_folder: restored on 2026-12-22 from the feed group's fixture feed-filter (its captured filter forms), which the merge had left out"
+    ]
+  }
+}

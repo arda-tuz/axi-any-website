@@ -1,0 +1,82 @@
+{
+  "fixture_version": 1,
+  "id": "instr-stats.network.get_instructor_stats",
+  "feature": "instr-glance",
+  "captured_at": "2026-12-21T15:03:16.803Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "network.get_instructor_stats"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "nid": "string"
+        }
+      }
+    },
+    "effect": "read"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": {
+        "total_posts": "number",
+        "unanswered_questions_on_timer": "number",
+        "unanswered_questions": "number",
+        "unanswered_questions_on_timer_due": "number",
+        "total_contributions": "number",
+        "instructors_response": "number",
+        "response_time": "null|number",
+        "students_response": "number",
+        "unanswered_followups": "number"
+      },
+      "error": "null|string",
+      "aid": "string",
+      "error_codes?": []
+    },
+    "body": {
+      "result": {
+        "total_posts": 1,
+        "unanswered_questions_on_timer": 0,
+        "unanswered_questions": 0,
+        "unanswered_questions_on_timer_due": 0,
+        "total_contributions": 2,
+        "instructors_response": 3,
+        "response_time": null,
+        "students_response": 0,
+        "unanswered_followups": 4
+      },
+      "error": null,
+      "aid": "text 5"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza request 265",
+    "endpoint": "POST piazza.com/logic/api method=network.get_instructor_stats",
+    "effect_basis": "declared",
+    "notes": [
+      "response.shape is merged from 11 captured answers of this endpoint"
+    ]
+  }
+}

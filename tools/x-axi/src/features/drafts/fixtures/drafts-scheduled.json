@@ -1,0 +1,113 @@
+{
+ "fixture_version": 1,
+ "id": "drafts-scheduled",
+ "feature": "the scheduled posts (made from a plain read, not from a capture)",
+ "captured_at": "2026-12-22T05:30:00.000Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://api.x.com",
+  "path": "/graphql/{token}/scheduledPostsQuery",
+  "query": {
+   "variables": "string"
+  },
+  "discriminator": null,
+  "headers": [
+   "authorization",
+   "content-type",
+   "timezone",
+   "x-client-transaction-id",
+   "x-csrf-token",
+   "x-twitter-active-user",
+   "x-twitter-auth-type",
+   "x-twitter-client-language"
+  ],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json",
+   "cache-control": "no-cache, no-store, max-age=0"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "viewer_v2": {
+     "scheduled_tweet_list": [
+      {
+       "id": "string",
+       "rest_id": "string",
+       "tweet_create_request": {
+        "__typename": "string",
+        "status": "string",
+        "in_reply_to_status_id?": "string",
+        "media_ids?": [
+         "string"
+        ],
+        "attachment_url?": "string",
+        "exclude_reply_user_ids?": [
+         "string"
+        ],
+        "possibly_sensitive?": "boolean",
+        "thread_tweets?": [
+         {
+          "__typename": "string"
+         }
+        ],
+        "content_disclosure_options?": {},
+        "richtext_options?": {
+         "richtext_tags": [
+          {
+           "__typename": "string"
+          }
+         ]
+        }
+       },
+       "replied_tweet_results?": {
+        "id": "string",
+        "rest_id": "string",
+        "result?": {
+         "__typename": "string",
+         "core": {
+          "user_results": {
+           "id": "string",
+           "result": {
+            "__typename": "string",
+            "core": {
+             "screen_name": "string"
+            },
+            "id": "string",
+            "rest_id": "string"
+           }
+          }
+         },
+         "id": "string",
+         "media_entities2": [],
+         "mention_entities": []
+        }
+       },
+       "media_entities_results?": [
+        {}
+       ],
+       "scheduling_info": {
+        "state": "string",
+        "execute_at": "number"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "viewer_v2": {
+     "scheduled_tweet_list": []
+    }
+   }
+  }
+ }
+}

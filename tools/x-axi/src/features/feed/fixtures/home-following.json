@@ -1,0 +1,2818 @@
+{
+ "fixture_version": 1,
+ "id": "home-following",
+ "feature": "home-tab",
+ "captured_at": "2026-12-21T22:25:49.025Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://api.x.com",
+  "path": "/graphql/{token}/HomeLatestTimelineQuery",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "authorization",
+   "content-type",
+   "timezone",
+   "x-client-transaction-id",
+   "x-csrf-token",
+   "x-twitter-active-user",
+   "x-twitter-auth-type",
+   "x-twitter-client-language"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "queryId": "string",
+    "variables": {
+     "count": "number",
+     "cursor": "null",
+     "enableRanking": "boolean",
+     "requestContext": "string",
+     "seenTweetIds": [
+      "string"
+     ],
+     "__relay_internal__pv__xclientsfeaturesappviewerisloggedinrelayprovider": "boolean",
+     "__relay_internal__pv__xclientsfeaturestweetcomponentssupplementaryframeenabledrelayprovider": "boolean",
+     "__relay_internal__pv__replydownvoteenabledrelayprovider": "boolean",
+     "__relay_internal__pv__xclientsfeaturestweetcomponentspostctapostctafetchenabledrelayprovider": "boolean",
+     "__relay_internal__pv__xclientsfeaturestweetcomponentsgrokanalyzepostrelayprovider": "boolean",
+     "__relay_internal__pv__xclientsfeaturestranslationgroktranslatedpostenabledrelayprovider": "boolean",
+     "__relay_internal__pv__xclientsfeaturestranslationnoteautotranslationenabledrelayprovider": "boolean",
+     "__relay_internal__pv__brandpartnerlabelenabledrelayprovider": "boolean",
+     "__relay_internal__pv__brandpartnerreviewenabledrelayprovider": "boolean",
+     "__relay_internal__pv__xclientsfeaturestweetcomponentsmediavideochaptersfetchenabledrelayprovider": "boolean",
+     "__relay_internal__pv__composerv2enabledrelayprovider": "boolean",
+     "__relay_internal__pv__xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabledrelayprovider": "boolean",
+     "__relay_internal__pv__xclientsfeaturestweetsportspostcontextenabledrelayprovider": "boolean",
+     "__relay_internal__pv__timelineuserbioautotranslationrelayprovider": "boolean"
+    }
+   }
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json",
+   "cache-control": "no-cache, no-store, max-age=0"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "home": {
+     "home_timeline_urt": {
+      "id": "string",
+      "instructions": [
+       {
+        "__typename": "string",
+        "entries?": [
+         {
+          "content": {
+           "__typename": "string",
+           "cursor_type?": "string",
+           "value?": "string",
+           "client_event_info?": {
+            "component": "string",
+            "details?": {
+             "timelines_details": {
+              "controller_data": "string",
+              "injection_type": "string"
+             }
+            },
+            "element?": "string"
+           },
+           "feedback_info?": {
+            "feedback_keys": [
+             "string"
+            ]
+           },
+           "itemContent?": {
+            "__isTimelineTimelineItemContent": "string",
+            "__typename": "string",
+            "display_type": "string",
+            "tweet_results": {
+             "id": "string",
+             "rest_id": "string",
+             "result": {
+              "__isTweetResult": "string",
+              "__typename": "string",
+              "cashtag_attachments?": [],
+              "conversation_muted?": "boolean",
+              "core?": {
+               "user_results": {
+                "id": "string",
+                "result": {
+                 "__typename": "string",
+                 "avatar": {
+                  "image_url": "string"
+                 },
+                 "core": {
+                  "name": "string",
+                  "screen_name": "string"
+                 },
+                 "follow_request_sent": "boolean",
+                 "id": "string",
+                 "identity_profile_labels_highlighted_label": {
+                  "label?": {
+                   "badge": {
+                    "url": "string"
+                   },
+                   "description": "string",
+                   "url": {
+                    "url": "string"
+                   },
+                   "user_label_display_type": "string",
+                   "user_label_type": "string"
+                  }
+                 },
+                 "is_following": "boolean",
+                 "location": {
+                  "location": "string"
+                 },
+                 "parody_commentary_fan_label": "string",
+                 "pinned_items": {
+                  "tweet_ids_str?": [
+                   "string"
+                  ]
+                 },
+                 "privacy": {
+                  "protected": "boolean"
+                 },
+                 "profile_bio": {
+                  "description": "string"
+                 },
+                 "profile_image_shape": "string",
+                 "relationship_counts": {
+                  "followers": "number",
+                  "following": "number"
+                 },
+                 "relationship_perspectives": {
+                  "blocking": "boolean",
+                  "followed_by": "boolean",
+                  "following": "boolean",
+                  "muting": "boolean"
+                 },
+                 "rest_id": "string",
+                 "super_follow_eligible": "boolean",
+                 "super_followed_by": "boolean",
+                 "super_following": "boolean",
+                 "tweet_counts": {
+                  "tweets": "number"
+                 },
+                 "verification": {
+                  "is_blue_verified": "boolean",
+                  "verified_type?": "string"
+                 },
+                 "professional?": {
+                  "id": "string",
+                  "rest_id": "string"
+                 },
+                 "dark_avatar?": {
+                  "image_url": "string"
+                 }
+                }
+               }
+              },
+              "counts?": {
+               "bookmark_count": "number",
+               "favorite_count": "number",
+               "quote_count": "number",
+               "reply_count": "number",
+               "retweet_count": "number"
+              },
+              "details?": {
+               "cashtag_entities": [],
+               "created_at_ms": "number",
+               "display_text_range": [
+                "number"
+               ],
+               "full_text": "string",
+               "hashtag_entities": [
+                {
+                 "indices": [
+                  "number"
+                 ],
+                 "text": "string"
+                }
+               ],
+               "smarttags": []
+              },
+              "edit_control?": {
+               "__typename": "string",
+               "edit_tweet_ids?": [
+                "string"
+               ],
+               "editable_until_msecs?": "string",
+               "edits_remaining?": "string",
+               "is_edit_eligible?": "boolean",
+               "edit_control_initial?": {
+                "edit_tweet_ids": [
+                 "string"
+                ],
+                "editable_until_msecs": "string",
+                "edits_remaining": "string",
+                "is_edit_eligible": "boolean"
+               }
+              },
+              "grok_analysis_button?": "boolean",
+              "grok_annotations?": {
+               "is_image_editable_by_grok?": "boolean"
+              },
+              "grok_translated_post_with_availability?": {
+               "__typename": "string",
+               "is_available": "boolean"
+              },
+              "id?": "string",
+              "legacy?": {
+               "conversation_id_str": "string",
+               "entities": {
+                "*": [
+                 {
+                  "expanded_url": "string"
+                 }
+                ]
+               },
+               "lang": "string",
+               "quoted_status_permalink?": {
+                "expanded": "string"
+               },
+               "retweeted_status_results?": {
+                "id": "string",
+                "rest_id": "string",
+                "result": {
+                 "__typename": "string",
+                 "cashtag_attachments": [],
+                 "conversation_muted": "boolean",
+                 "core": {
+                  "user_results": {
+                   "id": "string",
+                   "result": {
+                    "__typename": "string",
+                    "avatar": {
+                     "image_url": "string"
+                    },
+                    "core": {
+                     "name": "string",
+                     "screen_name": "string"
+                    },
+                    "follow_request_sent": "boolean",
+                    "id": "string",
+                    "identity_profile_labels_highlighted_label": {
+                     "label?": {
+                      "badge": {
+                       "url": "string"
+                      },
+                      "description": "string",
+                      "url": {
+                       "url": "string"
+                      },
+                      "user_label_display_type": "string",
+                      "user_label_type": "string"
+                     }
+                    },
+                    "is_following": "boolean",
+                    "location": {
+                     "location": "string"
+                    },
+                    "parody_commentary_fan_label": "string",
+                    "pinned_items": {
+                     "tweet_ids_str?": [
+                      "string"
+                     ]
+                    },
+                    "privacy": {
+                     "protected": "boolean"
+                    },
+                    "profile_bio": {
+                     "description": "string"
+                    },
+                    "profile_image_shape": "string",
+                    "relationship_counts": {
+                     "followers": "number",
+                     "following": "number"
+                    },
+                    "relationship_perspectives": {
+                     "blocking": "boolean",
+                     "followed_by": "boolean",
+                     "following": "boolean",
+                     "muting": "boolean"
+                    },
+                    "rest_id": "string",
+                    "super_follow_eligible": "boolean",
+                    "super_followed_by": "boolean",
+                    "super_following": "boolean",
+                    "tweet_counts": {
+                     "tweets": "number"
+                    },
+                    "verification": {
+                     "is_blue_verified": "boolean",
+                     "verified_type?": "string"
+                    },
+                    "professional?": {
+                     "id": "string",
+                     "rest_id": "string"
+                    }
+                   }
+                  }
+                 },
+                 "counts": {
+                  "bookmark_count": "number",
+                  "favorite_count": "number",
+                  "quote_count": "number",
+                  "reply_count": "number",
+                  "retweet_count": "number"
+                 },
+                 "details": {
+                  "cashtag_entities": [],
+                  "created_at_ms": "number",
+                  "display_text_range": [
+                   "number"
+                  ],
+                  "full_text": "string",
+                  "hashtag_entities": [
+                   {
+                    "indices": [
+                     "number"
+                    ],
+                    "text": "string"
+                   }
+                  ],
+                  "smarttags": []
+                 },
+                 "edit_control": {
+                  "__typename": "string",
+                  "edit_tweet_ids?": [
+                   "string"
+                  ],
+                  "editable_until_msecs?": "string",
+                  "edits_remaining?": "string",
+                  "is_edit_eligible?": "boolean",
+                  "edit_control_initial?": {
+                   "edit_tweet_ids": [
+                    "string"
+                   ],
+                   "editable_until_msecs": "string",
+                   "edits_remaining": "string",
+                   "is_edit_eligible": "boolean"
+                  }
+                 },
+                 "grok_analysis_button": "boolean",
+                 "grok_annotations": {
+                  "is_image_editable_by_grok?": "boolean"
+                 },
+                 "grok_translated_post_with_availability": {
+                  "__typename": "string",
+                  "is_available": "boolean"
+                 },
+                 "id": "string",
+                 "legacy": {
+                  "conversation_id_str": "string",
+                  "entities": {
+                   "*": [
+                    {
+                     "expanded_url": "string"
+                    }
+                   ]
+                  },
+                  "lang": "string",
+                  "possibly_sensitive?": "boolean",
+                  "quoted_status_permalink?": {
+                   "expanded": "string"
+                  }
+                 },
+                 "media_entities2": [
+                  {
+                   "__typename": "string",
+                   "additional_media_info?": {
+                    "monetizable": "boolean",
+                    "description?": "string",
+                    "title?": "string"
+                   },
+                   "allow_download_status?": {
+                    "allow_download?": "boolean"
+                   },
+                   "expanded_url": "string",
+                   "ext_media_availability": {
+                    "status": "string"
+                   },
+                   "ext_playlists": [],
+                   "id_str": "string",
+                   "indices": [
+                    "number"
+                   ],
+                   "media_url_https": "string",
+                   "original_info": {
+                    "height": "number",
+                    "width": "number"
+                   },
+                   "type": "string",
+                   "video_info?": {
+                    "duration_millis": "number",
+                    "variants": [
+                     {
+                      "content_type": "string",
+                      "url": "string",
+                      "bitrate?": "number"
+                     }
+                    ]
+                   },
+                   "features?": {}
+                  }
+                 ],
+                 "mention_entities": [
+                  {
+                   "id_str": "string",
+                   "indices": [
+                    "number"
+                   ],
+                   "screen_name": "string"
+                  }
+                 ],
+                 "note_tweet?": {
+                  "is_expandable": "boolean",
+                  "note_tweet_results": {
+                   "id": "string",
+                   "result": {
+                    "__typename": "string",
+                    "entity_set": {
+                     "hashtags": [],
+                     "smarttags": [],
+                     "symbols": [],
+                     "timestamps?": [],
+                     "urls": [
+                      {
+                       "display_url": "string",
+                       "expanded_url": "string",
+                       "indices": [
+                        "number"
+                       ],
+                       "url": "string"
+                      }
+                     ],
+                     "user_mentions": [
+                      {
+                       "id_str": "string",
+                       "indices": [
+                        "number"
+                       ],
+                       "screen_name": "string"
+                      }
+                     ]
+                    },
+                    "id": "string",
+                    "richtext?": {
+                     "richtext_tags": [
+                      {
+                       "from_index": "number",
+                       "richtext_types": [
+                        "string"
+                       ],
+                       "to_index": "number"
+                      }
+                     ]
+                    },
+                    "text": "string"
+                   }
+                  }
+                 },
+                 "perspective": {
+                  "bookmarked?": "boolean",
+                  "favorited": "boolean",
+                  "retweeted": "boolean"
+                 },
+                 "quick_promote_eligibility": {
+                  "eligibility": "string"
+                 },
+                 "quoted_tweet_results?": {
+                  "__typename": "string",
+                  "id": "string",
+                  "rest_id": "string",
+                  "result": {
+                   "__isTweetResult": "string",
+                   "__typename": "string",
+                   "cashtag_attachments": [],
+                   "core": {
+                    "user_results": {
+                     "id": "string",
+                     "result": {
+                      "__typename": "string",
+                      "avatar": {
+                       "image_url": "string"
+                      },
+                      "core": {
+                       "name": "string",
+                       "screen_name": "string"
+                      },
+                      "id": "string",
+                      "identity_profile_labels_highlighted_label": {
+                       "label?": {
+                        "badge": {
+                         "url": "string"
+                        },
+                        "description": "string",
+                        "url": {
+                         "url": "string"
+                        },
+                        "user_label_display_type": "string",
+                        "user_label_type": "string"
+                       }
+                      },
+                      "location": {
+                       "location": "string"
+                      },
+                      "parody_commentary_fan_label": "string",
+                      "privacy": {
+                       "protected": "boolean"
+                      },
+                      "profile_bio": {
+                       "description": "string"
+                      },
+                      "profile_image_shape": "string",
+                      "relationship_counts": {
+                       "followers": "number",
+                       "following": "number"
+                      },
+                      "relationship_perspectives": {
+                       "followed_by": "boolean",
+                       "following": "boolean"
+                      },
+                      "rest_id": "string",
+                      "super_follow_eligible": "boolean",
+                      "super_followed_by": "boolean",
+                      "super_following": "boolean",
+                      "tweet_counts": {
+                       "tweets": "number"
+                      },
+                      "verification": {
+                       "is_blue_verified": "boolean",
+                       "verified_type?": "string"
+                      }
+                     }
+                    }
+                   },
+                   "counts": {
+                    "favorite_count": "number",
+                    "quote_count": "number",
+                    "reply_count": "number",
+                    "retweet_count": "number"
+                   },
+                   "details": {
+                    "cashtag_entities": [],
+                    "created_at_ms": "number",
+                    "display_text_range": [
+                     "number"
+                    ],
+                    "full_text": "string",
+                    "hashtag_entities": [],
+                    "smarttags": []
+                   },
+                   "edit_control": {
+                    "__typename": "string",
+                    "edit_tweet_ids": [
+                     "string"
+                    ]
+                   },
+                   "grok_annotations": {
+                    "is_image_editable_by_grok": "boolean"
+                   },
+                   "grok_translated_post_with_availability": {
+                    "__typename": "string",
+                    "is_available": "boolean"
+                   },
+                   "id": "string",
+                   "legacy": {
+                    "entities": {
+                     "media": [
+                      {
+                       "expanded_url": "string"
+                      }
+                     ]
+                    },
+                    "lang": "string",
+                    "possibly_sensitive": "boolean"
+                   },
+                   "media_entities2": [
+                    {
+                     "__typename": "string",
+                     "additional_media_info?": {
+                      "monetizable": "boolean"
+                     },
+                     "expanded_url": "string",
+                     "ext_media_availability": {
+                      "status": "string"
+                     },
+                     "ext_playlists": [],
+                     "id_str": "string",
+                     "indices": [
+                      "number"
+                     ],
+                     "media_url_https": "string",
+                     "original_info": {
+                      "height": "number",
+                      "width": "number"
+                     },
+                     "type": "string",
+                     "video_info?": {
+                      "duration_millis?": "number",
+                      "variants": [
+                       {
+                        "content_type": "string",
+                        "url": "string",
+                        "bitrate?": "number"
+                       }
+                      ]
+                     },
+                     "allow_download_status?": {
+                      "allow_download": "boolean"
+                     }
+                    }
+                   ],
+                   "mention_entities": [],
+                   "note_tweet?": {
+                    "is_expandable": "boolean",
+                    "note_tweet_results": {
+                     "id": "string",
+                     "result": {
+                      "__typename": "string",
+                      "entity_set": {
+                       "hashtags": [],
+                       "smarttags": [],
+                       "symbols": [],
+                       "timestamps?": [],
+                       "urls": [],
+                       "user_mentions": []
+                      },
+                      "id": "string",
+                      "text": "string"
+                     }
+                    }
+                   },
+                   "rest_id": "string",
+                   "unmention_data": {
+                    "id": "string"
+                   },
+                   "url_entities": [],
+                   "views": {
+                    "count": "string"
+                   }
+                  }
+                 },
+                 "rest_id": "string",
+                 "unmention_data": {
+                  "id": "string"
+                 },
+                 "url_entities": [
+                  {
+                   "__typename": "string",
+                   "display_url": "string",
+                   "expanded_url": "string",
+                   "indices": [
+                    "number"
+                   ],
+                   "url": "string"
+                  }
+                 ],
+                 "views": {
+                  "count": "string"
+                 },
+                 "reply_to_user_results?": {
+                  "id": "string",
+                  "rest_id": "string",
+                  "result": {
+                   "__typename": "string",
+                   "core": {
+                    "screen_name": "string"
+                   },
+                   "id": "string",
+                   "rest_id": "string"
+                  }
+                 },
+                 "reply_to_results?": {
+                  "__typename": "string",
+                  "id": "string",
+                  "rest_id": "string"
+                 },
+                 "card?": {
+                  "__typename": "string",
+                  "id": "string",
+                  "legacy": {
+                   "__typename": "string",
+                   "binding_values": [
+                    {
+                     "key": "string",
+                     "value": {
+                      "image_value?": {
+                       "height": "number",
+                       "url": "string",
+                       "width": "number"
+                      },
+                      "type": "string",
+                      "string_value?": "string",
+                      "user_value?": {
+                       "id_str": "string"
+                      }
+                     }
+                    }
+                   ],
+                   "name": "string",
+                   "url": "string"
+                  }
+                 },
+                 "previous_counts?": {
+                  "bookmark_count": "number",
+                  "favorite_count": "number",
+                  "quote_count": "number",
+                  "reply_count": "number",
+                  "retweet_count": "number"
+                 }
+                }
+               },
+               "possibly_sensitive?": "boolean"
+              },
+              "media_entities2?": [
+               {
+                "__typename": "string",
+                "allow_download_status?": {
+                 "allow_download": "boolean"
+                },
+                "expanded_url": "string",
+                "ext_media_availability": {
+                 "status": "string"
+                },
+                "ext_playlists": [],
+                "features?": {},
+                "id_str": "string",
+                "indices": [
+                 "number"
+                ],
+                "media_url_https": "string",
+                "original_info": {
+                 "height": "number",
+                 "width": "number"
+                },
+                "source_status_id_str?": "string",
+                "source_user_results?": {
+                 "id": "string",
+                 "result": {
+                  "__typename": "string",
+                  "avatar": {
+                   "image_url": "string"
+                  },
+                  "core": {
+                   "name": "string",
+                   "screen_name": "string"
+                  },
+                  "id": "string",
+                  "identity_profile_labels_highlighted_label": {},
+                  "privacy": {
+                   "protected": "boolean"
+                  },
+                  "profile_image_shape": "string",
+                  "rest_id": "string",
+                  "super_followed_by": "boolean",
+                  "verification": {
+                   "is_blue_verified": "boolean",
+                   "verified_type?": "string"
+                  }
+                 }
+                },
+                "type": "string",
+                "additional_media_info?": {
+                 "monetizable": "boolean",
+                 "description?": "string",
+                 "title?": "string"
+                },
+                "video_info?": {
+                 "duration_millis": "number",
+                 "variants": [
+                  {
+                   "content_type": "string",
+                   "url": "string",
+                   "bitrate?": "number"
+                  }
+                 ]
+                }
+               }
+              ],
+              "mention_entities?": [
+               {
+                "id_str": "string",
+                "indices": [
+                 "number"
+                ],
+                "screen_name": "string"
+               }
+              ],
+              "perspective?": {
+               "favorited": "boolean",
+               "retweeted": "boolean",
+               "bookmarked?": "boolean"
+              },
+              "quick_promote_eligibility?": {
+               "eligibility": "string"
+              },
+              "rest_id?": "string",
+              "unmention_data?": {
+               "id": "string"
+              },
+              "url_entities?": [
+               {
+                "__typename": "string",
+                "display_url": "string",
+                "expanded_url": "string",
+                "indices": [
+                 "number"
+                ],
+                "url": "string"
+               }
+              ],
+              "views?": {
+               "count?": "string"
+              },
+              "card?": {
+               "__typename": "string",
+               "id": "string",
+               "legacy": {
+                "__typename": "string",
+                "binding_values": [
+                 {
+                  "key": "string",
+                  "value": {
+                   "string_value?": "string",
+                   "type": "string",
+                   "image_value?": {
+                    "height": "number",
+                    "url": "string",
+                    "width": "number"
+                   },
+                   "user_value?": {
+                    "id_str": "string"
+                   }
+                  }
+                 }
+                ],
+                "name": "string",
+                "url": "string"
+               }
+              },
+              "note_tweet?": {
+               "is_expandable": "boolean",
+               "note_tweet_results": {
+                "id": "string",
+                "result": {
+                 "__typename": "string",
+                 "entity_set": {
+                  "hashtags": [
+                   {
+                    "indices": [
+                     "number"
+                    ],
+                    "text": "string"
+                   }
+                  ],
+                  "smarttags": [],
+                  "symbols": [],
+                  "urls": [
+                   {
+                    "display_url": "string",
+                    "expanded_url": "string",
+                    "indices": [
+                     "number"
+                    ],
+                    "url": "string"
+                   }
+                  ],
+                  "user_mentions": [
+                   {
+                    "id_str": "string",
+                    "indices": [
+                     "number"
+                    ],
+                    "screen_name": "string"
+                   }
+                  ],
+                  "timestamps?": []
+                 },
+                 "id": "string",
+                 "text": "string",
+                 "richtext?": {
+                  "richtext_tags": []
+                 }
+                }
+               }
+              },
+              "limited_action_results?": {
+               "limited_actions": [
+                {
+                 "limited_action_type": "string",
+                 "prompt": {
+                  "__typename": "string",
+                  "cta_type": "string",
+                  "headline": {
+                   "entities": [],
+                   "text": "string"
+                  },
+                  "subtext": {
+                   "entities": [],
+                   "text": "string"
+                  }
+                 }
+                }
+               ]
+              },
+              "tweet?": {
+               "__typename": "string",
+               "cashtag_attachments": [],
+               "conversation_muted": "boolean",
+               "core": {
+                "user_results": {
+                 "id": "string",
+                 "result": {
+                  "__typename": "string",
+                  "avatar": {
+                   "image_url": "string"
+                  },
+                  "core": {
+                   "name": "string",
+                   "screen_name": "string"
+                  },
+                  "follow_request_sent": "boolean",
+                  "id": "string",
+                  "identity_profile_labels_highlighted_label": {},
+                  "is_following": "boolean",
+                  "location": {
+                   "location": "string"
+                  },
+                  "parody_commentary_fan_label": "string",
+                  "pinned_items": {
+                   "tweet_ids_str?": [
+                    "string"
+                   ]
+                  },
+                  "privacy": {
+                   "protected": "boolean"
+                  },
+                  "profile_bio": {
+                   "description": "string"
+                  },
+                  "profile_image_shape": "string",
+                  "relationship_counts": {
+                   "followers": "number",
+                   "following": "number"
+                  },
+                  "relationship_perspectives": {
+                   "blocking": "boolean",
+                   "followed_by": "boolean",
+                   "following": "boolean",
+                   "muting": "boolean"
+                  },
+                  "rest_id": "string",
+                  "super_follow_eligible": "boolean",
+                  "super_followed_by": "boolean",
+                  "super_following": "boolean",
+                  "tweet_counts": {
+                   "tweets": "number"
+                  },
+                  "verification": {
+                   "is_blue_verified": "boolean",
+                   "verified_type": "string"
+                  },
+                  "professional?": {
+                   "id": "string",
+                   "rest_id": "string"
+                  }
+                 }
+                }
+               },
+               "counts": {
+                "bookmark_count": "number",
+                "favorite_count": "number",
+                "quote_count": "number",
+                "reply_count": "number",
+                "retweet_count": "number"
+               },
+               "details": {
+                "cashtag_entities": [],
+                "conversation_control": {
+                 "policy": "string"
+                },
+                "created_at_ms": "number",
+                "display_text_range": [
+                 "number"
+                ],
+                "full_text": "string",
+                "hashtag_entities": [],
+                "smarttags": []
+               },
+               "edit_control": {
+                "__typename": "string",
+                "edit_tweet_ids": [
+                 "string"
+                ],
+                "editable_until_msecs": "string",
+                "edits_remaining": "string",
+                "is_edit_eligible": "boolean"
+               },
+               "grok_analysis_button": "boolean",
+               "grok_annotations": {
+                "is_image_editable_by_grok": "boolean"
+               },
+               "grok_translated_post_with_availability": {
+                "__typename": "string",
+                "is_available": "boolean"
+               },
+               "id": "string",
+               "legacy": {
+                "conversation_id_str": "string",
+                "entities": {
+                 "media?": [
+                  {
+                   "expanded_url": "string"
+                  }
+                 ]
+                },
+                "lang": "string",
+                "possibly_sensitive?": "boolean"
+               },
+               "media_entities2": [
+                {
+                 "__typename": "string",
+                 "additional_media_info": {
+                  "monetizable": "boolean"
+                 },
+                 "expanded_url": "string",
+                 "ext_media_availability": {
+                  "status": "string"
+                 },
+                 "ext_playlists": [],
+                 "id_str": "string",
+                 "indices": [
+                  "number"
+                 ],
+                 "media_url_https": "string",
+                 "original_info": {
+                  "height": "number",
+                  "width": "number"
+                 },
+                 "type": "string",
+                 "video_info": {
+                  "duration_millis": "number",
+                  "variants": [
+                   {
+                    "content_type": "string",
+                    "url": "string",
+                    "bitrate?": "number"
+                   }
+                  ]
+                 }
+                }
+               ],
+               "mention_entities": [],
+               "perspective": {
+                "favorited": "boolean",
+                "retweeted": "boolean",
+                "bookmarked?": "boolean"
+               },
+               "quick_promote_eligibility": {
+                "eligibility": "string"
+               },
+               "rest_id": "string",
+               "unmention_data": {
+                "id": "string"
+               },
+               "url_entities": [],
+               "views": {
+                "count": "string"
+               },
+               "card?": {
+                "__typename": "string",
+                "id": "string",
+                "legacy": {
+                 "__typename": "string",
+                 "binding_values": [
+                  {
+                   "key": "string",
+                   "value": {
+                    "string_value": "string",
+                    "type": "string"
+                   }
+                  }
+                 ],
+                 "name": "string",
+                 "url": "string"
+                }
+               }
+              },
+              "quoted_tweet_results?": {
+               "__typename": "string",
+               "id": "string",
+               "rest_id": "string",
+               "result": {
+                "__isTweetResult": "string",
+                "__typename": "string",
+                "card?": {
+                 "id": "string"
+                },
+                "cashtag_attachments": [],
+                "core": {
+                 "user_results": {
+                  "id": "string",
+                  "result": {
+                   "__typename": "string",
+                   "avatar": {
+                    "image_url": "string"
+                   },
+                   "core": {
+                    "name": "string",
+                    "screen_name": "string"
+                   },
+                   "id": "string",
+                   "identity_profile_labels_highlighted_label": {
+                    "label?": {
+                     "badge": {
+                      "url": "string"
+                     },
+                     "description": "string",
+                     "url": {
+                      "url": "string"
+                     },
+                     "user_label_display_type": "string",
+                     "user_label_type": "string"
+                    }
+                   },
+                   "location": {
+                    "location": "string"
+                   },
+                   "parody_commentary_fan_label": "string",
+                   "privacy": {
+                    "protected": "boolean"
+                   },
+                   "profile_bio": {
+                    "description": "string"
+                   },
+                   "profile_image_shape": "string",
+                   "relationship_counts": {
+                    "followers": "number",
+                    "following": "number"
+                   },
+                   "relationship_perspectives": {
+                    "followed_by": "boolean",
+                    "following": "boolean"
+                   },
+                   "rest_id": "string",
+                   "super_follow_eligible": "boolean",
+                   "super_followed_by": "boolean",
+                   "super_following": "boolean",
+                   "tweet_counts": {
+                    "tweets": "number"
+                   },
+                   "verification": {
+                    "is_blue_verified": "boolean",
+                    "verified_type?": "string"
+                   }
+                  }
+                 }
+                },
+                "counts": {
+                 "favorite_count": "number",
+                 "quote_count": "number",
+                 "reply_count": "number",
+                 "retweet_count": "number"
+                },
+                "details": {
+                 "cashtag_entities": [
+                  {
+                   "indices": [
+                    "number"
+                   ],
+                   "tag": {
+                    "id": "string",
+                    "info": {
+                     "info": {
+                      "ticker": "string"
+                     }
+                    }
+                   },
+                   "text": "string"
+                  }
+                 ],
+                 "created_at_ms": "number",
+                 "display_text_range": [
+                  "number"
+                 ],
+                 "full_text": "string",
+                 "hashtag_entities": [],
+                 "smarttags": []
+                },
+                "edit_control": {
+                 "__typename": "string",
+                 "edit_tweet_ids": [
+                  "string"
+                 ]
+                },
+                "grok_annotations": {
+                 "is_image_editable_by_grok?": "boolean"
+                },
+                "grok_translated_post_with_availability": {
+                 "__typename": "string",
+                 "is_available": "boolean"
+                },
+                "id": "string",
+                "legacy": {
+                 "entities": {
+                  "media?": [
+                   {
+                    "expanded_url": "string"
+                   }
+                  ]
+                 },
+                 "lang": "string",
+                 "possibly_sensitive?": "boolean"
+                },
+                "media_entities2": [
+                 {
+                  "__typename": "string",
+                  "additional_media_info?": {
+                   "monetizable": "boolean"
+                  },
+                  "allow_download_status?": {
+                   "allow_download": "boolean"
+                  },
+                  "expanded_url": "string",
+                  "ext_media_availability": {
+                   "status": "string"
+                  },
+                  "ext_playlists": [],
+                  "id_str": "string",
+                  "indices": [
+                   "number"
+                  ],
+                  "media_url_https": "string",
+                  "original_info": {
+                   "height": "number",
+                   "width": "number"
+                  },
+                  "source_status_id_str?": "string",
+                  "source_user_results?": {
+                   "id": "string",
+                   "result": {
+                    "__typename": "string",
+                    "avatar": {
+                     "image_url": "string"
+                    },
+                    "core": {
+                     "name": "string",
+                     "screen_name": "string"
+                    },
+                    "id": "string",
+                    "identity_profile_labels_highlighted_label": {},
+                    "privacy": {
+                     "protected": "boolean"
+                    },
+                    "profile_image_shape": "string",
+                    "rest_id": "string",
+                    "super_followed_by": "boolean",
+                    "verification": {
+                     "is_blue_verified": "boolean"
+                    }
+                   }
+                  },
+                  "type": "string",
+                  "video_info?": {
+                   "duration_millis": "number",
+                   "variants": [
+                    {
+                     "content_type": "string",
+                     "url": "string",
+                     "bitrate?": "number"
+                    }
+                   ]
+                  }
+                 }
+                ],
+                "mention_entities": [
+                 {
+                  "id_str": "string",
+                  "indices": [
+                   "number"
+                  ],
+                  "screen_name": "string"
+                 }
+                ],
+                "rest_id": "string",
+                "unmention_data": {
+                 "id": "string"
+                },
+                "url_entities": [],
+                "views": {
+                 "count": "string"
+                },
+                "note_tweet?": {
+                 "is_expandable": "boolean",
+                 "note_tweet_results": {
+                  "id": "string",
+                  "result": {
+                   "__typename": "string",
+                   "entity_set": {
+                    "hashtags": [],
+                    "smarttags": [],
+                    "symbols": [],
+                    "timestamps": [],
+                    "urls": [],
+                    "user_mentions": [
+                     {
+                      "id_str": "string",
+                      "indices": [
+                       "number"
+                      ],
+                      "screen_name": "string"
+                     }
+                    ]
+                   },
+                   "id": "string",
+                   "text": "string"
+                  }
+                 }
+                },
+                "nested_quoted_tweet_results?": {
+                 "id": "string",
+                 "rest_id": "string",
+                 "result": {
+                  "__typename": "string",
+                  "core": {
+                   "user_results": {
+                    "id": "string",
+                    "result": {
+                     "__typename": "string",
+                     "avatar": {
+                      "image_url": "string"
+                     },
+                     "core": {
+                      "name": "string",
+                      "screen_name": "string"
+                     },
+                     "id": "string",
+                     "identity_profile_labels_highlighted_label": {},
+                     "privacy": {
+                      "protected": "boolean"
+                     },
+                     "profile_image_shape": "string",
+                     "relationship_perspectives": {
+                      "followed_by": "boolean",
+                      "following": "boolean"
+                     },
+                     "rest_id": "string",
+                     "super_follow_eligible": "boolean",
+                     "super_followed_by": "boolean",
+                     "super_following": "boolean",
+                     "verification": {
+                      "is_blue_verified": "boolean"
+                     }
+                    }
+                   }
+                  },
+                  "counts": {
+                   "favorite_count": "number",
+                   "quote_count": "number",
+                   "reply_count": "number",
+                   "retweet_count": "number"
+                  },
+                  "details": {
+                   "cashtag_entities": [],
+                   "created_at_ms": "number",
+                   "display_text_range": [
+                    "number"
+                   ],
+                   "full_text": "string",
+                   "hashtag_entities": [],
+                   "smarttags": []
+                  },
+                  "edit_control": {
+                   "__typename": "string",
+                   "edit_tweet_ids": [
+                    "string"
+                   ]
+                  },
+                  "grok_translated_post_with_availability": {
+                   "__typename": "string",
+                   "is_available": "boolean"
+                  },
+                  "id": "string",
+                  "legacy": {
+                   "entities": {},
+                   "lang": "string",
+                   "possibly_sensitive?": "boolean"
+                  },
+                  "media_entities2": [
+                   {
+                    "additional_media_info": {
+                     "monetizable": "boolean"
+                    },
+                    "id_str": "string",
+                    "indices": [
+                     "number"
+                    ],
+                    "media_url_https": "string",
+                    "original_info": {
+                     "height": "number",
+                     "width": "number"
+                    },
+                    "type": "string"
+                   }
+                  ],
+                  "mention_entities": [],
+                  "rest_id": "string",
+                  "unmention_data": {
+                   "id": "string"
+                  },
+                  "url_entities": [],
+                  "views": {
+                   "count": "string"
+                  }
+                 }
+                },
+                "quoted_tweet_results?": {
+                 "id": "string",
+                 "rest_id": "string",
+                 "result": {
+                  "__typename": "string",
+                  "core": {
+                   "user_results": {
+                    "id": "string",
+                    "result": {
+                     "__typename": "string",
+                     "core": {
+                      "screen_name": "string"
+                     },
+                     "id": "string",
+                     "rest_id": "string"
+                    }
+                   }
+                  },
+                  "edit_control": {
+                   "__typename": "string",
+                   "edit_tweet_ids": [
+                    "string"
+                   ]
+                  },
+                  "id": "string",
+                  "legacy": {},
+                  "rest_id": "string"
+                 }
+                }
+               }
+              },
+              "content_disclosure?": {
+               "__typename": "string",
+               "advertising_disclosure?": {
+                "is_paid_promotion": "boolean"
+               },
+               "ai_generated_disclosure?": {
+                "can_edit": "boolean",
+                "has_ai_generated_media": "boolean"
+               }
+              },
+              "previous_counts?": {
+               "bookmark_count": "number",
+               "favorite_count": "number",
+               "quote_count": "number",
+               "reply_count": "number",
+               "retweet_count": "number"
+              },
+              "reply_to_user_results?": {
+               "id": "string",
+               "rest_id": "string",
+               "result": {
+                "__typename": "string",
+                "core": {
+                 "screen_name": "string"
+                },
+                "id": "string",
+                "rest_id": "string"
+               }
+              }
+             }
+            },
+            "promotedMetadata?": {
+             "adMetadataContainer": {
+              "allow_spine_clicks": "boolean",
+              "is_quick_promote": "boolean",
+              "render_legacy_website_card": "boolean",
+              "render_sales_cta_website_card": "boolean",
+              "show_overlay_on_first_card": "boolean"
+             },
+             "advertiserResults": {
+              "id": "string",
+              "result": {
+               "__typename": "string",
+               "core": {
+                "name": "string",
+                "screen_name": "string"
+               },
+               "id": "string",
+               "rest_id": "string"
+              }
+             },
+             "click_tracking_info": {
+              "url_params": [
+               {
+                "key": "string",
+                "value": "string"
+               }
+              ]
+             },
+             "impression_id": "string"
+            }
+           },
+           "display_type?": "string",
+           "items?": [
+            {
+             "entry_id": "string",
+             "item": {
+              "__typename": "string",
+              "client_event_info": {
+               "component": "string",
+               "details": {
+                "timelines_details": {
+                 "controller_data": "string",
+                 "injection_type": "string"
+                }
+               },
+               "element": "string"
+              },
+              "itemContent": {
+               "__isTimelineTimelineItemContent": "string",
+               "__typename": "string",
+               "display_type": "string",
+               "tweet_results": {
+                "id": "string",
+                "rest_id": "string",
+                "result": {
+                 "__isTweetResult": "string",
+                 "__typename": "string",
+                 "cashtag_attachments": [],
+                 "conversation_muted": "boolean",
+                 "core": {
+                  "user_results": {
+                   "id": "string",
+                   "result": {
+                    "__typename": "string",
+                    "avatar": {
+                     "image_url": "string"
+                    },
+                    "core": {
+                     "name": "string",
+                     "screen_name": "string"
+                    },
+                    "follow_request_sent": "boolean",
+                    "id": "string",
+                    "identity_profile_labels_highlighted_label": {},
+                    "is_followed_by": "boolean",
+                    "is_following": "boolean",
+                    "location": {
+                     "location": "string"
+                    },
+                    "parody_commentary_fan_label": "string",
+                    "pinned_items": {
+                     "tweet_ids_str?": [
+                      "string"
+                     ]
+                    },
+                    "privacy": {
+                     "protected": "boolean"
+                    },
+                    "profile_bio": {
+                     "description": "string"
+                    },
+                    "profile_image_shape": "string",
+                    "relationship_counts": {
+                     "followers": "number",
+                     "following": "number"
+                    },
+                    "relationship_perspectives": {
+                     "blocked_by": "boolean",
+                     "blocking": "boolean",
+                     "followed_by": "boolean",
+                     "following": "boolean",
+                     "muting": "boolean"
+                    },
+                    "rest_id": "string",
+                    "super_follow_eligible": "boolean",
+                    "super_followed_by": "boolean",
+                    "super_following": "boolean",
+                    "tweet_counts": {
+                     "tweets": "number"
+                    },
+                    "verification": {
+                     "is_blue_verified": "boolean"
+                    },
+                    "professional?": {
+                     "id": "string",
+                     "rest_id": "string"
+                    }
+                   }
+                  }
+                 },
+                 "counts": {
+                  "bookmark_count": "number",
+                  "favorite_count": "number",
+                  "quote_count": "number",
+                  "reply_count": "number",
+                  "retweet_count": "number"
+                 },
+                 "details": {
+                  "cashtag_entities": [],
+                  "created_at_ms": "number",
+                  "display_text_range": [
+                   "number"
+                  ],
+                  "full_text": "string",
+                  "hashtag_entities": [],
+                  "smarttags": []
+                 },
+                 "edit_control": {
+                  "__typename": "string",
+                  "edit_tweet_ids": [
+                   "string"
+                  ],
+                  "editable_until_msecs": "string",
+                  "edits_remaining": "string",
+                  "is_edit_eligible": "boolean"
+                 },
+                 "grok_analysis_button": "boolean",
+                 "grok_annotations": {},
+                 "grok_translated_post_with_availability": {
+                  "__typename": "string",
+                  "is_available": "boolean"
+                 },
+                 "id": "string",
+                 "legacy": {
+                  "conversation_id_str": "string",
+                  "entities": {
+                   "*": [
+                    {
+                     "expanded_url": "string"
+                    }
+                   ]
+                  },
+                  "lang": "string",
+                  "possibly_sensitive?": "boolean",
+                  "quoted_status_permalink?": {
+                   "expanded": "string"
+                  }
+                 },
+                 "media_entities2": [
+                  {
+                   "__typename": "string",
+                   "additional_media_info?": {
+                    "monetizable": "boolean"
+                   },
+                   "expanded_url": "string",
+                   "ext_media_availability": {
+                    "status": "string"
+                   },
+                   "ext_playlists": [],
+                   "id_str": "string",
+                   "indices": [
+                    "number"
+                   ],
+                   "media_url_https": "string",
+                   "original_info": {
+                    "height": "number",
+                    "width": "number"
+                   },
+                   "type": "string",
+                   "video_info?": {
+                    "duration_millis": "number",
+                    "variants": [
+                     {
+                      "content_type": "string",
+                      "url": "string",
+                      "bitrate?": "number"
+                     }
+                    ]
+                   },
+                   "allow_download_status?": {
+                    "allow_download": "boolean"
+                   },
+                   "features?": {}
+                  }
+                 ],
+                 "mention_entities": [
+                  {
+                   "id_str": "string",
+                   "indices": [
+                    "number"
+                   ],
+                   "screen_name": "string"
+                  }
+                 ],
+                 "perspective": {
+                  "favorited": "boolean",
+                  "retweeted": "boolean"
+                 },
+                 "quick_promote_eligibility": {
+                  "eligibility": "string"
+                 },
+                 "rest_id": "string",
+                 "unmention_data": {
+                  "id": "string"
+                 },
+                 "url_entities": [
+                  {
+                   "__typename": "string",
+                   "display_url": "string",
+                   "expanded_url": "string",
+                   "indices": [
+                    "number"
+                   ],
+                   "url": "string"
+                  }
+                 ],
+                 "views": {
+                  "count": "string"
+                 },
+                 "note_tweet?": {
+                  "is_expandable": "boolean",
+                  "note_tweet_results": {
+                   "id": "string",
+                   "result": {
+                    "__typename": "string",
+                    "entity_set": {
+                     "hashtags": [],
+                     "smarttags": [],
+                     "symbols": [],
+                     "urls": [],
+                     "user_mentions": [],
+                     "timestamps?": []
+                    },
+                    "id": "string",
+                    "text": "string",
+                    "richtext?": {
+                     "richtext_tags": []
+                    }
+                   }
+                  }
+                 },
+                 "reply_to_results?": {
+                  "__typename": "string",
+                  "id": "string",
+                  "rest_id": "string"
+                 },
+                 "reply_to_user_results?": {
+                  "id": "string",
+                  "rest_id": "string",
+                  "result": {
+                   "__typename": "string",
+                   "core": {
+                    "screen_name": "string"
+                   },
+                   "id": "string",
+                   "rest_id": "string"
+                  }
+                 },
+                 "card?": {
+                  "__typename": "string",
+                  "id": "string",
+                  "legacy": {
+                   "__typename": "string",
+                   "binding_values": [
+                    {
+                     "key": "string",
+                     "value": {
+                      "image_value?": {
+                       "alt": "string",
+                       "height": "number",
+                       "url": "string",
+                       "width": "number"
+                      },
+                      "type": "string",
+                      "string_value?": "string"
+                     }
+                    }
+                   ],
+                   "name": "string",
+                   "url": "string"
+                  }
+                 },
+                 "quoted_tweet_results?": {
+                  "__typename": "string",
+                  "id": "string",
+                  "rest_id": "string",
+                  "result": {
+                   "__isTweetResult": "string",
+                   "__typename": "string",
+                   "cashtag_attachments": [],
+                   "core": {
+                    "user_results": {
+                     "id": "string",
+                     "result": {
+                      "__typename": "string",
+                      "avatar": {
+                       "image_url": "string"
+                      },
+                      "core": {
+                       "name": "string",
+                       "screen_name": "string"
+                      },
+                      "id": "string",
+                      "identity_profile_labels_highlighted_label": {
+                       "label": {
+                        "badge": {
+                         "url": "string"
+                        },
+                        "description": "string",
+                        "url": {
+                         "url": "string"
+                        },
+                        "user_label_display_type": "string",
+                        "user_label_type": "string"
+                       }
+                      },
+                      "location": {
+                       "location": "string"
+                      },
+                      "parody_commentary_fan_label": "string",
+                      "privacy": {
+                       "protected": "boolean"
+                      },
+                      "profile_bio": {
+                       "description": "string"
+                      },
+                      "profile_image_shape": "string",
+                      "relationship_counts": {
+                       "followers": "number",
+                       "following": "number"
+                      },
+                      "relationship_perspectives": {
+                       "followed_by": "boolean",
+                       "following": "boolean"
+                      },
+                      "rest_id": "string",
+                      "super_follow_eligible": "boolean",
+                      "super_followed_by": "boolean",
+                      "super_following": "boolean",
+                      "tweet_counts": {
+                       "tweets": "number"
+                      },
+                      "verification": {
+                       "is_blue_verified": "boolean"
+                      }
+                     }
+                    }
+                   },
+                   "counts": {
+                    "favorite_count": "number",
+                    "quote_count": "number",
+                    "reply_count": "number",
+                    "retweet_count": "number"
+                   },
+                   "details": {
+                    "cashtag_entities": [],
+                    "created_at_ms": "number",
+                    "display_text_range": [
+                     "number"
+                    ],
+                    "full_text": "string",
+                    "hashtag_entities": [],
+                    "smarttags": []
+                   },
+                   "edit_control": {
+                    "__typename": "string",
+                    "edit_tweet_ids": [
+                     "string"
+                    ]
+                   },
+                   "grok_annotations": {
+                    "is_image_editable_by_grok": "boolean"
+                   },
+                   "grok_translated_post_with_availability": {
+                    "__typename": "string",
+                    "is_available": "boolean"
+                   },
+                   "id": "string",
+                   "legacy": {
+                    "entities": {},
+                    "lang": "string"
+                   },
+                   "media_entities2": [],
+                   "mention_entities": [],
+                   "rest_id": "string",
+                   "unmention_data": {
+                    "id": "string"
+                   },
+                   "url_entities": [],
+                   "views": {
+                    "count": "string"
+                   }
+                  }
+                 }
+                }
+               }
+              },
+              "feedback_info?": {
+               "feedback_keys": [
+                "string"
+               ]
+              }
+             }
+            }
+           ],
+           "metadata?": {
+            "conversation_metadata": {
+             "all_tweet_ids": [
+              "string"
+             ]
+            }
+           }
+          },
+          "entry_id": "string",
+          "sort_index": "string"
+         }
+        ],
+        "alert_type?": "string",
+        "display_duration_ms?": "number",
+        "display_location?": "string",
+        "rich_text?": {
+         "text": "string"
+        },
+        "trigger_delay_ms?": "number",
+        "users_results?": [
+         {
+          "id": "string",
+          "result": {
+           "__typename": "string",
+           "avatar": {
+            "image_url": "string"
+           },
+           "core": {
+            "name": "string",
+            "screen_name": "string"
+           },
+           "id": "string",
+           "profile_image_shape": "string",
+           "rest_id": "string"
+          }
+         }
+        ]
+       }
+      ],
+      "response_objects": {
+       "feedback_actions": [
+        {
+         "key": "string",
+         "value": {
+          "child_keys?": [
+           "string"
+          ],
+          "client_event_info?": {
+           "action": "string",
+           "element": "string"
+          },
+          "confirmation": "string",
+          "feedback_type": "string",
+          "feedback_url": "string",
+          "has_undo_action": "boolean",
+          "icon?": "string",
+          "prompt": "string"
+         }
+        }
+       ]
+      }
+     },
+     "id": "string"
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "home": {
+     "home_timeline_urt": {
+      "id": "text 1",
+      "instructions": [
+       {
+        "__typename": "text 2",
+        "entries": [
+         {
+          "content": {
+           "__typename": "text 3",
+           "cursor_type": "text 4",
+           "value": "text 5"
+          },
+          "entry_id": "text 6",
+          "sort_index": "1000000000000000007"
+         },
+         {
+          "content": {
+           "__typename": "text 8",
+           "client_event_info": {
+            "component": "text 1",
+            "details": {
+             "timelines_details": {
+              "controller_data": "text 9",
+              "injection_type": "text 10"
+             }
+            },
+            "element": "text 11"
+           },
+           "feedback_info": {
+            "feedback_keys": [
+             "1000000000000000012"
+            ]
+           },
+           "itemContent": {
+            "__isTimelineTimelineItemContent": "text 13",
+            "__typename": "text 13",
+            "display_type": "text 14",
+            "tweet_results": {
+             "id": "text 15",
+             "rest_id": "1000000000000000016",
+             "result": {
+              "__isTweetResult": "text 14",
+              "__typename": "text 14",
+              "cashtag_attachments": [],
+              "conversation_muted": false,
+              "core": {
+               "user_results": {
+                "id": "text 17",
+                "result": {
+                 "__typename": "text 18",
+                 "avatar": {
+                  "image_url": "https://example.test/synthesized/19"
+                 },
+                 "core": {
+                  "name": "text 20",
+                  "screen_name": "text 21"
+                 },
+                 "follow_request_sent": false,
+                 "id": "text 22",
+                 "identity_profile_labels_highlighted_label": {},
+                 "is_following": true,
+                 "location": {
+                  "location": "text 23"
+                 },
+                 "parody_commentary_fan_label": "text 24",
+                 "pinned_items": {
+                  "tweet_ids_str": [
+                   "1000000000000000025"
+                  ]
+                 },
+                 "privacy": {
+                  "protected": false
+                 },
+                 "profile_bio": {
+                  "description": "text 26"
+                 },
+                 "profile_image_shape": "text 27",
+                 "relationship_counts": {
+                  "followers": 28,
+                  "following": 29
+                 },
+                 "relationship_perspectives": {
+                  "blocking": false,
+                  "followed_by": false,
+                  "following": true,
+                  "muting": false
+                 },
+                 "rest_id": "1000000000000000030",
+                 "super_follow_eligible": true,
+                 "super_followed_by": false,
+                 "super_following": false,
+                 "tweet_counts": {
+                  "tweets": 31
+                 },
+                 "verification": {
+                  "is_blue_verified": true
+                 }
+                }
+               }
+              },
+              "counts": {
+               "bookmark_count": 0,
+               "favorite_count": 0,
+               "quote_count": 0,
+               "reply_count": 0,
+               "retweet_count": 32
+              },
+              "details": {
+               "cashtag_entities": [],
+               "created_at_ms": 981173106033,
+               "display_text_range": [
+                0,
+                34
+               ],
+               "full_text": "text 35",
+               "hashtag_entities": [],
+               "smarttags": []
+              },
+              "edit_control": {
+               "__typename": "text 36",
+               "edit_tweet_ids": [
+                "1000000000000000016"
+               ],
+               "editable_until_msecs": "1000000000037",
+               "edits_remaining": "8",
+               "is_edit_eligible": false
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {},
+              "grok_translated_post_with_availability": {
+               "__typename": "text 39",
+               "is_available": false
+              },
+              "id": "text 40",
+              "legacy": {
+               "conversation_id_str": "1000000000000000016",
+               "entities": {},
+               "lang": "text 41",
+               "quoted_status_permalink": {
+                "expanded": "https://example.test/synthesized/42"
+               },
+               "retweeted_status_results": {
+                "id": "text 43",
+                "rest_id": "1000000000000000044",
+                "result": {
+                 "__typename": "text 14",
+                 "cashtag_attachments": [],
+                 "conversation_muted": false,
+                 "core": {
+                  "user_results": {
+                   "id": "text 45",
+                   "result": {
+                    "__typename": "text 18",
+                    "avatar": {
+                     "image_url": "https://example.test/synthesized/46"
+                    },
+                    "core": {
+                     "name": "text 47",
+                     "screen_name": "text 48"
+                    },
+                    "follow_request_sent": false,
+                    "id": "text 49",
+                    "identity_profile_labels_highlighted_label": {
+                     "label": {
+                      "badge": {
+                       "url": "https://example.test/synthesized/50"
+                      },
+                      "description": "text 47",
+                      "url": {
+                       "url": "https://example.test/synthesized/51"
+                      },
+                      "user_label_display_type": "text 52",
+                      "user_label_type": "text 53"
+                     }
+                    },
+                    "is_following": false,
+                    "location": {
+                     "location": "text 54"
+                    },
+                    "parody_commentary_fan_label": "text 24",
+                    "pinned_items": {
+                     "tweet_ids_str": [
+                      "1000000000000000055"
+                     ]
+                    },
+                    "privacy": {
+                     "protected": false
+                    },
+                    "profile_bio": {
+                     "description": "text 56"
+                    },
+                    "profile_image_shape": "text 57",
+                    "relationship_counts": {
+                     "followers": 58,
+                     "following": 59
+                    },
+                    "relationship_perspectives": {
+                     "blocking": false,
+                     "followed_by": false,
+                     "following": false,
+                     "muting": false
+                    },
+                    "rest_id": "1000000000000000060",
+                    "super_follow_eligible": false,
+                    "super_followed_by": false,
+                    "super_following": false,
+                    "tweet_counts": {
+                     "tweets": 61
+                    },
+                    "verification": {
+                     "is_blue_verified": true,
+                     "verified_type": "text 62"
+                    }
+                   }
+                  }
+                 },
+                 "counts": {
+                  "bookmark_count": 63,
+                  "favorite_count": 64,
+                  "quote_count": 65,
+                  "reply_count": 66,
+                  "retweet_count": 32
+                 },
+                 "details": {
+                  "cashtag_entities": [],
+                  "created_at_ms": 981173106067,
+                  "display_text_range": [
+                   0,
+                   68
+                  ],
+                  "full_text": "text 69",
+                  "hashtag_entities": [],
+                  "smarttags": []
+                 },
+                 "edit_control": {
+                  "__typename": "text 36",
+                  "edit_tweet_ids": [
+                   "1000000000000000044"
+                  ],
+                  "editable_until_msecs": "1000000000070",
+                  "edits_remaining": "8",
+                  "is_edit_eligible": true
+                 },
+                 "grok_analysis_button": true,
+                 "grok_annotations": {},
+                 "grok_translated_post_with_availability": {
+                  "__typename": "text 39",
+                  "is_available": false
+                 },
+                 "id": "text 71",
+                 "legacy": {
+                  "conversation_id_str": "1000000000000000044",
+                  "entities": {
+                   "key-72": [
+                    {
+                     "expanded_url": "https://example.test/synthesized/73"
+                    }
+                   ]
+                  },
+                  "lang": "text 41",
+                  "possibly_sensitive": false,
+                  "quoted_status_permalink": {
+                   "expanded": "https://example.test/synthesized/42"
+                  }
+                 },
+                 "media_entities2": [
+                  {
+                   "__typename": "text 74",
+                   "additional_media_info": {
+                    "monetizable": false
+                   },
+                   "allow_download_status": {
+                    "allow_download": true
+                   },
+                   "expanded_url": "https://example.test/synthesized/73",
+                   "ext_media_availability": {
+                    "status": "text 75"
+                   },
+                   "ext_playlists": [],
+                   "id_str": "1000000000000000076",
+                   "indices": [
+                    77,
+                    78
+                   ],
+                   "media_url_https": "https://example.test/synthesized/79",
+                   "original_info": {
+                    "height": 80,
+                    "width": 81
+                   },
+                   "type": "text 82",
+                   "video_info": {
+                    "duration_millis": 83,
+                    "variants": [
+                     {
+                      "content_type": "text 84",
+                      "url": "https://example.test/synthesized/85"
+                     },
+                     {
+                      "bitrate": 86,
+                      "content_type": "text 87",
+                      "url": "https://example.test/synthesized/88"
+                     },
+                     {
+                      "bitrate": 89,
+                      "content_type": "text 87",
+                      "url": "https://example.test/synthesized/90"
+                     }
+                    ]
+                   }
+                  }
+                 ],
+                 "mention_entities": [],
+                 "note_tweet": {
+                  "is_expandable": true,
+                  "note_tweet_results": {
+                   "id": "text 91",
+                   "result": {
+                    "__typename": "text 92",
+                    "entity_set": {
+                     "hashtags": [],
+                     "smarttags": [],
+                     "symbols": [],
+                     "timestamps": [],
+                     "urls": [],
+                     "user_mentions": []
+                    },
+                    "id": "text 93",
+                    "richtext": {
+                     "richtext_tags": []
+                    },
+                    "text": "text 94"
+                   }
+                  }
+                 },
+                 "perspective": {
+                  "bookmarked": false,
+                  "favorited": false,
+                  "retweeted": false
+                 },
+                 "quick_promote_eligibility": {
+                  "eligibility": "text 95"
+                 },
+                 "quoted_tweet_results": {
+                  "__typename": "text 96",
+                  "id": "text 97",
+                  "rest_id": "1000000000000000098",
+                  "result": {
+                   "__isTweetResult": "text 14",
+                   "__typename": "text 14",
+                   "cashtag_attachments": [],
+                   "core": {
+                    "user_results": {
+                     "id": "text 99",
+                     "result": {
+                      "__typename": "text 18",
+                      "avatar": {
+                       "image_url": "https://example.test/synthesized/100"
+                      },
+                      "core": {
+                       "name": "text 47",
+                       "screen_name": "text 101"
+                      },
+                      "id": "text 102",
+                      "identity_profile_labels_highlighted_label": {},
+                      "location": {
+                       "location": "text 54"
+                      },
+                      "parody_commentary_fan_label": "text 24",
+                      "privacy": {
+                       "protected": false
+                      },
+                      "profile_bio": {
+                       "description": "text 56"
+                      },
+                      "profile_image_shape": "text 57",
+                      "relationship_counts": {
+                       "followers": 103,
+                       "following": 104
+                      },
+                      "relationship_perspectives": {
+                       "followed_by": false,
+                       "following": false
+                      },
+                      "rest_id": "1000000000000000105",
+                      "super_follow_eligible": false,
+                      "super_followed_by": false,
+                      "super_following": false,
+                      "tweet_counts": {
+                       "tweets": 106
+                      },
+                      "verification": {
+                       "is_blue_verified": true,
+                       "verified_type": "text 62"
+                      }
+                     }
+                    }
+                   },
+                   "counts": {
+                    "favorite_count": 107,
+                    "quote_count": 108,
+                    "reply_count": 109,
+                    "retweet_count": 110
+                   },
+                   "details": {
+                    "cashtag_entities": [],
+                    "created_at_ms": 981173106111,
+                    "display_text_range": [
+                     0,
+                     112
+                    ],
+                    "full_text": "text 113",
+                    "hashtag_entities": [],
+                    "smarttags": []
+                   },
+                   "edit_control": {
+                    "__typename": "text 36",
+                    "edit_tweet_ids": [
+                     "1000000000000000098"
+                    ]
+                   },
+                   "grok_annotations": {
+                    "is_image_editable_by_grok": true
+                   },
+                   "grok_translated_post_with_availability": {
+                    "__typename": "text 39",
+                    "is_available": false
+                   },
+                   "id": "text 114",
+                   "legacy": {
+                    "entities": {
+                     "media": [
+                      {
+                       "expanded_url": "https://example.test/synthesized/115"
+                      }
+                     ]
+                    },
+                    "lang": "text 41",
+                    "possibly_sensitive": false
+                   },
+                   "media_entities2": [
+                    {
+                     "__typename": "text 74",
+                     "additional_media_info": {
+                      "monetizable": false
+                     },
+                     "expanded_url": "https://example.test/synthesized/115",
+                     "ext_media_availability": {
+                      "status": "text 75"
+                     },
+                     "ext_playlists": [],
+                     "id_str": "1000000000000000116",
+                     "indices": [
+                      117,
+                      118
+                     ],
+                     "media_url_https": "https://example.test/synthesized/119",
+                     "original_info": {
+                      "height": 120,
+                      "width": 121
+                     },
+                     "type": "text 82",
+                     "video_info": {
+                      "duration_millis": 122,
+                      "variants": [
+                       {
+                        "content_type": "text 84",
+                        "url": "https://example.test/synthesized/123"
+                       },
+                       {
+                        "bitrate": 86,
+                        "content_type": "text 87",
+                        "url": "https://example.test/synthesized/124"
+                       },
+                       {
+                        "bitrate": 89,
+                        "content_type": "text 87",
+                        "url": "https://example.test/synthesized/125"
+                       }
+                      ]
+                     }
+                    }
+                   ],
+                   "mention_entities": [],
+                   "note_tweet": {
+                    "is_expandable": true,
+                    "note_tweet_results": {
+                     "id": "text 126",
+                     "result": {
+                      "__typename": "text 92",
+                      "entity_set": {
+                       "hashtags": [],
+                       "smarttags": [],
+                       "symbols": [],
+                       "timestamps": [],
+                       "urls": [],
+                       "user_mentions": []
+                      },
+                      "id": "text 127",
+                      "text": "text 128"
+                     }
+                    }
+                   },
+                   "rest_id": "1000000000000000098",
+                   "unmention_data": {
+                    "id": "text 129"
+                   },
+                   "url_entities": [],
+                   "views": {
+                    "count": "10130"
+                   }
+                  }
+                 },
+                 "rest_id": "1000000000000000044",
+                 "unmention_data": {
+                  "id": "text 131"
+                 },
+                 "url_entities": [],
+                 "views": {
+                  "count": "10132"
+                 }
+                }
+               }
+              },
+              "media_entities2": [],
+              "mention_entities": [
+               {
+                "id_str": "1000000000000000060",
+                "indices": [
+                 59,
+                 133
+                ],
+                "screen_name": "text 48"
+               }
+              ],
+              "perspective": {
+               "favorited": false,
+               "retweeted": false
+              },
+              "quick_promote_eligibility": {
+               "eligibility": "text 95"
+              },
+              "rest_id": "1000000000000000016",
+              "unmention_data": {
+               "id": "text 134"
+              },
+              "url_entities": [],
+              "views": {
+               "count": "15"
+              }
+             }
+            }
+           }
+          },
+          "entry_id": "text 136",
+          "sort_index": "1000000000000000137"
+         },
+         {
+          "content": {
+           "__typename": "text 8",
+           "client_event_info": {
+            "component": "text 138",
+            "details": {
+             "timelines_details": {
+              "controller_data": "text 139",
+              "injection_type": "text 140"
+             }
+            },
+            "element": "text 11"
+           },
+           "itemContent": {
+            "__isTimelineTimelineItemContent": "text 13",
+            "__typename": "text 13",
+            "display_type": "text 14",
+            "promotedMetadata": {
+             "adMetadataContainer": {
+              "allow_spine_clicks": true,
+              "is_quick_promote": false,
+              "render_legacy_website_card": false,
+              "render_sales_cta_website_card": false,
+              "show_overlay_on_first_card": true
+             },
+             "advertiserResults": {
+              "id": "text 141",
+              "result": {
+               "__typename": "text 18",
+               "core": {
+                "name": "text 142",
+                "screen_name": "text 143"
+               },
+               "id": "text 144",
+               "rest_id": "1000000000000000145"
+              }
+             },
+             "click_tracking_info": {
+              "url_params": [
+               {
+                "key": "text 146",
+                "value": "text 147"
+               }
+              ]
+             },
+             "impression_id": "aaaaaaaaaaaaa148"
+            },
+            "tweet_results": {
+             "id": "text 149",
+             "rest_id": "1000000000000000150",
+             "result": {
+              "__isTweetResult": "text 14",
+              "__typename": "text 14",
+              "card": {
+               "__typename": "text 151",
+               "id": "text 152",
+               "legacy": {
+                "__typename": "text 153",
+                "binding_values": [
+                 {
+                  "key": "text 154",
+                  "value": {
+                   "string_value": "text 155",
+                   "type": "text 156"
+                  }
+                 },
+                 {
+                  "key": "text 157",
+                  "value": {
+                   "string_value": "https://example.test/synthesized/158",
+                   "type": "text 156"
+                  }
+                 }
+                ],
+                "name": "text 154",
+                "url": "text 159"
+               }
+              },
+              "cashtag_attachments": [],
+              "conversation_muted": false,
+              "core": {
+               "user_results": {
+                "id": "text 141",
+                "result": {
+                 "__typename": "text 18",
+                 "avatar": {
+                  "image_url": "https://example.test/synthesized/160"
+                 },
+                 "core": {
+                  "name": "text 142",
+                  "screen_name": "text 143"
+                 },
+                 "follow_request_sent": false,
+                 "id": "text 144",
+                 "identity_profile_labels_highlighted_label": {},
+                 "is_following": true,
+                 "location": {
+                  "location": ""
+                 },
+                 "parody_commentary_fan_label": "text 24",
+                 "pinned_items": {
+                  "tweet_ids_str": [
+                   "1000000000000000161"
+                  ]
+                 },
+                 "privacy": {
+                  "protected": false
+                 },
+                 "profile_bio": {
+                  "description": "text 162"
+                 },
+                 "profile_image_shape": "text 57",
+                 "relationship_counts": {
+                  "followers": 163,
+                  "following": 164
+                 },
+                 "relationship_perspectives": {
+                  "blocking": false,
+                  "followed_by": false,
+                  "following": true,
+                  "muting": false
+                 },
+                 "rest_id": "1000000000000000145",
+                 "super_follow_eligible": false,
+                 "super_followed_by": false,
+                 "super_following": false,
+                 "tweet_counts": {
+                  "tweets": 165
+                 },
+                 "verification": {
+                  "is_blue_verified": false,
+                  "verified_type": "text 62"
+                 }
+                }
+               }
+              },
+              "counts": {
+               "bookmark_count": 166,
+               "favorite_count": 167,
+               "quote_count": 0,
+               "reply_count": 0,
+               "retweet_count": 0
+              },
+              "details": {
+               "cashtag_entities": [],
+               "created_at_ms": 981173106168,
+               "display_text_range": [
+                0,
+                169
+               ],
+               "full_text": "text 170",
+               "hashtag_entities": [],
+               "smarttags": []
+              },
+              "edit_control": {
+               "__typename": "text 36",
+               "edit_tweet_ids": [
+                "1000000000000000150"
+               ],
+               "editable_until_msecs": "1000000000171",
+               "edits_remaining": "8",
+               "is_edit_eligible": false
+              },
+              "grok_analysis_button": true,
+              "grok_annotations": {
+               "is_image_editable_by_grok": true
+              },
+              "grok_translated_post_with_availability": {
+               "__typename": "text 39",
+               "is_available": false
+              },
+              "id": "text 172",
+              "legacy": {
+               "conversation_id_str": "1000000000000000150",
+               "entities": {},
+               "lang": "text 41"
+              },
+              "media_entities2": [],
+              "mention_entities": [],
+              "perspective": {
+               "favorited": false,
+               "retweeted": false
+              },
+              "quick_promote_eligibility": {
+               "eligibility": "text 95"
+              },
+              "rest_id": "1000000000000000150",
+              "unmention_data": {
+               "id": "text 173"
+              },
+              "url_entities": [],
+              "views": {
+               "count": "100174"
+              }
+             }
+            }
+           }
+          },
+          "entry_id": "text 175",
+          "sort_index": "1000000000000000176"
+         }
+        ]
+       }
+      ],
+      "response_objects": {
+       "feedback_actions": [
+        {
+         "key": "10000000000000000177",
+         "value": {
+          "child_keys": [
+           "10000000000000000178",
+           "1000000000000000179",
+           "100000000000000180"
+          ],
+          "client_event_info": {
+           "action": "text 181",
+           "element": "text 182"
+          },
+          "confirmation": "text 183",
+          "feedback_type": "text 184",
+          "feedback_url": "/synthesized/185",
+          "has_undo_action": true,
+          "icon": "text 186",
+          "prompt": "text 187"
+         }
+        },
+        {
+         "key": "10000000000000000188",
+         "value": {
+          "client_event_info": {
+           "action": "text 181",
+           "element": "text 189"
+          },
+          "confirmation": "text 190",
+          "feedback_type": "text 191",
+          "feedback_url": "/synthesized/192",
+          "has_undo_action": true,
+          "prompt": "text 193"
+         }
+        },
+        {
+         "key": "10000000000000000194",
+         "value": {
+          "client_event_info": {
+           "action": "text 181",
+           "element": "text 189"
+          },
+          "confirmation": "text 190",
+          "feedback_type": "text 191",
+          "feedback_url": "/synthesized/195",
+          "has_undo_action": true,
+          "prompt": "text 193"
+         }
+        }
+       ]
+      }
+     },
+     "id": "text 196"
+    }
+   }
+  }
+ },
+ "x_recon": {
+  "values": "synthesized",
+  "source": "x request 14",
+  "endpoint": "POST api.x.com/graphql/{token}/HomeLatestTimelineQuery",
+  "effect_basis": "declared",
+  "notes": [
+   "response.shape is merged from 3 captured answers of this endpoint",
+   "maps (keys are data: invented in the body, {\"*\": S} in the shape): $.data.home.home_timeline_urt.instructions[].entries[].content.itemContent.tweet_results.result.legacy.entities, $.data.home.home_timeline_urt.instructions[].entries[].content.itemContent.tweet_results.result.legacy.retweeted_status_results.result.legacy.entities, $.data.home.home_timeline_urt.instructions[].entries[].content.items[].item.itemContent.tweet_results.result.legacy.entities"
+  ]
+ }
+}

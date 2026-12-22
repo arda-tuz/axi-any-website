@@ -1,0 +1,60 @@
+{
+  "fixture_version": 1,
+  "id": "account-unread-messages",
+  "feature": "account-unread-messages",
+  "captured_at": "2026-12-21T12:54:32.760Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "memo.get_unread_message_count"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {}
+      }
+    },
+    "effect": "read"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": "null|number",
+      "error": "null|string",
+      "aid": "string",
+      "error_codes?": []
+    },
+    "body": {
+      "result": 0,
+      "error": null,
+      "aid": "text 1"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza request 6",
+    "endpoint": "POST piazza.com/logic/api method=memo.get_unread_message_count",
+    "effect_basis": "declared",
+    "notes": [
+      "response.shape is merged from 5 captured answers of this endpoint"
+    ]
+  }
+}

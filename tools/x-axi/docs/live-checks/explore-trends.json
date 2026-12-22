@@ -1,0 +1,43 @@
+{
+  "live_check_version": 1,
+  "row": "explore-trends",
+  "command": [
+    "x-axi",
+    "explore",
+    "trends",
+    "--tab",
+    "<name>"
+  ],
+  "date": "2026-12-22",
+  "origin": "https://x.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 0,
+  "hosts": [
+    "api"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 3446,
+    "lines": 57,
+    "sha256": "50268cdf8c26f51aa27ab93936ebefbd373e5f2887901b12f10c0328c8b678db",
+    "shape": {
+      "view": "string",
+      "as_of": "string",
+      "tabs": "string",
+      "advertising_left_out": "number",
+      "not_shown": "string",
+      "trends": [
+        {
+          "trend": "string",
+          "about": "string",
+          "posts": "string",
+          "search": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

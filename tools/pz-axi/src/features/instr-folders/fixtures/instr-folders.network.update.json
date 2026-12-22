@@ -1,0 +1,100 @@
+{
+  "fixture_version": 1,
+  "id": "instr-folders.network.update",
+  "feature": "instr-folder-add",
+  "captured_at": "2026-12-21T15:20:50.494Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "network.update"
+    },
+    "headers": [
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "id": "string",
+          "folders?": [
+            "string"
+          ],
+          "disable_folders?": "boolean"
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": [
+        {
+          "role": "string",
+          "name": "string",
+          "endorser": {},
+          "admin": "boolean",
+          "photo": "null",
+          "id": "string",
+          "photo_url": "null",
+          "email": "string",
+          "us": "boolean",
+          "class_sections?": [
+            "string"
+          ],
+          "admin_permission?": "number",
+          "facebook_id": "null"
+        }
+      ],
+      "error": "null|string",
+      "aid": "string",
+      "error_codes?": []
+    },
+    "body": {
+      "result": [
+        {
+          "role": "text 1",
+          "name": "text 2",
+          "endorser": {},
+          "admin": true,
+          "photo": null,
+          "id": "text 3",
+          "photo_url": null,
+          "email": "text 4",
+          "us": false,
+          "class_sections": [
+            "text 5"
+          ],
+          "admin_permission": 6,
+          "facebook_id": null
+        }
+      ],
+      "error": null,
+      "aid": "text 7"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza requests 280, 281 (folders added), 283 (a subfolder), 284, 508 (folders deleted), 363, 364 (reordered), 285, 286 (disable_folders)",
+    "endpoint": "POST piazza.com/logic/api method=network.update",
+    "effect_basis": "name",
+    "notes": [
+      "response.shape is merged from 68 captured answers of this endpoint (the roster of the class)",
+      "request: only the keys this group sends; every key but id is optional (the site merges a partial update); copied from the instr-class group's instr-class.network.update fixture"
+    ]
+  }
+}

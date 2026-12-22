@@ -1,0 +1,68 @@
+{
+  "fixture_version": 1,
+  "id": "post-write.content.auto_save",
+  "feature": "post-attach",
+  "captured_at": "2026-12-21T13:23:58.763Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "content.auto_save"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "network_id": "string",
+          "cid": "string",
+          "type": "string",
+          "revision": "number",
+          "editor": "string",
+          "body": "null|string"
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": "string",
+      "error": "null",
+      "aid": "string"
+    },
+    "body": {
+      "result": "text 1",
+      "error": null,
+      "aid": "text 2"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza request 239",
+    "endpoint": "POST piazza.com/logic/api method=content.auto_save",
+    "effect_basis": "name",
+    "notes": [
+      "response.shape is merged from 6 captured answers of this endpoint",
+      "renamed from recon id post-logic-api-content.auto_save-818b82 so that ids stay unique across feature groups",
+      "params.body is null when the editor discards its draft (seq 133, 137)"
+    ]
+  }
+}

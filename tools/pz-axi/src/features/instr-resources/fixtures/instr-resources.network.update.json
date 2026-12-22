@@ -1,0 +1,116 @@
+{
+  "fixture_version": 1,
+  "id": "instr-resources.network.update",
+  "feature": "instr-course-description",
+  "captured_at": "2026-12-21T15:43:32.657Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "network.update"
+    },
+    "headers": [
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "id": "string",
+          "course_description?": "string",
+          "general_information?": [
+            {
+              "label": "string",
+              "text": "string"
+            }
+          ],
+          "office_hours?": {
+            "*": {
+              "time": "string",
+              "location": "string"
+            }
+          },
+          "resource_page_size?": "number",
+          "visibility_settings?": {
+            "announcements": "boolean",
+            "resource_sections": {
+              "*": "boolean"
+            }
+          }
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": [
+        {
+          "role": "string",
+          "name": "string",
+          "endorser": {},
+          "admin": "boolean",
+          "photo": "null",
+          "id": "string",
+          "photo_url": "null",
+          "email": "string",
+          "us": "boolean",
+          "class_sections?": [
+            "string"
+          ],
+          "admin_permission?": "number",
+          "facebook_id": "null"
+        }
+      ],
+      "error": "null|string",
+      "aid": "string",
+      "error_codes?": []
+    },
+    "body": {
+      "result": [
+        {
+          "role": "text 1",
+          "name": "text 2",
+          "endorser": {},
+          "admin": true,
+          "photo": null,
+          "id": "text 3",
+          "photo_url": null,
+          "email": "text 4",
+          "us": false,
+          "class_sections": [
+            "text 5"
+          ],
+          "admin_permission": 6,
+          "facebook_id": null
+        }
+      ],
+      "error": null,
+      "aid": "text 7"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza requests 415, 416 (course_description), 417 (general_information), 419, 420 (office_hours), 303, 304 (resource_page_size), 342, 344 (visibility_settings)",
+    "endpoint": "POST piazza.com/logic/api method=network.update",
+    "effect_basis": "name",
+    "notes": [
+      "request: only the keys this group sends, every key but id optional (the site merges a partial update); a general_information entry is {label, text} as the class profile bundle saves it (the walk sent [] only); resource_sections of visibility_settings is a map by section name (the Course Page settings of Manage Class)",
+      "response: the class roster, as every network.update answers"
+    ]
+  }
+}

@@ -1,0 +1,68 @@
+{
+ "fixture_version": 1,
+ "id": "messages-old",
+ "feature": "The older messages (written by hand from the CLI's own request; the page no longer sends it)",
+ "request": {
+  "method": "GET",
+  "origin": "https://api.x.com",
+  "path": "/1.1/dm/inbox_initial_state.json",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "authorization",
+   "timezone",
+   "x-csrf-token",
+   "x-twitter-active-user",
+   "x-twitter-auth-type",
+   "x-twitter-client-language"
+  ],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json"
+  },
+  "body_kind": "json",
+  "body": {
+   "inbox_initial_state": {
+    "last_seen_event_id": "1",
+    "cursor": "sample",
+    "inbox_timelines": {
+     "trusted": {
+      "status": "AT_END",
+      "min_entry_id": "1"
+     },
+     "untrusted": {
+      "status": "AT_END"
+     }
+    },
+    "entries": [],
+    "users": {},
+    "conversations": {}
+   }
+  },
+  "shape": {
+   "inbox_initial_state": {
+    "last_seen_event_id": "string",
+    "cursor": "string",
+    "inbox_timelines": {
+     "trusted": {
+      "status": "string",
+      "min_entry_id?": "string"
+     },
+     "untrusted": {
+      "status": "string"
+     }
+    },
+    "entries": [],
+    "users": {},
+    "conversations": {}
+   }
+  }
+ }
+}

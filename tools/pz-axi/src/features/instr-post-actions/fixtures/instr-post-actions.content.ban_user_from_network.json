@@ -1,0 +1,68 @@
+{
+  "fixture_version": 1,
+  "id": "instr-post-actions.content.ban_user_from_network",
+  "feature": "instr-ban-console",
+  "captured_at": "2026-12-22T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "content.ban_user_from_network"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "cid": "string",
+          "idx": "number",
+          "days": "number"
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": {
+        "expires": "number|null"
+      },
+      "error": "null",
+      "aid": "string"
+    },
+    "body": {
+      "result": {
+        "expires": 1798000000
+      },
+      "error": null,
+      "aid": "text 2"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "written by hand from the qa bundle (read 2026-12-21): never sent live",
+    "endpoint": "POST piazza.com/logic/api method=content.ban_user_from_network",
+    "effect_basis": "name",
+    "notes": [
+      "the ban console (component _i): {cid, idx: the history slider position (the entry's index in the post's change_log), days: 1, 7, 14 or 36525, or 0 to lift the ban}",
+      "the page reads t.expires from the answer (Ct.k(idx, t.expires)); its unit is not known (no student to ban in the test classes)"
+    ]
+  }
+}

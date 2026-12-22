@@ -1,0 +1,76 @@
+{
+  "fixture_version": 1,
+  "id": "instr-class.network.create",
+  "feature": "instr-create-class",
+  "captured_at": "2026-12-21T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "network.create"
+    },
+    "headers": [
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "name": "string",
+          "course_number": "string",
+          "term": "string",
+          "enrollment": "string",
+          "funnel_event": "boolean",
+          "school": "string"
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": {
+        "id": "string",
+        "status?": "string",
+        "course_number?": "string",
+        "name?": "string"
+      },
+      "error": "null|string",
+      "aid": "string",
+      "error_codes?": []
+    },
+    "body": {
+      "result": {
+        "id": "text 1",
+        "status": "active",
+        "course_number": "text 2",
+        "name": "text 3"
+      },
+      "error": null,
+      "aid": "text 9"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "hand-written from the inline script of /instructors/<school> (createClass: network.create {name, course_number, term, enrollment, funnel_event: true, school}); the page adds the answer (the new class) to its list and asks for the email to join it with",
+    "effect_basis": "declared",
+    "notes": [
+      "the answer is the new class; only its id is read",
+      "never captured: the brief keeps it off the live site; the answer's shape is the part the page reads"
+    ]
+  }
+}

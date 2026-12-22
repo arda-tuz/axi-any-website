@@ -1,0 +1,60 @@
+{
+  "fixture_version": 1,
+  "id": "post-read.content.view",
+  "feature": "zz-readcheck",
+  "captured_at": "2026-12-21T13:21:49.964Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "content.view"
+    },
+    "headers": [
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "cid": "string"
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": "string",
+      "error": "null",
+      "aid": "string"
+    },
+    "body": {
+      "result": "text 1",
+      "error": null,
+      "aid": "text 2"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza request 227",
+    "endpoint": "POST piazza.com/logic/api method=content.view",
+    "effect_basis": "declared",
+    "notes": [
+      "effect set to write by the post-read builder: content.view marks the post read (verified live on own @7 in the write class, 2026-12-21)"
+    ]
+  }
+}

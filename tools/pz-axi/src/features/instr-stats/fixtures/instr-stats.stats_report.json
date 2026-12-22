@@ -1,0 +1,36 @@
+{
+  "fixture_version": 1,
+  "id": "instr-stats.stats_report",
+  "feature": "instr-stats-report",
+  "captured_at": "2026-12-21T00:00:00Z",
+  "request": {
+    "method": "GET",
+    "origin": "https://piazza.com",
+    "path": "/stats/report/{token}",
+    "query": {},
+    "discriminator": null,
+    "headers": [],
+    "body": {
+      "kind": "none",
+      "shape": null
+    },
+    "effect": "read"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8"
+    },
+    "body_kind": "text",
+    "body": "<!DOCTYPE html><html><head><title>text 1</title></head><body><h1>text 2</h1><p>text 3</p><table><tr><td>text 4</td><td>1</td></tr></table></body></html>",
+    "shape": null
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "hand-written: Statistics, View, Class At A Glance links \"View Class Report\" to /stats/report/<nid> (qa bundle); no client code draws that page, so it is served by the site itself; never captured (a paid feature in this class)",
+    "effect_basis": "method",
+    "notes": [
+      "the page was never seen: this document is invented, only its being an HTML page is assumed"
+    ]
+  }
+}

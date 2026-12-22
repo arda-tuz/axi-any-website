@@ -1,0 +1,42 @@
+{
+  "live_check_version": 1,
+  "row": "instr-self-signup",
+  "command": [
+    "pz-axi",
+    "instr-class",
+    "self-signup",
+    "<state>",
+    "--class",
+    "<id>"
+  ],
+  "date": "2026-12-21",
+  "origin": "https://piazza.com",
+  "exit_code": 0,
+  "requests": 3,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 424,
+    "lines": 8,
+    "sha256": "bb825503b170c0a936f1dcda45f643db61d220c6ac745899b070d6c2fa3fd5df",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "before": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

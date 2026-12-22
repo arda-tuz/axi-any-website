@@ -1,0 +1,31 @@
+{
+  "live_check_version": 1,
+  "row": "person-requests",
+  "command": [
+    "x-axi",
+    "people",
+    "requests"
+  ],
+  "date": "2026-12-22",
+  "origin": "https://x.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 0,
+  "hosts": [
+    "api"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 286,
+    "lines": 4,
+    "sha256": "25ea1524a071e351052af09362165e6dc89cb56bee10a4411f2b3cc2ea71807a",
+    "shape": {
+      "view": "string",
+      "as_of": "string",
+      "accounts": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

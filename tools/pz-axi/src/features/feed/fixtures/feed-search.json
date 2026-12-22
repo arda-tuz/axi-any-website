@@ -1,0 +1,292 @@
+{
+  "fixture_version": 1,
+  "id": "feed-search",
+  "feature": "feed-search",
+  "captured_at": "2026-12-21T13:09:38.247Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "network.search"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "nid": "string",
+          "sort": "string",
+          "query": "string"
+        }
+      }
+    },
+    "effect": "read"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": [
+        {
+          "folders": [
+            "string"
+          ],
+          "nr": "number",
+          "main_version": "number",
+          "request_instructor": "number",
+          "log": [
+            {
+              "t": "string",
+              "u?": "string",
+              "n": "string"
+            }
+          ],
+          "subject": "string",
+          "bucket_order": "number",
+          "no_answer_followup": "number",
+          "bucket_name": "string",
+          "feed_groups?": "string",
+          "num_favorites": "number",
+          "type": "string",
+          "tags": [
+            "string"
+          ],
+          "gd_f": "number",
+          "unique_views": "number",
+          "content_snipet": "string",
+          "view_adjust": "number",
+          "modified": "string",
+          "id": "string",
+          "updated": "string",
+          "status": "string",
+          "uv": "number",
+          "fg?": "string",
+          "naf": "number",
+          "fol": "string",
+          "na": "null|number",
+          "u": "string",
+          "v": "number",
+          "va": "number",
+          "m": "string",
+          "rq": "number",
+          "highlighted_snipet": "string",
+          "version": "null|number",
+          "is_new": "boolean",
+          "book": "null|number",
+          "labels": "null",
+          "sort_order": "number",
+          "gd_a?": "number",
+          "has_s?": "boolean",
+          "no_answer?": "number",
+          "d-bucket?": "string",
+          "gd?": "number",
+          "has_i?": "boolean"
+        }
+      ],
+      "error": "null",
+      "aid": "string"
+    },
+    "body": {
+      "result": [
+        {
+          "folders": [
+            "text 1"
+          ],
+          "nr": 2,
+          "main_version": 3,
+          "request_instructor": 0,
+          "log": [
+            {
+              "t": "2001-02-03T04:05:06Z",
+              "u": "text 5",
+              "n": "text 6"
+            }
+          ],
+          "subject": "text 7",
+          "bucket_order": 8,
+          "no_answer_followup": 0,
+          "bucket_name": "text 9",
+          "feed_groups": "text 10",
+          "num_favorites": 0,
+          "type": "text 11",
+          "tags": [
+            "text 1",
+            "text 12"
+          ],
+          "gd_f": 0,
+          "unique_views": 4,
+          "content_snipet": "text 13",
+          "view_adjust": 0,
+          "modified": "2001-02-03T04:05:06Z",
+          "id": "text 14",
+          "updated": "2001-02-03T04:05:06Z",
+          "status": "text 15",
+          "uv": 5,
+          "fg": "text 10",
+          "naf": 0,
+          "fol": "text 16",
+          "na": null,
+          "u": "2001-02-03T04:05:06Z",
+          "v": 6,
+          "va": 0,
+          "m": "2001-02-03T04:05:06Z",
+          "rq": 0,
+          "highlighted_snipet": "text 17",
+          "version": 7,
+          "is_new": false,
+          "book": 9,
+          "labels": null,
+          "sort_order": 18
+        },
+        {
+          "folders": [
+            "text 1"
+          ],
+          "nr": 19,
+          "main_version": 20,
+          "request_instructor": 0,
+          "log": [
+            {
+              "t": "2001-02-03T04:05:06Z",
+              "u": "text 5",
+              "n": "text 6"
+            },
+            {
+              "t": "2001-02-03T04:05:06Z",
+              "u": "text 5",
+              "n": "text 23"
+            },
+            {
+              "t": "2001-02-03T04:05:06Z",
+              "u": "text 5",
+              "n": "text 23"
+            }
+          ],
+          "subject": "text 25",
+          "bucket_order": 8,
+          "no_answer_followup": 0,
+          "bucket_name": "text 9",
+          "feed_groups": "text 26",
+          "num_favorites": 0,
+          "type": "text 11",
+          "tags": [
+            "text 12",
+            "text 27"
+          ],
+          "gd_f": 0,
+          "unique_views": 3,
+          "content_snipet": "text 28",
+          "view_adjust": 0,
+          "modified": "2001-02-03T04:05:06Z",
+          "id": "text 30",
+          "updated": "2001-02-03T04:05:06Z",
+          "status": "text 15",
+          "uv": 10,
+          "fg": "text 26",
+          "naf": 0,
+          "fol": "text 16",
+          "na": null,
+          "u": "2001-02-03T04:05:06Z",
+          "v": 21,
+          "va": 0,
+          "m": "2001-02-03T04:05:06Z",
+          "rq": 0,
+          "highlighted_snipet": "text 31",
+          "version": 22,
+          "is_new": false,
+          "book": 11,
+          "labels": null,
+          "sort_order": 12
+        },
+        {
+          "folders": [
+            "text 1"
+          ],
+          "nr": 32,
+          "main_version": 33,
+          "request_instructor": 0,
+          "log": [
+            {
+              "t": "2001-02-03T04:05:06Z",
+              "u": "text 5",
+              "n": "text 6"
+            },
+            {
+              "t": "2001-02-03T04:05:06Z",
+              "u": "text 5",
+              "n": "text 36"
+            },
+            {
+              "t": "2001-02-03T04:05:06Z",
+              "u": "text 5",
+              "n": "text 38"
+            }
+          ],
+          "subject": "text 39",
+          "no_answer_followup": 0,
+          "type": "text 40",
+          "gd_a": 3,
+          "unique_views": 41,
+          "content_snipet": "text 42",
+          "modified": "2001-02-03T04:05:06Z",
+          "id": "text 44",
+          "bucket_order": 8,
+          "bucket_name": "text 9",
+          "has_s": true,
+          "num_favorites": 0,
+          "tags": [
+            "text 1",
+            "text 12"
+          ],
+          "gd_f": 0,
+          "view_adjust": 0,
+          "no_answer": 0,
+          "updated": "2001-02-03T04:05:06Z",
+          "status": "text 45",
+          "uv": 42,
+          "naf": 0,
+          "fol": "text 16",
+          "na": 0,
+          "u": "2001-02-03T04:05:06Z",
+          "v": 34,
+          "va": 0,
+          "m": "2001-02-03T04:05:06Z",
+          "rq": 0,
+          "highlighted_snipet": "text 46",
+          "version": 35,
+          "is_new": false,
+          "book": 13,
+          "labels": null,
+          "sort_order": 0
+        }
+      ],
+      "error": null,
+      "aid": "text 47"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza request 102",
+    "endpoint": "POST piazza.com/logic/api method=network.search",
+    "effect_basis": "declared",
+    "notes": [
+      "response.shape is merged from 3 captured answers of this endpoint",
+      "renamed from recon id post-logic-api-network.search-e6a2ff so that ids stay unique across feature groups"
+    ]
+  }
+}

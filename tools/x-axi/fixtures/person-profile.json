@@ -1,0 +1,323 @@
+{
+ "fixture_version": 1,
+ "id": "person-profile",
+ "feature": "person-view",
+ "captured_at": "2026-12-21T22:35:13.508Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://api.x.com",
+  "path": "/graphql/{token}/UserByScreenName",
+  "query": {
+   "variables": "string"
+  },
+  "discriminator": null,
+  "headers": [
+   "authorization",
+   "content-type",
+   "timezone",
+   "x-client-transaction-id",
+   "x-csrf-token",
+   "x-twitter-active-user",
+   "x-twitter-auth-type",
+   "x-twitter-client-language"
+  ],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json",
+   "cache-control": "no-cache, no-store, max-age=0"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "user_result_by_screen_name": {
+     "id": "string",
+     "result": {
+      "__typename": "string",
+      "affiliates_highlighted_label?": {},
+      "avatar?": {
+       "image_url": "string"
+      },
+      "banner?": {
+       "image_url": "string"
+      },
+      "business_account?": {
+       "affiliates_count?": "number"
+      },
+      "can_view_expanded_profile?": "boolean",
+      "core": {
+       "created_at_ms?": "number",
+       "name?": "string",
+       "screen_name": "string"
+      },
+      "creator_subscriptions_count?": "number",
+      "follow_request_sent?": "boolean",
+      "grok_translated_bio_with_availability?": {
+       "is_available": "boolean"
+      },
+      "has_hidden_subscriptions_on_profile?": "boolean",
+      "highlights_info?": {
+       "can_highlight_tweets": "boolean",
+       "highlighted_tweets": "string"
+      },
+      "id": "string",
+      "identity_profile_labels_highlighted_label?": {},
+      "is_followed_by?": "boolean",
+      "is_following?": "boolean",
+      "is_profile_translatable?": "boolean",
+      "legacy": {
+       "can_dm?": "boolean",
+       "notifications?": "boolean",
+       "want_retweets?": "boolean",
+       "withheld_scope": "string"
+      },
+      "legacy_extended_profile?": {
+       "birthdate?": {
+        "day": "number",
+        "month": "number",
+        "visibility": "string",
+        "year": "number",
+        "year_visibility": "string"
+       }
+      },
+      "location?": {
+       "location": "string"
+      },
+      "parody_commentary_fan_label?": "string",
+      "possibly_sensitive?": "boolean",
+      "privacy?": {
+       "protected": "boolean"
+      },
+      "profile_bio": {
+       "description": "string",
+       "entities": {
+        "description": {
+         "urls?": [
+          {
+           "display_url": "string",
+           "expanded_url": "string",
+           "indices": [
+            "number"
+           ],
+           "url": "string"
+          }
+         ]
+        },
+        "url?": {
+         "urls": [
+          {
+           "display_url": "string",
+           "expanded_url": "string",
+           "url": "string"
+          }
+         ]
+        }
+       }
+      },
+      "profile_description_language?": "string",
+      "profile_image_shape": "string",
+      "profile_metadata?": {
+       "profile_interstitial_type": "string"
+      },
+      "profilemodules?": {
+       "v1": []
+      },
+      "relationship_counts?": {
+       "followers": "number",
+       "following": "number"
+      },
+      "relationship_perspectives": {
+       "*": "boolean"
+      },
+      "rest_id": "string",
+      "subscribers_count?": "number",
+      "super_follow_eligible?": "boolean",
+      "super_followed_by?": "boolean",
+      "super_following?": "boolean",
+      "tweet_counts?": {
+       "media_tweets": "number",
+       "tweets": "number"
+      },
+      "user_seed_tweet_count?": "number",
+      "verification?": {
+       "is_blue_verified": "boolean",
+       "verified_type?": "string"
+      },
+      "verification_info?": {
+       "id": "string",
+       "reason": {
+        "description": {
+         "entities": [
+          {
+           "from_index": "number",
+           "ref": {
+            "__typename": "string",
+            "url": "string"
+           },
+           "to_index": "number"
+          }
+         ],
+         "text": "string"
+        },
+        "verified_since_msec": "string"
+       }
+      },
+      "verified_phone_status?": "boolean",
+      "work_experience?": {
+       "entries": []
+      }
+     }
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "user_result_by_screen_name": {
+     "id": "text 1",
+     "result": {
+      "__typename": "text 2",
+      "affiliates_highlighted_label": {},
+      "avatar": {
+       "image_url": "https://example.test/synthesized/3"
+      },
+      "banner": {
+       "image_url": "https://example.test/synthesized/4"
+      },
+      "business_account": {
+       "affiliates_count": 5
+      },
+      "can_view_expanded_profile": false,
+      "core": {
+       "created_at_ms": 981173106006,
+       "name": "text 7",
+       "screen_name": "text 7"
+      },
+      "creator_subscriptions_count": 0,
+      "follow_request_sent": false,
+      "grok_translated_bio_with_availability": {
+       "is_available": false
+      },
+      "has_hidden_subscriptions_on_profile": false,
+      "highlights_info": {
+       "can_highlight_tweets": true,
+       "highlighted_tweets": "108"
+      },
+      "id": "text 9",
+      "identity_profile_labels_highlighted_label": {},
+      "is_followed_by": false,
+      "is_following": false,
+      "is_profile_translatable": false,
+      "legacy": {
+       "can_dm": false,
+       "notifications": false,
+       "want_retweets": false,
+       "withheld_scope": ""
+      },
+      "legacy_extended_profile": {
+       "birthdate": {
+        "day": 10,
+        "month": 11,
+        "visibility": "text 12",
+        "year": 13,
+        "year_visibility": "text 12"
+       }
+      },
+      "location": {
+       "location": "text 14"
+      },
+      "parody_commentary_fan_label": "text 15",
+      "possibly_sensitive": false,
+      "privacy": {
+       "protected": false
+      },
+      "profile_bio": {
+       "description": "text 16",
+       "entities": {
+        "description": {},
+        "url": {
+         "urls": [
+          {
+           "display_url": "text 17",
+           "expanded_url": "https://example.test/synthesized/18",
+           "url": "https://example.test/synthesized/19"
+          }
+         ]
+        }
+       }
+      },
+      "profile_description_language": "text 20",
+      "profile_image_shape": "text 21",
+      "profile_metadata": {
+       "profile_interstitial_type": ""
+      },
+      "profilemodules": {
+       "v1": []
+      },
+      "relationship_counts": {
+       "followers": 22,
+       "following": 23
+      },
+      "relationship_perspectives": {
+       "key-24": false,
+       "key-25": false,
+       "key-26": false
+      },
+      "rest_id": "10000027",
+      "subscribers_count": 0,
+      "super_follow_eligible": false,
+      "super_followed_by": false,
+      "super_following": false,
+      "tweet_counts": {
+       "media_tweets": 28,
+       "tweets": 29
+      },
+      "user_seed_tweet_count": 0,
+      "verification": {
+       "is_blue_verified": true,
+       "verified_type": "text 30"
+      },
+      "verification_info": {
+       "id": "text 31",
+       "reason": {
+        "description": {
+         "entities": [
+          {
+           "from_index": 32,
+           "ref": {
+            "__typename": "text 33",
+            "url": "https://example.test/synthesized/34"
+           },
+           "to_index": 35
+          }
+         ],
+         "text": "text 36"
+        },
+        "verified_since_msec": "1000000000037"
+       }
+      },
+      "verified_phone_status": false,
+      "work_experience": {
+       "entries": []
+      }
+     }
+    }
+   }
+  }
+ },
+ "x_recon": {
+  "values": "synthesized",
+  "source": "x request 1084",
+  "endpoint": "GET api.x.com/graphql/{token}/UserByScreenName",
+  "effect_basis": "method",
+  "notes": [
+   "response.shape is merged from 4 captured answers of this endpoint",
+   "maps (keys are data: invented in the body, {\"*\": S} in the shape): $.data.user_result_by_screen_name.result.relationship_perspectives"
+  ]
+ }
+}

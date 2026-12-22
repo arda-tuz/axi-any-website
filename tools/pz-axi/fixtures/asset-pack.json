@@ -1,0 +1,30 @@
+{
+  "fixture_version": 1,
+  "id": "asset-pack",
+  "feature": "the page's qa script bundle (invented excerpt)",
+  "captured_at": "2026-12-21T13:00:00Z",
+  "request": {
+    "method": "GET",
+    "origin": "https://piazza.com",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "none",
+      "shape": null
+    },
+    "path": "/packs/js/{file}"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/javascript"
+    },
+    "body_kind": "text",
+    "body": "var i={call_pj:function(t,e,n,o){return r(\"/logic/api?method=\"+t,t,e,o)}};Object(i.a)(\"user_profile.get_profile\",{}).then(f);t=\"network.get_my_feed\",n.offset=0;Object(i.a)(\"content.get\",{cid:t,nid:e});",
+    "shape": null
+  }
+}

@@ -1,0 +1,66 @@
+{
+ "fixture_version": 1,
+ "id": "messages-older",
+ "feature": "messages-older (written by hand from the client code and a plain read)",
+ "request": {
+  "method": "GET",
+  "origin": "https://api.x.com",
+  "path": "/graphql/{token}/GetConversationPageQuery",
+  "query": {
+   "variables": "string",
+   "features": "string"
+  },
+  "discriminator": null,
+  "headers": [
+   "accept",
+   "apollo-require-preflight",
+   "authorization",
+   "x-client-transaction-id",
+   "x-csrf-token",
+   "x-twitter-auth-type"
+  ],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json",
+   "cache-control": "no-cache, no-store, max-age=0"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "get_conversation_page": {
+     "__typename": "string",
+     "encoded_message_events": [
+      "string"
+     ],
+     "missing_conversation_key_change_events": [
+      "string"
+     ],
+     "has_more": "boolean",
+     "message_request_state": "null"
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "get_conversation_page": {
+     "__typename": "sample",
+     "encoded_message_events": [
+      "sample"
+     ],
+     "missing_conversation_key_change_events": [
+      "sample"
+     ],
+     "has_more": false,
+     "message_request_state": null
+    }
+   }
+  }
+ }
+}

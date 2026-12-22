@@ -1,0 +1,132 @@
+{
+ "fixture_version": 1,
+ "id": "people-about",
+ "feature": "person-about",
+ "captured_at": "2026-12-21T22:35:52.700Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://api.x.com",
+  "path": "/graphql/{token}/AboutAccountQuery",
+  "query": {
+   "variables": "string"
+  },
+  "discriminator": null,
+  "headers": [
+   "authorization",
+   "content-type",
+   "timezone",
+   "x-client-transaction-id",
+   "x-csrf-token",
+   "x-twitter-active-user",
+   "x-twitter-auth-type",
+   "x-twitter-client-language"
+  ],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json",
+   "cache-control": "no-cache, no-store, max-age=0"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "user_result_by_screen_name": {
+     "id": "string",
+     "result": {
+      "__typename": "string",
+      "about_profile": {
+       "learn_more_url": "string",
+       "location_accurate": "boolean",
+       "username_changes": {
+        "count": "string"
+       }
+      },
+      "avatar": {
+       "image_url": "string"
+      },
+      "core": {
+       "created_at_ms": "number",
+       "name": "string",
+       "screen_name": "string"
+      },
+      "id": "string",
+      "identity_profile_labels_highlighted_label": {},
+      "privacy": {
+       "protected": "boolean"
+      },
+      "profile_image_shape": "string",
+      "rest_id": "string",
+      "super_followed_by": "boolean",
+      "verification": {
+       "is_blue_verified": "boolean",
+       "verified_type": "string"
+      },
+      "verification_info": {
+       "id": "string",
+       "is_identity_verified": "boolean",
+       "reason": {
+        "verified_since_msec": "string"
+       }
+      }
+     }
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "user_result_by_screen_name": {
+     "id": "text 1",
+     "result": {
+      "__typename": "text 2",
+      "about_profile": {
+       "learn_more_url": "https://example.test/synthesized/3",
+       "location_accurate": true,
+       "username_changes": {
+        "count": "4"
+       }
+      },
+      "avatar": {
+       "image_url": "https://example.test/synthesized/5"
+      },
+      "core": {
+       "created_at_ms": 981173106006,
+       "name": "text 7",
+       "screen_name": "text 7"
+      },
+      "id": "text 8",
+      "identity_profile_labels_highlighted_label": {},
+      "privacy": {
+       "protected": false
+      },
+      "profile_image_shape": "text 9",
+      "rest_id": "10000010",
+      "super_followed_by": false,
+      "verification": {
+       "is_blue_verified": true,
+       "verified_type": "text 11"
+      },
+      "verification_info": {
+       "id": "text 12",
+       "is_identity_verified": false,
+       "reason": {
+        "verified_since_msec": "1000000000013"
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "x_recon": {
+  "values": "synthesized",
+  "source": "x request 1240",
+  "endpoint": "GET api.x.com/graphql/{token}/AboutAccountQuery",
+  "effect_basis": "method"
+ }
+}

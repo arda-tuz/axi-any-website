@@ -1,0 +1,147 @@
+{
+  "fixture_version": 1,
+  "id": "instr-post-actions.content.unpin",
+  "feature": "instr-pin",
+  "captured_at": "2026-12-21T15:34:58.690Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "content.unpin"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "cid": "string"
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": {
+        "item": {
+          "folders": [
+            "string"
+          ],
+          "nr": "number",
+          "main_version": "number",
+          "request_instructor": "number",
+          "log": [
+            {
+              "t": "string",
+              "u": "string",
+              "n": "string"
+            }
+          ],
+          "subject": "string",
+          "bucket_order": "number",
+          "no_answer_followup": "number",
+          "bucket_name": "string",
+          "num_favorites": "number",
+          "type": "string",
+          "tags": [
+            "string"
+          ],
+          "log_p": [
+            {
+              "t": "string",
+              "u": "string",
+              "n": "string"
+            }
+          ],
+          "uid": "string",
+          "gd_f": "number",
+          "unique_views": "number",
+          "content_snipet": "string",
+          "view_adjust": "number",
+          "no_answer": "number",
+          "modified": "string",
+          "id": "string",
+          "updated": "string",
+          "status": "string"
+        }
+      },
+      "error": "null",
+      "aid": "string"
+    },
+    "body": {
+      "result": {
+        "item": {
+          "folders": [
+            "text 1"
+          ],
+          "nr": 2,
+          "main_version": 3,
+          "request_instructor": 0,
+          "log": [
+            {
+              "t": "2001-02-03T04:05:06Z",
+              "u": "text 5",
+              "n": "text 6"
+            }
+          ],
+          "subject": "text 7",
+          "bucket_order": 8,
+          "no_answer_followup": 0,
+          "bucket_name": "text 9",
+          "num_favorites": 0,
+          "type": "text 10",
+          "tags": [
+            "text 1",
+            "text 11",
+            "text 12"
+          ],
+          "log_p": [
+            {
+              "t": "2001-02-03T04:05:06Z",
+              "u": "text 5",
+              "n": "text 6"
+            }
+          ],
+          "uid": "text 5",
+          "gd_f": 0,
+          "unique_views": 0,
+          "content_snipet": "text 13",
+          "view_adjust": 0,
+          "no_answer": 4,
+          "modified": "2001-02-03T04:05:06Z",
+          "id": "text 14",
+          "updated": "2001-02-03T04:05:06Z",
+          "status": "text 15"
+        }
+      },
+      "error": null,
+      "aid": "text 16"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza request 376",
+    "endpoint": "POST piazza.com/logic/api method=content.unpin",
+    "effect_basis": "name",
+    "notes": [
+      "renamed from recon id post-logic-api-content.unpin-a45e01 so that ids stay unique across feature groups"
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "live_check_version": 1,
+  "row": "person-view",
+  "command": [
+    "x-axi",
+    "people",
+    "@NASA"
+  ],
+  "date": "2026-12-22",
+  "origin": "https://x.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 0,
+  "hosts": [
+    "api"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 1050,
+    "lines": 32,
+    "sha256": "56ccbf17c431e21e66d555d87fe9ee83538d203429a066c3a3542aa197a7103b",
+    "shape": {
+      "view": "string",
+      "as_of": "string",
+      "person": {
+        "handle": "string",
+        "name": "string",
+        "id": "string",
+        "url": "string",
+        "bio": "string",
+        "location": "string",
+        "website": "string",
+        "born": "string",
+        "joined": "string",
+        "verified": "string",
+        "posts_visible": "string",
+        "followers": "number",
+        "following": "number",
+        "affiliates": "number",
+        "posts": "number",
+        "media": "number",
+        "highlights": "number"
+      },
+      "you": "string",
+      "followed_by_people_you_follow": "string",
+      "can_message": "string",
+      "actions": [
+        {
+          "action": "string",
+          "command": "string"
+        }
+      ]
+    }
+  }
+}

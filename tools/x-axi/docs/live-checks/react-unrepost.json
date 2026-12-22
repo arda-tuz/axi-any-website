@@ -1,0 +1,40 @@
+{
+  "live_check_version": 1,
+  "row": "react-unrepost",
+  "command": [
+    "x-axi",
+    "react",
+    "unrepost",
+    "<post>"
+  ],
+  "date": "2026-12-22",
+  "origin": "https://x.com",
+  "exit_code": 0,
+  "requests": 3,
+  "writes": 1,
+  "hosts": [
+    "api"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 305,
+    "lines": 7,
+    "sha256": "f17fefc8d672d8095177f9db3639e4c5ec09b24f74def6e7c64cdb5c787f70c2",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "before": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

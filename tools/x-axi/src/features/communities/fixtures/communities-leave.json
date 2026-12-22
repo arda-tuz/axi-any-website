@@ -1,0 +1,65 @@
+{
+ "fixture_version": 1,
+ "id": "communities-leave",
+ "feature": "communities-leave (written by hand from the client code: the page was never captured sending it)",
+ "request": {
+  "method": "POST",
+  "origin": "https://api.x.com",
+  "path": "/graphql/{token}/communityJoinButtonLeaveMutation",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "authorization",
+   "content-type",
+   "timezone",
+   "x-client-transaction-id",
+   "x-csrf-token",
+   "x-twitter-active-user",
+   "x-twitter-auth-type",
+   "x-twitter-client-language"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "queryId": "string",
+    "variables": {
+     "communityId": "string",
+     "__relay_internal__pv__xclientsfeaturesappviewerisloggedinrelayprovider": "boolean"
+    }
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json",
+   "cache-control": "no-cache, no-store, max-age=0"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "community_leave": {
+     "__typename": "string",
+     "rest_id": "string",
+     "name": "string",
+     "viewer_relationship": {
+      "role": "string"
+     }
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "community_leave": {
+     "__typename": "Community",
+     "rest_id": "1",
+     "name": "sample",
+     "viewer_relationship": {
+      "role": "Member"
+     }
+    }
+   }
+  }
+ }
+}

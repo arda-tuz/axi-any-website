@@ -1,0 +1,62 @@
+{
+  "live_check_version": 1,
+  "row": "lists-read",
+  "command": [
+    "x-axi",
+    "lists",
+    "read",
+    "<list>",
+    "--limit",
+    "<value>"
+  ],
+  "date": "2026-12-22",
+  "origin": "https://x.com",
+  "exit_code": 0,
+  "requests": 3,
+  "writes": 0,
+  "hosts": [
+    "api"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 32036,
+    "lines": 116,
+    "sha256": "a6f4c011c57a23da515ca9f2a9b531e2129f46b2b57d9ab109f8ea3c5a183162",
+    "shape": {
+      "view": "string",
+      "as_of": "string",
+      "count": "string",
+      "showing": "string",
+      "list": {
+        "id": "string",
+        "name": "string",
+        "url": "string",
+        "about": "string",
+        "by": "string",
+        "visibility": "string",
+        "members": "number",
+        "followers": "number",
+        "you_follow_it": "string"
+      },
+      "posts": [
+        {
+          "id": "string",
+          "by": "string",
+          "at": "string",
+          "text": "string",
+          "has": "string",
+          "replies": "number",
+          "reposts": "number",
+          "quotes": "number",
+          "likes": "number",
+          "views": "number",
+          "you": "string",
+          "context": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

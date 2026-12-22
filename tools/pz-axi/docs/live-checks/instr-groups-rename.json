@@ -1,0 +1,43 @@
+{
+  "live_check_version": 1,
+  "row": "instr-groups-rename",
+  "command": [
+    "pz-axi",
+    "instr-groups",
+    "rename",
+    "<group>",
+    "<name>",
+    "--class",
+    "<id>"
+  ],
+  "date": "2026-12-21",
+  "origin": "https://piazza.com",
+  "exit_code": 0,
+  "requests": 3,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 455,
+    "lines": 7,
+    "sha256": "dd0e15e6fb0311f469e3c770f23928bbf5e29700db2da8ab0b010f8c12ffc1ac",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "before": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

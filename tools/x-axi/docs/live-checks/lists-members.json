@@ -1,0 +1,45 @@
+{
+  "live_check_version": 1,
+  "row": "lists-members",
+  "command": [
+    "x-axi",
+    "lists",
+    "members",
+    "<list>",
+    "--all"
+  ],
+  "date": "2026-12-22",
+  "origin": "https://x.com",
+  "exit_code": 0,
+  "requests": 3,
+  "writes": 0,
+  "hosts": [
+    "api"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 6023,
+    "lines": 45,
+    "sha256": "9440d445ee02694d9378fd39c010fd5f5ce22fe3c75e17689ffef14dfca39054",
+    "shape": {
+      "view": "string",
+      "as_of": "string",
+      "count": "string",
+      "showing": "string",
+      "x_counts": "number",
+      "read": "string",
+      "accounts": [
+        {
+          "user": "string",
+          "name": "string",
+          "bio": "string",
+          "verified": "string",
+          "you": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

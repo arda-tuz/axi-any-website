@@ -1,0 +1,72 @@
+{
+  "fixture_version": 1,
+  "id": "class-extra.network.add_response",
+  "feature": "teammate-search",
+  "captured_at": "2026-12-21T18:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "network.add_response"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "group_id": "string",
+          "response": {
+            "user_id": "string",
+            "date": "string",
+            "email": "string",
+            "name": "string",
+            "response_text": "string"
+          }
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": {
+        "response_id": "string"
+      },
+      "error": "null",
+      "aid": "string"
+    },
+    "body": {
+      "result": {
+        "response_id": "1797000000000abcdefgh"
+      },
+      "error": null,
+      "aid": "text 2"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "the qa bundle (Write your response..., Respond; the page reads response_id from the answer)",
+    "endpoint": "POST piazza.com/logic/api method=network.add_response",
+    "effect_basis": "declared",
+    "notes": [
+      "seen live in the write class on 2026-12-21: the answer is {response_id}, an id of the epoch milliseconds and eight letters; the site keeps the response as sent"
+    ]
+  }
+}

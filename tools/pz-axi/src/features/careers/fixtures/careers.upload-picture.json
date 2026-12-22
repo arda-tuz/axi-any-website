@@ -1,0 +1,51 @@
+{
+  "fixture_version": 1,
+  "id": "careers.upload-picture",
+  "feature": "careers-profile-picture",
+  "captured_at": "2026-12-22T03:30:00.000Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/upload/upload_photo",
+    "query": {
+      "uid": "string",
+      "ret_all": "string"
+    },
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "multipart",
+      "shape": {
+        "user[photo]": "file"
+      }
+    },
+    "effect": "write"
+  },
+  "x_recon": {
+    "values": "invented",
+    "source": "added by hand from the page's code (student_profile.js: uploadProfilePic, alias user[photo], answer: the addresses of the picture); never sent (it edits the profile employers see)",
+    "endpoint": "POST piazza.com/upload/upload_photo",
+    "effect_basis": "declared",
+    "notes": []
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "large": "string",
+      "original": "string"
+    },
+    "body": {
+      "large": "https://cdn-uploads.piazza.com/photos/ktest0000000001/large.png",
+      "original": "https://cdn-uploads.piazza.com/photos/ktest0000000001/original.png"
+    }
+  }
+}

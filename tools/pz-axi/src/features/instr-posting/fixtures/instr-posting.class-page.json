@@ -1,0 +1,39 @@
+{
+  "fixture_version": 1,
+  "id": "instr-posting.class-page",
+  "feature": "instr-post-form",
+  "captured_at": "2026-12-21T13:00:00Z",
+  "request": {
+    "method": "GET",
+    "origin": "https://piazza.com",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "cookie"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "none",
+      "shape": null
+    },
+    "path": "/class/kipclass00001"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8"
+    },
+    "body_kind": "text",
+    "body": "<!DOCTYPE html>\n<html><head>\n  <meta name=\"csrf_token\" content=\"0123456789abcdef0123456789abcdef0123456789abcdef\" />\n<script src=\"https://piazza.com/packs/js/runtime~qa-0a1b2c3d4e5f60718293.js\"></script>\n<script src=\"https://piazza.com/packs/js/qa-0a1b2c3d4e5f60718293.chunk.js\"></script>\n</head><body><div id=\"react-root\"></div></body></html>",
+    "shape": null
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "copy of the site fixture page-class (invented values), as the feed and class-extra groups' copies are",
+    "notes": [
+      "the path names the class where the test account is a professor in one of its two groups, with polls (a licensed class) and the reading list on, so this copy wins over page-class for that class alone",
+      "fake.ts adds the page's `USER = {...};` script (the class's folders, groups, licence and reading-list setting; the account's role, groups and editor) to this document"
+    ]
+  }
+}

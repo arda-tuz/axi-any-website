@@ -1,0 +1,38 @@
+{
+  "live_check_version": 1,
+  "row": "lists-delete",
+  "command": [
+    "x-axi",
+    "lists",
+    "delete",
+    "<list>",
+    "--yes"
+  ],
+  "date": "2026-12-22",
+  "origin": "https://x.com",
+  "exit_code": 0,
+  "requests": 3,
+  "writes": 1,
+  "hosts": [
+    "api"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 280,
+    "lines": 6,
+    "sha256": "4023164c3b1738933cf06ebdb7e2d78599093553f219acf156237075b64aa7bf",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "before": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string"
+    }
+  }
+}

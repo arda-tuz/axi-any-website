@@ -1,0 +1,40 @@
+{
+  "live_check_version": 1,
+  "row": "lists-create",
+  "command": [
+    "x-axi",
+    "lists",
+    "create",
+    "<name>"
+  ],
+  "date": "2026-12-22",
+  "origin": "https://x.com",
+  "exit_code": 0,
+  "requests": 3,
+  "writes": 1,
+  "hosts": [
+    "api"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 378,
+    "lines": 10,
+    "sha256": "9ceef498e570950f2bc4a5d9cc38ceee730e527cd90c47cb938680dd542b0fb9",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "before": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

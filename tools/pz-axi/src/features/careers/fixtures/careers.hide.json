@@ -1,0 +1,62 @@
+{
+  "fixture_version": 1,
+  "id": "careers.hide",
+  "feature": "careers-company-marks",
+  "captured_at": "2026-12-22T03:30:00.000Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "company.hide"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "id": "string",
+          "unhide?": "boolean"
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "x_recon": {
+    "values": "invented",
+    "source": "added by hand from the page's code (students_company_dashboard_new.js: hide); never sent (companies or students see it)",
+    "endpoint": "POST piazza.com/logic/api method=company.hide",
+    "effect_basis": "declared",
+    "notes": [
+      "the page reads nothing of the answer"
+    ]
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": "string",
+      "error": "null|string",
+      "aid": "string"
+    },
+    "body": {
+      "result": "OK",
+      "error": null,
+      "aid": "kaid0000000009"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "live_check_version": 1,
+  "row": "instr-settings-general",
+  "command": [
+    "pz-axi",
+    "instr-class",
+    "settings",
+    "--class",
+    "<id>"
+  ],
+  "date": "2026-12-21",
+  "origin": "https://piazza.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 2863,
+    "lines": 26,
+    "sha256": "52f9428cb4d371c7d7912e6067903477cae57d33ede7569bef45bd7c5e1a3d3d",
+    "shape": {
+      "view": "string",
+      "as_of": "string",
+      "about": [
+        "string"
+      ],
+      "class_information": {
+        "course_number": "string",
+        "course_name": "string",
+        "class_term": "string",
+        "start_date": "string"
+      },
+      "other_term": "string",
+      "piazza_license": "string",
+      "license_notes": [
+        "string"
+      ],
+      "signup_link": "string",
+      "signup_link_note": "string",
+      "access_code": "string",
+      "stored_code": "string",
+      "class_link": "string",
+      "class_link_note": "string",
+      "instructor_self_signup": "string",
+      "instructor_self_signup_note": "string",
+      "class_status": "string",
+      "class_status_note": "string",
+      "schedule_lock_dates": "string",
+      "your_computer_time": "string",
+      "detected_timezone": "string",
+      "scheduled_locks": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

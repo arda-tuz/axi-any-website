@@ -1,0 +1,64 @@
+{
+  "fixture_version": 1,
+  "id": "post-read.content.get_followup_summary",
+  "feature": "post-followup-summary",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "content.get_followup_summary"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "cid": "string"
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8"
+    },
+    "body_kind": "json",
+    "body": {
+      "result": {
+        "summary": "synthesized summary line 1\nsynthesized summary line 2",
+        "when": "2001-02-03T04:05:06Z"
+      },
+      "error": null,
+      "aid": "text 1"
+    },
+    "shape": {
+      "result": {
+        "summary": "string",
+        "when": "string"
+      },
+      "error": "null",
+      "aid": "string"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "client code (qa bundle): Np = content.get_followup_summary {cid} -> its result is stored as the post's followup_summary, read as .summary (text with line breaks) and .when (a date)",
+    "notes": [
+      "written by hand: no capture exists. Summaries are off (`config.summarize_followups: false`) in every class of this account, so the button never showed and the answer shape is the client code's reading of it",
+      "effect write: the Summarize / Update Summary button makes the summary and the site stores it on the post (content.followup_summary), which every reader then sees"
+    ]
+  }
+}

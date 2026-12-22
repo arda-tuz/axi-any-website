@@ -1,0 +1,43 @@
+{
+  "live_check_version": 1,
+  "row": "instr-folder-delete",
+  "command": [
+    "pz-axi",
+    "instr-folders",
+    "delete",
+    "<folder>",
+    "<folder>",
+    "--class",
+    "<id>"
+  ],
+  "date": "2026-12-21",
+  "origin": "https://piazza.com",
+  "exit_code": 0,
+  "requests": 3,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 534,
+    "lines": 9,
+    "sha256": "0214139928fd678264f049fdb628e26f791a39d500ab3a78571d514ddb0c3fb0",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "before": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

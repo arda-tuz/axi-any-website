@@ -1,0 +1,75 @@
+{
+  "live_check_version": 1,
+  "row": "instr-post-form",
+  "command": [
+    "pz-axi",
+    "instr-posting",
+    "form",
+    "--class",
+    "<id>"
+  ],
+  "date": "2026-12-21",
+  "origin": "https://piazza.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 3022,
+    "lines": 38,
+    "sha256": "826619bfa76b908319226560b4b576e912e06302796a70ce260423229ec17e6a",
+    "shape": {
+      "form": "string",
+      "as_of": "string",
+      "post_type": [
+        {
+          "type": "string",
+          "flag": "string",
+          "offered": "string"
+        }
+      ],
+      "post_to": [
+        {
+          "choice": "string",
+          "flag": "string",
+          "offered": "string"
+        }
+      ],
+      "members": [
+        {
+          "id": "string",
+          "name": "string",
+          "role": "string"
+        }
+      ],
+      "folders": "string",
+      "summary": "string",
+      "details": "string",
+      "editor": [
+        {
+          "editor": "string",
+          "flag": "string",
+          "note?": "string"
+        }
+      ],
+      "posting_options": [
+        {
+          "option": "string",
+          "flag": "string"
+        }
+      ],
+      "buttons": [
+        {
+          "button": "string",
+          "command": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "fixture_version": 1,
+  "id": "sign-in",
+  "feature": "the sign-in form, sent; built from the form in the page's HTML, never captured (no password was typed)",
+  "captured_at": "2026-12-22T09:00:00.000Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/class",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept"
+    ],
+    "body": {
+      "kind": "form",
+      "shape": {
+        "from": "string",
+        "email": "string",
+        "password": "string",
+        "remember": "string",
+        "csrf_token": "string"
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8"
+    },
+    "body_kind": "text",
+    "shape": null,
+    "body": "<!DOCTYPE html><html><head><title>Piazza</title></head><body></body></html>"
+  }
+}

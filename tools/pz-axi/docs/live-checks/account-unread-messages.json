@@ -1,0 +1,31 @@
+{
+  "live_check_version": 1,
+  "row": "account-unread-messages",
+  "command": [
+    "pz-axi",
+    "account",
+    "messages"
+  ],
+  "date": "2026-12-21",
+  "origin": "https://piazza.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 243,
+    "lines": 4,
+    "sha256": "6225fbce4fed96dd7aaddbbde74b5addaee8309b722b0e88a0bf0fce32baa182",
+    "shape": {
+      "view": "string",
+      "as_of": "string",
+      "unread": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

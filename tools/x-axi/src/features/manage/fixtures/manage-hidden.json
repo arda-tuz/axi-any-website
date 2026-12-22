@@ -1,0 +1,86 @@
+{
+ "fixture_version": 1,
+ "id": "manage-hidden",
+ "feature": "manage-hidden (made from a plain read, not from a capture)",
+ "captured_at": "2026-12-22T05:30:00.000Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://api.x.com",
+  "path": "/graphql/{token}/hiddenRepliesModeratedTimelineQuery",
+  "query": {
+   "variables": "string"
+  },
+  "discriminator": null,
+  "headers": [
+   "authorization",
+   "content-type",
+   "timezone",
+   "x-client-transaction-id",
+   "x-csrf-token",
+   "x-twitter-active-user",
+   "x-twitter-auth-type",
+   "x-twitter-client-language"
+  ],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json",
+   "cache-control": "no-cache, no-store, max-age=0"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "tweet_result_by_rest_id": {
+     "id": "string",
+     "rest_id": "string",
+     "result": {
+      "__typename": "string",
+      "id": "string",
+      "moderated_tweet_timeline": {
+       "id": "string",
+       "timeline": {
+        "id": "string",
+        "instructions": [
+         {
+          "__typename": "string",
+          "entries": []
+         }
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "tweet_result_by_rest_id": {
+     "id": "sample",
+     "rest_id": "sample",
+     "result": {
+      "__typename": "sample",
+      "id": "sample",
+      "moderated_tweet_timeline": {
+       "id": "sample",
+       "timeline": {
+        "id": "sample",
+        "instructions": [
+         {
+          "__typename": "sample",
+          "entries": []
+         }
+        ]
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

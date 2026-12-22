@@ -1,0 +1,43 @@
+{
+  "live_check_version": 1,
+  "row": "instr-live-qa",
+  "command": [
+    "pz-axi",
+    "instr-live",
+    "start",
+    "--hours",
+    "1",
+    "--class",
+    "<id>"
+  ],
+  "date": "2026-12-21",
+  "origin": "https://piazza.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 648,
+    "lines": 10,
+    "sha256": "177252e2ce176c795e6142ab8c0ba142b3e3675bca8da7d92e570999050b5dc7",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "before": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

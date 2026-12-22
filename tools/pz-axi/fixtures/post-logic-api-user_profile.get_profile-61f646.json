@@ -1,0 +1,261 @@
+{
+  "fixture_version": 1,
+  "id": "post-logic-api-user_profile.get_profile-61f646",
+  "feature": "class-landing",
+  "captured_at": "2026-12-21T12:54:32.758Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "user_profile.get_profile"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {}
+      }
+    },
+    "effect": "read"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": {
+        "side_projects": [],
+        "courses_stud": {},
+        "roles": [],
+        "research": [],
+        "skills": [],
+        "companies": [],
+        "school_id": "string",
+        "school": "string",
+        "contact": {
+          "skype": "null",
+          "website": "null",
+          "phone": "null",
+          "email": "string"
+        },
+        "last_update": "number",
+        "links": {
+          "twitter": "null",
+          "github": "null",
+          "facebook": "null",
+          "linkedin": "null",
+          "stackoverflow": "null"
+        },
+        "company": {},
+        "photo_url": "null",
+        "resume_req": {},
+        "email": "string",
+        "work_experience": [],
+        "courses_inst": {},
+        "work": [],
+        "profile_settings": {
+          "company_profile": "boolean",
+          "company_see": "boolean",
+          "any_full": "boolean",
+          "any_see": "boolean",
+          "company_full": "boolean",
+          "any_profile": "boolean",
+          "view_count": "number",
+          "last_view_count_update": "string"
+        },
+        "academics": {
+          "program": "string",
+          "major": "string",
+          "minor": "string",
+          "grad_year": "string",
+          "grad_month": "string"
+        },
+        "tags": [
+          "string"
+        ],
+        "worked_at": [],
+        "user_id": "string",
+        "schools": [
+          {
+            "name": "string",
+            "id": "string"
+          }
+        ],
+        "awards": [],
+        "name": "string",
+        "all_classes": {
+          "*": {
+            "difficulty?": "string",
+            "student_count": "number",
+            "school_id": "string",
+            "subject?": "string",
+            "num": "string",
+            "name": "string",
+            "term": "string",
+            "id": "string",
+            "category?": "string",
+            "job?": "string",
+            "type?": "string",
+            "instructors": [
+              {
+                "name": "string",
+                "id": "string"
+              }
+            ],
+            "topics?": [
+              "string"
+            ],
+            "is_top?": "boolean"
+          }
+        }
+      },
+      "error": "null",
+      "aid": "string"
+    },
+    "body": {
+      "result": {
+        "side_projects": [],
+        "courses_stud": {},
+        "roles": [],
+        "research": [],
+        "skills": [],
+        "companies": [],
+        "school_id": "text 1",
+        "school": "text 2",
+        "contact": {
+          "skype": null,
+          "website": null,
+          "phone": null,
+          "email": "user3@example.test"
+        },
+        "last_update": 981173106004,
+        "links": {
+          "twitter": null,
+          "github": null,
+          "facebook": null,
+          "linkedin": null,
+          "stackoverflow": null
+        },
+        "company": {},
+        "photo_url": null,
+        "resume_req": {},
+        "email": "user3@example.test",
+        "work_experience": [],
+        "courses_inst": {},
+        "work": [],
+        "profile_settings": {
+          "company_profile": true,
+          "company_see": true,
+          "any_full": false,
+          "any_see": true,
+          "company_full": false,
+          "any_profile": true,
+          "view_count": 5,
+          "last_view_count_update": "2001-02-03T04:05:06Z"
+        },
+        "academics": {
+          "program": "text 7",
+          "major": "text 8",
+          "minor": "",
+          "grad_year": "1009",
+          "grad_month": "0"
+        },
+        "tags": [
+          "text 11",
+          "text 12"
+        ],
+        "worked_at": [],
+        "user_id": "ktest0000000001",
+        "schools": [
+          {
+            "name": "text 2",
+            "id": "text 1"
+          }
+        ],
+        "awards": [],
+        "name": "Sample Student",
+        "all_classes": {
+          "key-24": {
+            "student_count": 25,
+            "school_id": "text 1",
+            "topics": [
+              "text 26",
+              "text 27"
+            ],
+            "num": "text 28",
+            "name": "text 29",
+            "term": "text 30",
+            "id": "text 31",
+            "instructors": [
+              {
+                "name": "text 32",
+                "id": "text 33"
+              }
+            ]
+          },
+          "key-34": {
+            "student_count": 35,
+            "school_id": "text 1",
+            "topics": [
+              "text 27"
+            ],
+            "num": "text 36",
+            "name": "text 37",
+            "term": "text 38",
+            "id": "text 39",
+            "instructors": [
+              {
+                "name": "text 40",
+                "id": "text 41"
+              }
+            ]
+          },
+          "ktestclass00001": {
+            "difficulty": "",
+            "student_count": 16,
+            "school_id": "text 1",
+            "subject": "",
+            "num": "TEST 101",
+            "name": "Sample Class",
+            "term": "Fall 2026",
+            "id": "ktestclass00001",
+            "category": "",
+            "job": "",
+            "type": "text 21",
+            "instructors": [
+              {
+                "name": "user22@example.test",
+                "id": "text 23"
+              }
+            ]
+          }
+        }
+      },
+      "error": null,
+      "aid": "text 42"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza request 4",
+    "endpoint": "POST piazza.com/logic/api method=user_profile.get_profile",
+    "effect_basis": "declared",
+    "notes": [
+      "maps (keys are data: invented in the body, {\"*\": S} in the shape): $.result.all_classes"
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "fixture_version": 1,
+  "id": "account-licence",
+  "feature": "account-licence",
+  "captured_at": "2026-12-21T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "licensing.create_student_license"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "term": "string",
+          "sid": "string",
+          "nid": "string",
+          "redirect": "string",
+          "amount": "number",
+          "invoice": "boolean"
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": {
+        "license": {
+          "payments": {
+            "*": {
+              "stripe": {
+                "session_id?": "string",
+                "invoice_id?": "string"
+              }
+            }
+          }
+        }
+      },
+      "error": "null",
+      "aid": "string"
+    },
+    "body": {
+      "result": {
+        "license": {
+          "payments": {
+            "key-1": {
+              "stripe": {
+                "session_id": "text 1"
+              }
+            }
+          }
+        }
+      },
+      "error": null,
+      "aid": "text 2"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "hand-written from the qa bundle (the class page's contribution prompt: licensing.create_student_license {term, sid, nid, redirect, amount, invoice}; the page opens result.license.payments[first].stripe.session_id at the payment provider, or says the invoice was sent); never captured: it is a payment",
+    "effect_basis": "declared",
+    "notes": [
+      "the answer's shape is the part the page reads"
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "fixture_version": 1,
+  "id": "instr-live.network.set_live_state",
+  "feature": "instr-live-qa",
+  "captured_at": "2026-12-21T15:50:11.529Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "network.set_live_state"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "nid": "string",
+          "new_state": "boolean",
+          "hours?": "number"
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": {
+        "sessions": {
+          "*": {
+            "uid": "string",
+            "start": "string",
+            "end": "number",
+            "id": "string"
+          }
+        },
+        "current?": "string"
+      },
+      "error": "null",
+      "aid": "string"
+    },
+    "body": {
+      "result": {
+        "sessions": {
+          "key-1": {
+            "uid": "text 2",
+            "start": "2001-02-03T04:05:06Z",
+            "end": 981173106004,
+            "id": "text 5"
+          }
+        },
+        "current": "text 5"
+      },
+      "error": null,
+      "aid": "text 6"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza request 444",
+    "endpoint": "POST piazza.com/logic/api method=network.set_live_state",
+    "effect_basis": "name",
+    "notes": [
+      "response.shape is merged from 4 captured answers of this endpoint",
+      "maps (keys are data: invented in the body, {\"*\": S} in the shape): $.result.sessions",
+      "renamed from recon id post-logic-api-network.set_live_state-88f27b so that ids stay unique across feature groups",
+      "one fixture for start (444) and stop (454, recon id post-logic-api-network.set_live_state-8facc0): `hours` is sent for a start only, `current` is answered while a session runs"
+    ]
+  }
+}

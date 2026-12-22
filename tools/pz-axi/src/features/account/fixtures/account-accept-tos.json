@@ -1,0 +1,58 @@
+{
+  "fixture_version": 1,
+  "id": "account-accept-tos",
+  "feature": "account-careers-optin",
+  "captured_at": "2026-12-21T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "user_profile.accept_tos"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {}
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": "string",
+      "error": "null",
+      "aid": "string"
+    },
+    "body": {
+      "result": "text 1",
+      "error": null,
+      "aid": "text 2"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "hand-written from the account bundle (Piazza Network Preferences, In the Piazza Network on, Save: the terms modal's confirm sends user_profile.accept_tos {} then user_profile.opt_in {}); never captured: the request changes the account (built, not sent live)",
+    "effect_basis": "declared",
+    "notes": [
+      "the page does not read the answer"
+    ]
+  }
+}

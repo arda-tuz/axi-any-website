@@ -1,0 +1,131 @@
+{
+  "fixture_version": 1,
+  "id": "network.save_draft",
+  "feature": "save the New Post form as a draft",
+  "captured_at": "2026-12-21T15:39:50.915Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "network.save_draft"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "nid": "string",
+          "draft": {
+            "content": "string",
+            "editorType": "string",
+            "selectedPrivateUsers": {
+              "*": "number"
+            },
+            "folders": [
+              "string"
+            ],
+            "btn": {
+              "post_type_note": "boolean",
+              "post_type_poll": "boolean",
+              "post_type_question": "boolean",
+              "class_live": "boolean",
+              "entire_group": "boolean",
+              "class_subgroup": "boolean",
+              "individual_members": "boolean",
+              "selections_allowed_one": "boolean",
+              "selections_allowed_more": "boolean",
+              "poll_close_date_after": "boolean",
+              "poll_close_date_never": "number",
+              "show_poll_results_before_member_votes": "boolean",
+              "show_poll_results_after_member_votes": "boolean",
+              "show_poll_results_after_poll_closes": "boolean",
+              "show_poll_results_keep_private": "boolean",
+              "revotes_no": "boolean",
+              "revotes_yes": "boolean",
+              "poll_anonymity_everyone": "boolean",
+              "poll_anonymity_nobody": "boolean",
+              "poll_anonymity_students": "boolean",
+              "publish_later": "boolean",
+              "publish_now": "boolean",
+              "posting_options_bypass_email": "boolean",
+              "notify_mobile_update_input": "boolean",
+              "must_read": "boolean|number",
+              "must_read_manual": "boolean",
+              "must_read_to_post": "boolean",
+              "must_read_expire": "null|number",
+              "schedule_later": "boolean",
+              "schedule_later_time": "null|number",
+              "posting_options_announcement?": "boolean"
+            },
+            "txt": {
+              "subgroup_dropdown": "string",
+              "post_summary": "string",
+              "input_poll_explanation": "string",
+              "poll_close_date_menu": "number",
+              "new_post_anonymity": "string"
+            },
+            "questions": [
+              {
+                "answers": [
+                  {
+                    "id": "string",
+                    "text": "string",
+                    "deleted": "boolean"
+                  }
+                ],
+                "explanation": "string"
+              }
+            ],
+            "id?": "string"
+          }
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": "string",
+      "error": "null",
+      "aid": "string"
+    },
+    "body": {
+      "result": "text 1",
+      "error": null,
+      "aid": "text 2"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza request 402",
+    "endpoint": "POST piazza.com/logic/api method=network.save_draft",
+    "effect_basis": "name",
+    "notes": [
+      "response.shape is merged from 7 captured answers of this endpoint",
+      "request maps (keys are data, {\"*\": S} in the shape): req$.params.draft.selectedPrivateUsers",
+      "draft.selectedPrivateUsers values are 1 or null (the page's reduce gives {<id>: 1}; the post-write group's copy of the drafts says null|number), empty for a post to the class (seq 402); btn.posting_options_announcement? (the page leaves it out unless the announcement is on), btn.must_read boolean|number, btn.must_read_expire and btn.schedule_later_time null|number and the poll choices of questions[].answers added by hand from the qa bundle's saveDraft form (read 2026-12-21)",
+      "selectedPrivateUsers: the page sends {} for Entire Class (seq 402) and {<id>: 1} for each chosen recipient; verify-params compares map keys literally (a \"*\" key is not read as any key), so the keys are written with this group's fake ids (All Instructors of kipclass00001, a fake student), optional, as the post-write group's copy does",
+      "response.shape is merged from 5 captured answers of this endpoint",
+      "draft.id? (a draft saved again, seq 195), selectedPrivateUsers {\"<instr_nid>\": 1} (seq 178) and folders [string] (seq 178) added by hand",
+      "selectedPrivateUsers: the page sends {} for Entire Class and {\"instr_<class id>\": 1} for Instructors (seq 194, seq 178); verify-params compares map keys literally (a \"*\" key is not read as any key), so the key is written with this group's fake class id, optional",
+      "shared: one fixture for the groups that copied it (instr-posting.network.save_draft, post-write.network.save_draft), shapes merged on 2026-12-22"
+    ]
+  }
+}

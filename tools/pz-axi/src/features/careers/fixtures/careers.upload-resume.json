@@ -1,0 +1,42 @@
+{
+  "fixture_version": 1,
+  "id": "careers.upload-resume",
+  "feature": "careers-profile-resume",
+  "captured_at": "2026-12-22T03:30:00.000Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/careers/upload_resume",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "multipart",
+      "shape": {
+        "file": "file"
+      }
+    },
+    "effect": "write"
+  },
+  "x_recon": {
+    "values": "invented",
+    "source": "added by hand from the page's code (student_profile.js: uploader, alias file, answer: the address); never sent (it edits the profile employers see)",
+    "endpoint": "POST piazza.com/careers/upload_resume",
+    "effect_basis": "declared",
+    "notes": []
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "text/plain;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "text",
+    "shape": null,
+    "body": "https://cdn-uploads.piazza.com/careers/ktest0000000001/resume.pdf"
+  }
+}

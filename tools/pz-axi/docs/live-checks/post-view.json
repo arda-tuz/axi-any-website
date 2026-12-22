@@ -1,0 +1,89 @@
+{
+  "live_check_version": 1,
+  "row": "post-view",
+  "command": [
+    "pz-axi",
+    "post-read",
+    "view",
+    "<post>",
+    "--class",
+    "<id>"
+  ],
+  "date": "2026-12-21",
+  "origin": "https://piazza.com",
+  "exit_code": 0,
+  "requests": 4,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 3961,
+    "lines": 129,
+    "sha256": "0c57b71c7ade86d16a6e3cd79d838574e7c073e4c4fd9e25bcaa72c2a082e3ef",
+    "shape": {
+      "view": "string",
+      "as_of": "string",
+      "read_state": "string",
+      "post": {
+        "number": "string",
+        "id": "string",
+        "type": "string",
+        "url": "string",
+        "subject": "string",
+        "folders": "string",
+        "updated": "string",
+        "by": "string",
+        "created": "string",
+        "views": "string",
+        "good_question": "number",
+        "versions": "string",
+        "following": "string"
+      },
+      "body": "string",
+      "answers": [
+        {
+          "slot": "string",
+          "updated": "string",
+          "by": "string",
+          "endorsements": "number",
+          "versions": "number",
+          "text": "string"
+        }
+      ],
+      "followup_discussions": "string",
+      "followups": [
+        {
+          "ref": "string",
+          "state": "string",
+          "by": "string",
+          "when": "string",
+          "helpful": "number",
+          "text": "string",
+          "replies?": [
+            {
+              "by": "string",
+              "when": "string",
+              "helpful": "number",
+              "text": "string"
+            }
+          ],
+          "duplicate?": "string"
+        }
+      ],
+      "files": [
+        {
+          "name": "string",
+          "in": "string"
+        }
+      ],
+      "actions": [
+        {
+          "action": "string",
+          "command": "string"
+        }
+      ]
+    }
+  }
+}

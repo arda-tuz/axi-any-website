@@ -1,0 +1,215 @@
+{
+  "fixture_version": 1,
+  "id": "instr-resources.content.update",
+  "feature": "instr-resource-edit",
+  "captured_at": "2026-12-21T15:46:27.205Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "content.update"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "subject": "string",
+          "created": "string",
+          "id": "string",
+          "updated": "string",
+          "config": {
+            "section": "string",
+            "date": "string",
+            "resource_type": "string",
+            "visibility": "string"
+          },
+          "content": "string",
+          "cid": "string",
+          "anon?": "string",
+          "folders?": [],
+          "data?": "null",
+          "bucket_order?": "number",
+          "bucket_name?": "string",
+          "type?": "string",
+          "uid_a?": "string",
+          "children?": []
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": {
+        "network_id?": "string",
+        "subject?": "string",
+        "created": "string",
+        "id": "string",
+        "config": {
+          "section?": "string",
+          "date?": "string",
+          "resource_type?": "string",
+          "visibility?": "string",
+          "editor?": "string",
+          "has_emails_sent?": "number",
+          "must_read_version?": "number",
+          "must_read?": "boolean",
+          "feed_groups?": "string",
+          "live_closed?": "boolean"
+        },
+        "updated?": "string",
+        "anon?": "string",
+        "folders?": [
+          "string"
+        ],
+        "data?": {
+          "embed_links": [],
+          "upvotes?": [
+            "string"
+          ]
+        },
+        "no_upvotes?": "number",
+        "bucket_order?": "number",
+        "bucket_name?": "string",
+        "type?": "string",
+        "tag_good?": [],
+        "uid?": "string",
+        "children?": [
+          {
+            "anon?": "string",
+            "folders": [],
+            "data": {
+              "embed_links": []
+            },
+            "subject?": "string",
+            "created": "string",
+            "bucket_order": "number",
+            "bucket_name": "string",
+            "type": "string",
+            "tag_good?": [],
+            "uid?": "string",
+            "children": [],
+            "tag_good_arr?": [],
+            "id": "string",
+            "updated?": "string",
+            "config": {
+              "editor": "string"
+            },
+            "history_size?": "number",
+            "tag_endorse?": [],
+            "history?": [
+              {
+                "anon": "string",
+                "uid": "string",
+                "subject": "string",
+                "created": "string",
+                "content": "string"
+              }
+            ],
+            "tag_endorse_arr?": [],
+            "is_tag_endorse?": "boolean",
+            "no_upvotes?": "number",
+            "no_answer?": "number"
+          }
+        ],
+        "tag_good_arr?": [],
+        "no_answer?": "number",
+        "history_size?": "number",
+        "nr?": "number",
+        "no_answer_followup?": "number",
+        "change_log?": [
+          {
+            "anon": "string",
+            "uid": "string",
+            "data?": "string",
+            "v?": "string",
+            "type": "string",
+            "when": "string",
+            "to?": "string",
+            "cid?": "string"
+          }
+        ],
+        "history?": [
+          {
+            "anon": "string",
+            "uid": "string",
+            "subject": "string",
+            "created": "string",
+            "content": "string"
+          }
+        ],
+        "anon_map?": {},
+        "tags?": [
+          "string"
+        ],
+        "unique_views?": "number",
+        "anon_icons?": "boolean",
+        "status?": "string",
+        "drafts?": {},
+        "request_instructor?": "number",
+        "request_instructor_me?": "boolean",
+        "bookmarked?": "number",
+        "num_favorites?": "number",
+        "my_favorite?": "boolean",
+        "is_bookmarked?": "boolean",
+        "is_pinned?": "boolean",
+        "is_tag_good?": "boolean",
+        "q_edits?": [],
+        "i_edits?": [],
+        "s_edits?": [],
+        "t?": "number",
+        "default_anonymity?": "string",
+        "my_post?": "boolean",
+        "followup_summary?": {}
+      },
+      "error": "null|string",
+      "aid": "string",
+      "error_codes?": []
+    },
+    "body": {
+      "result": {
+        "network_id": "text 1",
+        "subject": "text 2",
+        "created": "2001-02-03T04:05:06Z",
+        "id": "text 4",
+        "config": {
+          "section": "text 5",
+          "date": "",
+          "resource_type": "text 6",
+          "visibility": "text 7"
+        },
+        "updated": "2001-02-03T04:05:06Z"
+      },
+      "error": null,
+      "aid": "text 9"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza requests 428 (rename), 528 (a link's new address), 530 (a date)",
+    "endpoint": "POST piazza.com/logic/api method=content.update",
+    "effect_basis": "name",
+    "notes": [
+      "response.shape is merged from 14 captured answers of this endpoint",
+      "request: the resource as the page holds it with the change and cid. After a reload the page holds a RESOURCES entry (subject, created, id, config, updated, content): those are required; the other keys (anon, folders, data, bucket_order, bucket_name, type, uid_a, children) are in the object the page holds only right after it created the resource, so they are optional (a body without them was accepted live, 2026-12-21)"
+    ]
+  }
+}

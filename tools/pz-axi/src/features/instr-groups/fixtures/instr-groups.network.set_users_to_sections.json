@@ -1,0 +1,116 @@
+{
+  "fixture_version": 1,
+  "id": "instr-groups.network.set_users_to_sections",
+  "feature": "instr-groups-csv",
+  "captured_at": "2026-12-21T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "network.set_users_to_sections"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "nid": "string",
+          "class_sections": {
+            "allow_enroll": "number",
+            "section_list": [
+              {
+                "id": "string",
+                "name": "string"
+              }
+            ]
+          },
+          "diffs": [
+            {
+              "id": "string",
+              "add": [
+                "string"
+              ],
+              "del": [
+                "string"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": [
+        {
+          "role": "string",
+          "name": "string",
+          "endorser": {},
+          "admin": "boolean",
+          "photo": "null",
+          "id": "string",
+          "photo_url": "null",
+          "email": "string",
+          "us": "boolean",
+          "admin_permission?": "number",
+          "facebook_id": "null",
+          "class_sections?": [
+            "string"
+          ]
+        }
+      ],
+      "error": "null|string",
+      "aid": "string",
+      "error_codes?": []
+    },
+    "body": {
+      "result": [
+        {
+          "role": "text 1",
+          "name": "text 2",
+          "endorser": {},
+          "admin": true,
+          "photo": null,
+          "id": "text 3",
+          "photo_url": null,
+          "email": "text 4",
+          "us": false,
+          "admin_permission": 5,
+          "facebook_id": null,
+          "class_sections": [
+            "text 6"
+          ]
+        }
+      ],
+      "error": null,
+      "aid": "text 7"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "hand-written from the configure_classes_react bundle (Create groups from a CSV file, Upload CSV, \"Confirm group assignments\")",
+    "endpoint": "POST piazza.com/logic/api method=network.set_users_to_sections",
+    "effect_basis": "declared",
+    "notes": [
+      "never captured (docs/scope.md: never upload a CSV); the answer is passed to the page's roster update, so it is taken to be the roster like set_class_sections' answer"
+    ]
+  }
+}

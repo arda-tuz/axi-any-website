@@ -1,0 +1,40 @@
+{
+  "live_check_version": 1,
+  "row": "react-unlike",
+  "command": [
+    "x-axi",
+    "react",
+    "unlike",
+    "<post>"
+  ],
+  "date": "2026-12-22",
+  "origin": "https://x.com",
+  "exit_code": 0,
+  "requests": 3,
+  "writes": 1,
+  "hosts": [
+    "api"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 279,
+    "lines": 7,
+    "sha256": "66e6c54b833bcf77ca9e65d7bd4f0d7f619d417037a619607172b33376d8d524",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "before": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

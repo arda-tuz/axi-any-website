@@ -1,0 +1,40 @@
+{
+  "live_check_version": 1,
+  "row": "person-unfollow",
+  "command": [
+    "x-axi",
+    "people",
+    "unfollow",
+    "@esa"
+  ],
+  "date": "2026-12-22",
+  "origin": "https://x.com",
+  "exit_code": 0,
+  "requests": 3,
+  "writes": 1,
+  "hosts": [
+    "api"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 245,
+    "lines": 7,
+    "sha256": "165a9bc8a170fd743c31a002fd17e5ea6a05d0e7c37383de6efd9497ca3060ee",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "before": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

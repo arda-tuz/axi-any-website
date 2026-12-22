@@ -1,0 +1,43 @@
+{
+  "fixture_version": 1,
+  "id": "instr-roster.download_roster",
+  "feature": "instr-roster-download",
+  "captured_at": "2026-12-21T15:18:31.595Z",
+  "request": {
+    "method": "GET",
+    "origin": "https://piazza.com",
+    "path": "/download_roster/{token}",
+    "query": {
+      "order?": "string"
+    },
+    "discriminator": null,
+    "headers": [],
+    "body": {
+      "kind": "none",
+      "shape": null
+    },
+    "effect": "read"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8",
+      "cache-control": "max-age=0, private, must-revalidate",
+      "content-disposition": "attachment; filename=\"piazza-den410_roster.csv\""
+    },
+    "body_kind": "text",
+    "shape": null,
+    "body": "name,email,role,groups\n\"Instructor, Sample\",instructor@example.edu,Instructor,\n"
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza request 333",
+    "endpoint": "GET piazza.com/download_roster/{token}",
+    "effect_basis": "method",
+    "notes": [
+      "the body is invented: a header line and one row in the captured form (seq 333: 71 characters, the CSV of a class with its only instructor)",
+      "query order=lastname when the list is sorted by last name (the default), no query when sorted by first name (code)",
+      "served as text/html although it is a CSV"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "live_check_version": 1,
+  "row": "lists-edit",
+  "command": [
+    "x-axi",
+    "lists",
+    "edit",
+    "<list>",
+    "--name",
+    "<text>",
+    "--about",
+    "<text>"
+  ],
+  "date": "2026-12-22",
+  "origin": "https://x.com",
+  "exit_code": 0,
+  "requests": 4,
+  "writes": 1,
+  "hosts": [
+    "api"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 334,
+    "lines": 8,
+    "sha256": "8b36e5c3c619bf8139ee53a057ade58c895bf40007fd6b164b670438f78520d1",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "before": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "fixture_version": 1,
+  "id": "sign-in-page",
+  "feature": "the sign-in page, read signed out: its form with the csrf token",
+  "captured_at": "2026-12-22T09:00:00.000Z",
+  "request": {
+    "method": "GET",
+    "origin": "https://piazza.com",
+    "path": "/account/login",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept"
+    ],
+    "body": {
+      "kind": "none",
+      "shape": null
+    },
+    "effect": "read"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8"
+    },
+    "body_kind": "text",
+    "shape": null,
+    "body": "<!DOCTYPE html><html><head><title>Piazza</title></head><body><script type=\"text/javascript\">\n  var ERROR_MSG = null;\n</script>\n<form role=\"form\" class=\"form-horizontal\" id=\"login-form\" method=\"post\" action=\"https://piazza.com/class\">\n<input type=\"hidden\" name=\"from\" value=\"/signup\"/>\n<input required aria-required=\"true\" type=\"text\" class=\"form-control\" id=\"email_field\" name=\"email\" value=\"\" aria-label=\"Email address\"/>\n<input required aria-required=\"true\" type=\"password\" class=\"form-control\" id=\"password_field\" name=\"password\" aria-label=\"user password\"/>\n<input type=\"checkbox\" id=\"remember\" name=\"remember\" checked=\"checked\"/>\n<input type=\"hidden\" name=\"csrf_token\" value=\"0123456789abcdef0123456789abcdef0123456789abcdef\">\n<button id=\"modal_login_button\">Log in</button></form></body></html>"
+  }
+}

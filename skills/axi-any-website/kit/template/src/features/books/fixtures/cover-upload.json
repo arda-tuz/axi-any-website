@@ -1,0 +1,44 @@
+{
+  "fixture_version": 1,
+  "id": "cover-upload",
+  "feature": "scaffold example: uploading a cover image for a book",
+  "captured_at": "2026-01-05T10:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "__ORIGIN__",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie",
+      "x-csrf-token"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "multipart",
+      "shape": {
+        "caption": "string",
+        "cover": "file"
+      }
+    },
+    "path": "/api/books/{id}/cover"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "id": "b-101",
+      "cover_url": "https://static.bookshop.example/covers/b-101.png",
+      "bytes": 68
+    },
+    "shape": {
+      "id": "string",
+      "cover_url": "string",
+      "bytes": "number"
+    }
+  }
+}

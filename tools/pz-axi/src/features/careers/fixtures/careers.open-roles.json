@@ -1,0 +1,135 @@
+{
+  "fixture_version": 1,
+  "id": "careers.open-roles",
+  "feature": "careers-jobs",
+  "captured_at": "2026-12-22T03:30:00.000Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "company_open_roles.get_open_role_posts"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {}
+      }
+    },
+    "effect": "read"
+  },
+  "x_recon": {
+    "values": "invented",
+    "source": "added by hand from the page's code (students_jobs.js); never sent (companies or students see it)",
+    "endpoint": "POST piazza.com/logic/api method=company_open_roles.get_open_role_posts",
+    "effect_basis": "declared",
+    "notes": [
+      "the answer's fields are those the page's code reads"
+    ]
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": [
+        {
+          "id": "string",
+          "version": "number",
+          "internal_id": "string",
+          "company_id": "string",
+          "company_name": "string",
+          "job_title": "string",
+          "job_type": "string",
+          "job_location": [
+            "string"
+          ],
+          "job_url": "string",
+          "application_type": "string",
+          "summary": "string",
+          "created_at": "string",
+          "filters": {
+            "program": [
+              "string"
+            ],
+            "major": [
+              "string"
+            ],
+            "visa": "string"
+          }
+        }
+      ],
+      "error": "null|string",
+      "aid": "string"
+    },
+    "body": {
+      "result": [
+        {
+          "id": "krole000001",
+          "version": 2,
+          "internal_id": "exampleco",
+          "company_id": "co_kexample00001",
+          "company_name": "Example Co",
+          "job_title": "deneme Engineer",
+          "job_type": "fulltime",
+          "job_location": [
+            "Example City, EX",
+            "Remote"
+          ],
+          "job_url": "https://example.com/jobs/1",
+          "application_type": "resume",
+          "summary": "<p>Build <b>invented</b> things.</p>",
+          "created_at": "12/01/2098",
+          "filters": {
+            "program": [
+              "program_undergraduate"
+            ],
+            "major": [
+              "Sample Major"
+            ],
+            "visa": "yes"
+          }
+        },
+        {
+          "id": "krole000002",
+          "version": 2,
+          "internal_id": "sampleworks",
+          "company_id": "co_ksample000001",
+          "company_name": "Sample Works",
+          "job_title": "deneme Intern",
+          "job_type": "internship",
+          "job_location": [
+            "Sample Town, SA"
+          ],
+          "job_url": "example.com/jobs/2",
+          "application_type": "link",
+          "summary": "<p>Learn.</p>",
+          "created_at": "12/02/2098",
+          "filters": {
+            "program": [
+              "program_phd"
+            ],
+            "major": [],
+            "visa": "no"
+          }
+        }
+      ],
+      "error": null,
+      "aid": "kaid0000000009"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "live_check_version": 1,
+  "row": "instr-feed-item-menu",
+  "command": [
+    "pz-axi",
+    "instr-post-actions",
+    "menu",
+    "<post>",
+    "--class",
+    "<id>"
+  ],
+  "date": "2026-12-21",
+  "origin": "https://piazza.com",
+  "exit_code": 0,
+  "requests": 5,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 3127,
+    "lines": 34,
+    "sha256": "9743943407d81180e555d418e6c5664fd9cf2216bde67669d3707e4fab109527",
+    "shape": {
+      "menus": "string",
+      "as_of": "string",
+      "read_state": "string",
+      "post_actions": [
+        {
+          "item": "string",
+          "command": "string"
+        }
+      ],
+      "feed_item_menu": [
+        {
+          "item": "string",
+          "command": "string"
+        }
+      ],
+      "answer_menus": [
+        {
+          "answer": "string",
+          "item": "string",
+          "command": "string"
+        }
+      ],
+      "ban_console": [
+        {
+          "entry": "number",
+          "contributor": "string",
+          "action": "string",
+          "when": "string",
+          "ban": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

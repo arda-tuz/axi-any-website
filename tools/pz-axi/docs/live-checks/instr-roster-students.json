@@ -1,0 +1,37 @@
+{
+  "live_check_version": 1,
+  "row": "instr-roster-students",
+  "command": [
+    "pz-axi",
+    "instr-roster",
+    "students",
+    "--class",
+    "<id>"
+  ],
+  "date": "2026-12-21",
+  "origin": "https://piazza.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 1115,
+    "lines": 8,
+    "sha256": "209cb08fd02d17575a155f22df823bc4786a52ca7ea8a321841d89861a7f1cb3",
+    "shape": {
+      "view": "string",
+      "as_of": "string",
+      "class": "string",
+      "enrolled": "string",
+      "page": "string",
+      "about": "string",
+      "students": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

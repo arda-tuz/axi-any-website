@@ -1,0 +1,63 @@
+{
+  "fixture_version": 1,
+  "id": "instr-post-actions.content.remove_feedback",
+  "feature": "instr-endorse",
+  "captured_at": "2026-12-21T16:01:51.614Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "content.remove_feedback"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "cid": "string",
+          "type": "string"
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": "string",
+      "error": "null",
+      "aid": "string"
+    },
+    "body": {
+      "result": "text 1",
+      "error": null,
+      "aid": "text 2"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza request 489",
+    "endpoint": "POST piazza.com/logic/api method=content.remove_feedback",
+    "effect_basis": "name",
+    "notes": [
+      "response.shape is merged from 4 captured answers of this endpoint",
+      "renamed from recon id post-logic-api-content.remove_feedback-4e1afb so that ids stay unique across feature groups (seq 489)"
+    ]
+  }
+}

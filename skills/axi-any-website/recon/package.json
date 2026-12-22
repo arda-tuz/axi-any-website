@@ -1,0 +1,36 @@
+{
+  "name": "recon",
+  "version": "0.4.0",
+  "private": true,
+  "description": "Capture and discovery instrument for axi-any-website: an in-page capture shim and a raw, local per-site ledger with endpoint, parameter, auth and page-data analysis, fixtures and builder packets",
+  "type": "module",
+  "bin": {
+    "recon": "dist/bin/recon.js"
+  },
+  "files": [
+    "dist",
+    "shim.js",
+    "README.md",
+    "NOTICE"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && chmod +x dist/bin/recon.js && node scripts/build-shim.ts",
+    "typecheck": "tsc -p tsconfig.check.json",
+    "check:shim": "node scripts/build-shim.ts --check",
+    "test": "npm run build && node --test --test-concurrency=1 test/e2e/*.test.ts",
+    "dev": "node bin/recon.ts",
+    "check": "npm run typecheck && npm test && npm run check:shim"
+  },
+  "dependencies": {
+    "@toon-format/toon": "2.3.1",
+    "axi-sdk-js": "0.1.14"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "esbuild": "0.28.2",
+    "typescript": "7.0.2"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "fixture_version": 1,
+  "id": "instr-resources.update_resource",
+  "feature": "instr-resource-update",
+  "captured_at": "2026-12-21T16:12:55.677Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/class_profile/update_resource",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "multipart",
+      "shape": {
+        "file": "file",
+        "nid": "string",
+        "cid": "string",
+        "name": "string"
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "max-age=0, private, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": "string",
+      "updated": "string"
+    },
+    "body": {
+      "result": "text 1",
+      "updated": "2001-02-03T04:05:06.000Z"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza request 529 (multipart)",
+    "endpoint": "POST piazza.com/class_profile/update_resource",
+    "effect_basis": "name",
+    "notes": []
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "live_check_version": 1,
+  "row": "person-posts",
+  "command": [
+    "x-axi",
+    "people",
+    "posts",
+    "@NASA",
+    "--limit",
+    "45",
+    "--full"
+  ],
+  "date": "2026-12-22",
+  "origin": "https://x.com",
+  "exit_code": 0,
+  "requests": 3,
+  "writes": 0,
+  "hosts": [
+    "api"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 35786,
+    "lines": 51,
+    "sha256": "6dbf8b109a21b600a6752fb1d8a37cbd01a3ba29f427df4d59c2ba9d9bf8030a",
+    "shape": {
+      "view": "string",
+      "as_of": "string",
+      "count": "string",
+      "showing": "string",
+      "posts": [
+        {
+          "id": "string",
+          "by": "string",
+          "at": "string",
+          "text": "string",
+          "attached": "string",
+          "replies": "number",
+          "reposts": "number",
+          "quotes": "number",
+          "likes": "number",
+          "views": "number",
+          "you": "string",
+          "context": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "live_check_version": 1,
+  "row": "post-look",
+  "command": [
+    "x-axi",
+    "post",
+    "look",
+    "<post>"
+  ],
+  "date": "2026-12-22",
+  "origin": "https://x.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "api"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 2812,
+    "lines": 7,
+    "sha256": "2927b7833eb2f23a9150221b6cc7446e223f08e882115f751d60db493edbc469",
+    "shape": {
+      "view": "string",
+      "as_of": "string",
+      "on_the_sheets": "string",
+      "sheets": [
+        "string"
+      ],
+      "said": [
+        {
+          "id": "string",
+          "n": "number",
+          "seconds": "number",
+          "from": "string",
+          "language": "string",
+          "words": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

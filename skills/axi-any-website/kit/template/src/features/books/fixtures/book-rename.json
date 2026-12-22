@@ -1,0 +1,43 @@
+{
+  "fixture_version": 1,
+  "id": "book-rename",
+  "feature": "scaffold example: renaming a book (the pencil next to the title)",
+  "captured_at": "2026-01-05T10:00:00Z",
+  "request": {
+    "method": "PATCH",
+    "origin": "__ORIGIN__",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie",
+      "x-csrf-token"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "title": "string"
+      }
+    },
+    "path": "/api/books/{id}"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "id": "b-101",
+      "title": "The Glass Orchard",
+      "updated_at": "2026-01-05T10:00:00Z"
+    },
+    "shape": {
+      "id": "string",
+      "title": "string",
+      "updated_at": "string"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "live_check_version": 1,
+  "row": "instr-folder-subfolder",
+  "command": [
+    "pz-axi",
+    "instr-folders",
+    "subfolder",
+    "<folder>",
+    "<name>",
+    "--class",
+    "<id>"
+  ],
+  "date": "2026-12-21",
+  "origin": "https://piazza.com",
+  "exit_code": 0,
+  "requests": 3,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 417,
+    "lines": 7,
+    "sha256": "c6ccdbda928b2b74538b11d1eeac22e7b30cae582ea3a96b08e0a6e2ad290d27",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "before": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

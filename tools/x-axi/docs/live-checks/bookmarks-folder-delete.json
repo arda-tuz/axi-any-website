@@ -1,0 +1,40 @@
+{
+  "live_check_version": 1,
+  "row": "bookmarks-folder-delete",
+  "command": [
+    "x-axi",
+    "bookmarks",
+    "delete-folder",
+    "deneme 2"
+  ],
+  "date": "2026-12-22",
+  "origin": "https://x.com",
+  "exit_code": 0,
+  "requests": 3,
+  "writes": 1,
+  "hosts": [
+    "api"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 295,
+    "lines": 7,
+    "sha256": "83f9822681063525aa574407f2a489d185726c37cae34ca04b3699fa42d132f4",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "before": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

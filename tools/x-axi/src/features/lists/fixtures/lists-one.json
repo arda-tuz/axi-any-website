@@ -1,0 +1,148 @@
+{
+ "fixture_version": 1,
+ "id": "lists-one",
+ "feature": "What a list is (made from a plain read, not from a capture)",
+ "captured_at": "2026-12-22T05:30:00.000Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://api.x.com",
+  "path": "/graphql/{token}/ListByIdQuery",
+  "query": {
+   "variables": "string"
+  },
+  "discriminator": null,
+  "headers": [
+   "authorization",
+   "content-type",
+   "timezone",
+   "x-client-transaction-id",
+   "x-csrf-token",
+   "x-twitter-active-user",
+   "x-twitter-auth-type",
+   "x-twitter-client-language"
+  ],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json",
+   "cache-control": "no-cache, no-store, max-age=0"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "list_by_rest_id_v2": {
+     "custom_banner_media_results?": {
+      "id": "string",
+      "result": {
+       "__typename": "string",
+       "id": "string",
+       "media_info": {
+        "__typename": "string",
+        "original_img_url": "string"
+       }
+      }
+     },
+     "default_banner_media?": {
+      "id": "string",
+      "media_info": {
+       "__typename": "string",
+       "original_img_url": "string"
+      }
+     },
+     "description?": "string",
+     "following?": "boolean",
+     "id": "string",
+     "member_count?": "number",
+     "mode?": "string",
+     "name?": "string",
+     "owner_results?": {
+      "id": "string",
+      "result": {
+       "__typename": "string",
+       "avatar": {
+        "image_url": "string"
+       },
+       "core": {
+        "name": "string",
+        "screen_name": "string"
+       },
+       "id": "string",
+       "identity_profile_labels_highlighted_label": {},
+       "privacy": {
+        "protected": "boolean"
+       },
+       "rest_id": "string",
+       "super_followed_by": "boolean",
+       "verification": {
+        "is_blue_verified": "boolean"
+       }
+      }
+     },
+     "rest_id": "string",
+     "subscriber_count?": "number"
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "list_by_rest_id_v2": {
+     "custom_banner_media_results": {
+      "id": "sample",
+      "result": {
+       "__typename": "sample",
+       "id": "sample",
+       "media_info": {
+        "__typename": "sample",
+        "original_img_url": "sample"
+       }
+      }
+     },
+     "default_banner_media": {
+      "id": "sample",
+      "media_info": {
+       "__typename": "sample",
+       "original_img_url": "sample"
+      }
+     },
+     "description": "sample",
+     "following": false,
+     "id": "sample",
+     "member_count": 1,
+     "mode": "sample",
+     "name": "sample",
+     "owner_results": {
+      "id": "sample",
+      "result": {
+       "__typename": "sample",
+       "avatar": {
+        "image_url": "sample"
+       },
+       "core": {
+        "name": "sample",
+        "screen_name": "sample"
+       },
+       "id": "sample",
+       "identity_profile_labels_highlighted_label": {},
+       "privacy": {
+        "protected": false
+       },
+       "rest_id": "sample",
+       "super_followed_by": false,
+       "verification": {
+        "is_blue_verified": false
+       }
+      }
+     },
+     "rest_id": "sample",
+     "subscriber_count": 1
+    }
+   }
+  }
+ }
+}

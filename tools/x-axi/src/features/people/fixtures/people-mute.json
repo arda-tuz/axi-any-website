@@ -1,0 +1,41 @@
+{
+ "fixture_version": 1,
+ "id": "people-mute",
+ "feature": "people-mute (written by hand from the client code: the page was never captured sending it)",
+ "request": {
+  "method": "POST",
+  "origin": "https://api.x.com",
+  "path": "/1.1/mutes/users/create.json",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "authorization",
+   "content-type",
+   "timezone",
+   "x-csrf-token",
+   "x-twitter-active-user",
+   "x-twitter-auth-type",
+   "x-twitter-client-language"
+  ],
+  "body": {
+   "kind": "form",
+   "shape": {
+    "user_id": "string"
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json"
+  },
+  "body_kind": "json",
+  "body": {
+   "id_str": "1"
+  },
+  "shape": {
+   "id_str": "string"
+  }
+ }
+}

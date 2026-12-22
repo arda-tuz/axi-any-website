@@ -1,0 +1,98 @@
+{
+  "fixture_version": 1,
+  "id": "instr-groups.network.get_groups",
+  "feature": "instr-teammates-close-all",
+  "captured_at": "2026-12-21T16:05:14.285Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "network.get_groups"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "network_id": "string"
+        }
+      }
+    },
+    "effect": "read"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": {
+        "groups": [
+          {
+            "_id": "string",
+            "created_at": "string",
+            "network_id": "string",
+            "user_id": "string",
+            "status": "number",
+            "seekers": "string",
+            "sought": "string",
+            "name": "string",
+            "email": "string",
+            "about_me?": "string",
+            "about_us?": "string",
+            "teammates": "string",
+            "responses": {}
+          }
+        ],
+        "num_groups": "number"
+      },
+      "error": "null",
+      "aid": "string"
+    },
+    "body": {
+      "result": {
+        "groups": [
+          {
+            "_id": "text 1",
+            "created_at": "2001-02-03T04:05:06Z",
+            "network_id": "text 3",
+            "user_id": "text 4",
+            "status": 5,
+            "seekers": "6",
+            "sought": "",
+            "name": "text 7",
+            "email": "user8@example.test",
+            "about_me": "text 9",
+            "teammates": "",
+            "responses": {}
+          }
+        ],
+        "num_groups": 5
+      },
+      "error": null,
+      "aid": "text 10"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza request 512",
+    "endpoint": "POST piazza.com/logic/api method=network.get_groups",
+    "effect_basis": "declared",
+    "notes": [
+      "seq 512; about_me (one student) or about_us (a group) as the request has it; copied for this group"
+    ]
+  }
+}

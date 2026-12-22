@@ -1,0 +1,349 @@
+{
+  "fixture_version": 1,
+  "id": "content.get",
+  "feature": "a post, opened",
+  "captured_at": "2026-12-21T15:39:16.962Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "content.get"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "cid": "string",
+          "nid": "string",
+          "student_view": "null"
+        }
+      }
+    },
+    "effect": "read"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": {
+        "history_size": "number",
+        "folders": [
+          "string"
+        ],
+        "nr": "number",
+        "data": {
+          "embed_links": [],
+          "upvotes?": [
+            "string"
+          ],
+          "has_voted?": [
+            "string"
+          ],
+          "result?": {
+            "*": "null"
+          },
+          "total_votes?": "number"
+        },
+        "created": "string",
+        "bucket_order": "number",
+        "no_answer_followup": "number",
+        "change_log": [
+          {
+            "anon": "string",
+            "uid?": "string",
+            "data?": "string",
+            "v?": "string",
+            "type": "string",
+            "when": "string",
+            "to?": "string",
+            "cid?": "string",
+            "uid_a?": "string",
+            "ionly?": "boolean",
+            "is_banned?": "number"
+          }
+        ],
+        "bucket_name": "string",
+        "history": [
+          {
+            "anon": "string",
+            "uid": "string",
+            "subject": "string",
+            "created": "string",
+            "content": "string"
+          }
+        ],
+        "type": "string",
+        "anon_map?": {},
+        "tags": [
+          "string"
+        ],
+        "tag_good": [],
+        "unique_views": "number",
+        "children": [
+          {
+            "anon?": "string",
+            "folders": [],
+            "data": {
+              "embed_links": []
+            },
+            "no_upvotes?": "number",
+            "subject?": "string",
+            "created": "string",
+            "bucket_order": "number",
+            "bucket_name": "string",
+            "type": "string",
+            "tag_good?": [],
+            "uid?": "string",
+            "children": [
+              {
+                "anon": "string",
+                "folders": [],
+                "data": {
+                  "embed_links": "null"
+                },
+                "subject": "string",
+                "created": "string",
+                "bucket_order": "number",
+                "bucket_name": "string",
+                "type": "string",
+                "tag_good?": [],
+                "uid?": "string",
+                "children": [],
+                "tag_good_arr?": [],
+                "id": "string",
+                "updated": "string",
+                "config": {
+                  "editor?": "string"
+                },
+                "uid_a?": "string"
+              }
+            ],
+            "tag_good_arr?": [],
+            "no_answer?": "number",
+            "id": "string",
+            "updated?": "string",
+            "config": {
+              "editor?": "string",
+              "ionly?": "boolean"
+            },
+            "history_size?": "number",
+            "tag_endorse?": [
+              {
+                "role": "string",
+                "name": "string",
+                "endorser": {},
+                "admin": "boolean",
+                "photo": "null",
+                "id": "string",
+                "photo_url": "null",
+                "published": "boolean",
+                "us": "boolean",
+                "facebook_id": "null"
+              }
+            ],
+            "history?": [
+              {
+                "anon": "string",
+                "uid": "string",
+                "subject": "string",
+                "created": "string",
+                "content": "string"
+              }
+            ],
+            "tag_endorse_arr?": [
+              "string"
+            ],
+            "is_tag_endorse?": "boolean",
+            "uid_a?": "string",
+            "d-bucket?": "string"
+          }
+        ],
+        "followup_summary?": {
+          "summary?": "string",
+          "version?": "number",
+          "when?": "string"
+        },
+        "tag_good_arr": [],
+        "anon_icons?": "boolean",
+        "id": "string",
+        "config": {
+          "must_read?": "boolean",
+          "must_read_version?": "number",
+          "has_emails_sent?": "number",
+          "editor?": "string",
+          "feed_groups?": "string",
+          "live?": "string",
+          "timer?": {
+            "user_id?": "string",
+            "enabled": "boolean",
+            "when?": "string",
+            "expire?": "number",
+            "delay?": "number|boolean"
+          },
+          "is_default?": "number",
+          "live_closed?": "boolean",
+          "multiple_selections?": "number",
+          "revote?": "number",
+          "close_after?": "number",
+          "always_open?": "number",
+          "unpublished?": "number",
+          "toggle_visibility_on?": "number",
+          "show_results?": "string",
+          "anonymous?": "string",
+          "poll_is_closed?": "boolean|number",
+          "must_read_to_post?": "boolean",
+          "must_read_expire?": "number",
+          "locked?": "boolean|object",
+          "ionly?": "boolean",
+          "is_announcement?": "number",
+          "bypass_email?": "number"
+        },
+        "status": "string",
+        "drafts": {},
+        "request_instructor": "number",
+        "request_instructor_me": "boolean",
+        "bookmarked": "number",
+        "num_favorites": "number",
+        "my_favorite": "boolean",
+        "is_bookmarked": "boolean",
+        "is_pinned": "boolean",
+        "is_tag_good": "boolean",
+        "q_edits": [],
+        "i_edits": [],
+        "s_edits": [],
+        "t": "number",
+        "default_anonymity": "string",
+        "my_post?": "boolean",
+        "no_answer?": "number",
+        "archived?": "boolean",
+        "upvotes?": "number",
+        "my_upvote?": "boolean",
+        "questions?": [
+          {
+            "answers": [
+              {
+                "id": "string",
+                "text": "string",
+                "deleted?": "boolean"
+              }
+            ],
+            "explanation?": "string"
+          }
+        ]
+      },
+      "error": "null|string",
+      "aid": "string",
+      "error_codes?": []
+    },
+    "body": {
+      "result": {
+        "history_size": 1,
+        "folders": [
+          "text 2",
+          "text 3"
+        ],
+        "nr": 4,
+        "data": {
+          "embed_links": []
+        },
+        "created": "2001-02-03T04:05:06Z",
+        "bucket_order": 6,
+        "no_answer_followup": 0,
+        "change_log": [
+          {
+            "anon": "text 7",
+            "uid": "text 8",
+            "data": "text 9",
+            "v": "text 10",
+            "type": "text 11",
+            "when": "2001-02-03T04:05:06Z"
+          }
+        ],
+        "bucket_name": "text 12",
+        "history": [
+          {
+            "anon": "text 7",
+            "uid": "text 8",
+            "subject": "text 13",
+            "created": "2001-02-03T04:05:06Z",
+            "content": "text 14"
+          }
+        ],
+        "type": "text 15",
+        "anon_map": {},
+        "tags": [
+          "text 3",
+          "text 16",
+          "text 2"
+        ],
+        "tag_good": [],
+        "unique_views": 0,
+        "children": [],
+        "followup_summary": {},
+        "tag_good_arr": [],
+        "anon_icons": true,
+        "id": "text 17",
+        "config": {
+          "must_read": true,
+          "must_read_version": 1,
+          "has_emails_sent": 1
+        },
+        "status": "text 18",
+        "drafts": {},
+        "request_instructor": 0,
+        "request_instructor_me": false,
+        "bookmarked": 1,
+        "num_favorites": 0,
+        "my_favorite": false,
+        "is_bookmarked": true,
+        "is_pinned": false,
+        "is_tag_good": false,
+        "q_edits": [],
+        "i_edits": [],
+        "s_edits": [],
+        "t": 981173106019,
+        "default_anonymity": "text 7",
+        "my_post": true
+      },
+      "error": null,
+      "aid": "text 20"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza request 400",
+    "endpoint": "POST piazza.com/logic/api method=content.get",
+    "effect_basis": "declared",
+    "notes": [
+      "response.shape is merged from 23 captured answers of this endpoint",
+      "effect set to read: content.get marks a post read, which the group's read guard puts back (post-read's fixture of it says read too)",
+      "poll members added by hand from the qa bundle (no poll exists in the test classes: polls are a paid feature there): questions[0].answers {id, text, deleted?} and explanation?, data.has_voted? / result? (choice id to a count or the voters' ids) / total_votes?, config.multiple_selections?, revote?, close_after?, always_open?, unpublished?, toggle_visibility_on?, show_results?, anonymous?, poll_is_closed?",
+      "response.shape is merged from 13 captured answers of this endpoint",
+      "copied from post-marks.content.get (the same request, seq 47): the discussion commands read the post for the ids of its answers, followups and replies, their text and versions, and the editors' drafts",
+      "effect set to read: the post is read as a read here, and the guard of shared.ts keeps its unread mark",
+      "config keys added by hand: must_read_to_post? and must_read_expire? (a post on the reading list carries them, as the instr-posting group saw), locked? (true or {date, time, i}: the qa bundle's post lock) and ionly?; timer? gains when? (an ISO time), expire? (seconds) and delay? (half hours), as the write class's test question showed them on 2026-12-21 after content.update_timer, and user_id? becomes optional (a default timer has none: \"Default timer will expire\"); off is {user_id, enabled: false}",
+      "change_log[] gains uid_a? and is_banned? (the qa bundle's ban console reads both from the entry)",
+      "config keys must_read_to_post?, must_read_expire?, is_announcement?, bypass_email? added by hand: a post made with those options carries them (the create answers of seq 398 and 412)",
+      "effect set to read: content.get marks a post read, as the other groups' copies say (class-extra, post-read, post-write); the audience edit marks the post read anyway, as the page's Edit does",
+      "copied for the post-marks group: the marks commands read the post to find its parts and their marks (the post-read group has its own copy)",
+      "copied from post-read.content.get (the same request, seq 47): this group reads a post before it edits, converts, deletes or marks it",
+      "shared: one fixture for the groups that copied it (class-extra.content.get, discussion.content.get, instr-post-actions.content.get, instr-posting.content.get, post-marks.content.get, post-read.content.get, post-write.content.get), shapes merged on 2026-12-22"
+    ]
+  }
+}

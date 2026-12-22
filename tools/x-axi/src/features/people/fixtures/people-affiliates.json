@@ -1,0 +1,294 @@
+{
+ "fixture_version": 1,
+ "id": "people-affiliates",
+ "feature": "The accounts that belong to an organisation, tab Affiliates (made from a plain read, not from a capture)",
+ "captured_at": "2026-12-22T05:30:00.000Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://api.x.com",
+  "path": "/graphql/{token}/affiliatesQuery",
+  "query": {
+   "variables": "string"
+  },
+  "discriminator": null,
+  "headers": [
+   "authorization",
+   "content-type",
+   "timezone",
+   "x-client-transaction-id",
+   "x-csrf-token",
+   "x-twitter-active-user",
+   "x-twitter-auth-type",
+   "x-twitter-client-language"
+  ],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json",
+   "cache-control": "no-cache, no-store, max-age=0"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "user_result_by_screen_name": {
+     "id": "string",
+     "result": {
+      "__typename": "string",
+      "business_profile_team_timeline": {
+       "id": "string",
+       "timeline": {
+        "id": "string",
+        "instructions": [
+         {
+          "__typename": "string",
+          "entries": [
+           {
+            "content": {
+             "__typename": "string",
+             "client_event_info?": {
+              "component": "string",
+              "element": "string"
+             },
+             "itemContent?": {
+              "__isTimelineTimelineItemContent": "string",
+              "__typename": "string",
+              "user_display_type": "string",
+              "user_results": {
+               "id": "string",
+               "rest_id": "string",
+               "result": {
+                "__typename": "string",
+                "avatar": {
+                 "image_url": "string"
+                },
+                "core": {
+                 "name": "string",
+                 "screen_name": "string"
+                },
+                "follow_request_sent": "boolean",
+                "grok_translated_bio_with_availability": {
+                 "is_available": "boolean"
+                },
+                "id": "string",
+                "identity_profile_labels_highlighted_label": {
+                 "label": {
+                  "badge": {
+                   "url": "string"
+                  },
+                  "description": "string",
+                  "url": {
+                   "url": "string"
+                  },
+                  "user_label_display_type": "string",
+                  "user_label_type": "string"
+                 }
+                },
+                "is_followed_by": "boolean",
+                "is_following": "boolean",
+                "privacy": {
+                 "protected": "boolean"
+                },
+                "profile_bio": {
+                 "description": "string",
+                 "entities": {
+                  "description": {
+                   "urls?": [
+                    {
+                     "display_url": "string",
+                     "expanded_url": "string",
+                     "indices": [
+                      "number"
+                     ],
+                     "url": "string"
+                    }
+                   ],
+                   "user_mentions?": [
+                    {
+                     "indices": [
+                      "number"
+                     ],
+                     "is_unmentioned": "boolean",
+                     "screen_name": "string"
+                    }
+                   ],
+                   "hashtags?": [
+                    {
+                     "indices": [
+                      "number"
+                     ],
+                     "text": "string"
+                    }
+                   ]
+                  }
+                 }
+                },
+                "profile_image_shape": "string",
+                "relationship_perspectives": {
+                 "blocking": "boolean",
+                 "followed_by": "boolean",
+                 "following": "boolean",
+                 "muting": "boolean"
+                },
+                "rest_id": "string",
+                "super_follow_eligible": "boolean",
+                "super_followed_by": "boolean",
+                "super_following": "boolean",
+                "verification": {
+                 "is_blue_verified": "boolean",
+                 "verified_type?": "string"
+                }
+               }
+              }
+             },
+             "cursor_type?": "string",
+             "value?": "string"
+            },
+            "entry_id": "string",
+            "sort_index": "string"
+           }
+          ]
+         }
+        ]
+       }
+      },
+      "id": "string"
+     }
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "user_result_by_screen_name": {
+     "id": "sample",
+     "result": {
+      "__typename": "sample",
+      "business_profile_team_timeline": {
+       "id": "sample",
+       "timeline": {
+        "id": "sample",
+        "instructions": [
+         {
+          "__typename": "sample",
+          "entries": [
+           {
+            "content": {
+             "__typename": "sample",
+             "client_event_info": {
+              "component": "sample",
+              "element": "sample"
+             },
+             "itemContent": {
+              "__isTimelineTimelineItemContent": "sample",
+              "__typename": "sample",
+              "user_display_type": "sample",
+              "user_results": {
+               "id": "sample",
+               "rest_id": "sample",
+               "result": {
+                "__typename": "sample",
+                "avatar": {
+                 "image_url": "sample"
+                },
+                "core": {
+                 "name": "sample",
+                 "screen_name": "sample"
+                },
+                "follow_request_sent": false,
+                "grok_translated_bio_with_availability": {
+                 "is_available": false
+                },
+                "id": "sample",
+                "identity_profile_labels_highlighted_label": {
+                 "label": {
+                  "badge": {
+                   "url": "sample"
+                  },
+                  "description": "sample",
+                  "url": {
+                   "url": "sample"
+                  },
+                  "user_label_display_type": "sample",
+                  "user_label_type": "sample"
+                 }
+                },
+                "is_followed_by": false,
+                "is_following": false,
+                "privacy": {
+                 "protected": false
+                },
+                "profile_bio": {
+                 "description": "sample",
+                 "entities": {
+                  "description": {
+                   "urls": [
+                    {
+                     "display_url": "sample",
+                     "expanded_url": "sample",
+                     "indices": [
+                      1
+                     ],
+                     "url": "sample"
+                    }
+                   ],
+                   "user_mentions": [
+                    {
+                     "indices": [
+                      1
+                     ],
+                     "is_unmentioned": false,
+                     "screen_name": "sample"
+                    }
+                   ],
+                   "hashtags": [
+                    {
+                     "indices": [
+                      1
+                     ],
+                     "text": "sample"
+                    }
+                   ]
+                  }
+                 }
+                },
+                "profile_image_shape": "sample",
+                "relationship_perspectives": {
+                 "blocking": false,
+                 "followed_by": false,
+                 "following": false,
+                 "muting": false
+                },
+                "rest_id": "sample",
+                "super_follow_eligible": false,
+                "super_followed_by": false,
+                "super_following": false,
+                "verification": {
+                 "is_blue_verified": false,
+                 "verified_type": "sample"
+                }
+               }
+              }
+             },
+             "cursor_type": "sample",
+             "value": "sample"
+            },
+            "entry_id": "sample",
+            "sort_index": "sample"
+           }
+          ]
+         }
+        ]
+       }
+      },
+      "id": "sample"
+     }
+    }
+   }
+  }
+ }
+}

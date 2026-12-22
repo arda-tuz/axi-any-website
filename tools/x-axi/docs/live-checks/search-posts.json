@@ -1,0 +1,60 @@
+{
+  "live_check_version": 1,
+  "row": "search-posts",
+  "command": [
+    "x-axi",
+    "search",
+    "posts",
+    "<words>",
+    "<words>",
+    "--with",
+    "photos",
+    "--min-likes",
+    "<n>",
+    "--lang",
+    "<code>",
+    "--latest",
+    "--limit",
+    "<value>"
+  ],
+  "date": "2026-12-22",
+  "origin": "https://x.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 0,
+  "hosts": [
+    "api"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 9155,
+    "lines": 32,
+    "sha256": "b63906618a498d1d02cf69f74ab34d538652f2d95bf3e0dc87d403b96c067a4d",
+    "shape": {
+      "view": "string",
+      "as_of": "string",
+      "count": "string",
+      "showing": "string",
+      "searched_for": "string",
+      "posts": [
+        {
+          "id": "string",
+          "by": "string",
+          "at": "string",
+          "text": "string",
+          "has": "string",
+          "replies": "number",
+          "reposts": "number",
+          "quotes": "number",
+          "likes": "number",
+          "views": "number",
+          "you": "string",
+          "context": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

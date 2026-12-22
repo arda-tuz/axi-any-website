@@ -1,0 +1,51 @@
+{
+ "fixture_version": 1,
+ "id": "people-switch",
+ "feature": "people-switch (written by hand from the client code: the page was never captured sending it)",
+ "request": {
+  "method": "POST",
+  "origin": "https://api.x.com",
+  "path": "/1.1/friendships/update.json",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "authorization",
+   "content-type",
+   "timezone",
+   "x-csrf-token",
+   "x-twitter-active-user",
+   "x-twitter-auth-type",
+   "x-twitter-client-language"
+  ],
+  "body": {
+   "kind": "form",
+   "shape": {
+    "id": "string",
+    "device?": "string",
+    "retweets?": "string"
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json"
+  },
+  "body_kind": "json",
+  "body": {
+   "relationship": {
+    "source": {
+     "notifications_enabled": true
+    }
+   }
+  },
+  "shape": {
+   "relationship": {
+    "source": {
+     "notifications_enabled": "boolean"
+    }
+   }
+  }
+ }
+}

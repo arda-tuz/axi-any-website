@@ -1,0 +1,31 @@
+{
+  "fixture_version": 1,
+  "id": "page-home",
+  "feature": "the start page: who is signed in, the client key, the entry bundle",
+  "captured_at": "2026-12-22T00:00:00Z",
+  "request": {
+    "method": "GET",
+    "origin": "https://x.com",
+    "path": "/home",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "cookie"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "none",
+      "shape": null
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8"
+    },
+    "body_kind": "text",
+    "body": "<!doctype html><html><head><script nonce=\"n\">entryHref=\"https://abs.twimg.com/x-web/x-web/entry-client-0a1b2c3d4e5f6.js\";</script></head><body><script>window.k=\"Bearer AAAAAAAAAAAAAAAAAAAAAinvented%2Bclient%3Dkey\";window.__INITIAL_DATA__={\"viewerId\":\"1000000000000000001\",\"viewerScreenName\":\"sample_reader\"}</script></body></html>",
+    "shape": null
+  }
+}

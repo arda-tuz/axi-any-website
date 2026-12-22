@@ -1,0 +1,33 @@
+{
+  "live_check_version": 1,
+  "row": "notifications-count",
+  "command": [
+    "x-axi",
+    "notifications",
+    "count"
+  ],
+  "date": "2026-12-22",
+  "origin": "https://x.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "api"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 237,
+    "lines": 6,
+    "sha256": "dd8f4c92a2a2794cf2cf7c347ce86e73e9a30aa16d41575833d339b2c882673b",
+    "shape": {
+      "view": "string",
+      "as_of": "string",
+      "unread_notifications": "number",
+      "unread_chats": "number",
+      "unread_grok": "number",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

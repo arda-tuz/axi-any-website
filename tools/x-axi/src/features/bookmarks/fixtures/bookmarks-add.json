@@ -1,0 +1,60 @@
+{
+ "fixture_version": 1,
+ "id": "bookmarks-add",
+ "feature": "bookmarks-add",
+ "captured_at": "2026-12-21T22:41:46.233Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://api.x.com",
+  "path": "/graphql/{token}/BookmarkAdd",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "authorization",
+   "content-type",
+   "timezone",
+   "x-client-transaction-id",
+   "x-csrf-token",
+   "x-twitter-active-user",
+   "x-twitter-auth-type",
+   "x-twitter-client-language"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "queryId": "string",
+    "variables": {
+     "tweetId": "string"
+    }
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json",
+   "cache-control": "no-cache, no-store, max-age=0"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "tweet_bookmark_put": "string"
+   }
+  },
+  "body": {
+   "data": {
+    "tweet_bookmark_put": "text 1"
+   }
+  }
+ },
+ "x_recon": {
+  "values": "synthesized",
+  "source": "x request 1562",
+  "endpoint": "POST api.x.com/graphql/{token}/BookmarkAdd",
+  "effect_basis": "name",
+  "notes": [
+   "response.shape is merged from 2 captured answers of this endpoint"
+  ]
+ }
+}

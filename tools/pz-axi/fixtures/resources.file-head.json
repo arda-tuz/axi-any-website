@@ -1,0 +1,39 @@
+{
+  "fixture_version": 1,
+  "id": "resources.file-head",
+  "feature": "resources-download",
+  "captured_at": "2026-12-21T13:10:39.486Z",
+  "request": {
+    "method": "HEAD",
+    "origin": "https://piazza.com",
+    "path": "/class_profile/get_resource/{nid}/{id}",
+    "query": {},
+    "discriminator": null,
+    "headers": [],
+    "body": {
+      "kind": "none",
+      "shape": null
+    },
+    "effect": "read"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/pdf",
+      "cache-control": "private",
+      "content-disposition": "inline; filename=\"file.pdf\"; filename=\"file.pdf\""
+    },
+    "body_kind": "none",
+    "shape": null
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza request 109",
+    "endpoint": "HEAD piazza.com/class_profile/get_resource/{token}/{token}",
+    "effect_basis": "method",
+    "notes": [
+      "the HEAD the recorder sent to a Resources file link (request 109); the CLI sends it only for a resource whose title has no extension, to learn the stored file's extension from Content-Disposition",
+      "live (2026-12-21) the GET of the same address answers application/octet-stream with `attachment; filename=\"<stored name>\"`; the fake answers the HEAD with the stored name of its own file"
+    ]
+  }
+}

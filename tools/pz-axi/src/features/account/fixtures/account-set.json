@@ -1,0 +1,64 @@
+{
+  "fixture_version": 1,
+  "id": "account-set",
+  "feature": "account-theme",
+  "captured_at": "2026-12-21T13:25:05.916Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "user.set"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "stat": "string",
+          "val": "number|string"
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": "string",
+      "error": "null",
+      "aid": "string"
+    },
+    "body": {
+      "result": "text 1",
+      "error": null,
+      "aid": "text 2"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza request 244",
+    "endpoint": "POST piazza.com/logic/api method=user.set",
+    "effect_basis": "name",
+    "notes": [
+      "response.shape is merged from 17 captured answers of this endpoint",
+      "val is number|string as in the feed group's copy (feed.sort sends a string), so the two copies agree when both are loaded",
+      "the class menu's order sends val as an object {<class id>: <place>} (the manage view's drag and drop): an allowlist entry of the group says so; the live check of classes-manage (2026-12-21) answered OK and replaced the whole class_list with the sent object"
+    ]
+  }
+}

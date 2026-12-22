@@ -1,0 +1,352 @@
+{
+  "fixture_version": 1,
+  "id": "article-body",
+  "feature": "article-read",
+  "captured_at": "2026-12-21T22:34:16.337Z",
+  "request": {
+    "method": "GET",
+    "origin": "https://api.x.com",
+    "path": "/graphql/{token}/ArticleByTweetId",
+    "query": {
+      "variables": "string"
+    },
+    "discriminator": null,
+    "headers": [
+      "authorization",
+      "content-type",
+      "timezone",
+      "x-client-transaction-id",
+      "x-csrf-token",
+      "x-twitter-active-user",
+      "x-twitter-auth-type",
+      "x-twitter-client-language"
+    ],
+    "body": {
+      "kind": "none",
+      "shape": null
+    },
+    "effect": "read"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "cache-control": "no-cache, no-store, max-age=0"
+    },
+    "body_kind": "json",
+    "shape": {
+      "data": {
+        "tweet_result_by_rest_id": {
+          "id": "string",
+          "rest_id": "string",
+          "result": {
+            "__typename": "string",
+            "article": {
+              "article_results": {
+                "id": "string",
+                "result": {
+                  "__typename": "string",
+                  "content_state": {
+                    "blocks": [
+                      {
+                        "data": {
+                          "*": [
+                            {
+                              "from_index": "number",
+                              "text": "string",
+                              "to_index": "number"
+                            }
+                          ]
+                        },
+                        "entity_ranges": [
+                          {
+                            "key": "number",
+                            "length": "number",
+                            "offset": "number"
+                          }
+                        ],
+                        "inline_style_ranges": [
+                          {
+                            "length": "number",
+                            "offset": "number",
+                            "style": "string"
+                          }
+                        ],
+                        "key": "string",
+                        "text": "string",
+                        "type": "string"
+                      }
+                    ],
+                    "entity_map": [
+                      {
+                        "key": "string",
+                        "value": {
+                          "data": {
+                            "url?": "string",
+                            "tweet_id?": "string",
+                            "media_items?": [
+                              {
+                                "media_category": "string",
+                                "media_id": "string"
+                              }
+                            ],
+                            "caption?": "string"
+                          },
+                          "type": "string"
+                        }
+                      }
+                    ]
+                  },
+                  "cover_media_results": {
+                    "id": "string",
+                    "result": {
+                      "__typename": "string",
+                      "id": "string",
+                      "media_id": "string",
+                      "media_info": {
+                        "__typename": "string",
+                        "original_img_height": "number",
+                        "original_img_url": "string",
+                        "original_img_width": "number"
+                      }
+                    }
+                  },
+                  "id": "string",
+                  "media_entities": [
+                    {
+                      "id": "string",
+                      "media_id": "string",
+                      "media_info": {
+                        "__typename": "string",
+                        "original_img_height?": "number",
+                        "original_img_url?": "string",
+                        "original_img_width?": "number",
+                        "preview_image?": {
+                          "original_img_height": "number",
+                          "original_img_url": "string",
+                          "original_img_width": "number"
+                        },
+                        "variants?": [
+                          {
+                            "bit_rate?": "number",
+                            "content_type": "string",
+                            "url": "string"
+                          }
+                        ]
+                      }
+                    }
+                  ],
+                  "metadata": {
+                    "created_at_secs": "number",
+                    "first_published_at_secs": "number",
+                    "modified_at_secs": "number"
+                  },
+                  "plain_text": "string",
+                  "preview_text": "string",
+                  "title": "string"
+                }
+              }
+            },
+            "core": {
+              "user_results": {
+                "id": "string",
+                "result": {
+                  "__typename": "string",
+                  "avatar": {
+                    "image_url": "string"
+                  },
+                  "core": {
+                    "name": "string",
+                    "screen_name": "string"
+                  },
+                  "id": "string",
+                  "rest_id": "string"
+                }
+              }
+            },
+            "id": "string"
+          }
+        }
+      }
+    },
+    "body": {
+      "data": {
+        "tweet_result_by_rest_id": {
+          "id": "text 1",
+          "rest_id": "1000000000000000002",
+          "result": {
+            "__typename": "text 3",
+            "article": {
+              "article_results": {
+                "id": "text 4",
+                "result": {
+                  "__typename": "text 5",
+                  "content_state": {
+                    "blocks": [
+                      {
+                        "data": {
+                          "key-6": [
+                            {
+                              "from_index": 7,
+                              "text": "text 8",
+                              "to_index": 9
+                            }
+                          ]
+                        },
+                        "entity_ranges": [
+                          {
+                            "key": 0,
+                            "length": 10,
+                            "offset": 11
+                          }
+                        ],
+                        "inline_style_ranges": [],
+                        "key": "text 12",
+                        "text": "text 13",
+                        "type": "text 14"
+                      },
+                      {
+                        "data": {},
+                        "entity_ranges": [
+                          {
+                            "key": 15,
+                            "length": 16,
+                            "offset": 0
+                          }
+                        ],
+                        "inline_style_ranges": [],
+                        "key": "text 16",
+                        "text": "text 17",
+                        "type": "text 18"
+                      },
+                      {
+                        "data": {},
+                        "entity_ranges": [],
+                        "inline_style_ranges": [],
+                        "key": "text 19",
+                        "text": "text 20",
+                        "type": "text 14"
+                      }
+                    ],
+                    "entity_map": [
+                      {
+                        "key": "11",
+                        "value": {
+                          "data": {
+                            "url": "https://example.test/synthesized/22"
+                          },
+                          "type": "text 23"
+                        }
+                      },
+                      {
+                        "key": "14",
+                        "value": {
+                          "data": {
+                            "url": "https://example.test/synthesized/25"
+                          },
+                          "type": "text 23"
+                        }
+                      },
+                      {
+                        "key": "16",
+                        "value": {
+                          "data": {
+                            "url": "https://example.test/synthesized/27"
+                          },
+                          "type": "text 23"
+                        }
+                      }
+                    ]
+                  },
+                  "cover_media_results": {
+                    "id": "text 28",
+                    "result": {
+                      "__typename": "text 29",
+                      "id": "text 30",
+                      "media_id": "1000000000000000031",
+                      "media_info": {
+                        "__typename": "text 32",
+                        "original_img_height": 33,
+                        "original_img_url": "https://example.test/synthesized/34",
+                        "original_img_width": 35
+                      }
+                    }
+                  },
+                  "id": "text 36",
+                  "media_entities": [
+                    {
+                      "id": "text 37",
+                      "media_id": "1000000000000000038",
+                      "media_info": {
+                        "__typename": "text 32",
+                        "original_img_height": 39,
+                        "original_img_url": "https://example.test/synthesized/40",
+                        "original_img_width": 41
+                      }
+                    },
+                    {
+                      "id": "text 42",
+                      "media_id": "1000000000000000043",
+                      "media_info": {
+                        "__typename": "text 32",
+                        "original_img_height": 44,
+                        "original_img_url": "https://example.test/synthesized/45",
+                        "original_img_width": 46
+                      }
+                    },
+                    {
+                      "id": "text 47",
+                      "media_id": "1000000000000000048",
+                      "media_info": {
+                        "__typename": "text 32",
+                        "original_img_height": 49,
+                        "original_img_url": "https://example.test/synthesized/50",
+                        "original_img_width": 51
+                      }
+                    }
+                  ],
+                  "metadata": {
+                    "created_at_secs": 981173158,
+                    "first_published_at_secs": 981173159,
+                    "modified_at_secs": 981173160
+                  },
+                  "plain_text": "text 55",
+                  "preview_text": "text 56",
+                  "title": "text 57"
+                }
+              }
+            },
+            "core": {
+              "user_results": {
+                "id": "text 58",
+                "result": {
+                  "__typename": "text 59",
+                  "avatar": {
+                    "image_url": "https://example.test/synthesized/60"
+                  },
+                  "core": {
+                    "name": "text 61",
+                    "screen_name": "text 62"
+                  },
+                  "id": "text 63",
+                  "rest_id": "10000064"
+                }
+              }
+            },
+            "id": "text 65"
+          }
+        }
+      }
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "x request 942",
+    "endpoint": "GET api.x.com/graphql/{token}/ArticleByTweetId",
+    "effect_basis": "method",
+    "notes": [
+      "response.shape is merged from 2 captured answers of this endpoint",
+      "maps (keys are data: invented in the body, {\"*\": S} in the shape): $.data.tweet_result_by_rest_id.result.article.article_results.result.content_state.blocks[].data"
+    ]
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "fixture_version": 1,
+  "id": "instr-class.licence-portal",
+  "feature": "instr-licence-portal",
+  "captured_at": "2026-12-21T15:22:22.384Z",
+  "request": {
+    "method": "GET",
+    "origin": "https://piazza.com",
+    "path": "/license_portal",
+    "query": {},
+    "discriminator": null,
+    "headers": [],
+    "body": {
+      "kind": "none",
+      "shape": null
+    },
+    "effect": "read"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8"
+    },
+    "body_kind": "text",
+    "shape": null,
+    "body": "<!doctype html><html><head><meta charset=\"utf-8\"><title>synthesized</title></head><body><script>var INFO = {\"admin_info\":{\"emails\":[\"user1@example.test\",\"user2@example.test\"],\"uid\":\"text 3\",\"can_admin\":{},\"name\":\"text 4\",\"prices\":{\"student\":5,\"individual_700\":6,\"multiple\":7,\"department_2000\":8,\"individual_unlimited\":9,\"department_3000\":10,\"individual_400\":7},\"email\":\"user1@example.test\"},\"licensing\":{\"admin_grants\":{},\"school\":{\"can_revoke\":[\"text 11\",\"text 12\",\"text 13\"],\"terms_per_year\":14,\"terms\":[\"text 15\",\"text 11\",\"text 12\"],\"licensed_terms\":[],\"is_quarter\":false,\"name\":\"text 16\",\"id\":\"text 17\"},\"licenses_purchased\":{},\"licenses_granted\":{},\"uid\":\"text 3\",\"name\":\"text 4\",\"email\":\"user1@example.test\",\"emails\":[\"user1@example.test\",\"user2@example.test\"],\"available_licenses\":0}};</script><script>var NET_INFO = {\"nid\":\"text 18\",\"role\":\"text 19\",\"term\":\"text 12\",\"name\":\"text 20\",\"licensing\":{\"type\":\"text 21\",\"waiver\":null}};</script><script src=\"https://js.stripe.com/v3/\"></script><script src=\"/packs/js/runtime~licensing-4e0d92177040bd69caea.js\"></script><script src=\"/packs/js/vendors~account~class_profile~clone~configure_classes~configure_classes_react~licensing~lti~qa~schoo~523a7b6f-0bcb51b891f72866dd29.chunk.js\"></script><script src=\"/packs/js/vendors~account~class_profile~clone~configure_classes~configure_classes_react~licensing~qa~school_ex~0ff6f799-d27e3a73da95dcbb1a68.chunk.js\"></script><script src=\"/packs/js/licensing-7d6925f209c879730d2f.chunk.js\"></script><script src=\"/javascripts/firebase-messaging.js\"></script></body></html>",
+    "page": {
+      "data": [
+        {
+          "from": {
+            "variable": "INFO"
+          },
+          "shape": {
+            "admin_info": {
+              "emails": [
+                "string"
+              ],
+              "uid": "string",
+              "can_admin": {},
+              "name": "string",
+              "prices": {
+                "student": "number",
+                "individual_700": "number",
+                "multiple": "number",
+                "department_2000": "number",
+                "individual_unlimited": "number",
+                "department_3000": "number",
+                "individual_400": "number"
+              },
+              "email": "string"
+            },
+            "licensing": {
+              "admin_grants": {},
+              "school": {
+                "can_revoke": [
+                  "string"
+                ],
+                "terms_per_year": "number",
+                "terms": [
+                  "string"
+                ],
+                "licensed_terms": [],
+                "is_quarter": "boolean",
+                "name": "string",
+                "id": "string"
+              },
+              "licenses_purchased": {},
+              "licenses_granted": {},
+              "uid": "string",
+              "name": "string",
+              "email": "string",
+              "emails": [
+                "string"
+              ],
+              "available_licenses": "number"
+            }
+          }
+        },
+        {
+          "from": {
+            "variable": "NET_INFO"
+          },
+          "shape": {
+            "nid": "string",
+            "role": "string",
+            "term": "string",
+            "name": "string",
+            "licensing": {
+              "type": "string",
+              "waiver": "null"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza request 351",
+    "endpoint": "GET piazza.com/license_portal",
+    "effect_basis": "method"
+  }
+}

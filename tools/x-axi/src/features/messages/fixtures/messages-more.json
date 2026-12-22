@@ -1,0 +1,60 @@
+{
+ "fixture_version": 1,
+ "id": "messages-more",
+ "feature": "messages-more (written by hand from the client code: the account has no second page)",
+ "request": {
+  "method": "GET",
+  "origin": "https://api.x.com",
+  "path": "/graphql/{token}/GetInboxPageRequestQuery",
+  "query": {
+   "variables": "string",
+   "features": "string"
+  },
+  "discriminator": null,
+  "headers": [
+   "accept",
+   "apollo-require-preflight",
+   "authorization",
+   "x-client-transaction-id",
+   "x-csrf-token",
+   "x-twitter-auth-type"
+  ],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json",
+   "cache-control": "no-cache, no-store, max-age=0"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "get_inbox_page": {
+     "__typename": "string",
+     "inboxCursor": {
+      "__typename": "string",
+      "graph_snapshot_id": "string"
+     },
+     "items": []
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "get_inbox_page": {
+     "__typename": "sample",
+     "inboxCursor": {
+      "__typename": "sample",
+      "graph_snapshot_id": "sample"
+     },
+     "items": []
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,61 @@
+{
+  "fixture_version": 1,
+  "id": "instr-resources.content.delete",
+  "feature": "instr-resource-delete",
+  "captured_at": "2026-12-21T15:46:43.648Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "content.delete"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "cid": "string"
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": "string",
+      "error": "null",
+      "aid": "string"
+    },
+    "body": {
+      "result": "text 1",
+      "error": null,
+      "aid": "text 2"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza requests 429, 431, 535, 537",
+    "endpoint": "POST piazza.com/logic/api method=content.delete",
+    "effect_basis": "name",
+    "notes": [
+      "response.shape is merged from 6 captured answers of this endpoint"
+    ]
+  }
+}

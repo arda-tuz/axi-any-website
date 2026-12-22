@@ -1,0 +1,83 @@
+{
+  "fixture_version": 1,
+  "id": "account-make-inactive",
+  "feature": "classes-manage",
+  "captured_at": "2026-12-21T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "network.update"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "status": "string",
+          "id": "string",
+          "config": {
+            "inactive_private": "boolean",
+            "inactive_block": "boolean"
+          }
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": [
+        {
+          "role": "string",
+          "name": "string",
+          "endorser": {},
+          "admin": "boolean",
+          "photo": "null",
+          "id": "string",
+          "photo_url": "null",
+          "email": "string",
+          "us": "boolean",
+          "admin_permission?": "number",
+          "facebook_id": "null",
+          "class_sections?": [
+            "string"
+          ]
+        }
+      ],
+      "error": "null|string",
+      "aid": "string",
+      "error_codes?": []
+    },
+    "body": {
+      "result": [],
+      "error": null,
+      "aid": "text 2"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "hand-written from the account bundle (class menu, Manage class dropdown, Make inactive: network.update {status: \"inactive\", id, config: {inactive_private: false, inactive_block: false}}); the answer's shape is captured request 270's (network.update, the class settings form)",
+    "effect_basis": "declared",
+    "notes": [
+      "fake only: making a class inactive is outside the live scope"
+    ]
+  }
+}

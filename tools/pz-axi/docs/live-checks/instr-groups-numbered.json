@@ -1,0 +1,44 @@
+{
+  "live_check_version": 1,
+  "row": "instr-groups-numbered",
+  "command": [
+    "pz-axi",
+    "instr-groups",
+    "create",
+    "<name>",
+    "--numbered",
+    "<n>",
+    "--class",
+    "<id>"
+  ],
+  "date": "2026-12-21",
+  "origin": "https://piazza.com",
+  "exit_code": 0,
+  "requests": 3,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 707,
+    "lines": 8,
+    "sha256": "e919191ccfc81ea2e719223472420291bf2eeb737c564599d10a2b76b5aeac5f",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "before": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

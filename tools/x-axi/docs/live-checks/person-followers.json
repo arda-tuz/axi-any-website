@@ -1,0 +1,44 @@
+{
+  "live_check_version": 1,
+  "row": "person-followers",
+  "command": [
+    "x-axi",
+    "people",
+    "followers",
+    "<person>",
+    "--limit",
+    "<value>"
+  ],
+  "date": "2026-12-22",
+  "origin": "https://x.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 0,
+  "hosts": [
+    "api"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 8561,
+    "lines": 106,
+    "sha256": "5f806b8f7e972b4a9a2ab10ff16bf23c9957807e283304a39aa0ab0cc5a56137",
+    "shape": {
+      "view": "string",
+      "as_of": "string",
+      "count": "string",
+      "showing": "string",
+      "accounts": [
+        {
+          "user": "string",
+          "name": "string",
+          "bio": "string",
+          "verified": "string",
+          "you": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

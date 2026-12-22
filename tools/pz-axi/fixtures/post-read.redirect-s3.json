@@ -1,0 +1,39 @@
+{
+  "fixture_version": 1,
+  "id": "post-read.redirect-s3",
+  "feature": "post-attachment-download",
+  "captured_at": "2026-12-21T13:24:11.032Z",
+  "request": {
+    "method": "GET",
+    "origin": "https://piazza.com",
+    "path": "/redirect/s3",
+    "query": {
+      "bucket": "string",
+      "prefix": "string"
+    },
+    "discriminator": null,
+    "headers": [],
+    "body": {
+      "kind": "none",
+      "shape": null
+    },
+    "effect": "read"
+  },
+  "response": {
+    "status": 302,
+    "headers": {
+      "location": "https://cdn-uploads.piazza.com/paste/text1/text2/sample.txt"
+    },
+    "body_kind": "none",
+    "shape": null
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza request 241",
+    "endpoint": "GET piazza.com/redirect/s3",
+    "effect_basis": "method",
+    "notes": [
+      "response completed by the post-read builder: the page fetched it with redirect \"manual\" (status 0 in the capture); the live answer is 302 with Location https://cdn-uploads.piazza.com/<prefix> (probed 2026-12-21, own file of the write class), with or without a session"
+    ]
+  }
+}

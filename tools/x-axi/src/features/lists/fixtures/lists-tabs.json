@@ -1,0 +1,131 @@
+{
+ "fixture_version": 1,
+ "id": "lists-tabs",
+ "feature": "The pinned tabs of Home, and what could be pinned (made from a plain read, not from a capture)",
+ "captured_at": "2026-12-22T05:30:00.000Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://api.x.com",
+  "path": "/graphql/{token}/pinnedTimelinesManagementSheetQuery",
+  "query": {
+   "variables": "string"
+  },
+  "discriminator": null,
+  "headers": [
+   "authorization",
+   "content-type",
+   "timezone",
+   "x-client-transaction-id",
+   "x-csrf-token",
+   "x-twitter-active-user",
+   "x-twitter-auth-type",
+   "x-twitter-client-language"
+  ],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json",
+   "cache-control": "no-cache, no-store, max-age=0"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "pinnable_timelines": {
+     "pinnable_timelines": [
+      {
+       "__isPinnedTimeline": "string",
+       "__typename": "string",
+       "community_results?": {
+        "id": "string",
+        "result": {
+         "__typename": "string",
+         "id": "string",
+         "name": "string",
+         "rest_id": "string"
+        }
+       },
+       "icon_name?": "string",
+       "name?": "string",
+       "tab_label?": "string",
+       "tag?": "string",
+       "list?": {
+        "id": "string",
+        "rest_id": "string",
+        "name": "string"
+       }
+      }
+     ]
+    },
+    "pinned_timelines": {
+     "pinned_timelines": [
+      {
+       "__isPinnedTimeline": "string",
+       "__typename": "string",
+       "icon_name?": "string",
+       "name?": "string",
+       "tab_label?": "string",
+       "tag?": "string",
+       "list?": {
+        "id": "string",
+        "rest_id": "string",
+        "name": "string"
+       },
+       "community_results?": {
+        "id": "string",
+        "result": {
+         "__typename": "string",
+         "id": "string",
+         "rest_id": "string",
+         "name": "string"
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "pinnable_timelines": {
+     "pinnable_timelines": [
+      {
+       "__isPinnedTimeline": "sample",
+       "__typename": "sample",
+       "community_results": {
+        "id": "sample",
+        "result": {
+         "__typename": "sample",
+         "id": "sample",
+         "name": "sample",
+         "rest_id": "sample"
+        }
+       },
+       "icon_name": "sample",
+       "name": "sample",
+       "tab_label": "sample",
+       "tag": "sample"
+      }
+     ]
+    },
+    "pinned_timelines": {
+     "pinned_timelines": [
+      {
+       "__isPinnedTimeline": "sample",
+       "__typename": "sample",
+       "icon_name": "sample",
+       "name": "sample",
+       "tab_label": "sample",
+       "tag": "sample"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

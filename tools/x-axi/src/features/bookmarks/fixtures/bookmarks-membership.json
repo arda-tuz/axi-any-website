@@ -1,0 +1,84 @@
+{
+ "fixture_version": 1,
+ "id": "bookmarks-membership",
+ "feature": "bookmarks-folder-add",
+ "captured_at": "2026-12-21T22:42:39.896Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://api.x.com",
+  "path": "/graphql/{token}/bookmarksAddToFolderQuery",
+  "query": {
+   "variables": "string"
+  },
+  "discriminator": null,
+  "headers": [
+   "authorization",
+   "content-type",
+   "timezone",
+   "x-client-transaction-id",
+   "x-csrf-token",
+   "x-twitter-active-user",
+   "x-twitter-auth-type",
+   "x-twitter-client-language"
+  ],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json",
+   "cache-control": "no-cache, no-store, max-age=0"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "viewer_v2": {
+     "user_results": {
+      "id": "string",
+      "result": {
+       "__typename": "string",
+       "bookmark_collections_slice": {
+        "items": [
+         {
+          "contains_requested_tweet": "boolean",
+          "id": "string",
+          "name": "string"
+         }
+        ],
+        "slice_info": {}
+       },
+       "id": "string"
+      }
+     }
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "viewer_v2": {
+     "user_results": {
+      "id": "sample",
+      "result": {
+       "__typename": "sample",
+       "bookmark_collections_slice": {
+        "items": [
+         {
+          "contains_requested_tweet": false,
+          "id": "sample",
+          "name": "sample"
+         }
+        ],
+        "slice_info": {}
+       },
+       "id": "sample"
+      }
+     }
+    }
+   }
+  }
+ }
+}

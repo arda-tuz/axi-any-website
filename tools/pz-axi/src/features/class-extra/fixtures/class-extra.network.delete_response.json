@@ -1,0 +1,62 @@
+{
+  "fixture_version": 1,
+  "id": "class-extra.network.delete_response",
+  "feature": "teammate-search",
+  "captured_at": "2026-12-21T18:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "network.delete_response"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "group_id": "string",
+          "response_id": "string"
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": "string",
+      "error": "null",
+      "aid": "string"
+    },
+    "body": {
+      "result": "OK",
+      "error": null,
+      "aid": "text 1"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "the qa bundle (a response's Delete, offered to its author)",
+    "endpoint": "POST piazza.com/logic/api method=network.delete_response",
+    "effect_basis": "declared",
+    "notes": [
+      "seen live in the write class on 2026-12-21: the answer is \"OK\", and the response leaves the request"
+    ]
+  }
+}

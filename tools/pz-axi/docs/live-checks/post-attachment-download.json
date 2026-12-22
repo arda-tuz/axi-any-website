@@ -1,0 +1,45 @@
+{
+  "live_check_version": 1,
+  "row": "post-attachment-download",
+  "command": [
+    "pz-axi",
+    "post-read",
+    "download",
+    "<post>",
+    "--class",
+    "<id>",
+    "--out",
+    "<folder>"
+  ],
+  "date": "2026-12-21",
+  "origin": "https://piazza.com",
+  "exit_code": 0,
+  "requests": 7,
+  "writes": 0,
+  "hosts": [
+    "files",
+    "main"
+  ],
+  "downloads": 4,
+  "output": {
+    "bytes": 311,
+    "lines": 9,
+    "sha256": "f17eed1b293cce026a1c343de77bdff1fb1f959862a7d54995d1a25a4e35adb2",
+    "shape": {
+      "view": "string",
+      "as_of": "string",
+      "read_state": "string",
+      "result": "string",
+      "folder": "string",
+      "files": [
+        {
+          "file": "string",
+          "in": "string",
+          "status": "string",
+          "size": "string"
+        }
+      ],
+      "manifest": "string"
+    }
+  }
+}

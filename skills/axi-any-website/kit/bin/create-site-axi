@@ -1,0 +1,12 @@
+#!/usr/bin/env node
+// create-site-axi <site-name> --url <origin> --out <dir>
+// Writes a complete, building, passing site CLI project from the kit's template.
+import("../scaffold/create.ts").then(
+  (module) => module.main(),
+  (error) => {
+    if (error?.code !== "ERR_MODULE_NOT_FOUND") throw error;
+    // A fresh copy of the kit: its own dependencies are not there yet.
+    process.stdout.write(`error: the kit's own dependencies are not installed\ncode: IO_ERROR\nhelp[1]: "Run \`npm install\` in ${new URL("..", import.meta.url).pathname}, then this command again"\n`);
+    process.exitCode = 1;
+  },
+);

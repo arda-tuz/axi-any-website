@@ -1,0 +1,182 @@
+{
+  "fixture_version": 1,
+  "id": "instr-class.content.create",
+  "feature": "instr-setup-welcome-post",
+  "captured_at": "2026-12-21T15:15:34.635Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "content.create"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "type": "string",
+          "nid": "string",
+          "subject": "string",
+          "folders": [
+            "string"
+          ],
+          "content": "string"
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": {
+        "history_size?": "number",
+        "folders?": [
+          "string"
+        ],
+        "nr?": "number",
+        "data?": {
+          "embed_links": []
+        },
+        "created?": "string",
+        "bucket_order?": "number",
+        "no_answer_followup?": "number",
+        "change_log?": [
+          {
+            "anon": "string",
+            "uid": "string",
+            "data": "string",
+            "v": "string",
+            "type": "string",
+            "when": "string"
+          }
+        ],
+        "bucket_name?": "string",
+        "history?": [
+          {
+            "anon": "string",
+            "uid": "string",
+            "subject": "string",
+            "created": "string",
+            "content": "string"
+          }
+        ],
+        "type?": "string",
+        "anon_map?": {},
+        "tags?": [
+          "string"
+        ],
+        "tag_good?": [],
+        "unique_views?": "number",
+        "children?": [],
+        "tag_good_arr?": [],
+        "anon_icons?": "boolean",
+        "id?": "string",
+        "config?": {
+          "editor?": "string",
+          "ionly?": "boolean",
+          "must_read?": "boolean",
+          "must_read_version?": "number",
+          "feed_groups?": "string",
+          "is_announcement?": "number",
+          "bypass_email?": "number",
+          "section?": "string",
+          "date?": "string",
+          "resource_type?": "string",
+          "visibility?": "string",
+          "live?": "string"
+        },
+        "status?": "string",
+        "no_answer?": "number",
+        "anon?": "string",
+        "no_upvotes?": "number",
+        "subject?": "string",
+        "uid?": "string",
+        "updated?": "string",
+        "followup_summary?": {},
+        "scheduled?": "boolean",
+        "uid_a?": "string",
+        "upvotes?": "number"
+      },
+      "error": "null|string",
+      "aid": "string",
+      "error_codes?": []
+    },
+    "body": {
+      "result": {
+        "history_size": 1,
+        "folders": [
+          "text 2"
+        ],
+        "nr": 3,
+        "data": {
+          "embed_links": []
+        },
+        "created": "2001-02-03T04:05:06Z",
+        "bucket_order": 5,
+        "no_answer_followup": 0,
+        "change_log": [
+          {
+            "anon": "text 6",
+            "uid": "text 7",
+            "data": "text 8",
+            "v": "text 9",
+            "type": "text 10",
+            "when": "2001-02-03T04:05:06Z"
+          }
+        ],
+        "bucket_name": "text 11",
+        "history": [
+          {
+            "anon": "text 6",
+            "uid": "text 7",
+            "subject": "text 12",
+            "created": "2001-02-03T04:05:06Z",
+            "content": "text 13"
+          }
+        ],
+        "type": "text 14",
+        "anon_map": {},
+        "tags": [
+          "text 15",
+          "text 2"
+        ],
+        "tag_good": [],
+        "unique_views": 0,
+        "children": [],
+        "tag_good_arr": [],
+        "anon_icons": true,
+        "id": "text 16",
+        "config": {},
+        "status": "text 17"
+      },
+      "error": null,
+      "aid": "text 18"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza request 329",
+    "endpoint": "POST piazza.com/logic/api method=content.create",
+    "effect_basis": "name",
+    "notes": [
+      "response.shape is merged from 25 captured answers of this endpoint"
+    ]
+  }
+}

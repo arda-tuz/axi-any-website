@@ -1,0 +1,41 @@
+{
+  "live_check_version": 1,
+  "row": "post-history",
+  "command": [
+    "x-axi",
+    "post",
+    "history",
+    "<post>"
+  ],
+  "date": "2026-12-22",
+  "origin": "https://x.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "api"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 1435,
+    "lines": 7,
+    "sha256": "eb53ad33cdcd88e31e5ce0b64a03a8869124c025fc84bbb17cf2b2710f38d74a",
+    "shape": {
+      "view": "string",
+      "as_of": "string",
+      "count": "string",
+      "versions": [
+        {
+          "version": "string",
+          "id": "string",
+          "at": "string",
+          "text": "string",
+          "attached": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

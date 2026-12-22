@@ -1,0 +1,6 @@
+node_modules/
+dist/
+*.tsbuildinfo
+# Captured traffic never belongs in a repository.
+.recon/
+*.har

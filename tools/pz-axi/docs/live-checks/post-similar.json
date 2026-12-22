@@ -1,0 +1,44 @@
+{
+  "live_check_version": 1,
+  "row": "post-similar",
+  "command": [
+    "pz-axi",
+    "post-read",
+    "similar",
+    "<text>",
+    "--class",
+    "<id>"
+  ],
+  "date": "2026-12-21",
+  "origin": "https://piazza.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 721,
+    "lines": 9,
+    "sha256": "8d37933a1394a43d0d1214194bfe316868c146255537a11198685f59e3a5b69c",
+    "shape": {
+      "view": "string",
+      "as_of": "string",
+      "count": "string",
+      "showing": "string",
+      "query": "string",
+      "posts": [
+        {
+          "post": "string",
+          "subject": "string",
+          "match": "string",
+          "score": "number"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

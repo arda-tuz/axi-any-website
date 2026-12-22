@@ -1,0 +1,9 @@
+# drafts: Drafts and scheduled posts
+
+| ID | Feature | Where on the page | Command | Status | Evidence |
+|---|---|---|---|---|---|
+| drafts-list | List the drafts | Composer, Drafts: `/compose/post/unsent/drafts` | `x-axi drafts` | covered | fixtures: drafts-list, drafts-post; test: "drafts lists every draft with what it answers, quotes and holds"; live: 2026-12-22 |
+| drafts-save | Save a post, a thread, a comment or a quote as a draft | Composer, Close, Save | `x-axi drafts save --text <text>` | needs-browser | fixtures: drafts-post; test: "drafts save saves nothing itself: it checks the text and prints the page and the steps"; X refused the request live on 2026-12-22; steps followed: 2026-12-22, by the printed batch |
+| drafts-change | Change the text of a draft, delete a draft | Composer, Drafts, a draft; Edit, Delete | `x-axi drafts edit <id>`, `x-axi drafts delete <id>` | built: account-change: the delete was sent live on 2026-12-23 and worked, the edit was not | fixtures: drafts-put, drafts-delete; test: "drafts edit changes the text and keeps the rest; a thread wants all of its texts" |
+| scheduled-list | List the scheduled posts | Composer, Drafts, Scheduled: `/compose/post/unsent/scheduled` | `x-axi drafts scheduled` | covered | fixtures: drafts-scheduled; test: "drafts scheduled prints the time of this computer and of UTC, and says when X failed"; live: 2026-12-22 |
+| scheduled-create | Schedule a post, change its text or time, delete it | Composer, Schedule post: `/compose/post/schedule` | `x-axi drafts schedule`, `x-axi drafts reschedule <id>`, `x-axi drafts unschedule <id>` | built: account-change: the delete was sent live on 2026-12-23 and worked, the edit was not | fixtures: drafts-schedule, drafts-reschedule, drafts-unschedule; test: "drafts schedule sends the minute that was asked for, and reschedule and unschedule change just that one" |

@@ -1,0 +1,167 @@
+{
+  "baseline_version": 1,
+  "site": "__SITE_NAME__",
+  "operations": {
+    "me": {
+      "identity": "GET __ORIGIN__ /api/me",
+      "response": {
+        "id": "string",
+        "name": "string",
+        "plan": "string"
+      },
+      "fixtures": [
+        "me"
+      ]
+    },
+    "books-list": {
+      "identity": "GET __ORIGIN__ /api/books",
+      "response": {
+        "total": "number",
+        "items": [
+          {
+            "id": "string",
+            "title": "string",
+            "author": "string",
+            "year": "number",
+            "price_cents": "number",
+            "in_stock": "boolean"
+          }
+        ]
+      },
+      "fixtures": [
+        "books-list",
+        "books-search"
+      ]
+    },
+    "book-get": {
+      "identity": "GET __ORIGIN__ /api/books/{}",
+      "response": {
+        "id": "string",
+        "title": "string",
+        "author": "string",
+        "year": "number",
+        "price_cents": "number",
+        "in_stock": "boolean",
+        "description": "string",
+        "shelf_id": "string",
+        "sample_url": "string"
+      },
+      "fixtures": [
+        "book-get"
+      ]
+    },
+    "book-rename": {
+      "identity": "PATCH __ORIGIN__ /api/books/{}",
+      "response": {
+        "id": "string",
+        "title": "string",
+        "updated_at": "string"
+      },
+      "fixtures": [
+        "book-rename"
+      ]
+    },
+    "shelf-list": {
+      "identity": "POST __ORIGIN__ /api/rpc [body method=shelf.list]",
+      "response": {
+        "result": {
+          "shelves": [
+            {
+              "id": "string",
+              "name": "string",
+              "count": "number"
+            }
+          ]
+        }
+      },
+      "fixtures": [
+        "shelf-list"
+      ]
+    },
+    "book-reviews": {
+      "identity": "POST __ORIGIN__ /graphql [body operationName=BookReviews]",
+      "response": {
+        "data": {
+          "book": {
+            "reviews": {
+              "total": "number",
+              "nodes": [
+                {
+                  "id": "string",
+                  "stars": "number",
+                  "text": "string",
+                  "by": "string"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "fixtures": [
+        "book-reviews"
+      ]
+    },
+    "newsletter-set": {
+      "identity": "POST __ORIGIN__ /account/newsletter",
+      "response": {
+        "subscribed": "boolean"
+      },
+      "fixtures": [
+        "newsletter-set"
+      ]
+    },
+    "cover-upload": {
+      "identity": "POST __ORIGIN__ /api/books/{}/cover",
+      "response": {
+        "id": "string",
+        "cover_url": "string",
+        "bytes": "number"
+      },
+      "fixtures": [
+        "cover-upload"
+      ]
+    },
+    "sample-file": {
+      "identity": "GET https://static.bookshop.example /samples/{}",
+      "response": null,
+      "fixtures": [
+        "sample-file"
+      ]
+    },
+    "page-home": {
+      "identity": "GET __ORIGIN__ /",
+      "response": null,
+      "fixtures": [
+        "page-home"
+      ]
+    },
+    "asset-app": {
+      "identity": "GET __ORIGIN__ /assets/{}",
+      "response": null,
+      "fixtures": [
+        "asset-app"
+      ]
+    }
+  },
+  "surface": {
+    "captured_at": "2026-01-05T10:00:00.000Z",
+    "bundles": {
+      "app": "app-3f9a1c.js"
+    },
+    "endpoints": {
+      "/api/me": [],
+      "/api/books": [],
+      "/api/books/": [],
+      "/account/newsletter": [],
+      "/api/rpc": [],
+      "shelf.list": [],
+      "shelf.create": [],
+      "BookReviews": [],
+      "BookRatings": []
+    },
+    "markers": {
+      "the start page loads an app bundle from /assets/": true,
+      "the bundle still calls the RPC endpoint /api/rpc": true
+    }
+  }
+}

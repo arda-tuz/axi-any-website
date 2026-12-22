@@ -1,0 +1,40 @@
+{
+  "live_check_version": 1,
+  "row": "bookmarks-remove",
+  "command": [
+    "x-axi",
+    "bookmarks",
+    "remove",
+    "<post>"
+  ],
+  "date": "2026-12-22",
+  "origin": "https://x.com",
+  "exit_code": 0,
+  "requests": 5,
+  "writes": 1,
+  "hosts": [
+    "api"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 415,
+    "lines": 8,
+    "sha256": "88a72aae125ca028d2576561410d900cc01f4f932f4aa0b6ecb3c29ba8705625",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "before": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

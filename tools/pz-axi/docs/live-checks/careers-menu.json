@@ -1,0 +1,43 @@
+{
+  "live_check_version": 1,
+  "row": "careers-menu",
+  "command": [
+    "pz-axi",
+    "careers",
+    "menu",
+    "--class",
+    "<id>"
+  ],
+  "date": "2026-12-21",
+  "origin": "https://piazza.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 770,
+    "lines": 12,
+    "sha256": "8f1e512f00aeb0a1dc7794a5a5ac93d0f2a482a8d3997753dce81e7729d972a3",
+    "shape": {
+      "view": "string",
+      "as_of": "string",
+      "class": "string",
+      "shown": "string",
+      "title": "string",
+      "unread_messages": "number",
+      "items": [
+        {
+          "item": "string",
+          "link": "string",
+          "command": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

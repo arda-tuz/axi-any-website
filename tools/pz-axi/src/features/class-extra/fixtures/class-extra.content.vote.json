@@ -1,0 +1,81 @@
+{
+  "fixture_version": 1,
+  "id": "class-extra.content.vote",
+  "feature": "polls-vote",
+  "captured_at": "2026-12-21T18:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "content.vote"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "cid": "string",
+          "votes": [
+            "string"
+          ]
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": {
+        "has_voted": [
+          "string"
+        ],
+        "result": {
+          "*": "null"
+        },
+        "total_votes": "number"
+      },
+      "error": "null",
+      "aid": "string"
+    },
+    "body": {
+      "result": {
+        "has_voted": [
+          "text 1"
+        ],
+        "result": {
+          "text 1": 1,
+          "text 2": 0
+        },
+        "total_votes": 1
+      },
+      "error": null,
+      "aid": "text 3"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "the qa bundle (poll, Submit); never captured or sent live: polls are a paid feature in the test classes",
+    "endpoint": "POST piazza.com/logic/api method=content.vote",
+    "effect_basis": "declared",
+    "notes": [
+      "the page sends {cid, votes: [choice ids]} and takes the answer as the poll's new `data`; the answer's shape is the poll data's, from the same code"
+    ]
+  }
+}

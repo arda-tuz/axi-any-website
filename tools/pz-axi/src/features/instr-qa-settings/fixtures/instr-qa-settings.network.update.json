@@ -1,0 +1,121 @@
+{
+  "fixture_version": 1,
+  "id": "instr-qa-settings.network.update",
+  "feature": "instr-qa-anonymity",
+  "captured_at": "2026-12-21T15:20:50.494Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "network.update"
+    },
+    "headers": [
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "id": "string",
+          "anonymity?": "string",
+          "private_posts?": "string",
+          "default_posts_to_private?": "boolean",
+          "disable_syntax?": "boolean",
+          "enable_context_paste?": "boolean",
+          "disable_mentions?": "boolean",
+          "enable_mentions_students?": "boolean",
+          "config?": {
+            "private_posts_only?": "boolean",
+            "code_runner_disabled?": "boolean",
+            "default_coding_language?": "string",
+            "disable_student_polls?": "boolean",
+            "disable_student_edit_post?": "boolean",
+            "show_dupes?": "boolean",
+            "disable_followup_resolve?": "boolean",
+            "must_read?": "boolean",
+            "summarize_followups?": "boolean",
+            "summarize_folders?": "boolean",
+            "summarize_language?": "string|null",
+            "timer?": {
+              "enabled?": "boolean",
+              "default?": "boolean",
+              "delay?": "number"
+            }
+          }
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": [
+        {
+          "role": "string",
+          "name": "string",
+          "endorser": {},
+          "admin": "boolean",
+          "photo": "null",
+          "id": "string",
+          "photo_url": "null",
+          "email": "string",
+          "us": "boolean",
+          "class_sections?": [
+            "string"
+          ],
+          "admin_permission?": "number",
+          "facebook_id": "null"
+        }
+      ],
+      "error": "null|string",
+      "aid": "string",
+      "error_codes?": []
+    },
+    "body": {
+      "result": [
+        {
+          "role": "text 1",
+          "name": "text 2",
+          "endorser": {},
+          "admin": true,
+          "photo": null,
+          "id": "text 3",
+          "photo_url": null,
+          "email": "text 4",
+          "us": false,
+          "class_sections": [
+            "text 5"
+          ],
+          "admin_permission": 6,
+          "facebook_id": null
+        }
+      ],
+      "error": null,
+      "aid": "text 7"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza requests 272, 273 (anonymity), 274, 275 (private_posts), 293, 294 (default_posts_to_private), 312, 313, 327 (config.private_posts_only), 295, 296, 307, 309 (disable_syntax), 297, 298 (enable_context_paste), 299-302 (disable_mentions, enable_mentions_students), 276, 277 (config.disable_student_edit_post), 318, 319 (config.disable_student_polls), 314-317 (config.code_runner_disabled, default_coding_language), 320, 321 (config.show_dupes), 322, 323 (config.disable_followup_resolve), 359 (config.must_read), 360, 383 (config.timer), 361 (config.summarize_followups, summarize_folders); config.summarize_language from the configure_classes_react bundle (the Q&A section's save)",
+    "endpoint": "POST piazza.com/logic/api method=network.update",
+    "effect_basis": "name",
+    "notes": [
+      "response.shape is merged from 68 captured answers of this endpoint (the roster of the class)",
+      "request: only the keys this group sends; every key but id is optional (the site merges a partial update); copied from the instr-class group's instr-class.network.update fixture"
+    ]
+  }
+}

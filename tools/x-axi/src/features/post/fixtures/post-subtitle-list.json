@@ -1,0 +1,29 @@
+{
+ "fixture_version": 1,
+ "id": "post-subtitle-list",
+ "feature": "The parts of the subtitles of a video",
+ "request": {
+  "method": "GET",
+  "origin": "https://video.twimg.com",
+  "path": "/amplify_video/{id}/pl/s0/{file}",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "accept"
+  ],
+  "effect": "read",
+  "body": {
+   "kind": "none",
+   "shape": null
+  }
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/x-mpegURL"
+  },
+  "body_kind": "text",
+  "body": "#EXTM3U\n#EXT-X-PLAYLIST-TYPE:VOD\n#EXTINF:21,\n/subtitles/amplify_video/1/0/sample.vtt\n#EXT-X-ENDLIST\n",
+  "shape": null
+ }
+}

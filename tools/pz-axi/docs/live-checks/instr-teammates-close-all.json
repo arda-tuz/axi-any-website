@@ -1,0 +1,41 @@
+{
+  "live_check_version": 1,
+  "row": "instr-teammates-close-all",
+  "command": [
+    "pz-axi",
+    "instr-groups",
+    "teammates-close-all",
+    "--class",
+    "<id>"
+  ],
+  "date": "2026-12-21",
+  "origin": "https://piazza.com",
+  "exit_code": 0,
+  "requests": 3,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 470,
+    "lines": 7,
+    "sha256": "241bfa159bdb03c7402d362f528b7c14ed2948bda9d5476fe7f4619d0dc67fd1",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "before": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

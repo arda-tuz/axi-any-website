@@ -1,0 +1,346 @@
+{
+ "fixture_version": 1,
+ "id": "lists-suggested",
+ "feature": "Lists X suggests (made from a plain read, not from a capture)",
+ "captured_at": "2026-12-22T05:30:00.000Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://api.x.com",
+  "path": "/graphql/{token}/ListsDiscovery",
+  "query": {
+   "variables": "string"
+  },
+  "discriminator": null,
+  "headers": [
+   "authorization",
+   "content-type",
+   "timezone",
+   "x-client-transaction-id",
+   "x-csrf-token",
+   "x-twitter-active-user",
+   "x-twitter-auth-type",
+   "x-twitter-client-language"
+  ],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json",
+   "cache-control": "no-cache, no-store, max-age=0"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "list_discovery_list_mixer_timeline": {
+     "id": "string",
+     "timeline": {
+      "id": "string",
+      "instructions": [
+       {
+        "__typename": "string",
+        "direction?": "string",
+        "entries?": [
+         {
+          "content": {
+           "__typename": "string",
+           "client_event_info": {
+            "component": "string",
+            "element?": "string",
+            "details?": {
+             "timelines_details": {
+              "controller_data": "string",
+              "injection_type": "string"
+             }
+            }
+           },
+           "itemContent?": {
+            "__isTimelineTimelineItemContent": "string",
+            "__typename": "string",
+            "content": {
+             "__typename": "string",
+             "body_rich_text": {
+              "alignment": "string",
+              "entities": [],
+              "text": "string"
+             },
+             "header_image": {
+              "image_variants": [
+               {
+                "height": "number",
+                "url": "string",
+                "width": "number"
+               }
+              ]
+             },
+             "optional_header_text": "string",
+             "primary_button_action?": {
+              "action": {
+               "dismiss_on_click": "boolean",
+               "url": "string"
+              },
+              "text": "string"
+             }
+            }
+           },
+           "display_type?": "string",
+           "header?": {
+            "text": "string"
+           },
+           "items?": [
+            {
+             "entry_id": "string",
+             "item": {
+              "__typename": "string",
+              "client_event_info": {
+               "component": "string",
+               "details": {
+                "timelines_details": {
+                 "controller_data": "string",
+                 "injection_type": "string"
+                }
+               },
+               "element": "string"
+              },
+              "itemContent": {
+               "__isTimelineTimelineItemContent": "string",
+               "__typename": "string",
+               "list": {
+                "__typename": "string",
+                "accessibility": "string",
+                "following": "boolean",
+                "id": "string",
+                "name": "string",
+                "owner_results": {
+                 "id": "string",
+                 "result": {
+                  "__typename": "string",
+                  "avatar": {
+                   "image_url": "string"
+                  },
+                  "core": {
+                   "name": "string",
+                   "screen_name": "string"
+                  },
+                  "id": "string",
+                  "identity_profile_labels_highlighted_label": {},
+                  "privacy": {
+                   "protected": "boolean"
+                  },
+                  "profile_image_shape": "string",
+                  "super_followed_by": "boolean",
+                  "verification": {
+                   "is_blue_verified": "boolean"
+                  }
+                 }
+                },
+                "pinning": "boolean",
+                "rest_id": "string",
+                "custom_banner_media_results?": {
+                 "id": "string",
+                 "result": {
+                  "__typename": "string",
+                  "id": "string",
+                  "media_info": {
+                   "__typename": "string",
+                   "original_img_height": "number",
+                   "original_img_url": "string",
+                   "original_img_width": "number",
+                   "salient_rect": {
+                    "height": "number",
+                    "left": "number",
+                    "top": "number",
+                    "width": "number"
+                   }
+                  }
+                 }
+                },
+                "default_banner_media?": {
+                 "id": "string",
+                 "media_info": {
+                  "__typename": "string",
+                  "original_img_url": "string"
+                 }
+                },
+                "facepile_urls?": [
+                 "string"
+                ],
+                "followers_context?": "string",
+                "members_context?": "string"
+               },
+               "list_display_type": "string"
+              }
+             }
+            }
+           ]
+          },
+          "entry_id": "string",
+          "sort_index": "string"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "list_discovery_list_mixer_timeline": {
+     "id": "sample",
+     "timeline": {
+      "id": "sample",
+      "instructions": [
+       {
+        "__typename": "sample",
+        "direction": "sample",
+        "entries": [
+         {
+          "content": {
+           "__typename": "sample",
+           "client_event_info": {
+            "component": "sample",
+            "element": "sample",
+            "details": {
+             "timelines_details": {
+              "controller_data": "sample",
+              "injection_type": "sample"
+             }
+            }
+           },
+           "itemContent": {
+            "__isTimelineTimelineItemContent": "sample",
+            "__typename": "sample",
+            "content": {
+             "__typename": "sample",
+             "body_rich_text": {
+              "alignment": "sample",
+              "entities": [],
+              "text": "sample"
+             },
+             "header_image": {
+              "image_variants": [
+               {
+                "height": 1,
+                "url": "sample",
+                "width": 1
+               }
+              ]
+             },
+             "optional_header_text": "sample",
+             "primary_button_action": {
+              "action": {
+               "dismiss_on_click": false,
+               "url": "sample"
+              },
+              "text": "sample"
+             }
+            }
+           },
+           "display_type": "sample",
+           "header": {
+            "text": "sample"
+           },
+           "items": [
+            {
+             "entry_id": "sample",
+             "item": {
+              "__typename": "sample",
+              "client_event_info": {
+               "component": "sample",
+               "details": {
+                "timelines_details": {
+                 "controller_data": "sample",
+                 "injection_type": "sample"
+                }
+               },
+               "element": "sample"
+              },
+              "itemContent": {
+               "__isTimelineTimelineItemContent": "sample",
+               "__typename": "sample",
+               "list": {
+                "__typename": "sample",
+                "accessibility": "sample",
+                "default_banner_media": {
+                 "id": "sample",
+                 "media_info": {
+                  "__typename": "sample",
+                  "original_img_url": "sample"
+                 }
+                },
+                "facepile_urls": [
+                 "sample"
+                ],
+                "followers_context": "sample",
+                "following": false,
+                "id": "sample",
+                "members_context": "sample",
+                "name": "sample",
+                "owner_results": {
+                 "id": "sample",
+                 "result": {
+                  "__typename": "sample",
+                  "avatar": {
+                   "image_url": "sample"
+                  },
+                  "core": {
+                   "name": "sample",
+                   "screen_name": "sample"
+                  },
+                  "id": "sample",
+                  "identity_profile_labels_highlighted_label": {},
+                  "privacy": {
+                   "protected": false
+                  },
+                  "profile_image_shape": "sample",
+                  "super_followed_by": false,
+                  "verification": {
+                   "is_blue_verified": false
+                  }
+                 }
+                },
+                "pinning": false,
+                "rest_id": "sample",
+                "custom_banner_media_results": {
+                 "id": "sample",
+                 "result": {
+                  "__typename": "sample",
+                  "id": "sample",
+                  "media_info": {
+                   "__typename": "sample",
+                   "original_img_height": 1,
+                   "original_img_url": "sample",
+                   "original_img_width": 1,
+                   "salient_rect": {
+                    "height": 1,
+                    "left": 1,
+                    "top": 1,
+                    "width": 1
+                   }
+                  }
+                 }
+                }
+               },
+               "list_display_type": "sample"
+              }
+             }
+            }
+           ]
+          },
+          "entry_id": "sample",
+          "sort_index": "sample"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

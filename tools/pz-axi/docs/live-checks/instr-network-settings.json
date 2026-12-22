@@ -1,0 +1,38 @@
+{
+  "live_check_version": 1,
+  "row": "instr-network-settings",
+  "command": [
+    "pz-axi",
+    "instr-class",
+    "network",
+    "--class",
+    "<id>"
+  ],
+  "date": "2026-12-21",
+  "origin": "https://piazza.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 1123,
+    "lines": 9,
+    "sha256": "54dfac0ff68398f824987b3061a82f114674f2d9ae266e10e3dcd29983be39eb",
+    "shape": {
+      "view": "string",
+      "as_of": "string",
+      "about": "string",
+      "intro_post_to_students": "string",
+      "intro_post": "string",
+      "top_student_badge": "string",
+      "badge_note": "string",
+      "badge_advice": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

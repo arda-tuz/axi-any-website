@@ -1,0 +1,54 @@
+{
+  "live_check_version": 1,
+  "row": "comments-nested",
+  "command": [
+    "x-axi",
+    "comments",
+    "<post>",
+    "--all"
+  ],
+  "date": "2026-12-22",
+  "origin": "https://x.com",
+  "exit_code": 0,
+  "requests": 17,
+  "writes": 0,
+  "hosts": [
+    "api"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 18600,
+    "lines": 58,
+    "sha256": "798c1e0028d63fb7a05cef43082c7f2211a61b5c2d9bda7b611f4ac7db3edd92",
+    "shape": {
+      "view": "string",
+      "as_of": "string",
+      "post": "string",
+      "count": "string",
+      "x_counts": "string",
+      "printed": "string",
+      "end": "string",
+      "comments": [
+        {
+          "id": "string",
+          "level": "number",
+          "answers": "string",
+          "by": "string",
+          "at": "string",
+          "text": "string",
+          "attached": "string",
+          "replies": "number",
+          "reposts": "number",
+          "quotes": "number",
+          "likes": "number",
+          "views": "number",
+          "you": "string",
+          "shown_as": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

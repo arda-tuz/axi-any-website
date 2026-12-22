@@ -1,0 +1,12 @@
+{
+  "allow": [
+    {
+      "fixture": "network.filter_feed",
+      "key": "body.params.unanswered",
+      "kind": "extra",
+      "reason": "the Unanswered Questions filter: the qa bundle sends {unanswered: 1, hidden: \"both\"} (its filter code puts n[x.filter] = 1); no capture of the walk holds this filter, and `feed --filter unanswered` was read live in the write class on 2026-12-22"
+    }
+  ],
+  "unused": [],
+  "unbacked": []
+}

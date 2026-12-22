@@ -1,0 +1,91 @@
+{
+  "live_check_version": 1,
+  "row": "post-view",
+  "command": [
+    "x-axi",
+    "post",
+    "<post>"
+  ],
+  "date": "2026-12-22",
+  "origin": "https://x.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "api"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 5503,
+    "lines": 49,
+    "sha256": "031d2c602d1e36ea7d573400a416289009de27f1aae157ba51086871d48d0a35",
+    "shape": {
+      "view": "string",
+      "as_of": "string",
+      "post": {
+        "id": "string",
+        "url": "string",
+        "by": "string",
+        "at": "string",
+        "text": "string",
+        "links": [
+          "string"
+        ],
+        "attachments": [
+          {
+            "n": "number",
+            "kind": "string",
+            "size": "string",
+            "seconds": "string",
+            "alt": "string",
+            "url": "string"
+          }
+        ],
+        "quoted": {
+          "id": "string",
+          "url": "string",
+          "by": "string",
+          "at": "string",
+          "text": "string",
+          "counts": {
+            "replies": "number",
+            "reposts": "number",
+            "quotes": "number",
+            "likes": "number",
+            "views": "number"
+          }
+        },
+        "counts": {
+          "replies": "number",
+          "reposts": "number",
+          "quotes": "number",
+          "likes": "number",
+          "bookmarks": "number",
+          "views": "number"
+        },
+        "you": "string"
+      },
+      "comments_shown": "string",
+      "comments": [
+        {
+          "id": "string",
+          "level": "number",
+          "answers": "string",
+          "by": "string",
+          "at": "string",
+          "text": "string",
+          "attached": "string",
+          "replies": "number",
+          "reposts": "number",
+          "quotes": "number",
+          "likes": "number",
+          "views": "number",
+          "you": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

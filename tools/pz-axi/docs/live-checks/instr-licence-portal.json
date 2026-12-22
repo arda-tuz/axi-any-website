@@ -1,0 +1,53 @@
+{
+  "live_check_version": 1,
+  "row": "instr-licence-portal",
+  "command": [
+    "pz-axi",
+    "instr-class",
+    "licence-portal",
+    "--class",
+    "<id>"
+  ],
+  "date": "2026-12-21",
+  "origin": "https://piazza.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 1904,
+    "lines": 20,
+    "sha256": "e575600ff1c994935b3fc616b1593377d41f8055e8ea2402feb5608759679513",
+    "shape": {
+      "view": "string",
+      "as_of": "string",
+      "class": "string",
+      "note": "string",
+      "license_types": [
+        "string"
+      ],
+      "prices": [
+        {
+          "license_type": "string",
+          "size": "string",
+          "price": "string"
+        }
+      ],
+      "prices_note": "string",
+      "terms": [
+        "string"
+      ],
+      "licensed_terms": "string",
+      "available_licenses": "number",
+      "licenses_purchased": "string",
+      "licenses_granted": "string",
+      "admins": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

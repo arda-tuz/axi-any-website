@@ -1,0 +1,81 @@
+{
+  "fixture_version": 1,
+  "id": "post-write.user.get_files",
+  "feature": "post-attach",
+  "captured_at": "2026-12-21T13:22:34.700Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "user.get_files"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "nid": "string"
+        }
+      }
+    },
+    "effect": "read"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": {
+        "*": {
+          "*": {
+            "size": "string",
+            "created": "string",
+            "name": "string",
+            "url": "string"
+          }
+        }
+      },
+      "error": "null",
+      "aid": "string"
+    },
+    "body": {
+      "result": {
+        "kfakenid": {
+          "kfakefile1": {
+            "size": "12",
+            "created": "2026-01-01T00:00:00Z",
+            "name": "text 1",
+            "url": "/redirect/s3?bucket=uploads&prefix=paste%2Ftext%2Ftext%2Ftext"
+          }
+        }
+      },
+      "error": null,
+      "aid": "text 2"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza request 236",
+    "endpoint": "POST piazza.com/logic/api method=user.get_files",
+    "effect_basis": "declared",
+    "notes": [
+      "maps (keys are data: invented in the body, {\"*\": S} in the shape): $.result",
+      "renamed from recon id post-logic-api-user.get_files-505b59 so that ids stay unique across feature groups",
+      "the class value is null when the account uploaded nothing there (seq 236); a class with uploads maps file id to {size, created, name, url} (seen live with pz-axi api, 2026-12-21); shape and body written by hand from that answer"
+    ]
+  }
+}

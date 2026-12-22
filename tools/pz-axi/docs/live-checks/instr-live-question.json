@@ -1,0 +1,46 @@
+{
+  "live_check_version": 1,
+  "row": "instr-live-question",
+  "command": [
+    "pz-axi",
+    "instr-live",
+    "ask",
+    "--summary",
+    "<text>",
+    "--body",
+    "<text>",
+    "--folders",
+    "<a,b>",
+    "--class",
+    "<id>"
+  ],
+  "date": "2026-12-21",
+  "origin": "https://piazza.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 785,
+    "lines": 15,
+    "sha256": "782ee6ddd8f4852276338a4a15783996294dace3dc690c62e501ebebfd80c472",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

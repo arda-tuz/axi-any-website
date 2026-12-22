@@ -1,0 +1,41 @@
+{
+  "live_check_version": 1,
+  "row": "article-read",
+  "command": [
+    "x-axi",
+    "article",
+    "<post>"
+  ],
+  "date": "2026-12-22",
+  "origin": "https://x.com",
+  "exit_code": 0,
+  "requests": 5,
+  "writes": 0,
+  "hosts": [
+    "api"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 21140,
+    "lines": 13,
+    "sha256": "b5e94d571f9e192a1ba76291cee97532480b98a2acd962871eff594ddb50ef18",
+    "shape": {
+      "view": "string",
+      "as_of": "string",
+      "article": {
+        "id": "string",
+        "url": "string",
+        "title": "string",
+        "by": "string",
+        "published": "string",
+        "holds": "string",
+        "characters": "number",
+        "cover": "string"
+      },
+      "text": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

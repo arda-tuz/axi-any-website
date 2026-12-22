@@ -1,0 +1,106 @@
+{
+  "fixture_version": 1,
+  "id": "instr-roster.network.update",
+  "feature": "instr-enroll-students",
+  "captured_at": "2026-12-21T15:18:31.000Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "network.update"
+    },
+    "headers": [
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "id": "string",
+          "enrollment?": "number",
+          "no_downgrade?": "boolean",
+          "add_students?": "string",
+          "remove_users?": [
+            "string"
+          ],
+          "add_drop?": "boolean",
+          "add_inst?": "string",
+          "add_ta?": "string"
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": [
+        {
+          "role": "string",
+          "name": "string",
+          "endorser": {},
+          "admin": "boolean",
+          "photo": "null",
+          "id": "string",
+          "photo_url": "null",
+          "email": "string",
+          "us": "boolean",
+          "admin_permission?": "number",
+          "facebook_id": "null",
+          "class_sections?": [
+            "string"
+          ]
+        }
+      ],
+      "error": "null|string",
+      "aid": "string",
+      "error_codes?": []
+    },
+    "body": {
+      "result": [
+        {
+          "role": "text 1",
+          "name": "text 2",
+          "endorser": {},
+          "admin": true,
+          "photo": null,
+          "id": "text 3",
+          "photo_url": null,
+          "email": "text 4",
+          "us": false,
+          "admin_permission": 5,
+          "facebook_id": null,
+          "class_sections": [
+            "text 6"
+          ]
+        }
+      ],
+      "error": null,
+      "aid": "text 7"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza requests 331, 332 (enrollment), 334 (no_downgrade, add_students), 335 (remove_users); add_drop, add_inst and add_ta from the configure_classes_react bundle (Enable Add/Drop, Add Professors/TAs; never sent)",
+    "endpoint": "POST piazza.com/logic/api method=network.update",
+    "effect_basis": "name",
+    "notes": [
+      "response.shape is merged from the captured answers of this endpoint (the roster of the class); admin_permission is absent on a student who has not activated",
+      "request: only the keys this group sends; every key but id is optional (the site merges a partial update)",
+      "the add/drop check (add_drop: true) answers two lists of strings, not a roster (code): the fake answers it unchecked"
+    ]
+  }
+}

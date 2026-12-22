@@ -1,0 +1,30 @@
+{
+  "fixture_version": 1,
+  "id": "chat-manifest",
+  "feature": "the manifest of Chat: the files of its program",
+  "captured_at": "2026-12-22T00:00:00Z",
+  "request": {
+    "method": "GET",
+    "origin": "https://chat.x.com",
+    "path": "/embed-v1.json",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "none",
+      "shape": null
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "text",
+    "body": "{\"id\":\"xchat\",\"exposes\":[{\"assets\":{\"js\":{\"async\":[\"assets/route-surface-a1.js\",\"assets/dm-core-a1b2C3_4.js\"]}}}]}",
+    "shape": null
+  }
+}

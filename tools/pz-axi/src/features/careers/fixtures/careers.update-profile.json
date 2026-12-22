@@ -1,0 +1,152 @@
+{
+  "fixture_version": 1,
+  "id": "careers.update-profile",
+  "feature": "careers-profile",
+  "captured_at": "2026-12-21T22:30:00.000Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "user_profile.update_profile"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "set?": {
+            "visa?": "null|string",
+            "academics?": {
+              "program?": "string",
+              "major?": "string",
+              "minor?": "string",
+              "grad_year?": "string",
+              "grad_month?": "string"
+            },
+            "coding_since?": "null|number",
+            "projects?": "string",
+            "links?": {
+              "github?": "null|string",
+              "linkedin?": "null|string",
+              "stackoverflow?": "null|string",
+              "website?": "null|string",
+              "twitter?": "null|string",
+              "facebook?": "null|string"
+            },
+            "preference.company?": {
+              "location": {
+                "*": [
+                  {
+                    "*": "string"
+                  }
+                ]
+              },
+              "locations_custom": [
+                {
+                  "formatted_address": "string",
+                  "address_components": {
+                    "*": "string"
+                  }
+                }
+              ],
+              "industry": {
+                "*": "boolean"
+              },
+              "roles": {
+                "*": "boolean"
+              },
+              "size": {
+                "*": {
+                  "from": "number",
+                  "to": "null|number"
+                }
+              },
+              "settings": {
+                "*": "boolean"
+              },
+              "last_pref_update": "number"
+            },
+            "roles?": [
+              "string"
+            ],
+            "skills?": [
+              {
+                "name": "string",
+                "level": "number"
+              }
+            ],
+            "status?": "string",
+            "status_what?": "null|string",
+            "status_when?": "null|number",
+            "work_experience?": [
+              {
+                "type": "string",
+                "company": "string",
+                "role": "string",
+                "city?": "null|string",
+                "quarter?": "string",
+                "year?": "number",
+                "start_month?": "number",
+                "start_year?": "number",
+                "end_month?": "null|number",
+                "end_year?": "null|number"
+              }
+            ],
+            "resume?": "string",
+            "resume_internal?": "string",
+            "resume_original?": "string",
+            "resume_text?": [
+              "string"
+            ],
+            "resume_text_string?": "string"
+          },
+          "unset?": {
+            "*": "boolean"
+          },
+          "opted_in?": "boolean"
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "x_recon": {
+    "values": "invented",
+    "source": "added by hand from the page's code (student_profile.js: saveVisa, saveAcademics, saveCodingSince, saveEditing('projects'), the social links modal, saveEditing('headed_to', 'worked_at', 'roles'), saveSkills, updateStatus, deleteResume; student_company_preferences.js: saveCompanyPrefs; students_settings.js: unblock); never sent (the account is not in the network: the brief keeps every write there off the live site)",
+    "endpoint": "POST piazza.com/logic/api method=user_profile.update_profile",
+    "effect_basis": "declared",
+    "notes": [
+      "the answer is not seen: the page ignores it except the company preferences save, which reads data.preference.company (so it is taken to be the profile)"
+    ]
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": {},
+      "error": "null|string",
+      "aid": "string"
+    },
+    "body": {
+      "result": {
+        "user_id": "ktest0000000001"
+      },
+      "error": null,
+      "aid": "kaid0000000003"
+    }
+  }
+}

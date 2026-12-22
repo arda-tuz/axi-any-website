@@ -1,0 +1,68 @@
+{
+ "fixture_version": 1,
+ "id": "lists-order",
+ "feature": "lists-order (written by hand from the client code: the page was never captured sending it)",
+ "request": {
+  "method": "POST",
+  "origin": "https://api.x.com",
+  "path": "/graphql/{token}/pinnedTimelinesManagementSheetUpdateMutation",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "authorization",
+   "content-type",
+   "timezone",
+   "x-client-transaction-id",
+   "x-csrf-token",
+   "x-twitter-active-user",
+   "x-twitter-auth-type",
+   "x-twitter-client-language"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "queryId": "string",
+    "variables": {
+     "pinnedTimelineItems": [
+      {
+       "id": "string",
+       "pinned_timeline_type": "string",
+       "str_id": "null|string"
+      }
+     ]
+    }
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json",
+   "cache-control": "no-cache, no-store, max-age=0"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "update_pinned_timelines": {
+     "pinned_timelines": [
+      {
+       "__typename": "string"
+      }
+     ]
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "update_pinned_timelines": {
+     "pinned_timelines": [
+      {
+       "__typename": "TagPinnedTimeline"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,123 @@
+{
+  "fixture_version": 1,
+  "id": "discussion.content.answer",
+  "feature": "answer-student",
+  "captured_at": "2026-12-21T13:20:52.923Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "content.answer"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "anonymous": "string",
+          "cid": "string",
+          "content": "string",
+          "revision": "number",
+          "type": "string",
+          "editor": "string"
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": {
+        "history_size": "number",
+        "folders": [],
+        "data": {
+          "embed_links": []
+        },
+        "created": "string",
+        "bucket_order": "number",
+        "tag_endorse": [],
+        "bucket_name": "string",
+        "history": [
+          {
+            "anon": "string",
+            "uid": "string",
+            "subject": "string",
+            "created": "string",
+            "content": "string"
+          }
+        ],
+        "type": "string",
+        "tag_endorse_arr": [],
+        "children": [],
+        "id": "string",
+        "config": {
+          "editor": "string"
+        }
+      },
+      "error": "null|string",
+      "aid": "string",
+      "error_codes?": []
+    },
+    "body": {
+      "result": {
+        "history_size": 1,
+        "folders": [],
+        "data": {
+          "embed_links": []
+        },
+        "created": "2001-02-03T04:05:06Z",
+        "bucket_order": 3,
+        "tag_endorse": [],
+        "bucket_name": "text 4",
+        "history": [
+          {
+            "anon": "text 5",
+            "uid": "text 6",
+            "subject": "",
+            "created": "2001-02-03T04:05:06Z",
+            "content": "<p>synthesized text 7</p>"
+          }
+        ],
+        "type": "text 8",
+        "tag_endorse_arr": [],
+        "children": [],
+        "id": "text 9",
+        "config": {
+          "editor": "text 10"
+        }
+      },
+      "error": null,
+      "aid": "text 11"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza request 209",
+    "endpoint": "POST piazza.com/logic/api method=content.answer",
+    "effect_basis": "declared",
+    "notes": [
+      "response.shape is merged from 3 captured answers of this endpoint",
+      "renamed from recon id post-logic-api-content.answer-4c4bf5 so that ids stay unique across feature groups",
+      "the success capture of the write class (seq 209, the instructors' answer as professor); seq 129 is the test class refusing a students' answer (\"Class is no longer active\")",
+      "a stale revision is answered {result: {bad: <the answer as it is>}} (probed live 2026-12-21 on a test question of the write class); the fake answers it unchecked",
+      "type s_answer from the professor account is refused \"No permission\" (probed live 2026-12-21)"
+    ]
+  }
+}

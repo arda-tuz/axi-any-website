@@ -1,0 +1,168 @@
+{
+  "fixture_version": 1,
+  "id": "instr-resources.content.create",
+  "feature": "instr-resource-link",
+  "captured_at": "2026-12-21T15:45:39.188Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "content.create"
+    },
+    "headers": [
+      "accept",
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "type": "string",
+          "nid": "string",
+          "subject": "string",
+          "content": "string",
+          "config": {
+            "section?": "string",
+            "date?": "string",
+            "resource_type?": "string",
+            "visibility?": "string",
+            "is_announcement?": "number",
+            "bypass_email?": "number"
+          },
+          "anonymous?": "string",
+          "client_time?": "string",
+          "status?": "string",
+          "folders?": [
+            "string"
+          ],
+          "prof_override?": "boolean"
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": {
+        "anon?": "string",
+        "folders?": [
+          "string"
+        ],
+        "data?": {
+          "embed_links": []
+        },
+        "subject?": "string",
+        "created?": "string",
+        "bucket_order?": "number",
+        "bucket_name?": "string",
+        "type?": "string",
+        "uid_a?": "string",
+        "children?": [],
+        "id?": "string",
+        "updated?": "string",
+        "config?": {
+          "section?": "string",
+          "date?": "string",
+          "resource_type?": "string",
+          "visibility?": "string",
+          "editor?": "string",
+          "ionly?": "boolean",
+          "must_read?": "boolean",
+          "must_read_version?": "number",
+          "feed_groups?": "string",
+          "is_announcement?": "number",
+          "bypass_email?": "number",
+          "live?": "string"
+        },
+        "history_size?": "number",
+        "nr?": "number",
+        "no_answer_followup?": "number",
+        "change_log?": [
+          {
+            "anon": "string",
+            "uid": "string",
+            "data": "string",
+            "v": "string",
+            "type": "string",
+            "when": "string"
+          }
+        ],
+        "history?": [
+          {
+            "anon": "string",
+            "uid": "string",
+            "subject": "string",
+            "created": "string",
+            "content": "string"
+          }
+        ],
+        "anon_map?": {},
+        "tags?": [
+          "string"
+        ],
+        "tag_good?": [],
+        "unique_views?": "number",
+        "tag_good_arr?": [],
+        "no_answer?": "number",
+        "anon_icons?": "boolean",
+        "status?": "string",
+        "no_upvotes?": "number",
+        "uid?": "string",
+        "followup_summary?": {},
+        "scheduled?": "boolean",
+        "upvotes?": "number"
+      },
+      "error": "null|string",
+      "aid": "string",
+      "error_codes?": []
+    },
+    "body": {
+      "result": {
+        "anon": "",
+        "folders": [],
+        "data": null,
+        "subject": "text 1",
+        "created": "2001-02-03T04:05:06Z",
+        "bucket_order": 3,
+        "bucket_name": "text 4",
+        "type": "text 5",
+        "uid_a": "text 6",
+        "children": [],
+        "id": "text 7",
+        "updated": "2001-02-03T04:05:06Z",
+        "config": {
+          "section": "text 8",
+          "date": "",
+          "resource_type": "text 9",
+          "visibility": "text 10"
+        }
+      },
+      "error": null,
+      "aid": "text 11"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza requests 422, 524 (a link: type resource) and 412 (a note of the instructor, as \"Post a note\" posts it)",
+    "endpoint": "POST piazza.com/logic/api method=content.create",
+    "effect_basis": "name",
+    "notes": [
+      "request: a link {type: \"resource\", nid, subject, content: <url>, config: {section, date, resource_type: \"link\", visibility}}; a note {nid, type: \"note\", subject, content, anonymous, client_time, status, config: {is_announcement?, bypass_email?}, folders, prof_override?}: the keys of either are optional",
+      "response: the new content (a resource, or the post with its number)"
+    ]
+  }
+}

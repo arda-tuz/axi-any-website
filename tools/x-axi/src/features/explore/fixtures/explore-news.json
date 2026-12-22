@@ -1,0 +1,96 @@
+{
+ "fixture_version": 1,
+ "id": "explore-news",
+ "feature": "The news stories of today (made from a plain read, not from a capture)",
+ "captured_at": "2026-12-22T05:30:00.000Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://api.x.com",
+  "path": "/graphql/{token}/ExploreNewsFeed",
+  "query": {
+   "variables": "string"
+  },
+  "discriminator": null,
+  "headers": [
+   "authorization",
+   "content-type",
+   "timezone",
+   "x-client-transaction-id",
+   "x-csrf-token",
+   "x-twitter-active-user",
+   "x-twitter-auth-type",
+   "x-twitter-client-language"
+  ],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json",
+   "cache-control": "no-cache, no-store, max-age=0"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "story_topic": {
+     "id": "string",
+     "stories": {
+      "items": [
+       {
+        "trend_results": {
+         "id": "string",
+         "result": {
+          "__typename": "string",
+          "core": {
+           "category": "string",
+           "created_at_ms": "number",
+           "name": "string"
+          },
+          "id": "string",
+          "rest_id": "string",
+          "thumbnail": {
+           "original_img_url": "string"
+          }
+         }
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "story_topic": {
+     "id": "sample",
+     "stories": {
+      "items": [
+       {
+        "trend_results": {
+         "id": "sample",
+         "result": {
+          "__typename": "sample",
+          "core": {
+           "category": "sample",
+           "created_at_ms": 1,
+           "name": "sample"
+          },
+          "id": "sample",
+          "rest_id": "sample",
+          "thumbnail": {
+           "original_img_url": "sample"
+          }
+         }
+        }
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

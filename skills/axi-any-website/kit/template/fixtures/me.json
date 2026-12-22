@@ -1,0 +1,39 @@
+{
+  "fixture_version": 1,
+  "id": "me",
+  "feature": "scaffold example: who is signed in",
+  "captured_at": "2026-01-05T10:00:00Z",
+  "request": {
+    "method": "GET",
+    "origin": "__ORIGIN__",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "cookie"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "none",
+      "shape": null
+    },
+    "path": "/api/me"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "id": "u-1",
+      "name": "Sample Reader",
+      "plan": "free"
+    },
+    "shape": {
+      "id": "string",
+      "name": "string",
+      "plan": "string"
+    }
+  }
+}

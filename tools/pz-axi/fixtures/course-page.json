@@ -1,0 +1,584 @@
+{
+  "fixture_version": 1,
+  "id": "course-page",
+  "feature": "the course page of a class",
+  "captured_at": "2026-12-21T13:10:22.488Z",
+  "request": {
+    "method": "GET",
+    "origin": "https://piazza.com",
+    "path": "/{school}/{term}/{course}/resources",
+    "query": {},
+    "discriminator": null,
+    "headers": [],
+    "body": {
+      "kind": "none",
+      "shape": null
+    },
+    "effect": "read"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "text/html; charset=utf-8"
+    },
+    "body_kind": "text",
+    "shape": null,
+    "body": "<!doctype html><html><head><meta charset=\"utf-8\"><title>synthesized</title></head><body><script>var RESOURCES = [{\"subject\":\"text 1\",\"created\":\"2001-02-03T04:05:06Z\",\"id\":\"text 3\",\"config\":{\"resource_type\":\"text 4\",\"section\":\"text 5\",\"visibility\":\"text 6\",\"date\":\"\"},\"updated\":\"2001-02-03T04:05:06Z\",\"content\":\"text 1\"},{\"subject\":\"text 7\",\"created\":\"2001-02-03T04:05:06Z\",\"id\":\"text 9\",\"config\":{\"resource_type\":\"text 4\",\"section\":\"text 5\",\"visibility\":\"text 6\",\"date\":\"\"},\"updated\":\"2001-02-03T04:05:06Z\",\"content\":\"text 7\"},{\"subject\":\"text 10\",\"created\":\"2001-02-03T04:05:06Z\",\"id\":\"text 11\",\"config\":{\"resource_type\":\"text 4\",\"section\":\"text 5\",\"visibility\":\"text 6\",\"date\":\"\"},\"updated\":\"2001-02-03T04:05:06Z\",\"content\":\"text 10\"}];</script><script>const USER = {\"photo_original\":\"\",\"facebook\":{},\"profile\":{},\"photo\":\"\",\"networks\":[{\"end_date\":null,\"syllabus\":\"\",\"folders\":[\"text 12\",\"text 13\",\"text 14\"],\"created_at\":\"2001-02-03T04:05:06Z\",\"private_posts\":\"text 16\",\"taxonomy\":[],\"type\":\"text 17\",\"noPrivatePosts\":false,\"my_name\":\"text 18\",\"total_content_stud\":19,\"school_short\":\"text 20\",\"school_id\":\"text 21\",\"school\":\"text 22\",\"anonymity\":\"text 23\",\"term\":\"text 24\",\"id\":\"text 25\",\"create_date\":\"2001-02-03T04:05:06Z\",\"department\":\"\",\"school_ext\":\"text 26\",\"lti_ids\":[],\"licensing\":{\"type\":\"text 27\",\"how\":{},\"licensed_by\":[],\"donations_small\":true,\"donations\":{\"amount3\":28,\"amount2\":29,\"amountMin\":30,\"amount1\":30},\"license_required\":true,\"days_to_expire\":0,\"days_over\":31,\"license_expired\":true,\"show_contribution\":true},\"term_key\":\"text 32\",\"start_date\":\"2001-02-03T04:05:06Z\",\"school_disable_rostersync_choice\":false,\"office_hours\":{},\"course_number\":\"text 34\",\"profs\":[{\"role\":\"text 35\",\"name\":\"text 36\",\"endorser\":{},\"admin\":true,\"photo\":null,\"id\":\"text 37\",\"photo_url\":null,\"us\":false,\"facebook_id\":null}],\"topics\":[],\"school_ai_config\":null,\"enrollment\":\"18\",\"prof_hash\":{\"key-39\":30},\"isOpen\":false,\"school_emails\":\"text 26\",\"short_number\":\"text 40\",\"user_count\":41,\"privatePostsOnly\":false,\"name\":\"text 42\",\"general_information\":[],\"auto_join\":\"text 43\",\"creator_name\":\"\",\"school_is_k12\":false,\"total_content_prof\":44,\"config\":{\"show_dupes\":true,\"tips_tricks_nr\":29,\"get_familiar_nr\":28,\"introduce_piazza_nr\":45,\"reg_user_count\":41,\"resource_sections\":[{\"visibility\":null,\"name\":\"text 46\",\"disabled_pagination\":false,\"date_title\":\"text 47\",\"title\":\"text 48\",\"has_date\":true,\"page_size\":0},{\"visibility\":null,\"name\":\"text 49\",\"disabled_pagination\":false,\"title\":\"text 50\",\"has_date\":false,\"page_size\":0},{\"visibility\":null,\"name\":\"text 5\",\"disabled_pagination\":false,\"date_title\":\"text 51\",\"title\":\"text 52\",\"has_date\":true,\"page_size\":0}],\"public_visibility_settings\":{\"resource_sections\":{},\"announcements\":false},\"cloned_from\":\"text 53\",\"seen_message\":[\"text 54\"],\"roles\":{\"professor\":{\"new_post\":true,\"expert_answer_endorse\":true,\"manage_group_info\":true,\"question_edit\":true,\"member_answer_endorse\":true,\"member_answer_edit\":true,\"manage_groups\":true,\"expert_answer_edit\":true,\"followup_edit\":true,\"admin_roster\":false,\"manage_folders\":true,\"manage_resources\":true,\"expert_answer_create\":true,\"member_roster\":true,\"new_followup\":true,\"question_delete\":true},\"instructor\":{\"new_post\":true,\"expert_answer_endorse\":true,\"manage_group_info\":true,\"question_edit\":true,\"member_answer_endorse\":true,\"member_answer_edit\":true,\"manage_groups\":true,\"expert_answer_edit\":true,\"followup_edit\":true,\"admin_roster\":false,\"manage_folders\":true,\"manage_resources\":true,\"expert_answer_create\":true,\"member_roster\":true,\"new_followup\":true,\"question_delete\":true},\"student\":{\"member_answer_create\":true,\"new_post\":true,\"expert_answer_endorse\":true,\"can_post_anonymous_members\":true,\"question_edit\":true,\"member_answer_endorse\":true,\"can_post_anonymous_all\":true,\"new_followup\":true,\"member_answer_edit\":true},\"admin\":{\"new_post\":true,\"expert_answer_endorse\":true,\"manage_group_info\":true,\"question_edit\":true,\"member_answer_endorse\":true,\"can_post_anonymous_all\":true,\"member_answer_edit\":true,\"manage_groups\":true,\"expert_answer_edit\":true,\"followup_edit\":true,\"member_answer_create\":true,\"admin_roster\":true,\"manage_folders\":true,\"manage_resources\":true,\"expert_answer_create\":true,\"can_post_anonymous_members\":true,\"member_roster\":true,\"new_followup\":true,\"question_delete\":true},\"ta\":{\"new_post\":true,\"expert_answer_endorse\":true,\"manage_group_info\":true,\"question_edit\":true,\"member_answer_endorse\":true,\"member_answer_edit\":true,\"manage_groups\":true,\"expert_answer_edit\":true,\"followup_edit\":true,\"admin_roster\":false,\"manage_folders\":true,\"manage_resources\":true,\"expert_answer_create\":true,\"member_roster\":true,\"new_followup\":true,\"question_delete\":true}},\"class_sections\":{\"section_list\":[]}},\"course_description\":\"\",\"status\":\"text 55\",\"special_tags\":[]},{\"end_date\":null,\"syllabus\":\"text 56\",\"folders\":[\"text 57\",\"text 12\",\"text 14\"],\"created_at\":\"2001-02-03T04:05:06Z\",\"private_posts\":\"text 16\",\"taxonomy\":[],\"type\":\"text 17\",\"noPrivatePosts\":false,\"my_name\":\"text 59\",\"total_content_stud\":60,\"school_short\":\"text 20\",\"school_id\":\"text 21\",\"school\":\"text 22\",\"anonymity\":\"text 61\",\"term\":\"text 62\",\"id\":\"text 63\",\"create_date\":\"2001-02-03T04:05:06Z\",\"department\":\"\",\"school_ext\":\"text 26\",\"lti_ids\":[],\"licensing\":{\"type\":\"text 27\",\"how\":{},\"licensed_by\":[],\"donations_small\":true,\"donations\":{\"amount3\":28,\"amount2\":29,\"amountMin\":30,\"amount1\":30},\"license_required\":true,\"days_to_expire\":0,\"days_over\":31,\"license_expired\":true,\"show_contribution\":true},\"term_key\":\"text 64\",\"start_date\":\"2001-02-03T04:05:06Z\",\"school_disable_rostersync_choice\":false,\"office_hours\":{},\"course_number\":\"text 65\",\"profs\":[{\"role\":\"text 35\",\"name\":\"text 66\",\"endorser\":{},\"admin\":true,\"photo\":null,\"id\":\"text 67\",\"photo_url\":null,\"us\":false,\"facebook_id\":null}],\"topics\":[],\"school_ai_config\":null,\"enrollment\":\"18\",\"prof_hash\":{\"key-69\":30},\"isOpen\":false,\"school_emails\":\"text 26\",\"short_number\":\"text 70\",\"user_count\":19,\"privatePostsOnly\":false,\"name\":\"text 71\",\"general_information\":[{\"label\":\"\",\"text\":\"text 72\"}],\"auto_join\":\"text 43\",\"creator_name\":\"\",\"school_is_k12\":false,\"total_content_prof\":73,\"config\":{\"show_dupes\":true,\"tips_tricks_nr\":29,\"get_familiar_nr\":28,\"introduce_piazza_nr\":45,\"reg_user_count\":19,\"resource_sections\":[{\"visibility\":null,\"name\":\"text 5\",\"disabled_pagination\":false,\"date_title\":\"text 51\",\"title\":\"text 52\",\"has_date\":true,\"page_size\":0,\"ordering\":[\"text 74\",\"text 75\",\"text 76\"]},{\"has_date\":true,\"date_title\":\"text 77\",\"name\":\"text 78\",\"title\":\"text 79\",\"ordering\":[\"text 80\",\"text 81\",\"text 82\"],\"visibility\":null,\"page_size\":0,\"disabled_pagination\":false},{\"has_date\":true,\"date_title\":\"text 77\",\"name\":\"text 83\",\"title\":\"text 84\",\"ordering\":[\"text 85\",\"text 86\",\"text 87\"],\"visibility\":null,\"page_size\":0,\"disabled_pagination\":false}],\"public_visibility_settings\":{\"resource_sections\":{},\"announcements\":false},\"cloned_from\":\"text 88\",\"roles\":{\"professor\":{\"new_post\":true,\"expert_answer_endorse\":true,\"manage_group_info\":true,\"question_edit\":true,\"member_answer_endorse\":true,\"member_answer_edit\":true,\"manage_groups\":true,\"expert_answer_edit\":true,\"followup_edit\":true,\"admin_roster\":false,\"manage_folders\":true,\"manage_resources\":true,\"expert_answer_create\":true,\"member_roster\":true,\"new_followup\":true,\"question_delete\":true},\"instructor\":{\"new_post\":true,\"expert_answer_endorse\":true,\"manage_group_info\":true,\"question_edit\":true,\"member_answer_endorse\":true,\"member_answer_edit\":true,\"manage_groups\":true,\"expert_answer_edit\":true,\"followup_edit\":true,\"admin_roster\":false,\"manage_folders\":true,\"manage_resources\":true,\"expert_answer_create\":true,\"member_roster\":true,\"new_followup\":true,\"question_delete\":true},\"student\":{\"member_answer_create\":true,\"new_post\":true,\"expert_answer_endorse\":true,\"can_post_anonymous_members\":true,\"question_edit\":true,\"member_answer_endorse\":true,\"new_followup\":true,\"member_answer_edit\":true},\"admin\":{\"new_post\":true,\"expert_answer_endorse\":true,\"manage_group_info\":true,\"question_edit\":true,\"member_answer_endorse\":true,\"can_post_anonymous_all\":true,\"member_answer_edit\":true,\"manage_groups\":true,\"expert_answer_edit\":true,\"followup_edit\":true,\"member_answer_create\":true,\"admin_roster\":true,\"manage_folders\":true,\"manage_resources\":true,\"expert_answer_create\":true,\"can_post_anonymous_members\":true,\"member_roster\":true,\"new_followup\":true,\"question_delete\":true},\"ta\":{\"new_post\":true,\"expert_answer_endorse\":true,\"manage_group_info\":true,\"question_edit\":true,\"member_answer_endorse\":true,\"member_answer_edit\":true,\"manage_groups\":true,\"expert_answer_edit\":true,\"followup_edit\":true,\"admin_roster\":false,\"manage_folders\":true,\"manage_resources\":true,\"expert_answer_create\":true,\"member_roster\":true,\"new_followup\":true,\"question_delete\":true}},\"seen_message\":[],\"class_sections\":{\"section_list\":[]}},\"course_description\":\"text 89\",\"status\":\"text 55\",\"special_tags\":[]},{\"end_date\":null,\"syllabus\":\"\",\"folders\":[\"text 90\",\"text 91\",\"text 92\"],\"created_at\":\"2001-02-03T04:05:06Z\",\"private_posts\":\"text 16\",\"taxonomy\":[],\"type\":\"text 17\",\"noPrivatePosts\":false,\"my_name\":\"text 94\",\"total_content_stud\":95,\"school_short\":\"text 20\",\"school_id\":\"text 21\",\"school\":\"text 22\",\"anonymity\":\"text 61\",\"term\":\"text 24\",\"id\":\"text 96\",\"create_date\":\"2001-02-03T04:05:06Z\",\"department\":\"\",\"school_ext\":\"text 26\",\"lti_ids\":[],\"licensing\":{\"type\":\"text 27\",\"how\":{},\"licensed_by\":[],\"donations_small\":true,\"donations\":{\"amount3\":28,\"amount2\":29,\"amountMin\":30,\"amount1\":30},\"license_required\":true,\"days_to_expire\":0,\"days_over\":31,\"license_expired\":true,\"show_contribution\":true},\"term_key\":\"text 32\",\"start_date\":\"2001-02-03T04:05:06Z\",\"school_disable_rostersync_choice\":false,\"office_hours\":{},\"course_number\":\"text 97\",\"profs\":[{\"role\":\"text 35\",\"name\":\"text 98\",\"endorser\":{},\"admin\":true,\"photo\":null,\"id\":\"text 99\",\"photo_url\":null,\"us\":false,\"facebook_id\":null},{\"role\":\"text 100\",\"name\":\"text 101\",\"endorser\":{},\"admin\":true,\"photo\":null,\"id\":\"text 102\",\"photo_url\":null,\"us\":false,\"facebook_id\":null}],\"topics\":[],\"school_ai_config\":null,\"enrollment\":\"103\",\"prof_hash\":{\"key-104\":30,\"key-105\":30},\"isOpen\":false,\"school_emails\":\"text 26\",\"short_number\":\"text 106\",\"user_count\":107,\"privatePostsOnly\":false,\"name\":\"text 108\",\"general_information\":[],\"auto_join\":\"text 6\",\"creator_name\":\"\",\"school_is_k12\":false,\"total_content_prof\":109,\"config\":{\"show_dupes\":true,\"tips_tricks_nr\":29,\"get_familiar_nr\":28,\"introduce_piazza_nr\":45,\"reg_user_count\":107,\"resource_sections\":[{\"visibility\":null,\"name\":\"text 46\",\"disabled_pagination\":false,\"date_title\":\"text 47\",\"title\":\"text 48\",\"has_date\":true,\"page_size\":0,\"ordering\":[]},{\"visibility\":null,\"name\":\"text 49\",\"disabled_pagination\":false,\"title\":\"text 50\",\"has_date\":false,\"page_size\":0,\"ordering\":[]},{\"visibility\":null,\"name\":\"text 5\",\"disabled_pagination\":false,\"date_title\":\"text 51\",\"title\":\"text 52\",\"has_date\":true,\"page_size\":0,\"ordering\":[\"text 110\",\"text 111\",\"text 112\"]}],\"public_visibility_settings\":{\"resource_sections\":{},\"announcements\":false},\"cloned_from\":\"text 113\",\"seen_message\":[\"text 114\",\"text 54\"],\"roles\":{\"professor\":{\"new_post\":true,\"expert_answer_endorse\":true,\"manage_group_info\":true,\"question_edit\":true,\"member_answer_endorse\":true,\"member_answer_edit\":true,\"manage_groups\":true,\"expert_answer_edit\":true,\"followup_edit\":true,\"admin_roster\":false,\"manage_folders\":true,\"manage_resources\":true,\"expert_answer_create\":true,\"member_roster\":true,\"new_followup\":true,\"question_delete\":true},\"instructor\":{\"new_post\":true,\"expert_answer_endorse\":true,\"manage_group_info\":true,\"question_edit\":true,\"member_answer_endorse\":true,\"member_answer_edit\":true,\"manage_groups\":true,\"expert_answer_edit\":true,\"followup_edit\":true,\"admin_roster\":false,\"manage_folders\":true,\"manage_resources\":true,\"expert_answer_create\":true,\"member_roster\":true,\"new_followup\":true,\"question_delete\":true},\"student\":{\"member_answer_create\":true,\"new_post\":true,\"expert_answer_endorse\":true,\"can_post_anonymous_members\":true,\"question_edit\":true,\"member_answer_endorse\":true,\"new_followup\":true,\"member_answer_edit\":true},\"admin\":{\"new_post\":true,\"expert_answer_endorse\":true,\"manage_group_info\":true,\"question_edit\":true,\"member_answer_endorse\":true,\"can_post_anonymous_all\":true,\"member_answer_edit\":true,\"manage_groups\":true,\"expert_answer_edit\":true,\"followup_edit\":true,\"member_answer_create\":true,\"admin_roster\":true,\"manage_folders\":true,\"manage_resources\":true,\"expert_answer_create\":true,\"can_post_anonymous_members\":true,\"member_roster\":true,\"new_followup\":true,\"question_delete\":true},\"ta\":{\"new_post\":true,\"expert_answer_endorse\":true,\"manage_group_info\":true,\"question_edit\":true,\"member_answer_endorse\":true,\"member_answer_edit\":true,\"manage_groups\":true,\"expert_answer_edit\":true,\"followup_edit\":true,\"admin_roster\":false,\"manage_folders\":true,\"manage_resources\":true,\"expert_answer_create\":true,\"member_roster\":true,\"new_followup\":true,\"question_delete\":true}},\"class_sections\":{\"section_list\":[]}},\"course_description\":\"\",\"status\":\"text 55\",\"special_tags\":[]}],\"sid\":\"text 115\",\"last_network\":\"text 116\",\"emails\":[\"user117@example.test\",\"user118@example.test\"],\"can_anonymize\":false,\"last_content\":{},\"photo_original_url\":null,\"feed_prefetch\":{\"can_access_school_admin\":false,\"unseen_items\":0,\"more\":true,\"last_networks\":[\"text 119\",\"text 120\",\"text 121\"],\"drafts\":{},\"sort\":\"\",\"avg_cnt\":null,\"users\":30,\"tags\":{\"instructor\":[\"text 57\",\"text 12\",\"text 13\"],\"instructor_upd\":{\"key-122\":981173106123,\"key-124\":981173106125,\"key-126\":981173106127},\"popular_count\":{\"key-122\":128,\"key-124\":129,\"key-130\":28},\"popular\":[\"text 13\",\"text 12\",\"text 57\"],\"instructor_count\":{\"key-131\":30,\"key-132\":28}},\"feed\":[{\"fol\":\"text 133\",\"m\":981173106134,\"rq\":0,\"id\":\"text 135\",\"status\":\"text 136\",\"my_post\":true,\"unique_views\":30,\"score\":30,\"nid\":\"text 116\",\"is_new\":false,\"version\":30,\"book\":30,\"bucket_name\":\"text 137\",\"bucket_order\":138,\"folders\":[\"text 14\"],\"nr\":139,\"main_version\":30,\"request_instructor\":0,\"log\":[{\"t\":\"2001-02-03T04:05:06Z\",\"u\":\"text 141\",\"n\":\"text 142\"}],\"subject\":\"text 143\",\"no_answer_followup\":0,\"feed_groups\":\"text 144\",\"num_favorites\":0,\"type\":\"text 145\",\"tags\":[\"text 14\",\"text 146\"],\"gd_f\":0,\"content_snipet\":\"text 147\",\"view_adjust\":0,\"modified\":\"2001-02-03T04:05:06Z\",\"updated\":\"2001-02-03T04:05:06Z\"},{\"fol\":\"text 133\",\"m\":981173106148,\"rq\":0,\"id\":\"text 149\",\"status\":\"text 136\",\"my_post\":true,\"unique_views\":30,\"score\":30,\"nid\":\"text 116\",\"is_new\":false,\"version\":150,\"book\":30,\"bucket_name\":\"text 137\",\"bucket_order\":138,\"folders\":[\"text 14\"],\"nr\":151,\"main_version\":150,\"request_instructor\":0,\"log\":[{\"t\":\"2001-02-03T04:05:06Z\",\"u\":\"text 141\",\"n\":\"text 142\"},{\"t\":\"2001-02-03T04:05:06Z\",\"u\":\"text 141\",\"n\":\"text 154\"},{\"t\":\"2001-02-03T04:05:06Z\",\"u\":\"text 141\",\"n\":\"text 154\"}],\"subject\":\"text 156\",\"no_answer_followup\":0,\"feed_groups\":\"text 157\",\"num_favorites\":0,\"type\":\"text 145\",\"tags\":[\"text 146\",\"text 158\"],\"gd_f\":0,\"content_snipet\":\"text 159\",\"view_adjust\":0,\"modified\":\"2001-02-03T04:05:06Z\",\"updated\":\"2001-02-03T04:05:06Z\"},{\"fol\":\"text 133\",\"m\":981173106161,\"rq\":0,\"id\":\"text 162\",\"my_post\":true,\"unique_views\":163,\"score\":163,\"nid\":\"text 116\",\"is_new\":false,\"version\":44,\"book\":30,\"bucket_name\":\"text 137\",\"bucket_order\":138,\"folders\":[\"text 14\"],\"nr\":164,\"main_version\":44,\"request_instructor\":0,\"log\":[{\"t\":\"2001-02-03T04:05:06Z\",\"u\":\"text 141\",\"n\":\"text 142\"},{\"t\":\"2001-02-03T04:05:06Z\",\"u\":\"text 141\",\"n\":\"text 167\"},{\"t\":\"2001-02-03T04:05:06Z\",\"u\":\"text 141\",\"n\":\"text 169\"}],\"subject\":\"text 170\",\"no_answer_followup\":0,\"type\":\"text 171\",\"gd_a\":30,\"content_snipet\":\"text 172\",\"modified\":\"2001-02-03T04:05:06Z\",\"has_s\":true,\"num_favorites\":0,\"tags\":[\"text 14\",\"text 146\"],\"gd_f\":0,\"view_adjust\":0,\"no_answer\":0,\"updated\":\"2001-02-03T04:05:06Z\",\"status\":\"text 55\"}],\"no_open_teammate_search\":0,\"avg\":174,\"t\":981173106175,\"notification_subjects\":{},\"token_data\":{\"channels\":\"text 176\",\"signature\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa177\",\"timestamp\":981173284},\"has_live_posts\":false,\"draft\":{},\"users_7\":179,\"notifications\":[],\"hof\":{\"best_answer\":[{\"uid\":\"text 141\",\"nr\":164,\"time\":180,\"text\":\"text 181\",\"when\":981173288},{\"uid\":\"text 183\",\"nr\":73,\"time\":184,\"text\":\"text 185\",\"when\":981173292},{\"uid\":\"text 183\",\"nr\":187,\"time\":188,\"text\":\"text 189\",\"when\":981173296}]},\"live\":{}},\"new_questions\":{\"key-191\":0,\"key-192\":0,\"key-193\":129},\"careers_at_a_glance_data\":{\"nof_num_searches\":194,\"nof_num_companies\":30,\"nof_num_students_viewed\":138},\"name\":\"text 195\",\"can_admin\":{},\"isUS\":false,\"isCA\":false,\"isPublic\":false,\"id\":\"text 141\",\"photo_url\":null,\"config\":{\"seen_message\":[\"text 196\",\"text 197\",\"text 198\"],\"feed_details\":\"text 16\",\"feed\":{\"unresolved\":30,\"unread\":30,\"following\":30,\"updated\":30,\"sort\":\"text 199\",\"icons\":30,\"followup_count\":0},\"email_prefs\":{\"key-200\":{\"new\":\"text 201\",\"auto_follow\":false,\"updates\":\"text 202\"},\"key-203\":{\"new\":\"text 201\",\"auto_follow\":false,\"updates\":\"text 202\"},\"key-204\":{\"new\":\"text 201\",\"auto_follow\":false,\"updates\":\"text 202\"}},\"enroll_time\":{\"key-200\":981173311,\"key-203\":981173312,\"key-204\":981173313},\"in_roster\":[\"text 208\",\"text 209\",\"text 210\"],\"signup_flow\":\"text 211\",\"last_networks\":[\"text 119\",\"text 120\",\"text 121\"],\"logins\":212,\"resume_dropdown_last_seen\":\"2001-02-03T04:05:06Z\",\"job_dropdowns_last_seen\":\"2001-02-03T04:05:06Z\",\"topbar_colors\":{\"key-200\":\"text 215\",\"key-216\":\"\"},\"class_list\":{\"key-217\":30,\"key-218\":0,\"key-219\":29},\"email_throttle\":{\"key-200\":981173106220,\"key-221\":981173106222,\"key-223\":981173106224},\"email_throttle_last\":{\"key-200\":981173106225,\"key-221\":981173106226,\"key-223\":981173106227},\"default_editor\":\"text 228\",\"hide_stats\":\"text 16\",\"push_prefs\":{\"key-229\":{\"new\":true,\"updates\":true},\"key-230\":{\"new\":true,\"updates\":true}},\"roles\":{\"key-191\":\"text 146\",\"key-192\":\"text 146\",\"key-193\":\"text 146\"},\"feed_groups\":[],\"licensing\":{\"type\":\"text 231\"}},\"email\":\"user117@example.test\"};</script><script>var ANNOUNCEMENTS = [{\"nr\":138,\"client_time\":\"text 232\",\"subject\":\"text 233\",\"created\":\"2001-02-03T04:05:06Z\",\"id\":\"text 235\",\"content\":\"text 236\"},{\"nr\":150,\"client_time\":\"text 237\",\"subject\":\"text 238\",\"created\":\"2001-02-03T04:05:06Z\",\"id\":\"text 240\",\"content\":\"text 241\"},{\"nr\":242,\"client_time\":\"text 243\",\"subject\":\"text 244\",\"created\":\"2001-02-03T04:05:06Z\",\"id\":\"text 246\",\"content\":\"text 247\"}];</script><script>var STATS = {\"note_no\":248,\"added_project_teams\":30,\"enrolled_profs\":30,\"enrolled\":249,\"users_7\":179,\"enrolled_stud\":250,\"coursepage_enrolled_views\":251,\"coursepage_public_views\":252,\"posts_stud\":253,\"followup_stud\":254,\"posts_full\":255,\"followup_full\":256,\"posts_no\":257,\"followup_no\":256,\"question_no\":138,\"response_times\":[174,258,259],\"s_answer_full\":138,\"i_answer_no\":253,\"feedback_no\":260,\"feedback_full\":128,\"question_full\":194,\"question_stud\":29,\"feedback_stud\":28,\"s_answer_no\":29,\"dupe_no\":29,\"project_team_posts\":29,\"project_team_responses\":0};</script><script>var VISIBILITY = {\"resource_sections\":{}};</script><script src=\"/javascripts/markdown-it.min.js\"></script><script src=\"/javascripts/markdown-it-emoji.min.js\"></script><script src=\"/javascripts/highlightjs/highlight.pack.js\"></script><script src=\"/packs/js/runtime~class_profile-3f47860c61afc5209be2.js\"></script><script src=\"/packs/js/vendors~account~class_profile~clone~configure_classes~configure_classes_react~licensing~lti~qa~schoo~523a7b6f-0bcb51b891f72866dd29.chunk.js\"></script><script src=\"/packs/js/vendors~account~class_profile~clone~configure_classes~configure_classes_react~licensing~qa~school_ex~0ff6f799-d27e3a73da95dcbb1a68.chunk.js\"></script><script src=\"/packs/js/class_profile-98d6b2867195ec44f3b6.chunk.js\"></script><script src=\"/javascripts/firebase-messaging.js\"></script></body></html>",
+    "page": {
+      "data": [
+        {
+          "from": {
+            "variable": "RESOURCES"
+          },
+          "shape": [
+            {
+              "subject": "string",
+              "created": "string",
+              "id": "string",
+              "config": {
+                "resource_type": "string",
+                "section": "string",
+                "visibility": "string",
+                "date": "string"
+              },
+              "updated": "string",
+              "content": "string"
+            }
+          ]
+        },
+        {
+          "from": {
+            "variable": "USER"
+          },
+          "shape": {
+            "photo_original": "string",
+            "facebook": {},
+            "profile": {},
+            "photo": "string",
+            "networks": [
+              {
+                "end_date": "null",
+                "syllabus": "string",
+                "folders": [
+                  "string"
+                ],
+                "created_at": "string",
+                "private_posts": "string",
+                "taxonomy": [],
+                "type": "string",
+                "noPrivatePosts": "boolean",
+                "my_name": "string",
+                "total_content_stud": "number",
+                "school_short": "string",
+                "school_id": "string",
+                "school": "string",
+                "anonymity": "string",
+                "term": "string",
+                "id": "string",
+                "create_date": "string",
+                "department": "string",
+                "school_ext": "string",
+                "lti_ids": [],
+                "licensing": {
+                  "type": "string",
+                  "how": {},
+                  "licensed_by": [],
+                  "donations_small": "boolean",
+                  "donations": {
+                    "amount3": "number",
+                    "amount2": "number",
+                    "amountMin": "number",
+                    "amount1": "number"
+                  },
+                  "license_required": "boolean",
+                  "days_to_expire": "number",
+                  "days_over": "number",
+                  "license_expired": "boolean",
+                  "show_contribution": "boolean"
+                },
+                "term_key": "string",
+                "start_date": "null|string",
+                "school_disable_rostersync_choice": "boolean",
+                "office_hours": {
+                  "*": {
+                    "location": "string",
+                    "time": "string"
+                  }
+                },
+                "course_number": "string",
+                "profs": [
+                  {
+                    "role": "string",
+                    "name": "string",
+                    "endorser": {},
+                    "admin": "boolean",
+                    "photo": "null|string",
+                    "id": "string",
+                    "photo_url": "null|string",
+                    "us": "boolean",
+                    "facebook_id": "null",
+                    "published?": "boolean",
+                    "class_sections?": [
+                      "string"
+                    ]
+                  }
+                ],
+                "topics": [],
+                "school_ai_config": "null",
+                "enrollment": "number|string",
+                "prof_hash": {
+                  "*": "number"
+                },
+                "isOpen": "boolean",
+                "school_emails": "string",
+                "short_number": "string",
+                "user_count": "number",
+                "privatePostsOnly": "boolean",
+                "name": "string",
+                "general_information": [
+                  {
+                    "label": "string",
+                    "text": "string"
+                  }
+                ],
+                "auto_join": "string",
+                "creator_name": "string",
+                "school_is_k12": "boolean",
+                "total_content_prof": "number",
+                "config": {
+                  "show_dupes": "boolean",
+                  "tips_tricks_nr": "number",
+                  "get_familiar_nr": "number",
+                  "introduce_piazza_nr": "number",
+                  "reg_user_count": "number",
+                  "resource_sections": [
+                    {
+                      "visibility": "boolean|null",
+                      "name": "string",
+                      "disabled_pagination?": "boolean",
+                      "date_title?": "string",
+                      "title": "string",
+                      "has_date": "boolean",
+                      "page_size?": "number",
+                      "ordering?": [
+                        "string"
+                      ],
+                      "order_settings?": {
+                        "sort_criteria?": "string",
+                        "sort_auto": "boolean",
+                        "sort_reverse?": "boolean"
+                      }
+                    }
+                  ],
+                  "public_visibility_settings?": {
+                    "resource_sections": {
+                      "*": "boolean|null"
+                    },
+                    "announcements?": "boolean"
+                  },
+                  "cloned_from?": "string",
+                  "seen_message": [
+                    "string"
+                  ],
+                  "roles": {
+                    "professor": {
+                      "new_post": "boolean",
+                      "expert_answer_endorse": "boolean",
+                      "manage_group_info": "boolean",
+                      "question_edit": "boolean",
+                      "member_answer_endorse": "boolean",
+                      "member_answer_edit": "boolean",
+                      "manage_groups": "boolean",
+                      "expert_answer_edit": "boolean",
+                      "followup_edit": "boolean",
+                      "admin_roster": "boolean",
+                      "manage_folders": "boolean",
+                      "manage_resources": "boolean",
+                      "expert_answer_create": "boolean",
+                      "member_roster": "boolean",
+                      "new_followup": "boolean",
+                      "question_delete": "boolean"
+                    },
+                    "instructor": {
+                      "new_post": "boolean",
+                      "expert_answer_endorse": "boolean",
+                      "manage_group_info": "boolean",
+                      "question_edit": "boolean",
+                      "member_answer_endorse": "boolean",
+                      "member_answer_edit": "boolean",
+                      "manage_groups": "boolean",
+                      "expert_answer_edit": "boolean",
+                      "followup_edit": "boolean",
+                      "admin_roster": "boolean",
+                      "manage_folders": "boolean",
+                      "manage_resources": "boolean",
+                      "expert_answer_create": "boolean",
+                      "member_roster": "boolean",
+                      "new_followup": "boolean",
+                      "question_delete": "boolean"
+                    },
+                    "student": {
+                      "member_answer_create": "boolean",
+                      "new_post": "boolean",
+                      "expert_answer_endorse": "boolean",
+                      "can_post_anonymous_members": "boolean",
+                      "question_edit": "boolean",
+                      "member_answer_endorse": "boolean",
+                      "can_post_anonymous_all?": "boolean",
+                      "new_followup": "boolean",
+                      "member_answer_edit": "boolean"
+                    },
+                    "admin": {
+                      "new_post": "boolean",
+                      "expert_answer_endorse": "boolean",
+                      "manage_group_info": "boolean",
+                      "question_edit": "boolean",
+                      "member_answer_endorse": "boolean",
+                      "can_post_anonymous_all": "boolean",
+                      "member_answer_edit": "boolean",
+                      "manage_groups": "boolean",
+                      "expert_answer_edit": "boolean",
+                      "followup_edit": "boolean",
+                      "member_answer_create": "boolean",
+                      "admin_roster": "boolean",
+                      "manage_folders": "boolean",
+                      "manage_resources": "boolean",
+                      "expert_answer_create": "boolean",
+                      "can_post_anonymous_members": "boolean",
+                      "member_roster": "boolean",
+                      "new_followup": "boolean",
+                      "question_delete": "boolean"
+                    },
+                    "ta": {
+                      "new_post": "boolean",
+                      "expert_answer_endorse": "boolean",
+                      "manage_group_info": "boolean",
+                      "question_edit": "boolean",
+                      "member_answer_endorse": "boolean",
+                      "member_answer_edit": "boolean",
+                      "manage_groups": "boolean",
+                      "expert_answer_edit": "boolean",
+                      "followup_edit": "boolean",
+                      "admin_roster": "boolean",
+                      "manage_folders": "boolean",
+                      "manage_resources": "boolean",
+                      "expert_answer_create": "boolean",
+                      "member_roster": "boolean",
+                      "new_followup": "boolean",
+                      "question_delete": "boolean"
+                    }
+                  },
+                  "class_sections": {
+                    "section_list": [
+                      {
+                        "name": "string",
+                        "id": "string"
+                      }
+                    ],
+                    "allow_enroll?": "number"
+                  },
+                  "difficulty?": "null|string",
+                  "subject?": "string",
+                  "category?": "string",
+                  "onboard?": {
+                    "*": "number"
+                  },
+                  "topics?": [
+                    "string"
+                  ],
+                  "inactive_private?": "boolean",
+                  "inactive_block?": "boolean",
+                  "code_runner_disabled?": "boolean",
+                  "default_coding_language?": "string",
+                  "default_posts_to_private?": "boolean",
+                  "disable_followup_resolve?": "boolean",
+                  "disable_mentions?": "boolean",
+                  "disable_student_polls?": "boolean",
+                  "disable_syntax?": "boolean",
+                  "disable_top?": "boolean",
+                  "enable_context_paste?": "boolean",
+                  "enable_mentions_students?": "boolean",
+                  "locks?": [],
+                  "must_read?": "boolean",
+                  "private_posts_only?": "boolean",
+                  "timer?": {},
+                  "disable_folders?": "boolean|null",
+                  "summarize_folders?": "boolean",
+                  "summarize_followups?": "boolean",
+                  "summarize_language?": "null",
+                  "disable_student_edit_post?": "boolean"
+                },
+                "course_description": "string",
+                "status": "string",
+                "special_tags": []
+              }
+            ],
+            "sid": "string",
+            "last_network": "string",
+            "emails": [
+              "string"
+            ],
+            "can_anonymize": "boolean",
+            "last_content": {},
+            "photo_original_url": "null",
+            "feed_prefetch": {
+              "can_access_school_admin": "boolean",
+              "unseen_items": "number",
+              "more": "boolean",
+              "last_networks": [
+                "string"
+              ],
+              "drafts": {},
+              "sort": "string",
+              "avg_cnt": "null",
+              "users": "number",
+              "tags": {
+                "instructor": [
+                  "string"
+                ],
+                "instructor_upd": {
+                  "*": "number"
+                },
+                "popular_count": {
+                  "*": "number"
+                },
+                "popular": [
+                  "string"
+                ],
+                "instructor_count": {
+                  "*": "number"
+                }
+              },
+              "feed": [
+                {
+                  "fol": "string",
+                  "m": "number",
+                  "rq": "number",
+                  "id": "string",
+                  "status": "string",
+                  "my_post?": "boolean",
+                  "unique_views": "number",
+                  "score": "number",
+                  "nid": "string",
+                  "is_new": "boolean",
+                  "version?": "number",
+                  "book?": "number",
+                  "bucket_name": "string",
+                  "bucket_order": "number",
+                  "folders": [
+                    "string"
+                  ],
+                  "nr": "number",
+                  "main_version": "number",
+                  "request_instructor": "number",
+                  "log": [
+                    {
+                      "t": "string",
+                      "u?": "string",
+                      "n": "string"
+                    }
+                  ],
+                  "subject": "string",
+                  "no_answer_followup": "number",
+                  "feed_groups?": "string",
+                  "num_favorites": "number",
+                  "type": "string",
+                  "tags": [
+                    "string"
+                  ],
+                  "gd_f": "number",
+                  "content_snipet": "string",
+                  "view_adjust": "number",
+                  "modified": "string",
+                  "updated": "string",
+                  "gd_a?": "number",
+                  "has_s?": "boolean",
+                  "no_answer?": "number",
+                  "gd?": "number",
+                  "has_i?": "boolean",
+                  "d-bucket?": "string"
+                }
+              ],
+              "no_open_teammate_search": "number",
+              "avg": "number",
+              "t": "number",
+              "notification_subjects": {},
+              "token_data": {
+                "channels": "string",
+                "signature": "string",
+                "timestamp": "number"
+              },
+              "has_live_posts": "boolean",
+              "draft": {},
+              "users_7": "number",
+              "notifications": [],
+              "hof": {
+                "best_answer": [
+                  {
+                    "uid": "string",
+                    "nr": "number",
+                    "time": "number",
+                    "text": "string",
+                    "when": "number"
+                  }
+                ]
+              },
+              "live": {}
+            },
+            "new_questions": {
+              "*": "number"
+            },
+            "careers_at_a_glance_data": {
+              "nof_num_searches": "number",
+              "nof_num_companies": "number",
+              "nof_num_students_viewed": "number"
+            },
+            "name": "string",
+            "can_admin": {},
+            "isUS": "boolean",
+            "isCA": "boolean",
+            "isPublic": "boolean",
+            "id": "string",
+            "photo_url": "null",
+            "config": {
+              "seen_message": [
+                "string"
+              ],
+              "feed_details": "string",
+              "feed": {
+                "unresolved": "number",
+                "unread": "number",
+                "following": "number",
+                "updated": "number",
+                "sort": "string",
+                "icons": "number",
+                "followup_count": "number"
+              },
+              "email_prefs": {
+                "*": {
+                  "new?": "string",
+                  "auto_follow?": "boolean|string",
+                  "updates?": "string",
+                  "throttle?": "number"
+                }
+              },
+              "enroll_time": {
+                "*": "number"
+              },
+              "in_roster": [
+                "string"
+              ],
+              "signup_flow": "string",
+              "last_networks": [
+                "string"
+              ],
+              "logins": "number",
+              "resume_dropdown_last_seen": "string",
+              "job_dropdowns_last_seen": "string",
+              "topbar_colors": {
+                "*": "string"
+              },
+              "class_list": {
+                "*": "number"
+              },
+              "email_throttle": {
+                "*": "number"
+              },
+              "email_throttle_last": {
+                "*": "number"
+              },
+              "default_editor": "string",
+              "hide_stats": "string",
+              "push_prefs": {
+                "*": {
+                  "new": "boolean",
+                  "updates": "boolean"
+                }
+              },
+              "roles": {
+                "*": "string"
+              },
+              "feed_groups": [],
+              "licensing": {
+                "type": "string"
+              }
+            },
+            "email": "string"
+          }
+        },
+        {
+          "from": {
+            "variable": "ANNOUNCEMENTS"
+          },
+          "shape": [
+            {
+              "nr": "number",
+              "client_time": "string",
+              "subject": "string",
+              "created": "string",
+              "id": "string",
+              "content": "string"
+            }
+          ]
+        },
+        {
+          "from": {
+            "variable": "STATS"
+          },
+          "shape": {
+            "note_no": "number",
+            "added_project_teams": "number",
+            "enrolled_profs": "number",
+            "enrolled": "number",
+            "users_7": "number",
+            "enrolled_stud": "number",
+            "coursepage_enrolled_views": "number",
+            "coursepage_public_views": "number",
+            "posts_stud": "number",
+            "followup_stud": "number",
+            "posts_full": "number",
+            "followup_full": "number",
+            "posts_no": "number",
+            "followup_no": "number",
+            "question_no": "number",
+            "response_times": [
+              "number"
+            ],
+            "s_answer_full": "number",
+            "i_answer_no": "number",
+            "feedback_no": "number",
+            "feedback_full": "number",
+            "question_full": "number",
+            "question_stud": "number",
+            "feedback_stud": "number",
+            "s_answer_no": "number",
+            "dupe_no": "number",
+            "project_team_posts": "number",
+            "project_team_responses": "number"
+          }
+        },
+        {
+          "from": {
+            "variable": "VISIBILITY"
+          },
+          "shape": {
+            "resource_sections": {}
+          }
+        }
+      ]
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza request 106",
+    "endpoint": "GET piazza.com/{text}/{text}/{text}/resources",
+    "effect_basis": "method",
+    "notes": [
+      "3 path segments that could be content (not a plain word) written as {text}",
+      "maps (keys are data: invented in the body, {\"*\": S} in the shape): variable USER: $.networks[].office_hours, $.networks[].prof_hash, $.networks[].config.public_visibility_settings.resource_sections, $.networks[].config.onboard, $.feed_prefetch.tags.instructor_upd, $.feed_prefetch.tags.popular_count, $.feed_prefetch.tags.instructor_count, $.new_questions",
+      "renamed by the resources builder: id with the group's prefix, path segments named after the address parts (school_ext, term_key, short_number of the class)",
+      "a copy of the resources group's page fixture (request 106, the student view of the read class: the same document as the instructor's, request 414, whose RESOURCES was empty); the instructor's page differs only in data (USER.can_admin names the class, RESOURCES holds the instructors-only resources too)",
+      "shared: one fixture for the groups that copied it (resources.course-page, instr-resources.course-page), shapes merged on 2026-12-22"
+    ]
+  }
+}

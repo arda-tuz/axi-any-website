@@ -1,0 +1,39 @@
+{
+  "fixture_version": 1,
+  "id": "newsletter-set",
+  "feature": "scaffold example: the newsletter checkbox on the account page",
+  "captured_at": "2026-01-05T10:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "__ORIGIN__",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie",
+      "x-csrf-token"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "form",
+      "shape": {
+        "subscribed": "string"
+      }
+    },
+    "path": "/account/newsletter"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "subscribed": true
+    },
+    "shape": {
+      "subscribed": "boolean"
+    }
+  }
+}

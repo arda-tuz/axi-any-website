@@ -1,0 +1,36 @@
+{
+  "fixture_version": 1,
+  "id": "resources.syllabus",
+  "feature": "resources-syllabus",
+  "captured_at": "2026-12-21T13:11:04.982Z",
+  "request": {
+    "method": "GET",
+    "origin": "https://piazza.com",
+    "path": "/class_profile/syllabus/{nid}",
+    "query": {},
+    "discriminator": null,
+    "headers": [],
+    "body": {
+      "kind": "none",
+      "shape": null
+    },
+    "effect": "read"
+  },
+  "response": {
+    "status": 302,
+    "headers": {
+      "location": "https://piazza-syllabus.s3.amazonaws.com/text1/sample-syllabus.docx?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=text2&X-Amz-Date=20010203T040506Z&X-Amz-Expires=600&X-Amz-Security-Token=text3&X-Amz-SignedHeaders=host&X-Amz-Signature=text4"
+    },
+    "body_kind": "none",
+    "shape": null
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza request 112",
+    "endpoint": "GET piazza.com/class_profile/syllabus/{nid}",
+    "effect_basis": "method",
+    "notes": [
+      "response completed by the resources builder: the capture has status 0 (the page's download link, not followed by the recorder); live (2026-12-21, the read class) the answer is HTTP 302 to a signed address of piazza-syllabus.s3.amazonaws.com/<nid>/<file name> (query X-Amz-Algorithm, -Credential, -Date, -Expires, -Security-Token, -SignedHeaders, -Signature), which answers 200 with the file to a request without cookies"
+    ]
+  }
+}

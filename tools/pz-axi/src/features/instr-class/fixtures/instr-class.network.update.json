@@ -1,0 +1,119 @@
+{
+  "fixture_version": 1,
+  "id": "instr-class.network.update",
+  "feature": "instr-class-info",
+  "captured_at": "2026-12-21T15:20:50.494Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://piazza.com",
+    "path": "/logic/api",
+    "query": {
+      "method": "string"
+    },
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "network.update"
+    },
+    "headers": [
+      "content-type",
+      "csrf-token"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "method": "string",
+        "params": {
+          "id": "string",
+          "name?": "string",
+          "course_number?": "string",
+          "join_code?": "string",
+          "auto_join?": "string",
+          "disable_top?": "boolean",
+          "status?": "string",
+          "licensing?": {
+            "type": "string"
+          },
+          "config?": {
+            "inactive_private?": "boolean",
+            "inactive_block?": "boolean",
+            "locks?": [
+              {
+                "timezone": "string",
+                "i": "number",
+                "i_to?": "number",
+                "manual?": "boolean",
+                "block?": "boolean",
+                "private?": "boolean"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json;charset=utf-8",
+      "cache-control": "no-cache, no-store, max-age=0, must-revalidate"
+    },
+    "body_kind": "json",
+    "shape": {
+      "result": [
+        {
+          "role": "string",
+          "name": "string",
+          "endorser": {},
+          "admin": "boolean",
+          "photo": "null",
+          "id": "string",
+          "photo_url": "null",
+          "email": "string",
+          "us": "boolean",
+          "class_sections?": [
+            "string"
+          ],
+          "admin_permission?": "number",
+          "facebook_id": "null"
+        }
+      ],
+      "error": "null|string",
+      "aid": "string",
+      "error_codes?": []
+    },
+    "body": {
+      "result": [
+        {
+          "role": "text 1",
+          "name": "text 2",
+          "endorser": {},
+          "admin": true,
+          "photo": null,
+          "id": "text 3",
+          "photo_url": null,
+          "email": "text 4",
+          "us": false,
+          "class_sections": [
+            "text 5"
+          ],
+          "admin_permission": 6,
+          "facebook_id": null
+        }
+      ],
+      "error": null,
+      "aid": "text 7"
+    }
+  },
+  "x_recon": {
+    "values": "synthesized",
+    "source": "piazza requests 347, 349 (name), 287, 288, 291 (join_code, auto_join), 305, 306 (disable_top); status, licensing and config.{inactive_private, inactive_block, locks} from requests 270, 271 (the whole General Settings save, refused for the start date) and the client code (the class page lock menu, the lock schedule, the contribution switch)",
+    "endpoint": "POST piazza.com/logic/api method=network.update",
+    "effect_basis": "name",
+    "notes": [
+      "response.shape is merged from 68 captured answers of this endpoint (the roster of the class)",
+      "request: only the keys this group sends; every key but id is optional (the site merges a partial update)"
+    ]
+  }
+}
