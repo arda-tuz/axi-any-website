@@ -44,14 +44,15 @@ An agent with an AXI should know as much as a person who looks at the page: wher
 
 | Tool | Site | What an agent does with it |
 |---|---|---|
-| [`x-axi`](tools/x-axi) | X (Twitter) | Scroll the feed, read posts with their media and comments, sort bookmarks into folders, follow, like, search |
-| [`pz-axi`](tools/pz-axi) | Piazza | Follow a class, read questions and answers, download every course file, ask and answer, run a class as instructor |
+| [**x‑axi**](tools/x-axi) | X (Twitter) | Scroll the feed, read posts with their media and comments, sort bookmarks into folders, follow, like, search |
+| [**pz‑axi**](tools/pz-axi) | Piazza | Follow a class, read questions and answers, download every course file, ask and answer, run a class as instructor |
 
 **The easy way:** paste this to your agent.
 
 ```text
-Install x-axi from https://github.com/arda-tuz/axi-any-website: clone the repository to a folder
-that stays, follow tools/x-axi/README.md, and take the session from my signed-in browser.
+Install x-axi from https://github.com/arda-tuz/axi-any-website
+Clone it to a folder that stays, follow tools/x-axi/README.md,
+and take the session from my signed-in browser.
 ```
 
 **By hand:** you need [Node.js](https://nodejs.org) 22.18 or newer and a browser that is signed in to the site.
@@ -111,8 +112,9 @@ Make an AXI for https://example.com
 Nobody should have to build the same tool twice. If you made an AXI with this skill, add it, and everybody can install it. Your agent can do the whole contribution:
 
 ```text
-Contribute the AXI you built to https://github.com/arda-tuz/axi-any-website, following its CONTRIBUTING.md.
-Show me what will be public before you open the pull request.
+Contribute the AXI you built to https://github.com/arda-tuz/axi-any-website
+Follow its CONTRIBUTING.md, and show me what will be public
+before you open the pull request.
 ```
 
 The full guide is in [CONTRIBUTING.md](CONTRIBUTING.md). Repairs, missing features and better instructions for the skill are just as welcome. You can also [open an issue](https://github.com/arda-tuz/axi-any-website/issues) to say which site you would like to see.
