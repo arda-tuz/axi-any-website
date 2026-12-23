@@ -44,9 +44,12 @@ const film = (name: string, seconds: number): string => {
   return file(name, Buffer.concat([box("ftyp", Buffer.from("isom0000")), box("free", Buffer.alloc(5)), box("moov", box("mvhd", mvhd))]));
 };
 
-/** All that the recipe runs in the page, over every part of it. */
-const page = (answer: any): string => [...answer.batch, ...(answer.batch_2 ?? [])].map((one: any) => one.input.text ?? "").join("\n");
-const keys = (answer: any): number => answer.batch.filter((one: any) => one.name === "computer").length;
+/** All that the recipe runs in the page, over every part of it, with the texts it writes once put back where they are used. */
+const page = (answer: any): string =>
+  [...answer.batch, ...(answer.batch_2 ?? [])]
+    .map((one: any) => String(one.input.text ?? "").replace(/^await\(async\(\)=>\{const ((?:\$\d='(?:[^'\\]|\\.)*',)*)([^]*)$/, (_, once: string, rest: string) => [...once.matchAll(/(\$\d)=('(?:[^'\\]|\\.)*'),/g)].reduce((text, [, name, value]) => text.replaceAll(name as string, () => value as string), rest)))
+    .join("\n");
+const presses = (answer: any): number => page(answer).split(".click()").length - 1;
 
 test("write post never pretends: it checks the text, prints it with the filled composer, the steps and the read-back, and fails", async () => {
   const answer = await call(1, "post", "--text", "Good morning & hello");
@@ -55,9 +58,9 @@ test("write post never pretends: it checks the text, prints it with the filled c
   assert.match(answer.error, /^not posted/);
   assert.ok(answer.steps.some((step: string) => step.startsWith("Press 'Post'")));
   assert.equal(answer.read_back, "x-axi people posts me --limit 3 --full --fresh");
-  assert.deepEqual(answer.batch.map((one: any) => one.name), ["navigate", "javascript_tool", "computer", "javascript_tool"]);
+  assert.deepEqual(answer.batch.map((one: any) => one.name), ["navigate", "javascript_tool"]);
   assert.equal(answer.batch[0].input.url, answer.page);
-  assert.match(page(answer), /axi\('Post','\[role=dialog\]','Good morning & hello'\)[\s\S]*\/sample_reader\\\/status/);
+  assert.match(page(answer), /C\('Post','\[role=dialog\]','Good morning & hello'\)[\s\S]*\/sample_reader\\\/status/);
   assert.equal((await call(1, "post", "--text-file", file("post.txt", "One\r\n\r\nTwo\n"))).text, "One\n\nTwo");
 });
 
@@ -72,7 +75,7 @@ test("write post counts as X counts, and knows the limit of the account", async 
   // Too long for an address: the text is pasted.
   assert.equal(long.page, "https://x.com/compose/post");
   assert.ok(long.steps.some((step: string) => step.startsWith("Paste `text` above")));
-  assert.match(page(long), /axi\.fill\('x{3000}'/);
+  assert.match(page(long), /F\('x{3000}'/);
   await call(2, "post", "--text", "x".repeat(25_001));
   state.premium = false;
   await call(2, "post");
@@ -108,12 +111,12 @@ test("write post --poll checks the choices and the time, and says what to press"
   const answer = await call(1, "post", "--text", "Tea or coffee?", "--poll", " Tea ", "--poll", "Coffee", "--poll", "Water", "--poll-for", "36h");
   assert.deepEqual(answer.poll, { choices: ["Tea", "Coffee", "Water"], runs_for: "1d 12h" });
   // Another length than X's own day is chosen in a calendar, by hand: the recipe ends before the post is sent.
-  assert.equal(keys(answer), 2);
-  assert.match(page(answer), /axi\.fill\('Water',\/\^Choice 3/);
+  assert.equal(presses(answer), 2);
+  assert.match(page(answer), /F\('Water',\/\^Choice 3/);
   assert.match(answer.help.join("\n"), /NOT done after the batch.*set 'Ends in 24h' to 1d 12h, then press 'Post' once/);
   const day = await call(1, "post", "--text", "Yes?", "--poll", "Yes", "--poll", "No");
-  assert.equal(keys(day), 2);
-  assert.match(page(day), /axi\('Post','\[role=dialog\]','Yes\?'\)/);
+  assert.equal(presses(day), 2);
+  assert.match(page(day), /C\('Post','\[role=dialog\]','Yes\?'\)/);
   const steps = answer.steps.join("\n");
   assert.match(steps, /'Add poll'.*'Add choice' once/);
   assert.match(steps, /'Choice 1': "Tea"; 'Choice 2': "Coffee"; 'Choice 3': "Water"/);
@@ -140,7 +143,7 @@ test("write post --who-can-reply and --community name the menu entries, and refu
   const limited = await call(1, "post", "--text", "Friends only", "--who-can-reply", "network");
   assert.equal(limited.who_can_reply, "only accounts the author follows, and those they follow");
   assert.ok(limited.steps.some((step: string) => step.includes("choose 'Accounts you follow & who they follow'")));
-  assert.match(page(limited), /axi\('Accounts you follow & who they follow','\[role=menu\]'\)/);
+  assert.match(page(limited), /C\('Accounts you follow & who they follow','\[role=menu\]'\)/);
   assert.match((await call(2, "post", "--text", "Hi", "--who-can-reply", "friends")).error, /not one of everyone, verified/);
   for (const name of [HERBS, `https://x.com/i/communities/${HERBS}`, "herb & growers"]) {
     const answer = await call(1, "post", "--text", "Hello", "--community", name);
@@ -161,7 +164,7 @@ test("write thread checks every post and gives the steps in order", async () => 
   assert.equal(answer.steps.filter((step: string) => step.startsWith("Press 'Add another post'")).length, 2);
   assert.ok(answer.steps.some((step: string) => step.includes("'Post all'")));
   assert.deepEqual(answer.then_upload.paths, [cover]);
-  assert.match(page(answer), /axi\.fill\('Second'.*'last'\)[\s\S]*axi\.fill\('Third'.*'last'\);await axi\('Post all','\[role=dialog\]','Third'\)/);
+  assert.match(page(answer), /F\('Second'.*,1\)[\s\S]*F\('Third'.*,1\);\(await C\('Post all','\[role=dialog\]','Third'\)/);
   assert.deepEqual((await call(1, "thread", "--text-file", file("thread.txt", "One\nmore\n---\nTwo\n"))).posts.map((p: any) => p.text), ["One\nmore", "Two"]);
   await call(2, "thread", "--post", "Alone");
   await call(2, "thread", "--post", "One", "--post", " ");

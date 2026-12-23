@@ -4,7 +4,7 @@
  * taxonomy, state and session, one HTTP client, contract checks, the snapshot vocabulary, the
  * write sequence, and the commands `auth`, `config`, `api`, `coverage`, `doctor`, `discover`, `setup` and `update`.
  */
-export { flagUse, cursorFlags, cursorPaging, GLOBAL_FLAGS, DRY_RUN_FLAG, flagBool, flagInt, flagList, flagString, helpFor, paging, pagingFlags, parseArgs, usageLine } from "./args.ts";
+export { flagUse, fullUsage, cursorFlags, cursorPaging, GLOBAL_FLAGS, DRY_RUN_FLAG, flagBool, flagInt, flagList, flagString, helpFor, paging, pagingFlags, parseArgs, usageLine } from "./args.ts";
 export type { CommandKind, CommandSpec, FlagSpec, FlagType, FlagValue, Parsed, PositionalSpec } from "./args.ts";
 export { builtins, fullRegistry, runCli, topLevelHelp, type CliOptions } from "./cli.ts";
 export { groupHelp, isGroup, leafCommands, runCommand, runGroup } from "./command.ts";
@@ -25,6 +25,7 @@ export { defineApi, fillPath, form, graphql, isAuthRequired, isLoopback, multipa
 export type { Api, BodyKind, CallInput, ClientOptions, Discriminator, Method, Operation, PlannedRequest, ResponseView, UploadFile } from "./http.ts";
 export { at, dict, dicts, isDict, list, mapLimit, num, oneLine, str, strings, type Dict } from "./json.ts";
 export { KIT_VERSION } from "./kit-version.ts";
+export { guessing } from "./guess.ts";
 export { pageFlags, pagePaging, sealCursor, unsealCursor, walkNotes, walkPages, type PageWalk, type Walked } from "./pages.ts";
 export { readSpot, type PageLocator, type PageSpot } from "./page-data.ts";
 export { isInteractive, promptHidden, promptVisible, readStdinText, type LoginIO, type LoginResult } from "./prompt.ts";
@@ -39,4 +40,4 @@ export { diffSurface, EMPTY_SURFACE, readBaseline, writeBaseline } from "./surfa
 export type { Baseline, BaselineOperation, Surface, SurfaceDiff } from "./surface.ts";
 export { defineGroupSkill, defineSkills, type GroupSkill, type SkillDefinition, type SkillProject } from "./tooling/project.ts";
 export { setWith, target, type Target } from "./target.ts";
-export { defineWrite, DIFF_FLAG, type WriteDefinition, type WritePlan, type WriteStep } from "./write.ts";
+export { defineWrite, DIFF_FLAG, SETTLE_MS, type WriteDefinition, type WritePlan, type WriteStep } from "./write.ts";

@@ -8,7 +8,6 @@ import { site } from "../../site.ts";
 import { variables } from "../../graphql.ts";
 import { postId } from "../../names.ts";
 import { noPost } from "../../one-post.ts";
-import { pause } from "../../pace.ts";
 import { limitAgain } from "../../place.ts";
 import { peopleIn, personLines } from "../../people-list.ts";
 import { ALL, chosen, LINK_NOTE, postLines, postsView, shapeFlags, shapeOf } from "../../post-list.ts";
@@ -125,7 +124,6 @@ async function wholeThread(id: string): Promise<{ posts: Dict[]; before: number 
   for (const at of [...page.above.slice(start), page.focal as Place, ...page.below]) if (at.post) posts.set(at.id, at.post);
   let cursor = page.belowMore;
   while (cursor) {
-    await pause();
     page = talk(await readPage(id, cursor), id);
     const before = posts.size;
     // The rest of the thread comes as one group that extends the first.

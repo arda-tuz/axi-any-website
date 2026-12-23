@@ -87,7 +87,7 @@ export interface WritePlan {
   /**
    * The site needs a moment until a read shows a change: `read` is then made again after a pause
    * while a field of `sets` reads otherwise than asked (without `sets`: while everything reads as
-   * before). `true`: at most 3 reads, 2 s apart. The last one counts.
+   * before). `true`: at most 4 reads, after 0.3, 0.9 and 2.8 s. The last one counts.
    */
   settle?: true | { reads: number; pauseMs: number };
   /** A sentence when the wanted state is already there: `book 12 is already titled "Dune"`. Needs `read` or `first`. */
@@ -108,15 +108,19 @@ function stepsOf(path: string, plan: WritePlan): WriteStep[] {
 /** The fields the caller asked for that the state shows otherwise. A field the state does not hold cannot be judged. */
 const otherwise = (sets: State | undefined, state: State): Array<[string, string]> => Object.entries(sets ?? {}).filter(([key, value]) => key in state && String(state[key]) !== String(value));
 
+/** The pauses of `settle: true` between its reads. */
+export const SETTLE_MS = [300, 900, 2800] as const;
+
 /** Read the state after a write; with `settle`, again after a pause until it shows the change. */
 async function readAfter(plan: WritePlan, before: State | undefined): Promise<State> {
   const read = plan.read as () => Promise<State>;
-  const { reads, pauseMs } = plan.settle === true ? { reads: 3, pauseMs: 2000 } : (plan.settle ?? { reads: 1, pauseMs: 0 });
+  // Most changes show within half a second: look again soon first, and later with longer pauses.
+  const { reads, pauseMs } = plan.settle === true ? { reads: 4, pauseMs: 0 } : (plan.settle ?? { reads: 1, pauseMs: 0 });
   for (let made = 1; ; made++) {
     const state = await read();
     const shows = plan.sets ? otherwise(plan.sets, state).length === 0 : !before || diffState(before, state).length > 0;
     if (shows || made >= reads) return state;
-    await new Promise((done) => setTimeout(done, pauseMs));
+    await new Promise((done) => setTimeout(done, plan.settle === true ? SETTLE_MS[made - 1] : pauseMs));
   }
 }
 

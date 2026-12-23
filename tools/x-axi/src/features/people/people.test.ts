@@ -311,7 +311,7 @@ test("people block acts at once and says that no command takes it back; unblock 
   assert.match((await run("media", "@sample_quiet")).why_nothing, /^you blocked @sample_quiet/);
   state.network.blocked.delete("9003");
   const over = await world.run(["people", "unblock", "@sample_agency", "--json"]);
-  assert.equal(over.json().batch.filter((one: any) => one.name === "computer").length, 2, "the button, then the question");
+  assert.equal(over.json().batch.map((one: any) => one.input.text ?? "").join().split(".click()").length, 3, "the button, then the question");
   assert.equal(over.code, 1, over.stdout);
   const { code, page, steps, read_back } = over.json();
   assert.deepEqual([code, page, read_back], ["NEEDS_BROWSER", "https://x.com/sample_agency", "x-axi people unblock @sample_agency"]);

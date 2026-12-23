@@ -3,7 +3,6 @@ import { join, resolve } from "node:path";
 import { asOf, downloadAll, flagBool, flagString, isAxiError, mapLimit, plural, readJson, saveDefault, savedDefault, str, view, writeJsonAtomic, type Command, type Dict, type Output } from "axi-site-kit";
 import { flat, when } from "../../format.ts";
 import { variables } from "../../graphql.ts";
-import { pause } from "../../pace.ts";
 import { filesOf, quoteOf, wholeRow } from "../../post.ts";
 import { site } from "../../site.ts";
 import { postsIn, savedAt, type Place } from "../../timeline.ts";
@@ -81,7 +80,6 @@ async function readUntil(read: Read, old: string[], after?: string): Promise<{ r
     }
     if (old.length && meets(rows, old)) return { rows, met: true };
     if (next === undefined) return { rows, met: false };
-    await pause();
   }
 }
 const joined = (rows: Place[], old: string[]): string[] => [...new Set([...rows.map((row) => row.id), ...old])];

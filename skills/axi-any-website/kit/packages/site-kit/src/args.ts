@@ -37,6 +37,8 @@ export interface CommandSpec {
   /** Two or three complete invocations, starting with the binary name. */
   examples: string[];
   notes?: string[];
+  /** Names of flags that a call nearly always needs, though the parser lets it pass without (`--text`, where `--text-file` does too): help, map and skill show them like required ones. */
+  needs?: string[];
   /** Old flag name (with dashes) -> a sentence pointing at its replacement. */
   renamed?: Record<string, string>;
   /** Overrides the kind of the registry entry for this one command (a write inside a read group). */
@@ -89,10 +91,27 @@ export function usageLine(bin: string, spec: CommandSpec): string {
     const name = p.variadic ? `<${p.name}>...` : `<${p.name}>`;
     parts.push(p.required ? name : `[${name}]`);
   }
-  const needed = (spec.flags ?? []).filter((f) => f.required);
+  const needed = (spec.flags ?? []).filter((f) => isNeeded(spec, f));
   for (const f of needed) parts.push(flagUse(f));
   if ((spec.flags ?? []).length > needed.length) parts.push("[flags]");
   return parts.filter(Boolean).join(" ");
+}
+
+/** Required, by the parser or by the command itself (`needs`). */
+const isNeeded = (spec: CommandSpec, flag: FlagSpec): boolean => Boolean(flag.required || spec.needs?.includes(flag.name));
+
+/** The usage with every flag of the command: enough to call it without asking for its help first. */
+export function fullUsage(bin: string, spec: CommandSpec, leave: string[] = []): string {
+  const flags = (spec.flags ?? []).filter((f) => !leave.includes(f.name)).map((f) => (isNeeded(spec, f) ? flagUse(f) : `[${flagUse(f)}]`));
+  return [usageLine(bin, { ...spec, flags: [] }), ...flags].join(" ");
+}
+
+/** A command as a map shows it: its name and what it cannot do without, `comment <post>`. */
+export function shortUse(name: string, spec: CommandSpec): string {
+  const unknown = spec.needs?.find((flag) => !spec.flags?.some((f) => f.name === flag));
+  if (unknown) throw new Error(`${spec.path}: needs names --${unknown}, which is no flag of it`);
+  const needed = (spec.positionals ?? []).filter((p) => p.required).map((p) => `<${p.name}>`);
+  return [name, ...needed, ...(spec.flags ?? []).filter((f) => isNeeded(spec, f)).map(flagUse)].join(" ");
 }
 
 /** Structured help for one command, generated from its declaration; rendered as TOON or JSON by the caller. */

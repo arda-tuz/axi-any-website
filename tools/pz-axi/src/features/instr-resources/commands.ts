@@ -357,6 +357,7 @@ async function networkSave(parsed: Parsed, course: CoursePage, params: Dict, tar
 const description: Command = {
   spec: {
     path: "instr-resources description",
+    needs: ["text"],
     summary: "Add, change or clear the class description (Course Information, Description)",
     flags: [CLASS_FLAG, { name: "text", type: "string", value: "<text>", desc: "The description (HTML: a < that starts no tag is sent as text)" }, { name: "clear", type: "boolean", desc: "Remove the description" }, DRY_RUN_FLAG],
     notes: [PAGE_NOTE, "Three requests: the page, the save (`network.update {id, course_description}`), the page again for the result", "As the page, carriage returns are dropped and the text is trimmed", DRY_NOTE],
@@ -597,6 +598,7 @@ async function sectionSave(parsed: Parsed, course: CoursePage, info: Dict[], tar
 const sectionAdd: Command = {
   spec: {
     path: "instr-resources section-add",
+    needs: ["title"],
     summary: "Add a resource section at the end of the Resources tab (Edit Resource Sections, Add Section, Save Changes)",
     flags: [CLASS_FLAG, { name: "title", type: "string", value: "<title>", desc: "The section's title" }, { name: "date-title", type: "string", value: "<title>", desc: "The title of its date column (default: Date, as the page)" }, { name: "no-date", type: "boolean", desc: "No date column (the page's \"Add a Date?\" unticked)" }, DRY_RUN_FLAG],
     notes: [PAGE_NOTE, "Two requests: the page, the save (the whole section list with the new one at the end; the site gives it its id)", DRY_NOTE],
@@ -648,6 +650,7 @@ const sectionEdit: Command = {
 const sectionMove: Command = {
   spec: {
     path: "instr-resources section-move",
+    needs: ["to"],
     summary: "Move a resource section to another place on the Resources tab (Edit Resource Sections, drag, Save Changes)",
     positionals: [{ name: "section", desc: "The section, by its title or key:<key>", required: true }],
     flags: [CLASS_FLAG, { name: "to", type: "int", value: "<n>", desc: "Its new place (1 is the top)" }, DRY_RUN_FLAG],
@@ -739,6 +742,7 @@ const sort: Command = {
 const move: Command = {
   spec: {
     path: "instr-resources move",
+    needs: ["to"],
     summary: "Move a resource to another place in its section's own order (the drag handle of a manually sorted section)",
     positionals: [{ name: "resource", desc: "The resource: its id (or its title)", required: true }],
     flags: [CLASS_FLAG, SECTION_FLAG, { name: "to", type: "int", value: "<n>", desc: "Its new place in the section (1 is the top)" }, DRY_RUN_FLAG],
@@ -922,6 +926,7 @@ async function resourceUpdate(parsed: Parsed, course: CoursePage, found: Found, 
 const rename: Command = {
   spec: {
     path: "instr-resources rename",
+    needs: ["title"],
     summary: "Rename a resource (a resource's Edit)",
     positionals: [{ name: "resource", desc: "The resource: its id (or its title)", required: true }],
     flags: [CLASS_FLAG, SECTION_FLAG, { name: "title", type: "string", value: "<title>", desc: "The new title" }, DRY_RUN_FLAG],
@@ -944,6 +949,7 @@ const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Se
 const date: Command = {
   spec: {
     path: "instr-resources date",
+    needs: ["on"],
     summary: "Give a resource a date in its section's date column, or clear it (a resource's Add date)",
     positionals: [{ name: "resource", desc: "The resource: its id (or its title)", required: true }],
     flags: [CLASS_FLAG, SECTION_FLAG, { name: "on", type: "string", value: "<YYYY-MM-DD>", desc: "The date" }, { name: "clear", type: "boolean", desc: "Remove the date" }, DRY_RUN_FLAG],

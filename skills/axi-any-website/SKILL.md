@@ -2,7 +2,7 @@
 name: axi-any-website
 description: Build an agent-facing CLI (an AXI) for any website by working through the whole site in a real browser, capturing the page's own API calls, and re-creating every feature over plain HTTP, with sub-agents building in parallel, a blind adversarial review, drift checks and one generated usage skill that also drives the browser for what HTTP cannot do. Use whenever the user wants a website turned into a CLI or tool for agents, wants "the AXI version" of a site, wants to automate a site that has no official API, or wants to extend or repair a CLI made this way, even if they only say "bu siteyi axi yap", "bu site için CLI çıkar" or "make a tool for this site".
 metadata:
-  version: "0.5.1"
+  version: "0.6.0"
 ---
 
 # axi-any-website
@@ -125,7 +125,7 @@ reason to stop. Then build in `src/`, before any builder starts, what several gr
 invent again: how a command names its target, id and name resolution, the site's item as a row and in full, one text
 renderer for reading and for reading back, paging to an exact limit or to the end, the read-back after a write, the
 answer of a command that hands over to a browser. Most of it is in the kit (`kit/packages/site-kit/README.md`): `walkPages`
-for exact limits, `htmlText` and `markdownText`, `defineWrite` with `steps` and `settle`, `defineHandOver`; write only what
+for exact limits, `guessing` for a name that has to become an id, `htmlText` and `markdownText`, `defineWrite` with `steps` and `settle`, `defineHandOver`; write only what
 the site needs beyond them. Name every host the site serves files from, so that the fake stands
 in for all of them. One module per thing: copies in groups drift apart and hide the same mistake several times.
 
@@ -225,8 +225,14 @@ any other harness follows `steps`, or runs `--script` in a shell (no uploads the
   confirmation is worded differently from the button that led to it;
 - text that came with the address can count as untouched, and the window closes without asking to keep it: fill it instead;
 - wait for the state, not for the window: a message stands in the list while it is still "Sending";
-- end with the address of what was made (`link`): a list read over HTTP can lag behind the page for seconds, and its
-  newest row is then an OLDER item. Say in the help to go by text and time, never by position;
+- end with the address of what was made (`link`): it is the page's own proof, so the agent checks nothing more. It has to be a NEW
+  address: give `after` where the site's ids grow with time, because an older item with the same words can stand there too. With no
+  address to say, end with what the page shows only when it is done (`there`, `shows`, `emptied`, `ends`). A list read
+  over HTTP can lag behind the page for seconds, and its newest row is then an OLDER item: `readBack` is for the run in
+  which no address came. Say in the help to go by text and time, never by position;
+- the agent writes the whole `batch` again, and that takes longer than the page does: fewer acts, no wait that the next act
+  makes anyway, the text in the address where the page takes it there, a short `has`. `key` only for a page that ignores a
+  scripted click: a key press is a call of its own and needs the pane on screen;
 - a failed step has to stop before the button that sends. Try that too, by a label that is not there.
 
 **What every command must give an agent**
@@ -261,6 +267,16 @@ any other harness follows `steps`, or runs `--script` in a shell (no uploads the
 - name a target only by an id: every write, dry runs too, says in words what it is about to touch.
 
 **What makes a command fast**
+Three clocks run, and the slowest is the agent: about two seconds for each turn it takes, 0.7 s for every 100 tokens it has
+to write, half a second for a request, a twentieth for the start of the tool. So measure a task, not only a command: from the
+request of the user to the answer, with an agent that has not seen the tool.
+- save turns first: the home view, the answer to a wrong name and `<bin> <group> --help` already hold every command with what
+  it needs (the kit prints them), so keep names a person would guess, name in `needs` the flags that a call nearly always takes
+  but the command checks itself, and make one command answer what is asked next anyway;
+- save words: an id or a short name where a link would do, defaults for what is nearly always the same;
+- a second request that needs the first only for an id that hardly ever changes goes out with it: `guessing` of the kit;
+- no pause between two requests of a long read; the site's own limit ends it, and what was read stays. Wait only after a
+  fault and until a write shows, soon at first (`settle: true`);
 - one command, the fewest requests: never fetch what the command does not print or need;
   ask of each request which printed field comes from it, and drop the request that has no answer;
 - requests that do not depend on each other go out together;

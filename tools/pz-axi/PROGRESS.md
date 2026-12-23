@@ -1,6 +1,6 @@
 # Piazza: where the work stands
 
-Version 0.2.0. All feature groups are built, for students and for instructors, and the tool went through its blind reviews.
+Version 0.3.0. All feature groups are built, for students and for instructors, and the tool went through its blind reviews.
 `pz-axi coverage` lists every feature with its status.
 
 Open ends:

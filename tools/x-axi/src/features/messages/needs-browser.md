@@ -26,7 +26,7 @@ steps:
 4. Open the printed address, `https://x.com/i/chat/<id>`, in a browser that is signed in to X as the owner. If the page asks for the Chat passcode, stop and hand over to the owner.
 5. Wait until the conversation is drawn: grey bars stand there for up to ten seconds. Check that the name in the header is the one the command printed (for `yourself`: the owner's own name). If it is not, stop.
 6. Click the message box at the bottom and paste the text whole. Do not type line breaks: a typed Enter sends at once.
-7. Compare the box with the text, then press Enter once.
+7. Compare the box with the text, then press 'Send' (the arrow in the box) once.
 inputs: The conversation, and the text.
 verify: The message is the last one, on the own side; "Sending" below it goes away and no error mark comes. `x-axi messages read <id>` then shows a newer message by `you`; its text stays "(encrypted)" there.
 axi_help: `x-axi messages reply <id> --text '<text>'` checks the text and prints person, address and steps; no command of the tool sends messages. To take an own message out of the own view: the three dots beside it, "Delete for me", "Just me".

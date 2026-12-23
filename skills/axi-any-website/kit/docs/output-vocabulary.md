@@ -301,8 +301,8 @@ command that can read the item reads it once: if the change is there, the outcom
 if not, the command fails with `outcome: unknown` and `retry: "no: look first"`. A command that cannot read
 it fails that way at once.
 
-A site that shows a change late is read again after a pause (`settle` in the plan: three reads, two seconds
-apart, unless the plan says otherwise). When the last read still shows the old state, the outcome is `unknown`.
+A site that shows a change late is read again after a pause (`settle` in the plan: up to three more reads, after 0.3, 0.9
+and 2.8 seconds, unless the plan says otherwise). When the last read still shows the old state, the outcome is `unknown`.
 
 A change of several requests that breaks in between says what is done and what is not:
 
@@ -336,19 +336,20 @@ read_back: bookshop-axi books reviews
 ```
 
 With a `recipe` the same steps are printed a second time as `batch`: the calls of ONE `browser_batch`, ready to send.
-What is slow in a browser is the agent's turn between two steps, not the page, so a recipe leaves nothing to look at
-in between. Each step waits for its control by its visible name; one that does not find it stops the batch there and
+What is slow in a browser is the agent, not the page: each turn between two steps, and each word of the call it has to
+write again. So a recipe leaves nothing to look at in between, and all steps of one page are one short script. Each step waits for its control by its visible name; one that does not find it stops the batch there and
 says what stood on the page instead.
 
 | Act | Does |
 |---|---|
-| `{ open }` | goes to an address |
-| `{ press, within?, has?, key?, why }` | waits for the control, focuses it, presses a real key (Return) |
+| `{ open, deep? }` | goes to an address; `deep` for a page that keeps its controls in shadow roots |
+| `{ press, within?, has?, key?, why }` | waits for the control and clicks it. With `key: "Return"` it gets a real key press, for a page that ignores a scripted click: a call of its own, and the page has to be on screen |
 | `{ there, within?, has? }` | waits for a control and touches nothing: a label that says a choice was taken |
 | `{ fill, text, within?, last? }` | puts the text into the text box, in one piece |
 | `{ upload, within? }` | names the files; the recipe is split there, into `then_upload` and `batch_2` |
+| `{ emptied, within? }` | waits until the text box is empty: a message that was sent has left it |
 | `{ gone }`, `{ shows, within? }`, `{ ends, within? }` | waits until a window is closed, a text is there, a text such as "Sending" is gone |
-| `{ link, within, has }` | says the address of what was just made, as `made: <address>` |
+| `{ link, within, has, after? }` | says the address of what was just made, as `made: <address>`: the proof that it is done, so nothing is read back. Only a new address counts: one that was not there before the last press, or, with `after`, one whose number is higher (for a site whose numbers grow with time) |
 
 - `recipeLeaves` names what is left by hand when a recipe cannot reach the last button; the output then says that it
   is NOT done after the batch.
@@ -407,7 +408,9 @@ help[3]: Run `bookshop-axi doctor` for a full diagnosis,Load the `bookshop-axi-m
 ## The home view
 
 The command with no arguments prints live content: who is signed in, what is there now, and the next commands.
-The SDK puts `bin` and `description` first. `--json` prints the same as ONE JSON document.
+The SDK puts `bin` and `description` first. The kit adds `commands`: one line per group with every subcommand and what it
+cannot do without (required arguments and flags, and the flags its spec names in `needs`), so that the next call can be the right one. An unknown command gets the same map, a group's `--help` and an
+unknown subcommand every usage with all flags. `--json` prints the same as ONE JSON document.
 
 ```
 bin: ~/.local/bin/bookshop-axi
@@ -422,5 +425,7 @@ books[3]{id,title,author}:
   b-101,The Glass Orchard,Mara Lindqvist
   b-102,Quiet Nights,Tomas Arell
   b-103,Lantern Gardens,Ines Corvo
+commands:
+  books: "list (default), view <id>, rename <id> --title <text>"
 help[3]: Run `bookshop-axi books` for the whole catalogue,Run `bookshop-axi books view <id>` for one book,Run `bookshop-axi --help` for every command
 ```

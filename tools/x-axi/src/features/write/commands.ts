@@ -58,12 +58,13 @@ const handBack = ({ what, me, about, body, notes, page, steps, recipe, readBack 
   recipe: [...fillIn({ page, ...recipe }), ...(recipe.leaves ? [] : send(recipe.button, recipe.drafts, me, `Sends ${what} as ${me}`))],
   ...(recipe.leaves ? { recipeLeaves: `${recipe.leaves}, then press '${recipe.button}' once` } : {}),
   readBack,
-  help: [`\`read_back\` must show the new text, as posted by ${me}, after up to 15 seconds; until then the list shows older posts: go by the text and the time, never by the place`, "Post it once: when it does not stand there, look at the page before you try again"],
+  help: [`For up to 15 seconds \`read_back\` still shows older posts only: go by the text, the time and ${me}, never by the place`, "Post it once: when it does not stand there, look at the page before you try again"],
 });
 
 const post = defineHandOver({
   spec: {
     path: "write post",
+    needs: ["text"],
     summary: "Post a text, with pictures, a video or a poll, for everybody or into a community: checks it and prints the exact steps for a browser, because X takes a post from its own page only",
     flags: [...TEXT, MEDIA, ...EXTRAS],
     notes: [COUNTING, EXTRAS_NOTE],
@@ -84,6 +85,7 @@ const post = defineHandOver({
 const thread = defineHandOver({
   spec: {
     path: "write thread",
+    needs: ["post"],
     summary: "Post a thread: checks every post of it and prints the exact steps for a browser, because X takes posts from its own page only",
     flags: [
       ...THREAD,
@@ -134,6 +136,7 @@ const POST = { name: "post", desc: "The post's id or link", required: true };
 const quote = defineHandOver({
   spec: {
     path: "write quote",
+    needs: ["text"],
     summary: "Quote a post with an own text: checks the post, the text and the files and prints the exact steps for a browser",
     positionals: [POST],
     flags: [...TEXT, MEDIA],
@@ -166,6 +169,7 @@ const quote = defineHandOver({
 const comment = defineHandOver({
   spec: {
     path: "write comment",
+    needs: ["text"],
     summary: "Comment on a post or answer a comment: checks the post, the text and the files and prints the exact steps for a browser",
     positionals: [{ ...POST, desc: "The id or link of the post or comment to answer" }],
     flags: [...TEXT, MEDIA],

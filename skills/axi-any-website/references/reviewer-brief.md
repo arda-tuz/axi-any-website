@@ -25,7 +25,7 @@ optimistic.
    ambiguously, special characters and long text, a write repeated, a write whose result the tool reports
    without the site confirming it. Does the output say where the write went?
 5. **Check the promises**: a read that changes what the user sees (unread marks); data that the tool hides or
-   alters; commands slower than the page needs (count the requests); errors that do not say what to do.
+   alters; commands slower than the page needs (count the requests), and tasks slower than they need be (count your own turns); errors that do not say what to do.
 6. **Check the checks**: plant one wrong answer in a fixture and one wrong field in a command and see whether
    `npm run check` notices; undo both.
 

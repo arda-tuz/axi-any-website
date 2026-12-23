@@ -28,7 +28,7 @@ export async function verifySkill(root: string, project: SkillProject): Promise<
   const listed = (section: string, path: string): boolean => {
     if (!apart) return section.includes(`\`${site.bin} ${path}`);
     const [top, sub] = path.split(" ");
-    return section.split("\n").some((line) => line.startsWith(`| \`${site.bin} ${top}\` |`) && (!sub || line.includes(`\`${sub}\``)));
+    return section.split("\n").some((line) => line.startsWith(`| \`${site.bin} ${top}\` |`) && (!sub || line.includes(`\`${sub}\``) || line.includes(`\`${sub} `)));
   };
   for (const name of files) {
     const relative = `skills/${name}`;

@@ -1,5 +1,5 @@
 import { fail, isAxiError, plural, walkPages, type Walked as Read } from "axi-site-kit";
-import { pause, PAUSE_MS } from "./pace.ts";
+import { again } from "./pace.ts";
 import { keptNote } from "./place.ts";
 import { site } from "./site.ts";
 import { promotedIn, timeline, type Timeline } from "./timeline.ts";
@@ -44,13 +44,13 @@ interface Page {
  * nothing at all, which looks like a changed site. Reads only, so asking again is harmless.
  */
 async function patiently(ask: () => Promise<unknown>): Promise<unknown> {
-  for (let again = 0; ; again++) {
+  for (let faults = 0; ; faults++) {
     try {
       return await ask();
     } catch (error) {
       const passing = isAxiError(error) && (error.message.includes("Dependency") || error.code === site.changedCode);
-      if (again === 2 || !passing) throw error;
-      await pause(3 * (again + 1));
+      if (faults === 2 || !passing) throw error;
+      await again(faults);
     }
   }
 }
@@ -73,7 +73,6 @@ export async function walk<T extends { id: string }>({ list, limit, after, all, 
       after,
       ...(all ? { all } : {}),
       ...(keep ? { keep } : {}),
-      pauseMs: PAUSE_MS,
       ask: async (cursor, missing) => {
         try {
           const page = { cursor, answer: await patiently(() => ask(cursor, missing)) };

@@ -186,7 +186,14 @@ test("usage mistakes name what is wrong, with what was typed", async () => {
   assert.equal(unknown.code, 2);
   assert.match(unknown.stdout, /error: "?unknown command: bookz"?/);
   assert.match(unknown.stdout, /commands: books, auth, config, api, coverage, doctor, discover, setup, update/);
+  // The way to the right command is in the answer to the wrong one, and in the home view: nobody has to ask for help first.
+  assert.match(unknown.stdout, /commands:\n\s+books: .*list \(default\), view <id>, rename <id> --title <text>/);
+  const home = await run();
+  assert.match(home.stdout, /\n\s*books: .*view <id>/);
+  const help = await run("books", "--help");
+  assert.match(help.stdout, /usage\[\d+\]:[^]*bookshop-axi books rename <id> --title <text>/);
   const sub = await run("books", "burn");
+  assert.match(sub.stdout, /bookshop-axi books view <id>/);
   assert.equal(sub.code, 2);
   assert.match(sub.stdout, /has no such subcommand: burn/);
   assert.match(sub.stdout, /code: VALIDATION_ERROR/);

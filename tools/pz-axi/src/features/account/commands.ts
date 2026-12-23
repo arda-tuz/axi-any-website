@@ -551,6 +551,7 @@ const menuOrder = (user: User): string => menuClasses(user, false).map((network)
 const moveClass = defineWrite(api, {
   spec: {
     path: "account move-class",
+    needs: ["to"],
     summary: "Move a class to another place in the class menu (Manage class dropdown: drag a class by its handle); the order is saved for the account",
     positionals: [CLASS_TARGET],
     flags: [{ name: "to", type: "int", value: "<position>", desc: "The class's new place in the menu: 1 is the top" }],
@@ -1234,6 +1235,7 @@ const bugReport = defineWrite(api, {
 const contribute = defineWrite(api, {
   spec: {
     path: "account contribute",
+    needs: ["amount"],
     summary: "Make a financial contribution for a class (the class page's contribution prompt): pay an amount in USD at Piazza's payment provider, or ask for an invoice",
     positionals: [CLASS_TARGET],
     flags: [{ name: "amount", type: "int", value: "<USD>", desc: "The amount: one of the prompt's buttons, or a custom amount of at least the class's minimum" }, { name: "invoice", type: "boolean", desc: "Send me an invoice instead of paying now" }],

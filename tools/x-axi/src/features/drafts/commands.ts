@@ -99,6 +99,7 @@ const orBrowser = (command: Command, steps: (parsed: Parsed) => Promise<{ about:
 const save = defineHandOver({
   spec: {
     path: "drafts save",
+    needs: ["text"],
     summary: "Save a post, a thread, a comment or a quote as a draft: checks it and prints the exact steps for a browser, because X takes a draft from its own page only",
     flags: [...TEXTS, ...ABOUT],
     notes: [PRIVATE_NOTE, THREAD_NOTE, COUNTING],
@@ -128,6 +129,7 @@ const schedule: Command = orBrowser(
   defineChange(api, {
     spec: {
       path: "drafts schedule",
+      needs: ["at", "text"],
       summary: "Let X publish a post, a thread, a comment or a quote by itself at a given time",
       flags: [AT, ...TEXTS, ...ABOUT],
       notes: ["At that time everybody can read it, without another question", `Undo: ${UNSCHEDULE("<id>")}`, UNPROVEN, "Text only: pictures and videos are added on the page. A scheduled post has no poll and no limit on who can reply", COUNTING],

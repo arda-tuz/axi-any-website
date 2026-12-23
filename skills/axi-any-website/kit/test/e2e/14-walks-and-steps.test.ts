@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
-import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, afterEach, before, test } from "node:test";
 import { decode } from "@toon-format/toon";
@@ -333,21 +335,19 @@ test("a command that hands over checks the input, names the page and the steps, 
   assert.equal(parsed.read_back, "bookshop-axi books reviews");
   // The steps as one call for a browser tool: nothing to look at in between, and every script is one that parses.
   const batch = parsed.batch as Array<{ name: string; input: { url?: string; text?: string; action?: string; action_summary?: string } }>;
-  assert.deepEqual(batch.map((call) => call.name), ["navigate", "javascript_tool", "computer", "javascript_tool", "computer", "javascript_tool"], "steps without a key press between them are one call");
+  assert.deepEqual(batch.map((call) => call.name), ["navigate", "javascript_tool"], "all steps of one page are one call");
   assert.equal(batch[0]?.input.url, "https://bookshop.example/books/b-102");
   const AsyncFunction = Object.getPrototypeOf(async () => {}).constructor as new (body: string) => unknown;
   for (const call of batch.filter((one) => one.name === "javascript_tool")) assert.doesNotThrow(() => new AsyncFunction(call.input.text as string), call.input.text);
-  assert.equal(batch.filter((call) => call.input.text?.includes("window.axi=")).length, 1, "the helper goes into the page once");
-  assert.deepEqual(batch[4]?.input, { action: "key", text: "Return", action_summary: "Posts the review" });
-  assert.match(batch[3]?.input.text ?? "", /axi.fill\('Lovely','Your review'.*axi\(\/\^Post\$\/,'\[role=dialog\]','Lovely'\)/);
-  assert.match(batch[5]?.input.text ?? "", /'Sending'.*\/reviews.*axi\.made$/);
+  // The agent has to write every character of it again: that is what a hand-over costs.
+  assert.ok((batch[1]?.input.text ?? "").length < 1800, `${batch[1]?.input.text?.length} characters`);
   assert.match((parsed.help as string[])[0] ?? "", /ONE browser_batch call/);
   assert.doesNotMatch(String(parsed.help), /NOT done after/);
 
   const photo = await json("books", "review", "b-102", "--text", "It's \"so\" good\nreally", "--stars", "5", "--photo");
   assert.deepEqual(photo.then_upload.paths, ["/tmp/a.png"]);
   assert.equal(photo.batch.at(-1).name, "find");
-  assert.equal(photo.batch_2.length, 3);
+  assert.equal(photo.batch_2.length, 1);
   const script = await json("books", "review", "b-102", "--text", "Lovely", "--stars", "5", "--script");
   assert.equal(script.batch, undefined);
   const path = /^chrome-devtools-axi run < (.+)$/.exec(script.script)?.[1] as string;
@@ -364,6 +364,54 @@ test("a command that hands over checks the input, names the page and the steps, 
   assert.match(absent.stdout, /`books review` needs --stars <1-5>/);
   assert.match(absent.stdout, /usage: bookshop-axi books review <id> --text <text> --stars <1-5>/);
   assert.equal(world.fake.requests.length, 0);
+});
+
+/** A page like the shop's: the form opens late, the button listens later than it is drawn, a sent review shows "Sending" first. */
+const SHOP = (script: string, older: string): string => `<!doctype html><meta charset="utf-8"><body>
+<ul id="list"><li>Older words <a href="/reviews/7">7</a></li><li>${older} <a href="/reviews/6">6</a></li></ul><button id="write">Write a review</button><pre id="out"></pre>
+<script>
+const at = (ms, does) => setTimeout(does, ms), list = document.getElementById("list");
+at(200, () => { document.activeElement.blur(); document.getElementById("write").onclick = () => at(150, open); });
+function open() {
+  const form = document.createElement("div");
+  form.setAttribute("role", "dialog");
+  form.innerHTML = '<input type="file"><textarea aria-label="Your review"></textarea><button disabled>Post</button>';
+  document.body.append(form);
+  const [box, post] = [form.querySelector("textarea"), form.querySelector("button")];
+  box.oninput = () => at(100, () => { post.disabled = !box.value; });
+  post.onclick = () => {
+    form.remove();
+    const row = document.createElement("li");
+    row.innerHTML = "<span></span> <i>Sending</i>";
+    row.firstChild.textContent = box.value;
+    list.prepend(row);
+    at(200, () => { row.querySelector("i").outerHTML = '<a href="/reviews/8">8</a>'; list.insertAdjacentHTML("beforebegin", '<a role="status">Thank you</a> for the review'); });
+  };
+}
+(async () => { try { return ${script.replace(/<\//g, "<\\/")} } catch (error) { return "stopped: " + error.message } })().then((said) => { document.getElementById("out").textContent = said; });
+</script>`;
+const CHROME = ["/usr/bin/google-chrome", "/usr/bin/chromium", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"].find((path) => existsSync(path));
+
+test("the batch of a hand-over does its steps in a real browser, and stops before the last button when one does not fit", { skip: CHROME ? false : "no Chrome on this machine", timeout: 120_000 }, async () => {
+  // An older review with the same words, and an emoji where the last 40 characters begin.
+  const text = `It's "so" good\nreally: C('x') $0 😀${"b".repeat(39)}`;
+  const batch = (await json("books", "review", "b-102", "--text", text, "--stars", "5")).batch as Array<{ input: { text: string } }>;
+  const dir = mkdtempSync(join(tmpdir(), "site-kit-e2e-batch-"));
+  const inBrowser = (script: string): string => {
+    writeFileSync(join(dir, "shop.html"), SHOP(script, `${text}!`));
+    return execFileSync(CHROME as string, ["--headless=new", "--disable-gpu", `--user-data-dir=${join(dir, "profile")}`, "--virtual-time-budget=40000", "--dump-dom", `file://${join(dir, "shop.html")}`], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+  };
+  try {
+    const script = batch[1]?.input.text as string;
+    const done = inBrowser(script);
+    assert.match(done, /<pre id="out">made: file:\/\/\/reviews\/8<\/pre>/);
+    assert.equal(done.split(`<li><span>${text}</span>`).length, 2, "sent once, letter for letter");
+    const stopped = inBrowser(script.replace("Post$/", "Send$/"));
+    assert.match(stopped, /<pre id="out">stopped: no \/\^Send\$\/ \| /);
+    assert.match(stopped, /<ul id="list"><li>Older words/, "nothing was sent");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test("a needs-browser row may name a command that hands over; coverage counts followed steps apart; the skill lists such commands apart", async () => {

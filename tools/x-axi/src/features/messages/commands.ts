@@ -1,5 +1,6 @@
 import { defineHandOver, fail, flagBool, flagInt, flagString, handOver, head, moves, noteRows, pageFlags, pagePaging, place, plural, sealCursor, unsealCursor, usage, view, type Command, type Group, type Output, type Surroundings } from "axi-site-kit";
 import { tabRow, X } from "../../around.ts";
+import { start } from "../../composer.ts";
 import { flat, when } from "../../format.ts";
 import { person } from "../../names.ts";
 import { readFileSync } from "node:fs";
@@ -198,6 +199,7 @@ const LONGEST = 4096;
 const reply = defineHandOver({
   spec: {
     path: "messages reply",
+    needs: ["text"],
     summary: "Reply in a conversation: X takes a message from its own page only, so this checks the text and the conversation and prints the steps for a browser",
     positionals: [CONVERSATION],
     flags: [
@@ -229,8 +231,9 @@ const reply = defineHandOver({
       because: `not sent: X takes a message to ${whom} from its own page only`,
       about: { conversation: conversation.id, to: whom, text },
       page: pageOf(conversation),
-      steps: [...markWarning(conversation), ...openSteps(conversation, whom), "Put the text above into the message box at the bottom, unchanged. Paste it whole: a typed Enter sends at once", "Read it once more, then press Enter", "It stands as the last message, on the own side; below it 'Sending' goes away and no error mark comes"],
-      recipe: [{ open: pageOf(conversation) }, { fill: "Message", text }, { press: "Message", has: text, why: `Sends the message to ${whom}` }, { shows: text }, { ends: "Sending" }],
+      steps: [...markWarning(conversation), ...openSteps(conversation, whom), "Put the text above into the message box at the bottom, unchanged. Paste it whole: a typed Enter sends at once", "Read it once more, then press 'Send' (the arrow in the box)", "It stands as the last message, on the own side; below it 'Sending' goes away and no error mark comes"],
+      // Chat draws itself in shadow roots. Its button Send is there once the box holds a text; the box is empty when it is sent.
+      recipe: [{ open: pageOf(conversation), deep: true }, { fill: "Message", text }, { press: "Send", has: text, why: `Sends the message to ${whom}` }, { emptied: "Message" }, ...(start(text) ? [{ shows: start(text) }] : []), { ends: "Sending" }],
       readBack,
       help: ["`read_back` shows a newer message by you; its text stays encrypted there"],
     };

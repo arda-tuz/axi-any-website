@@ -24,8 +24,9 @@ another group's folder or a shared file. Check it alone with `npm run test:group
    new or unread, the next commands, an explicit empty state. Declare `screen` on every read command and give what it owes
    (`page`, `tabs`, `open`, `place`, `actions`; `kit/docs/output-vocabulary.md`, "Going through a site"). A write prints what changed and where.
    Return the site's data as it is: hide nothing, rename nothing the page shows.
-3. **Speed.** The fewest requests per command; independent requests together; cache what rarely changes; no
-   request "to be safe". Put the request count into the row.
+3. **Speed.** The agent's turns cost most, then the words it writes, then your requests. So: one command answers the whole
+   question; short arguments, good defaults; the fewest requests, independent ones together, a name that has to become an id
+   with `guessing`; cache what rarely changes; no pause between pages; no request "to be safe". Put the request count into the row.
 4. **Fixtures and tests.** Write the fixtures with the commands the packet names; give the fake what a fixture
    cannot hold; test through the built CLI. Make the invented content as ugly as the real one (a table, code, `<` and `&`,
    long text, nested items, two things with the same name, equal and unequal times) and assert values, not only that a

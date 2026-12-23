@@ -1,4 +1,4 @@
-import { helpFor, parseArgs, type CommandKind, type CommandSpec, type Parsed } from "./args.ts";
+import { fullUsage, helpFor, parseArgs, shortUse, type CommandKind, type CommandSpec, type Parsed } from "./args.ts";
 import { usage } from "./errors.ts";
 import { askFresh, setInvocation } from "./invocation.ts";
 
@@ -47,9 +47,15 @@ export function groupHelp(bin: string, group: Group): Output {
     command: `${bin} ${group.name}`,
     summary: group.summary,
     subcommands: Object.fromEntries(Object.entries(group.subcommands).map(([name, cmd]) => [`${group.name} ${name}`, cmd.spec.summary])),
-    help: [`Run \`${bin} ${group.name} <subcommand> --help\` for flags and examples`],
+    // Every flag as well, so that the next call can be the command itself.
+    usage: Object.values(group.subcommands).map((cmd) => fullUsage(bin, cmd.spec, ["dry-run", "diff", "script"])),
+    help: [`Run \`${bin} ${group.name} <subcommand> --help\` for what a flag takes and for examples`],
   };
 }
+
+/** One line per top-level command: its subcommands with what each needs. */
+export const inBrief = (loaded: Command | Group): string =>
+  isGroup(loaded) ? Object.entries(loaded.subcommands).map(([sub, cmd]) => `${shortUse(sub, cmd.spec)}${sub === loaded.fallback ? " (default)" : ""}`).join(", ") : loaded.spec.summary;
 
 export async function runGroup(bin: string, group: Group, argv: string[]): Promise<Output> {
   const first = argv[0];
@@ -63,7 +69,7 @@ export async function runGroup(bin: string, group: Group, argv: string[]): Promi
   const names = Object.keys(group.subcommands).map((n) => `${group.name} ${n}`);
   usage(first === undefined ? `\`${group.name}\` needs a subcommand` : `\`${group.name}\` has no such subcommand: ${first}`, [
     `subcommands: ${names.join(", ")}`,
-    `Run \`${bin} ${group.name} --help\``,
+    ...Object.values(group.subcommands).map((cmd) => fullUsage(bin, cmd.spec, ["dry-run", "diff", "script"])),
   ]);
 }
 

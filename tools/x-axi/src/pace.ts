@@ -1,20 +1,19 @@
-import { isAxiError } from "axi-site-kit";
+import { isAxiError, SETTLE_MS } from "axi-site-kit";
 
-/** The speed of this tool: a person who scrolls, and a person who looks again whether a change has arrived. */
+/** Waiting only where X makes it necessary: after a fault, and until a change shows. Between two reads there is no pause; X's own limits end a long read. */
 
-export const PAUSE_MS = 700;
-/** Between two requests of a long read. */
-export const pause = (times = 1): Promise<void> => new Promise((done) => setTimeout(done, PAUSE_MS * times));
+const wait = (ms: number): Promise<void> => new Promise((done) => setTimeout(done, ms));
+/** Before a read that failed for a moment is made again: soon at first, later with more patience. */
+export const again = (faults: number): Promise<void> => wait([400, 3000][faults] ?? 3000);
 
-const LOOKS = 3;
-const LOOK_AGAIN_MS = 2000;
-/** The state after a write. X can need a moment until a read shows a change: look three times at most, then the last answer counts. */
+/** The state after a write. X can need a moment until a read shows a change: look again a few times, then the last answer counts. */
 export async function settled<T>(read: () => Promise<T>, reached: (now: T) => boolean): Promise<T> {
-  for (let looks = 1; ; looks++) {
+  for (const ms of SETTLE_MS) {
     const now = await read();
-    if (looks === LOOKS || reached(now)) return now;
-    await new Promise((done) => setTimeout(done, LOOK_AGAIN_MS));
+    if (reached(now)) return now;
+    await wait(ms);
   }
+  return read();
 }
 
 /** What to print about a long read that X ended early. */

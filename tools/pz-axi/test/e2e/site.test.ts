@@ -78,6 +78,12 @@ test("user ids become names and roles in one request (network.get_users)", async
 test("the site's client code still names every endpoint the tool uses", async () => {
   const surface = (await world.run(["discover", "--json"])).json();
   assert.equal(surface.breaking, "none");
+  // Without a saved class any class of the account serves: a missing setting is no change of the site.
+  const saved = (await world.run(["config", "--json"])).json().settings.class;
+  assert.equal((await world.run(["config", "unset", "class"])).code, 0);
+  const without = (await world.run(["discover", "--json"])).json();
+  if (/^[a-z0-9]+$/i.test(String(saved))) await world.run(["config", "set", "class", String(saved)]);
+  assert.equal(without.breaking, "none");
 });
 
 test("a renamed field in an answer of the site stops the command with the CHANGED code", async () => {

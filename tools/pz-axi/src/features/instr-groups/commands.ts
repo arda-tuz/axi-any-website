@@ -274,6 +274,7 @@ let lastAnswer: unknown;
 const membersAddWrite = defineWrite(api, {
   spec: {
     path: "instr-groups members-add",
+    needs: ["as"],
     summary: "Add members to a group by email address (Manage Class Groups, Manage: Add Students, or Add Instructors and \"Enroll as instructors\")",
     positionals: [
       { name: "group", desc: "The group: its name or its id", required: true },

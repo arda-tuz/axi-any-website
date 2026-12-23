@@ -3,7 +3,6 @@ import { authorOf } from "./format.ts";
 import { isConversation, postIn, timeline, type Conversation, type Entry, type Timeline } from "./timeline.ts";
 import { withheld } from "./post.ts";
 import { noPost } from "./one-post.ts";
-import { pause } from "./pace.ts";
 
 /**
  * The page of a post, taken apart: the posts above it, the post, the author's own continuation below it, the
@@ -112,6 +111,5 @@ export async function hiddenComments(ask: (cursor: string | null) => Promise<unk
     for (const one of found) if (!comments.has(one.id)) comments.set(one.id, { ...one, answers: str(dict(one.post?.reply_to_results).rest_id) || id });
     if (page.ended || comments.size === before || !page.bottom) return { comments: [...comments.values()], requests };
     cursor = page.bottom;
-    await pause();
   }
 }

@@ -1,6 +1,6 @@
 # X: where the work stands
 
-Version 0.2.2. All 16 feature groups are built, and the tool went through its blind reviews. `x-axi coverage` lists every feature
+Version 0.3.0. All 16 feature groups are built, and the tool went through its blind reviews. `x-axi coverage` lists every feature
 with its status.
 
 Open ends:

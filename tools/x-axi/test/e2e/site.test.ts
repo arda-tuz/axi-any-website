@@ -46,7 +46,7 @@ test("auth has no login and no logout, and every command's flags are what the sk
   // "Each of them takes --dry-run and --diff", says the skill of the commands that change state.
   const changing = skill.split("## Commands that change state")[1]?.split("\n## ")[0] ?? "";
   // One row per group: its name, then its subcommands that change something.
-  const commands = [...changing.matchAll(/^\| `x-axi ([a-z-]+)` \| ([^|]+) \|/gm)].flatMap(([, group, names]) => [...(names as string).matchAll(/`([a-z-]+)`/g)].map(([, name]) => [group as string, name as string]));
+  const commands = [...changing.matchAll(/^\| `x-axi ([a-z-]+)` \| ([^|]+) \|/gm)].flatMap(([, group, names]) => [...(names as string).matchAll(/`([a-z-]+)(?: <[^`]*)?`/g)].map(([, name]) => [group as string, name as string]));
   assert.ok(commands.length >= 30, changing);
   for (const command of commands) {
     const help = (await world.run([...command, "--help"])).stdout;

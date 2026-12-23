@@ -93,6 +93,7 @@ function resourcesText(page: CoursePage, files: ClassFile[]): string {
 const run: Command = {
   spec: {
     path: "sync run",
+    needs: ["out"],
     screen: { none: "a mirror written into a folder: its index.md is what one reads" },
     summary: "Mirror a class into a folder: every post as Markdown with its answers, followups and files, and the Resources tab; the next run fetches only what changed",
     flags: [

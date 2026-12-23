@@ -554,6 +554,7 @@ const wordsFor = (who: Audience): string => (who.kind === "class" ? "the entire 
 const audienceWrite = defineWrite(api, {
   spec: {
     path: "instr-posting audience",
+    needs: ["to"],
     summary: "Change who sees a post (Edit, Post To, Submit): the entire class, one of the account's groups, or chosen people (instructors, members); the text stays as it is",
     positionals: [{ name: "post", desc: "The post: its number (@59, 59), its id, or its address", required: true }],
     flags: [CLASS_FLAG, { ...TO_FLAG, desc: TO_FLAG.desc.replace("Entire Class, the default", "Entire Class") }],

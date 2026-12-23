@@ -68,7 +68,7 @@ test("react repost does not pretend: it fails with the page and the steps, and c
   assert.equal(code, "NEEDS_BROWSER");
   assert.equal(outcome, "needs-browser");
   assert.equal(page, `https://x.com/sample_writer/status/${state.id}`);
-  assert.match(answer.json().batch.map((one: any) => one.input.text).join(), /axi\(\/\\\. Repost\$\/,'article:has/);
+  assert.match(answer.json().batch.map((one: any) => one.input.text).join(), /='article:has[^]*C\(\/\\\. Repost\$\/,\$0\)/);
   assert.match(steps[2], /choose 'Repost' \(not 'Quote'\)/);
   assert.match(answer.json().read_back, /^x-axi react repost \d+$/);
   state.reposted = true;

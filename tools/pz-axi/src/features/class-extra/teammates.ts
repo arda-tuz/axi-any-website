@@ -284,6 +284,7 @@ export const teammateStatus = defineWrite(api, {
 export const teammateRespond = defineWrite(api, {
   spec: {
     path: "class-extra teammate-respond",
+    needs: ["text"],
     summary: "Respond to an open teammate-search request (Write your response..., Respond): with a name and email, the account's own unless given",
     positionals: [REQUEST_ARG],
     flags: [CLASS_FLAG, { name: "text", type: "string", value: "<text>", desc: "The response: at least 10 characters (required)" }, NAME_FLAG, EMAIL_FLAG],

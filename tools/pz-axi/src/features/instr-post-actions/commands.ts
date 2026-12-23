@@ -637,6 +637,7 @@ const ban = defineWrite(api, {
 const copy = defineWrite(api, {
   spec: {
     path: "instr-post-actions copy",
+    needs: ["to"],
     summary: "Copy a post to another class the account teaches, as a private post (the feed item's menu: Copy to Another Class..., then the class)",
     positionals: [POST_ARG],
     flags: [CLASS_FLAG, { name: "to", type: "string", value: "<class>", desc: "The class to copy it to (required): one the account teaches, as `menu` lists them, by its id, course number or name" }, MARK_READ_FLAG],

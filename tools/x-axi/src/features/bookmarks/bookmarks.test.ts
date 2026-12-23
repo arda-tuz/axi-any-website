@@ -215,6 +215,21 @@ test("bookmarks create-folder, rename-folder and delete-folder change the folder
   await refused(2, /no folder is named/, "delete-folder", "deneme 2");
 });
 
+test("a folder is read under the id it had last time, and under its new one when X says so", async () => {
+  await run("create-folder", "deneme again");
+  await run("add", idOf(3), "--folder", "deneme again");
+  assert.deepEqual(ids(await run("--folder", "deneme again")), [idOf(3)]);
+  world.fake.clear();
+  assert.deepEqual(ids(await run("--folder", "deneme again")), [idOf(3)]);
+  assert.equal(world.fake.requests.length, 2, "the names and the folder, together");
+  // The same name, another folder: what was kept must never show.
+  await run("delete-folder", "deneme again");
+  await run("create-folder", "deneme again");
+  assert.match((await run("--folder", "deneme again")).bookmarks, /0 bookmarks in the folder deneme again/);
+  await run("delete-folder", "deneme again");
+  await refused(2, /no folder is named/, "--folder", "deneme again");
+});
+
 test("bookmarks sync copies everything once, then reads only what is new, and notices what moved or went", async () => {
   const out = join(world.work, "copy");
   const rows = (): any[] => readFileSync(join(out, "bookmarks.jsonl"), "utf8").trim().split("\n").map((line) => JSON.parse(line));

@@ -87,7 +87,10 @@ output; print with `cursorView()`.
 **`defineWrite`** takes, besides one `operation`, `steps`: a list of `{ says, operation, input, from? }`, where
 `from(answers)` builds the input from the earlier answers. When one fails after others were done, the error has
 `outcome: partial` with `done`, `not_done` and `now`. `settle: true` (or `{ reads, pauseMs }`) reads the state
-again after a pause at a site that shows a change late.
+again, soon at first and then with longer pauses, at a site that shows a change late.
+
+**`guessing(site, what, find, use)`** is for a read whose second request needs the first only for an id: the id of the last
+run is used at once, in parallel with asking for it, and the site's answer decides whether that result counts.
 
 **`defineHandOver({ spec, plan })`** is a command for what only the page can do. `plan` checks the input and
 returns `{ because, target, about, page, steps, recipe, recipeLeaves, readBack }`, or `{ already, target }` when there is
@@ -116,7 +119,9 @@ defineHandOver({
 });
 ```
 
-`has` on the last button makes sure that the window still holds this text. Its row is `needs-browser`; when somebody followed the steps on the live site, the evidence says
+`has` on the last button makes sure that the window still holds this text. The agent has to write the whole call again, so the
+script carries only the helpers its steps use, and a text that stands in several steps once. Its last answer, `made: <address>`, is
+the proof; `readBack` is for when it did not come. Its row is `needs-browser`; when somebody followed the steps on the live site, the evidence says
 `steps followed: YYYY-MM-DD`, and `coverage` counts those rows apart.
 
 **`htmlText(html, { origin })`** and **`markdownText(markdown, options)`** print rich text as the page shows it:

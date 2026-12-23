@@ -59,7 +59,7 @@ test("drafts save saves nothing itself: it checks the text and prints the page a
   assert.match(single, /outcome: needs-browser/);
   // A text in the address would count as untouched, and X would close the window without asking to save it.
   assert.match(single, /page: "https:\/\/x\.com\/compose\/post"/);
-  assert.match(single, /axi\.fill\('Fern & <moss>'[\s\S]*axi\('Save','\[role=alertdialog\],\[role=dialog\]','Save post\?'\)/);
+  assert.match(single, /F\('Fern & <moss>'[\s\S]*C\('Save',\S+,'Save post\?'\)/);
   assert.match(single, /Save post\?.*Press 'Save'/);
 
   const file = join(mkdtempSync(join(tmpdir(), "x-axi-drafts-")), "thread.txt");

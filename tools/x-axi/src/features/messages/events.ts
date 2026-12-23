@@ -1,7 +1,6 @@
 import { dict, dicts, fail, str, type Dict } from "axi-site-kit";
 import { decode } from "../../format.ts";
 import { site } from "../../site.ts";
-import { pause } from "../../pace.ts";
 import { api, nextInbox, olderThan, wholeInbox } from "./api.ts";
 import { readStruct, structAt, textAt, type Struct } from "./thrift.ts";
 
@@ -132,7 +131,6 @@ export async function readInbox(enough: (inbox: Pick<Inbox, "me" | "names"> & { 
   let cursor = dict(chat.inboxCursor);
   const goesOn = (): boolean => cursor.__typename === "XChatGetInboxPageContinueCursor";
   while (goesOn() && !enough({ me, names, found: [...found.values()] })) {
-    await pause();
     const [page, before] = [dict(dict(await api.call("messages-more", { body: nextInbox(cursor) })).get_inbox_page), found.size];
     for (const item of dicts(page.items)) add(item);
     cursor = dict(page.inboxCursor);
@@ -191,7 +189,6 @@ export async function readDown(conversation: Conversation, limit: number | undef
   const reached = (): Message[] => [...pool.values()].filter((message) => !more || message.seq >= floor).sort((a, b) => (a.seq < b.seq ? -1 : 1));
   let requests = 0;
   while (chat && more && requests < PAGES_MAX && (limit === undefined ? requests === 0 : reached().length < limit)) {
-    if (requests) await pause();
     const page = dict(dict(await api.call("messages-older", { body: olderThan(chat.id, floor) })).get_conversation_page);
     requests++;
     const events = (Array.isArray(page.encoded_message_events) ? page.encoded_message_events : []).map(eventOf);

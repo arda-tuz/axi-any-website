@@ -61,7 +61,7 @@ export default defineSkills({
       { fact: "Rows that are never run live, and why", file: "`never live:` in `src/features/<group>/parity.md`; what was sent live: `docs/scope.md`" },
       { fact: "Reading what X cut out of posts inside other posts", file: "`src/whole.ts`" },
       { fact: "The kit's own commands as they are here", file: "`without` in `src/site.ts` (no login, no logout), `src/registry.ts` (`api`)" },
-      { fact: "Waiting between requests and until a change shows", file: "`src/pace.ts`" },
+      { fact: "Asking again after a passing fault, and waiting until a change shows (there is no pause between two reads)", file: "`src/pace.ts`" },
       { fact: "The answer of a command whose last step needs a browser", file: "`defineHandOver` of the kit; the address of X's composer and what never to press there: `src/composer.ts`" },
       { fact: "The text of a post to be written: flags, length as X counts it, what the account may write", file: "`src/post-text.ts`" },
       { fact: "A person by name, link, id or `me`, and lists of people", file: "`src/person.ts`, `src/people-list.ts`" },

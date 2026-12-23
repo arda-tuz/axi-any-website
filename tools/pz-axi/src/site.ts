@@ -22,9 +22,9 @@ export const RPC_NAME = /[(=,?:]\s*"((?:network|content|user|user_profile|memo|c
 /** SITE HOOK: read the site's client code and name what the tool depends on in it. */
 async function discoverSurface(client: SiteClient): Promise<Surface> {
   const surface: Surface = { bundles: {}, endpoints: {}, markers: {} };
-  // The class page of the saved class (never `/class`, which opens whichever class was used last).
-  const nid = savedDefault(site, "class")?.value;
-  surface.markers["a class is saved (`pz-axi config set class <id>`), so the class page can be read"] = nid !== undefined;
+  // The class page of the saved class, else of the first class of the account (never `/class`, which opens whichever class was used last).
+  const nid = savedDefault(site, "class")?.value ?? Object.keys(dict(dict(await client.call("profile-get")).all_classes))[0];
+  surface.markers["the account has a class, so a class page can be read"] = nid !== undefined;
   if (!nid) return surface;
   const html = String(await client.call("page-class", { path: { nid } }));
   surface.markers["a signed-in page carries the csrf_token meta tag"] = /<meta name="csrf_token" content="[0-9a-f]+"/.test(html);

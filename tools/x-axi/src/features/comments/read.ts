@@ -1,6 +1,6 @@
 import { dict, isAxiError, num, sealCursor, unsealCursor, type Dict } from "axi-site-kit";
 import { noPost } from "../../one-post.ts";
-import { pause, whyStopped } from "../../pace.ts";
+import { whyStopped } from "../../pace.ts";
 import { keepPage, keptPage } from "../../place.ts";
 import { site } from "../../site.ts";
 import { hiddenComments, talk, type Comment, type Talk } from "../../talk.ts";
@@ -103,7 +103,6 @@ export async function readComments(id: string, wanted: Request): Promise<Read> {
   const out: Read = { rows: [], counted: mark.counted, seen: mark.seen, own: mark.own, unread: [], requests: 0 };
   const known = new Set<string>([id]);
   const ask = async (focal: string, cursor: string | null, sort: Sort = "relevant"): Promise<Talk> => {
-    if (out.requests) await pause();
     out.requests++;
     return talk(await readPage(focal, cursor, sort), focal);
   };
@@ -193,7 +192,6 @@ export async function readComments(id: string, wanted: Request): Promise<Read> {
     let page: Talk | undefined;
     if (old) page = talk((answer = old.answer), id);
     else if (!(await may(async () => {
-      if (out.requests) await pause();
       out.requests++;
       page = talk((answer = await readPage(id, cursor || null, wanted.sort)), id);
     })) || !page) {

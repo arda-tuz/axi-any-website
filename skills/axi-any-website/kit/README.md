@@ -1,7 +1,7 @@
 # kit
 
 The reusable foundation of every website AXI: a library, a set of checks, a project template and the
-scaffolder that turns the template into a project. Version 0.5.0.
+scaffolder that turns the template into a project. Version 0.6.0.
 
 A website AXI is an agent-facing command line for one website. It does what the site's own page does, over
 the site's own HTTP API, and prints compact, structured output an agent can act on. Everything such a tool
@@ -67,6 +67,7 @@ export const api = defineApi(site, operations);
 | Lists over pages | `walkPages`: exactly `--limit` rows over the site's own pages, a cursor that goes on with the next row | `pages.ts` |
 | Rich text | `htmlText`, `markdownText`: tables, lists, code, entities, links as the page shows them | `rich-text.ts` |
 | Hand-overs | `defineHandOver`: checks the input, prints the page and the steps, for what only the page can do | `hand-over.ts` |
+| Guesses | A second request that needs only an id goes out together with the first | `guess.ts` |
 | Recipes | The steps of a hand-over as data, printed as ONE call for a browser tool (`batch`) or as a script for a shell | `recipe.ts` |
 | Going through | `page`, `tabs`, `open`, `actions` on every view; `place`: where an item stood in the list it was opened from | `snapshot.ts`, `trail.ts` |
 | Looking | `sheets`: many pictures and video frames on one labelled sheet; `words`: subtitles or speech as text. Needs `ffmpeg`, and `uv` for speech | `look.ts` |
@@ -96,6 +97,10 @@ Options every builder takes: `requires`, `unwrap`, `host`, `auth`, `summary`, `s
 |---|---|
 | Kept answers | A read that declares `cache: <seconds>` is answered from `cache/responses/` inside that time; `as_of` then says how old it is. `--fresh` (or `<PREFIX>_FRESH=1`) asks the site. `cache: 0` keeps the answer for conditional requests only (`If-None-Match`, 304). Any write sent, a sign-in and a sign-out empty the store; `auth`, `api`, `doctor`, `discover` and every write command always ask |
 | TLS hello in one packet | Node 24 offers a post-quantum key share first, which makes the hello two packets and, on some networks, the handshake several times slower. The kit offers the classic groups first and the hybrid last (`site.http.tlsGroups` overrides, `"auto"` is Node's own list) |
+| The agent's turns | The home view and the answer to an unknown command hold a map of all commands with what each needs; a group's `--help` and an unknown subcommand hold every usage with all flags. Each saved turn is worth four requests |
+| Hand-overs | All steps of a page are one script with only the helpers they use, because the agent has to write it again; it ends with the address of the new item, which replaces the read-back |
+| An id behind a name | `guessing`: the id of the last run is used in parallel with asking for it |
+| A change that shows late | `settle: true` looks again after 0.3, 0.9 and 2.8 s |
 | Start-up | `--version` is answered before anything loads; Node's compile cache is on |
 
 ### Signing in without typing a password

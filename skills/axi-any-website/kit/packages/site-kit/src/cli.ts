@@ -2,7 +2,7 @@ import { encode } from "@toon-format/toon";
 import { runAxiCli } from "axi-sdk-js";
 import { isGroup, runCommand, runGroup, type Command, type Group, type Output, type Registry } from "./command.ts";
 import { exitCodeFor, isAxiError, KitError, retryHint, ImpossibleOutput } from "./errors.ts";
-import { commandGroups, featureHomes, featureRegistry, findFeatures, loadAllApis, loadCommands } from "./features.ts";
+import { commandGroups, commandMap, featureHomes, featureRegistry, findFeatures, loadAllApis, loadCommands } from "./features.ts";
 import { isAuthRequired, type Api } from "./http.ts";
 import { askFresh, getInvocation, setSite } from "./invocation.ts";
 import { loginHelp } from "./site.ts";
@@ -147,7 +147,11 @@ export async function runCli<Id extends string>(options: CliOptions<Id>, argv: s
     const session = readSession(site);
     if (!session) return { session: "not signed in", help: loginHelp(site) };
     try {
-      const [own, ...parts] = await Promise.all([options.home(), ...featureHomes(features).map((part) => part())]);
+      // The requests first: the map is made while they are under way.
+      const asked = Promise.all([options.home(), ...featureHomes(features).map((part) => part())]);
+      asked.catch(() => undefined);
+      const map = await commandMap(features);
+      const [own, ...parts] = await asked;
       const out: Output = { ...own };
       const help: unknown[] = [];
       for (const part of parts) {
@@ -157,6 +161,7 @@ export async function runCli<Id extends string>(options: CliOptions<Id>, argv: s
       }
       const ownHelp = Array.isArray(out.help) ? (out.help as unknown[]) : [];
       delete out.help;
+      if (Object.keys(map).length) out.commands = map;
       if (help.length || ownHelp.length) out.help = [...help, ...ownHelp];
       return withAge(out);
     } catch (error) {
@@ -245,6 +250,10 @@ export async function runCli<Id extends string>(options: CliOptions<Id>, argv: s
     }
   }
 
+  // The way to the right command goes into the answer to a wrong one.
+  const word = argv[0];
+  const map = word !== undefined && !word.startsWith("-") && !loaders.has(word) ? await commandMap(features) : {};
+
   await runAxiCli({
     description: site.description,
     version: site.version,
@@ -253,7 +262,7 @@ export async function runCli<Id extends string>(options: CliOptions<Id>, argv: s
     commands,
     home,
     renderUnknownCommand: (word) =>
-      errorOutput({ error: `unknown command: ${word}`, code: "VALIDATION_ERROR", retry: retryHint("VALIDATION_ERROR"), help: [`commands: ${[...new Set([...Object.keys(options.registry ?? {}), ...groups, ...loaders.keys()])].join(", ")}`, `Run \`${site.bin} --help\``] }),
+      errorOutput({ error: `unknown command: ${word}`, code: "VALIDATION_ERROR", retry: retryHint("VALIDATION_ERROR"), ...(Object.keys(map).length ? { commands: map } : {}), help: [`commands: ${[...new Set([...Object.keys(options.registry ?? {}), ...groups, ...loaders.keys()])].join(", ")}`, `Run \`${site.bin} --help\``] }),
     formatError,
   });
 }

@@ -535,6 +535,7 @@ function lockTime(text: string, zone: { value: number }, flag: string): number {
 const lockSchedule = defineWrite(api, {
   spec: {
     path: "instr-class lock-schedule",
+    needs: ["from"],
     summary: "Schedule Lock Dates/Times (General Settings): add a time when the class is Inactive (\"Add another lock date/time\"), until a date or until it is manually reset to active; or delete one (\"Delete scheduled lock\")",
     positionals: [
       { name: "action", desc: "add or delete", required: true },

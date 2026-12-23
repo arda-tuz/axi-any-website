@@ -2,7 +2,7 @@ import { flagBool, type CommandSpec, type FlagSpec, type Parsed } from "./args.t
 import type { Command, Output } from "./command.ts";
 import { fail } from "./errors.ts";
 import { getSite } from "./invocation.ts";
-import { RECIPE_HELP, recipeFields, writeScript, type Act } from "./recipe.ts";
+import { provenBy, recipeFields, recipeHelp, writeScript, type Act } from "./recipe.ts";
 
 /**
  * A command for a feature the site takes from its own page only. It checks everything that can be
@@ -28,7 +28,7 @@ export interface HandOver {
   recipeLeaves?: string;
   /** Set by `--script`: print the recipe as a script for a shell instead. */
   asScript?: boolean;
-  /** The command that shows afterwards whether it is done. */
+  /** The command that shows afterwards whether it is done. A recipe that ends with `link` needs it only when no address came back. */
   readBack?: string;
   help?: string[];
 }
@@ -38,7 +38,16 @@ export function handOver({ because, target, about, page, steps, recipe, recipeLe
   const site = getSite();
   const ready = !recipe?.length ? undefined : asScript && site ? writeScript(site, recipe) : recipeFields(recipe);
   if (steps.length === 0) throw new Error("handOver: a hand-over without steps helps nobody");
-  fail("NEEDS_BROWSER", because, [...(ready ? [asScript ? "Fastest: run `script`, when that browser is signed in to the site (no page open yet: `chrome-devtools-axi open about:blank` first). It stops at the step that does not fit: go on from there with `steps`" : RECIPE_HELP] : []), ...(ready && recipeLeaves ? [`It is NOT done after ${asScript ? "the script" : "the batch"}. Left to do by hand, with \`steps\`: ${recipeLeaves}`] : []), ...(help ?? []), ...(readBack ? [`After the steps, run \`${readBack}\` to see whether it is done`] : [])], {
+  // A recipe that ends with the address of what it made, or with the page showing it, proves itself: the read is for when that did not come.
+  const proof = ready && recipe && !recipeLeaves ? provenBy(recipe) : undefined;
+  const how = !ready
+    ? []
+    : [
+        asScript ? "Fastest: run `script`, when that browser is signed in to the site (no page open yet: `chrome-devtools-axi open about:blank` first). It stops at the step that does not fit: go on from there with `steps`" : recipeHelp(proof),
+        ...(recipeLeaves ? [`It is NOT done after ${asScript ? "the script" : "the batch"}. Left to do by hand, with \`steps\`: ${recipeLeaves}`] : []),
+      ];
+  const look = !readBack ? [] : [proof ? `Only when ${proof === "made" ? "no `made:` came back" : "it did not end with `done`"}: \`${readBack}\` shows whether it is done` : `After the steps, run \`${readBack}\` to see whether it is done`];
+  fail("NEEDS_BROWSER", because, [...how, ...look, ...(help ?? [])], {
     fields: { outcome: "needs-browser", ...(target ? { target } : {}), ...about, page, ...ready, steps, ...(readBack ? { read_back: readBack } : {}) },
   });
 }

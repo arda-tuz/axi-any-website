@@ -75,9 +75,11 @@ test("messages read of an encrypted conversation says who wrote when and hands o
 
 test("messages reply sends nothing: it checks text and conversation and prints the steps", async () => {
   const answer = await fails(1, "reply", "@old_shop", "--text", "Thanks!");
-  // Enter sends: one press, after the text is in the box; done only when "Sending" is gone.
-  assert.equal(answer.batch.filter((one: any) => one.name === "computer").length, 1);
-  assert.match(answer.batch.map((one: any) => one.input.text ?? "").join("\n"), /axi\.fill\('Thanks!'[\s\S]*'Sending'/);
+  // Chat lives in shadow roots; one press, after the text is in the box; done only when the box is empty and "Sending" gone, and stays gone.
+  assert.deepEqual(answer.batch.map((one: any) => one.name), ["navigate", "javascript_tool"]);
+  assert.match(answer.batch[1].input.text, /shadowRoot[\s\S]*F\('Thanks!'[\s\S]*C\('Send',[\s\S]*'Thanks!'\)\)\.click\(\)[\s\S]*text still in the box[\s\S]*'still Sending',500\)[\s\S]*return 'done'/);
+  assert.equal(answer.batch[1].input.text.split(".click()").length, 2);
+  assert.match(answer.help[0], /last answer `done` means that the page shows the result/);
   assert.deepEqual([answer.outcome, answer.to, answer.text, answer.page], ["needs-browser", "@old_shop", "Thanks!", `https://x.com/i/chat/${ME}-21`]);
   const file = join(world.work, "message.txt");
   writeFileSync(file, "Two\nlines\n");

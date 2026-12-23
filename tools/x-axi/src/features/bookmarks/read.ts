@@ -1,4 +1,4 @@
-import { count, cursorView, dict, empty, flagBool, flagString, head, mapLimit, pageFlags, pagePaging, plural, usage, view, type Command, type Output, type Surroundings } from "axi-site-kit";
+import { count, cursorView, dict, empty, flagBool, flagString, guessing, head, mapLimit, pageFlags, pagePaging, plural, usage, view, type Command, type Output, type Surroundings } from "axi-site-kit";
 import { OPEN_POST, tabRow, X } from "../../around.ts";
 import { when } from "../../format.ts";
 import { variables } from "../../graphql.ts";
@@ -7,11 +7,12 @@ import { postId } from "../../names.ts";
 import { noPost } from "../../one-post.ts";
 import { limitAgain } from "../../place.ts";
 import { ALL, chosen as columnsOf, LINK_NOTE, postLine, shapeFlags, shapeOf } from "../../post-list.ts";
+import { site } from "../../site.ts";
 import { postsIn, savedAt, type Place } from "../../timeline.ts";
 import { OPEN, reading, walk } from "../../walk.ts";
 import { whole as wholeRows } from "../../whole.ts";
 import { api } from "./api.ts";
-import { createdAt, LIST, lookUp, names, pickFolder, readFolders } from "./folders.ts";
+import { createdAt, LIST, lookUp, names, pickFolder, readFolders, type Folder } from "./folders.ts";
 
 /** Reading the bookmarks: all of them or one folder, from either end, and the search. */
 const BIN = "x-axi";
@@ -59,7 +60,12 @@ export const list: Command = {
     if (oldest && (all || after)) usage(`--oldest counts from the end of the list: it does not go with ${all ? "--all" : "--after"}`);
     if (withFolders && (all || (limit ?? DEFAULT) > FOLDERS_MAX)) usage(`--with-folders asks X once per row: at most ${FOLDERS_MAX} rows at a time`, [`Read a folder instead to see everything in it: \`${BIN} bookmarks --folder "<name>" --all\``]);
     const named = flagString(parsed, "folder");
-    const folder = named === undefined ? undefined : pickFolder(await readFolders(), named);
+    const readFolder = (id: string, cursor: string | null): Promise<unknown> => api.call("bookmarks-folder", { body: variables("bookmarkCollectionQuery", { bookmarkCollectionId: id, count: SMALL, cursor }) });
+    const find = async (): Promise<Folder> => pickFolder(await readFolders(), named as string);
+    // The top of the folder is asked for together with the names of the folders, under the id it had last time.
+    const guessed = named === undefined || after ? undefined : await guessing(site, `folder ${named}`, find, (one) => readFolder(one.id, null).then((top) => ({ top }), () => undefined));
+    const folder = named === undefined ? undefined : (guessed?.key ?? (await find()));
+    let top = guessed?.answer?.top;
     const { full, fields: given, again: shape } = shapeOf(parsed);
     const read = await walk({
       list: `bookmarks ${folder?.id ?? "all"}`,
@@ -68,10 +74,14 @@ export const list: Command = {
       all: all || oldest,
       toTheEnd: oldest,
       items: postsIn,
-      ask: (cursor, missing) =>
-        folder
-          ? api.call("bookmarks-folder", { body: variables("bookmarkCollectionQuery", { bookmarkCollectionId: folder.id, count: SMALL, cursor }) })
-          : api.call("bookmarks-list", { body: variables("BookmarkTimeline", { count: Math.min(BIG, missing ?? DEFAULT), cursor }) }),
+      ask: async (cursor, missing) => {
+        const first = cursor === null ? top : undefined;
+        top = undefined;
+        if (first !== undefined) return first;
+        return folder
+          ? readFolder(folder.id, cursor)
+          : api.call("bookmarks-list", { body: variables("BookmarkTimeline", { count: Math.min(BIG, missing ?? DEFAULT), cursor }) });
+      },
     });
     const picked = oldest ? read.rows.slice(-(limit ?? DEFAULT)).reverse() : read.rows;
     const chosen = full ? await wholeRows(picked) : picked;

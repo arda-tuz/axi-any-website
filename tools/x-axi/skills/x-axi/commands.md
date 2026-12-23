@@ -41,7 +41,7 @@ Read, search, add, remove and sort the bookmarks and their folders
 | `x-axi bookmarks sync [--out <folder>] [--folder <name>] [--media] [--whole]` | no | Bring a local copy of the bookmarks and their folders up to date: only what is new is read |
 | `x-axi bookmarks add <post> [--folder <name>]` | yes | Bookmark a post; with --folder, also put it straight into that folder |
 | `x-axi bookmarks remove <post> [--folder <name>]` | yes | Remove a bookmark; with --folder, only take the post out of that folder and keep the bookmark |
-| `x-axi bookmarks move <post> [--to <name>] [--from <name>]` | yes | Move a bookmarked post to another folder |
+| `x-axi bookmarks move <post> --to <name> [--from <name>]` | yes | Move a bookmarked post to another folder |
 | `x-axi bookmarks create-folder <name>` | yes | Create a bookmark folder |
 | `x-axi bookmarks rename-folder <folder> <new-name>` | yes | Rename a bookmark folder |
 | `x-axi bookmarks delete-folder <folder>` | yes | Delete a bookmark folder; its posts stay bookmarked |
@@ -91,11 +91,11 @@ Drafts and scheduled posts: list, save, schedule, change and delete them
 | Command | Changes state | What it does |
 |---|---|---|
 | `x-axi drafts list [--full]` | no | List the drafts: posts that were written and not posted |
-| `x-axi drafts save [--text <text>] [--post <text>] [--text-file <path>] [--answers <post>] [--quotes <post>]` | no: it prints the steps for a browser | Save a post, a thread, a comment or a quote as a draft: checks it and prints the exact steps for a browser, because X takes a draft from its own page only |
+| `x-axi drafts save --text <text> [--post <text>] [--text-file <path>] [--answers <post>] [--quotes <post>]` | no: it prints the steps for a browser | Save a post, a thread, a comment or a quote as a draft: checks it and prints the exact steps for a browser, because X takes a draft from its own page only |
 | `x-axi drafts edit <id> [--text <text>] [--post <text>] [--text-file <path>]` | yes | Give a draft another text; what it answers, quotes and shows stays |
 | `x-axi drafts delete <id>` | yes | Delete a draft for good |
 | `x-axi drafts scheduled [--full]` | no | List the scheduled posts: X publishes each by itself at its time |
-| `x-axi drafts schedule [--at <YYYY-MM-DD HH:MM>] [--text <text>] [--post <text>] [--text-file <path>] [--answers <post>] [--quotes <post>]` | yes | Let X publish a post, a thread, a comment or a quote by itself at a given time |
+| `x-axi drafts schedule --at <YYYY-MM-DD HH:MM> --text <text> [--post <text>] [--text-file <path>] [--answers <post>] [--quotes <post>]` | yes | Let X publish a post, a thread, a comment or a quote by itself at a given time |
 | `x-axi drafts reschedule <id> [--at <YYYY-MM-DD HH:MM>] [--text <text>] [--post <text>] [--text-file <path>]` | yes | Change the time or the text of a scheduled post; what you do not name stays |
 | `x-axi drafts unschedule <id>` | yes | Delete a scheduled post, so that X does not publish it |
 
@@ -190,7 +190,7 @@ List the conversations and message requests, read the unencrypted ones; steps fo
 | `x-axi messages list [--unread] [--limit <n>]` | no | List the conversations, newest first: with whom, when, unread, muted, encrypted or not |
 | `x-axi messages requests` | no | List the message requests: people who wrote and are not accepted yet |
 | `x-axi messages read [<conversation>] [--limit <n>] [--after <cursor>]` | no | Read a conversation: the text of messages that are not encrypted; for encrypted ones who wrote and when, and the steps for a browser |
-| `x-axi messages reply <conversation> [--text <text>] [--text-file <path>]` | no: it prints the steps for a browser | Reply in a conversation: X takes a message from its own page only, so this checks the text and the conversation and prints the steps for a browser |
+| `x-axi messages reply <conversation> --text <text> [--text-file <path>]` | no: it prints the steps for a browser | Reply in a conversation: X takes a message from its own page only, so this checks the text and the conversation and prints the steps for a browser |
 | `x-axi messages organise <conversation> <what>` | no: it prints the steps for a browser | Mute, archive or pin a conversation, or undo it: X takes this from its own page only, so this finds the conversation and prints the steps for a browser |
 | `x-axi messages accept <conversation>` | no: it prints the steps for a browser | Accept a message request: X takes this from its own page only, so this finds the request and prints the steps for a browser |
 | `x-axi messages refuse <conversation>` | no: it prints the steps for a browser | Delete a message request: X takes this from its own page only, so this finds the request and prints the steps for a browser |
@@ -310,8 +310,8 @@ X publishes a new post only when it comes from its own page. So `x-axi write pos
 
 | Command | Changes state | What it does |
 |---|---|---|
-| `x-axi write post [--text <text>] [--text-file <path>] [--media <path>] [--poll <choice>] [--poll-for <time>] [--who-can-reply <who>] [--community <community>]` | no: it prints the steps for a browser | Post a text, with pictures, a video or a poll, for everybody or into a community: checks it and prints the exact steps for a browser, because X takes a post from its own page only |
-| `x-axi write thread [--post <text>] [--text-file <path>] [--media <n>:<path>]` | no: it prints the steps for a browser | Post a thread: checks every post of it and prints the exact steps for a browser, because X takes posts from its own page only |
-| `x-axi write quote <post> [--text <text>] [--text-file <path>] [--media <path>]` | no: it prints the steps for a browser | Quote a post with an own text: checks the post, the text and the files and prints the exact steps for a browser |
-| `x-axi write comment <post> [--text <text>] [--text-file <path>] [--media <path>]` | no: it prints the steps for a browser | Comment on a post or answer a comment: checks the post, the text and the files and prints the exact steps for a browser |
+| `x-axi write post --text <text> [--text-file <path>] [--media <path>] [--poll <choice>] [--poll-for <time>] [--who-can-reply <who>] [--community <community>]` | no: it prints the steps for a browser | Post a text, with pictures, a video or a poll, for everybody or into a community: checks it and prints the exact steps for a browser, because X takes a post from its own page only |
+| `x-axi write thread --post <text> [--text-file <path>] [--media <n>:<path>]` | no: it prints the steps for a browser | Post a thread: checks every post of it and prints the exact steps for a browser, because X takes posts from its own page only |
+| `x-axi write quote <post> --text <text> [--text-file <path>] [--media <path>]` | no: it prints the steps for a browser | Quote a post with an own text: checks the post, the text and the files and prints the exact steps for a browser |
+| `x-axi write comment <post> --text <text> [--text-file <path>] [--media <path>]` | no: it prints the steps for a browser | Comment on a post or answer a comment: checks the post, the text and the files and prints the exact steps for a browser |
 | `x-axi write delete <post>` | yes | Delete an own post or comment, for good |

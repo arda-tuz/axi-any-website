@@ -142,6 +142,7 @@ export const remove = filing(
 export const move = filing(
   {
     path: "bookmarks move",
+    needs: ["to"],
     summary: "Move a bookmarked post to another folder",
     flags: [
       { name: "to", type: "string", value: "<name>", desc: "The folder it goes to (name or id)" },

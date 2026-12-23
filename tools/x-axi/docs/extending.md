@@ -7,7 +7,7 @@ writes are allowed), and "Feature groups" in `docs/development.md` (what each fi
 ## Where live tests are allowed
 - Live writes: only content that the test itself makes, titled `deneme`, undone and read back at once.
   When X answers with a daily limit or a lock, stop writing for that day.
-- Reads go at a human pace: one command, a pause, the next. Two or three pages prove paging. After a 429 wait for the time it names.
+- Two or three pages prove paging. After a 429 wait for the time it names.
 - A row whose evidence says `never live: <why>` is tested against the fake alone; `live-check` and `words` refuse to run it.
 - Use `--dry-run` first on every write: a command acts at once and never asks.
 - Never open an unread conversation or one of other people: X tells them that it was read. Never print a cookie or a token.

@@ -142,6 +142,7 @@ const noFolder = (nid: string): never => usage("a new post needs at least one fo
 const create = defineWrite(api, {
   spec: {
     path: "post-write create",
+    needs: ["summary", "folders"],
     summary: "Post a new question or note (New Post): to the entire class, to a class group, or privately to instructors and chosen users",
     flags: [CLASS_FLAG, TYPE_FLAG, { ...SUMMARY_FLAG, desc: "The summary (required)" }, BODY_FLAG, BODY_FILE_FLAG, TEXT_FLAG, { ...FOLDERS_FLAG, desc: "The folders to file it under (at least one, as the page requires), comma-separated, as `feed folders` lists them" }, EDITOR_FLAG, TO_FLAG, ANON_FLAG, ATTACH_FLAG, { name: "draft", type: "string", value: "<id>", desc: "Post a saved draft: its id, as `feed drafts` lists it. The draft gives what the flags leave out (one request more); the site deletes it once it is posted" }],
     notes: [
@@ -694,6 +695,7 @@ const history = defineWrite(api, {
 const convert = defineWrite(api, {
   spec: {
     path: "post-write convert",
+    needs: ["to"],
     summary: "Convert a question to a note, or a note to a question (Post Actions, Convert Question to Note); the site keeps it as a new version",
     positionals: [POST_ARG],
     flags: [CLASS_FLAG, { name: "to", type: "string", value: "<note|question>", choices: ["note", "question"], desc: "What it becomes (required)" }],
@@ -737,6 +739,7 @@ const convert = defineWrite(api, {
 const duplicate = defineWrite(api, {
   spec: {
     path: "post-write duplicate",
+    needs: ["of"],
     summary: "Mark a question as a duplicate of another post (Post Actions, Mark as Duplicate): the site MERGES it into that post for good",
     positionals: [{ ...POST_ARG, desc: "The duplicate: its number, its id, or its address" }],
     flags: [CLASS_FLAG, { name: "of", type: "string", value: "<post>", desc: "The post it duplicates (required): its number, id or address" }, { name: "message", type: "string", value: "<text>", desc: "Optional explanation, shown with the merged post" }],

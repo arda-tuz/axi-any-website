@@ -58,10 +58,12 @@ export function fillIn({ page, filled, drafts, shows, first = [], then = [] }: C
     ...then,
   ];
 }
-/** What Home draws of a text for sure: its first line, not the end of a long one and no link, which X writes shorter. */
-const start = (text: string): string => (text.split("\n").find((line) => line.trim()) ?? "").split(/https?:/)[0]!.slice(0, 80).trim();
+/** What X draws of a text for sure: its first line, not the end of a long one, no link (X writes it shorter) and no emoji (a picture in the page). */
+export const start = (text: string): string => [...(text.split("\n").find((line) => line.trim()) ?? "").split(/https?:|\p{Extended_Pictographic}|\p{Regional_Indicator}/u)[0]!].slice(0, 40).join("").trim();
+/** The lowest id a post can have that is made from now on: X's ids hold the time in milliseconds above their last 22 bits. */
+const idFromNow = (): string => String((BigInt(Date.now()) - 1288834974657n) << 22n);
 /** The last button, once the text stands in the window, and the window's end: X closes it when the post is sent, and puts the new post on top of Home at once, long before a read has it. */
 export const send = (button: "Post" | "Post all" | "Reply", drafts: Draft[], me: string, why: string): Act[] => {
   const [first, last] = [start(drafts[0]?.text ?? ""), drafts.at(-1)?.text];
-  return [{ press: button, within: WINDOW, ...(last ? { has: last } : {}), why }, { gone: WINDOW }, { link: new RegExp(`/${me.replace("@", "")}/status/\\d+$`, "i"), within: "li[data-key]", has: first }];
+  return [{ press: button, within: WINDOW, ...(last ? { has: last } : {}), why }, { gone: WINDOW }, { link: new RegExp(`/${me.replace("@", "")}/status/\\d+$`, "i"), within: "li[data-key]", has: first, after: idFromNow() }];
 };

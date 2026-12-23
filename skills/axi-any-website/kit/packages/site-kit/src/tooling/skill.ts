@@ -1,6 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { flagUse, usageLine } from "../args.ts";
+import { fullUsage, shortUse } from "../args.ts";
 import { errorTable } from "../errors.ts";
 import { buildCoverage } from "./coverage.ts";
 import { readNeedsBrowser, renderNeedsBrowser } from "./needs-browser.ts";
@@ -43,12 +43,8 @@ export const SAFETY: readonly string[] = [
 
 const cell = (text: string): string => text.replace(/\|/g, "\\|").replace(/\n/g, " ");
 
-function usageWithFlags(bin: string, command: IndexedCommand): string {
-  const base = usageLine(bin, { ...command.spec, flags: [] });
-  // Said once for all of them, above or below each table.
-  const flags = (command.spec.flags ?? []).filter((f) => command.builtin || !["dry-run", "diff", "script"].includes(f.name)).map((f) => (f.required ? flagUse(f) : `[${flagUse(f)}]`));
-  return [base, ...flags].join(" ");
-}
+// The left-out flags are said once for all commands, above or below each table.
+const usageWithFlags = (bin: string, command: IndexedCommand): string => fullUsage(bin, command.spec, command.builtin ? [] : ["dry-run", "diff", "script"]);
 
 /** Where the usage skill lists a command: by its kind, and the ones that always hand over to a browser in a table of their own. */
 type Section = "read" | "write" | "setup" | "hands over";
@@ -65,7 +61,7 @@ function names(bin: string, index: CommandIndex, kind: Section): string {
   const rows: string[] = [];
   for (const [top, { summary, command, subs }] of index.tops) {
     if (command && inSection(command, kind)) rows.push(`| \`${bin} ${top}\` | - | ${cell(command.spec.summary)} |`);
-    const own = [...(subs ?? [])].filter(([, one]) => inSection(one, kind)).map(([name]) => `\`${name}\``);
+    const own = [...(subs ?? [])].filter(([, one]) => inSection(one, kind)).map(([name, one]) => `\`${cell(shortUse(name, one.spec))}\``);
     if (own.length) rows.push(`| \`${bin} ${top}\` | ${own.join(", ")} | ${cell(summary)} |`);
   }
   return rows.length ? ["| Command | Subcommands | What it is about |", "|---|---|---|", ...rows].join("\n") : "_None yet._";
@@ -113,6 +109,7 @@ export function renderUsage(project: SkillProject, index: CommandIndex): string 
     `**A missing session is one command away.** When a command reports \`code: AUTH_REQUIRED\`, its \`help\` list names the commands that get a session (\`${bin} auth --help\`). Get one and run the command again.`,
     `**A command works where you point it.** A command that needs a place (a space, a list, a shop) takes it as a flag or from the default saved with \`${bin} config\`, never from what was opened last on the site. Every write prints its \`target\` in words: read it.`,
     `**Do not check whether ${site.name} changed.** There is no health check to run before using the tool. If, and only if, a command prints \`code: ${site.changedCode}\`, load the \`${site.maintainSkill}\` skill.`,
+    `**Every turn of yours costs more than the command.** Commands that do not wait for each other's output go out together: several calls in one message, or \`${bin} ... & ${bin} ... & wait\` in one shell call. \`${bin} <group> --help\` prints every command of a group with all its flags; an output that already answers is not checked with a second one.`,
     "**Downloads never overwrite.** A file that exists is kept; running a download again fetches only what is missing and continues a file that was cut off.",
     ...(project.usage.rules ?? []).map(named),
   ];
@@ -187,11 +184,12 @@ ${commands(bin, index, "write")}
 ${hasWrites ? `\nEach of them takes \`--dry-run\` (print the target and the exact request, without sending it) and \`--diff\` (read the item before and after)${except.length ? `; ${except.join("; ")}` : ""}.\n` : ""}
 ${handsOver ? `## Commands that hand over to a browser
 
-${site.name} takes these from its own page only. Each checks the input, changes nothing, and ends with exit code 1 and \`code: NEEDS_BROWSER\`. The way through is three calls:
+${site.name} takes these from its own page only. Each checks the input, changes nothing, and ends with exit code 1 and \`code: NEEDS_BROWSER\`. The way through is two calls:
 
 1. The command. It prints \`page\`, \`steps\` and, when it has one, \`batch\`.
-2. \`batch\`, as it is, as the \`actions\` of ONE \`browser_batch\` call, in the browser that is signed in to ${site.name}. It waits for each control by itself, so do not look at the page in between. Without \`batch\`, or without such a tool: do \`steps\` by hand, or run the command with \`--script\`.
-3. The command in \`read_back\`, which shows whether it is done. A last answer \`made: <address>\` of the batch is the new item itself: go on with that id.
+2. \`batch\`, word for word, as the \`actions\` of ONE \`browser_batch\` call, in the browser that is signed in to ${site.name}. It waits for each control by itself, so do not look at the page before or in between. Without \`batch\`, or without such a tool: do \`steps\` by hand, or run the command with \`--script\`.
+
+A last answer \`made: <address>\` is the new item itself and the proof that it is done: check nothing more, and go on with that id. The first line of \`help\` says when \`done\` is proof enough too. Otherwise run the command in \`read_back\`.
 
 When a step of the batch does not fit, it stops there and says what is on the page: go on by hand from that step, and send nothing twice. For everything before and after, stay with \`${bin}\`: it is many times faster than a browser. For anything else it cannot do, open the \`page\` of the view you are in, not the start page.
 

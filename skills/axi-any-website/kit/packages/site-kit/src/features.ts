@@ -2,7 +2,7 @@ import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import type { CommandKind } from "./args.ts";
-import { isGroup, type Command, type Group, type Output, type Registry } from "./command.ts";
+import { inBrief, isGroup, type Command, type Group, type Output, type Registry } from "./command.ts";
 import type { Site } from "./site.ts";
 
 /**
@@ -77,6 +77,13 @@ export async function featureRegistry(features: Features): Promise<Registry> {
     registry[group] = { summary: isGroup(command) ? command.summary : command.spec.summary, kind: kindOf(command), load: async () => command };
   }
   return registry;
+}
+
+/** Every command of the groups in a few words, for the home view and for a command that does not exist: the way to the right one in a single call. */
+export async function commandMap(features: Features): Promise<Record<string, string>> {
+  const groups = commandGroups(features);
+  const loaded = await Promise.all(groups.map((group) => loadCommands(features, group)));
+  return Object.fromEntries(groups.map((group, i) => [group, inBrief(loaded[i] as Command | Group)]));
 }
 
 /** The groups' parts of the home view (`home` modules, default export), each run in parallel with the others. */
