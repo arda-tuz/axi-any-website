@@ -6,7 +6,7 @@ import { pick } from "../../names.ts";
 import { limitAgain } from "../../place.ts";
 import { chosen, LINK_NOTE, postLines, postsView, shapeFlags, shapeOf } from "../../post-list.ts";
 import { tabOf, type Tab } from "../../tabs.ts";
-import { postsIn } from "../../timeline.ts";
+import { postsIn, timeline } from "../../timeline.ts";
 import { reading, walk } from "../../walk.ts";
 import { api } from "./api.ts";
 import { keepFeedback, notInterested } from "./feedback.ts";
@@ -34,7 +34,12 @@ const tabs: Command = {
 };
 
 const asked = (cursor: string | null) => ({ count: PAGE, cursor, requestContext: cursor ? null : "launch", seenTweetIds: [] });
-export const readFollowing = (cursor: string | null, ranked: boolean): Promise<unknown> => api.call("home-following", { body: variables("HomeLatestTimelineQuery", { ...asked(cursor), enableRanking: ranked }) });
+/** X sometimes answers a first page of Following with cursors and no post, so an empty one is asked for once more. See docs/api-notes.md. */
+export async function readFollowing(cursor: string | null, ranked: boolean): Promise<unknown> {
+  const ask = (): Promise<unknown> => api.call("home-following", { body: variables("HomeLatestTimelineQuery", { ...asked(cursor), enableRanking: ranked }) });
+  const answer = await ask();
+  return cursor || postsIn(timeline(answer)).length ? answer : ask();
+}
 
 const read: Command = {
   spec: {

@@ -74,6 +74,7 @@ export default defineSkills({
       { fact: "GraphQL operations are called by an id that X changes when it rebuilds its client; `npm run ids` rewrites `src/operation-table.ts` from the public client code", reliesOn: "`src/client-code.ts`, `src/graphql.ts`" },
       { fact: "An empty 404 has three causes: the request needs the header X's page computes, the operation id is old, or the request carries no `user-agent` of its own", reliesOn: "`errorOf` in `src/site.ts`" },
       { fact: "X takes any text as a cursor: an unknown one gives the top of some lists and an internal error in others, so the tool checks its own cursors before it asks", reliesOn: "`walkPages` and `sealCursor` of the kit, `src/walk.ts`" },
+      { fact: "X sometimes answers a first page of Following with cursors and no post (seen in 1 of 5 requests sent side by side, 0 of 9 one after the other; the cause is not known)", reliesOn: "`readFollowing` in `src/features/feed/commands.ts` asks once more" },
       { fact: "HomeTimeline ignores `count` and makes the page behind a cursor anew on each request", reliesOn: "the pages that `walkPages` of the kit keeps" },
       { fact: "The search gives its cursors among `entries` on page 1 and as `TimelineReplaceEntry` with one `entry` from page 2 on", reliesOn: "`timeline` in `src/timeline.ts`, `searchPage` in `test/e2e/timeline.ts`" },
       { fact: "X can take one direction of a pair over HTTP and refuse the other: repost and block", reliesOn: "`wayBack` in `src/change.ts`" },

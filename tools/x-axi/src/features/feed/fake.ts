@@ -10,6 +10,8 @@ export interface FeedState {
   asked: Array<Record<string, unknown>>;
   /** What was told about posts: the text of X that names the post, and whether it was taken back. */
   told: string[];
+  /** How many of the next first pages of Following come without a post, as X sends some when requests run side by side. */
+  hollow: number;
 }
 
 /** The post that the one in the tab Gardens quotes. */
@@ -17,7 +19,7 @@ export const QUOTED = "2000000000000000901";
 const ROBOTS = "1000000000000000102";
 
 export default function install(fake: Fake): FeedState {
-  const state: FeedState = { refreshes: 0, asked: [], told: [] };
+  const state: FeedState = { refreshes: 0, asked: [], told: [], hollow: 0 };
   const shape = fixtureOf(join(import.meta.dirname, "fixtures", "home-timeline.json"));
   const sample = (n: number, text: string, more = {}): unknown => post(shape, { id: String(2000000000000000000n + BigInt(n)), text, likes: n, ...more });
   // Everything a row can hold. X gives no `indices` in some lists: then the media link is the last word of the text.
@@ -66,6 +68,10 @@ export default function install(fake: Fake): FeedState {
     const asked = variablesOf(request);
     state.asked.push(asked);
     if (asked.cursor) return { unchecked: true, body: page([], "F3") };
+    if (state.hollow > 0) {
+      state.hollow--;
+      return { unchecked: true, body: page([], "F2") };
+    }
     // A repost stands at the time of the repost, above posts that are younger than the post it shares.
     const shared = sample(18, "RT @old_writer: An old post", { at: Date.UTC(2026, 0, 5, 9, 30), more: { legacy: { retweeted_status_results: { result: sample(2, "An old post", { by: "old_writer", at: Date.UTC(2026, 0, 1, 8) }) } } } });
     const talk = { entry_id: "home-conversation-1", content: { __typename: "TimelineTimelineModule", items: [sample(11, "The question"), sample(19, "The new answer")].map((result, i) => ({ entry_id: `home-conversation-1-tweet-${i}`, item: { itemContent: tweetItem(result) } })) } };

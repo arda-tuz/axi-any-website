@@ -1,6 +1,6 @@
 {
   "name": "x-axi",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Agent-facing CLI for X, built on axi-site-kit",
   "private": true,
   "type": "module",

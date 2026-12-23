@@ -137,6 +137,8 @@ A request the site refuses as not coming from its page: 404, empty body.
   newest first by the last post of each entry; the page itself asks for `enableRanking: true`. Following mixes `tweet-` entries
   with `home-conversation-` entries (a post and the new reply below it): 23 of 83 entries in one page.
 - X does not keep to `count`: 20 asked gave 31 (For you) and 60 to 110 posts (Following).
+- HomeLatestTimelineQuery (Following) sometimes answers a first page with its two cursors and no post, without an error: 1 of 5 requests sent side by
+  side, 0 of 9 sent one after the other (2026-12-23). The tool asks once more.
 - Bookmarks in a folder page the same way (cursor values look like `-1797700050462`).
 
 ### Cursors and pages (2026-12-22, after the review)
@@ -267,3 +269,9 @@ ext_alt_text, original_info, video_info.variants[] {bitrate, content_type, url}}
 - Deleting a folder keeps its posts in "All Bookmarks".
 - On 2026-12-22 05:20 the page refused `eval` through its content policy, so recon's capture could not be installed again.
   The capture of the night is complete enough; new captures need another way to load the recorder.
+
+### X rebuilt its client (2026-12-23, x-axi 0.2.2)
+- `entry-client-cf7aa8c4a2df7.js`: 160 of 883 operations have a new id (53 of the tool's), none is gone, one is new. The old ids still answered that day.
+- 102 operations take one more client switch, `brandpartnertaggingenabled`; the page sends it as `false` (read from the addresses of its own requests).
+  The other switches seen there have the values the tool sends. `spaceDockSessionQuery`, which the tool does not use, takes a second new one, `spotlightroom`;
+  its value was not seen. `npm run ids` was the whole repair; the two POST fixtures of Home got the new key.

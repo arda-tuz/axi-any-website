@@ -41,6 +41,16 @@ test("feed goes on below a page with --after and says where the end is", async (
   assert.doesNotMatch(JSON.stringify(below.help), /--after/);
 });
 
+test("feed --tab Following asks once more when X sends a first page without a post, and says 0 posts when the second has none either", async () => {
+  state.hollow = 1;
+  const asked = state.asked.length;
+  assert.equal(texts((await world.run(["feed", "--tab", "Following", "--fresh", "--json"])).json())[0], "Newest");
+  assert.equal(state.asked.length, asked + 2);
+  state.hollow = 2;
+  assert.match((await world.run(["feed", "--tab", "Following", "--fresh"])).stdout, /0 posts in the tab Following/);
+  assert.equal(state.hollow, 0);
+});
+
 test("feed --limit N prints N posts, and --after goes on with the next one of the same page, which X would not send again", async () => {
   const first = (await world.run(["feed", "--limit", "1", "--json"])).json();
   const refresh = state.refreshes;

@@ -38,7 +38,7 @@
       ]
     },
     "person-profile": {
-      "identity": "GET https://api.x.com /graphql/GKel4CWaF_QgTXfO5guBEA/UserByScreenName",
+      "identity": "GET https://api.x.com /graphql/gFItwaarqCVk6mXBeVywRA/UserByScreenName",
       "response": {
         "data": {
           "user_result_by_screen_name": {
@@ -589,7 +589,7 @@
       ]
     },
     "posts-one": {
-      "identity": "GET https://api.x.com /graphql/tUvvDUpn1GKgBA9IWl6F_Q/TweetResultByRestId",
+      "identity": "GET https://api.x.com /graphql/srWRQ24SKx_MciiMs1CUbA/TweetResultByRestId",
       "response": {
         "data": {
           "tweet_result_by_rest_id": {
@@ -1356,7 +1356,7 @@
       ]
     },
     "article-post": {
-      "identity": "GET https://api.x.com /graphql/tUvvDUpn1GKgBA9IWl6F_Q/TweetResultByRestId",
+      "identity": "GET https://api.x.com /graphql/srWRQ24SKx_MciiMs1CUbA/TweetResultByRestId",
       "response": {
         "data": {
           "tweet_result_by_rest_id": {
@@ -1982,7 +1982,7 @@
       ]
     },
     "bookmarks-list": {
-      "identity": "GET https://api.x.com /graphql/zdOCBXQfwDyy6ZJ0aTtvQw/BookmarkTimeline",
+      "identity": "GET https://api.x.com /graphql/0RhRIzQv7onjQ0UIZkEU3g/BookmarkTimeline",
       "response": {
         "data": {
           "bookmark_timeline_v2": {
@@ -2824,7 +2824,7 @@
       ]
     },
     "bookmarks-search": {
-      "identity": "GET https://api.x.com /graphql/lcyoSqrCTTh8LERrQAfxpQ/bookmarkSearchQuery",
+      "identity": "GET https://api.x.com /graphql/TMt6evNKNQMTqPg9J7KXnQ/bookmarkSearchQuery",
       "response": {
         "data": {
           "search_by_raw_query": {
@@ -3421,7 +3421,7 @@
       ]
     },
     "bookmarks-folder": {
-      "identity": "GET https://api.x.com /graphql/BLBLkpg3mS7gTbBK-RBT7g/bookmarkCollectionQuery",
+      "identity": "GET https://api.x.com /graphql/A4WyRB-RITAjMbe8tBXshA/bookmarkCollectionQuery",
       "response": {
         "data": {
           "bookmark_collection_timeline": {
@@ -4519,7 +4519,7 @@
       ]
     },
     "bookmarks-post": {
-      "identity": "GET https://api.x.com /graphql/tUvvDUpn1GKgBA9IWl6F_Q/TweetResultByRestId",
+      "identity": "GET https://api.x.com /graphql/srWRQ24SKx_MciiMs1CUbA/TweetResultByRestId",
       "response": {
         "data": {
           "tweet_result_by_rest_id": {
@@ -5228,7 +5228,7 @@
       ]
     },
     "comments-page": {
-      "identity": "GET https://api.x.com /graphql/EPqEz6z4WlUBptr1zuatYA/TweetDetail",
+      "identity": "GET https://api.x.com /graphql/HZWNn_49t0wTuTbt_KKd2w/TweetDetail",
       "response": {
         "data": {
           "threaded_conversation_with_injections_v2": {
@@ -6781,7 +6781,7 @@
       ]
     },
     "comments-hidden-by-author": {
-      "identity": "GET https://api.x.com /graphql/zlD84Gj42X0zG3Rs4J9W6w/hiddenRepliesModeratedTimelineQuery",
+      "identity": "GET https://api.x.com /graphql/vAHUCoR42ZWLb70xsmF-JQ/hiddenRepliesModeratedTimelineQuery",
       "response": {
         "data": {
           "tweet_result_by_rest_id": {
@@ -6812,7 +6812,7 @@
       ]
     },
     "communities-mine": {
-      "identity": "GET https://api.x.com /graphql/edMDKk_cUXsBpvneYxvLQw/communitiesMembershipsQuery",
+      "identity": "GET https://api.x.com /graphql/xZXxDfNi5Jn1-oDjbmsR4g/communitiesMembershipsQuery",
       "response": {
         "data": {
           "viewer_v2": {
@@ -6920,7 +6920,7 @@
       ]
     },
     "communities-new": {
-      "identity": "GET https://api.x.com /graphql/RW1xktK5voaQJ3DOXOUNkA/communitiesHomeQuery",
+      "identity": "GET https://api.x.com /graphql/JV84GOsn7w2OEYkrRN6ScQ/communitiesHomeQuery",
       "response": {
         "data": {
           "viewer_v2": {
@@ -7788,7 +7788,7 @@
       ]
     },
     "communities-ranked": {
-      "identity": "GET https://api.x.com /graphql/ImBZX75Vr4Bcn-Wbu4Layw/communitiesHomeRankedQuery",
+      "identity": "GET https://api.x.com /graphql/vMJDmZ6jsoDlUFPLpo-Nww/communitiesHomeRankedQuery",
       "response": {
         "data": {
           "viewer_v2": {
@@ -8640,7 +8640,7 @@
       ]
     },
     "communities-explore": {
-      "identity": "GET https://api.x.com /graphql/daGtWSKp7rNh-a5sP9BCMw/communitiesExploreQuery",
+      "identity": "GET https://api.x.com /graphql/sLkbnfj5wHyGk35UZnEXMg/communitiesExploreQuery",
       "response": {
         "data": {
           "viewer_v2": {
@@ -9215,7 +9215,7 @@
       ]
     },
     "communities-posts": {
-      "identity": "GET https://api.x.com /graphql/OSEvRqm1Yi4bxHTZWXV2vQ/communityTimelineRankedQuery",
+      "identity": "GET https://api.x.com /graphql/PFtl3eQj4BbP9kRGjKLINA/communityTimelineRankedQuery",
       "response": {
         "data": {
           "community_results_by_rest_id": {
@@ -9945,7 +9945,7 @@
       ]
     },
     "communities-media": {
-      "identity": "GET https://api.x.com /graphql/bSQT2DbpJbh-LsTZr6GchQ/communityTimelineMediaQuery",
+      "identity": "GET https://api.x.com /graphql/HlGXOTuCJFxa17E0ln8gow/communityTimelineMediaQuery",
       "response": {
         "data": {
           "community_results_by_rest_id": {
@@ -10167,7 +10167,7 @@
       ]
     },
     "communities-words": {
-      "identity": "GET https://api.x.com /graphql/MiW2ES-R8oj0IgPvrldErQ/searchCommunityPostsQuery",
+      "identity": "GET https://api.x.com /graphql/zR4Kr59hzEy7mTxaXhPYvQ/searchCommunityPostsQuery",
       "response": {
         "data": {
           "community_results_by_rest_id": {
@@ -10616,7 +10616,7 @@
       ]
     },
     "communities-members": {
-      "identity": "GET https://api.x.com /graphql/vIBbHJ9n1QViU9Moo6AtFQ/communityMembersQuery",
+      "identity": "GET https://api.x.com /graphql/NJaQXmNQyG7cIBRQnwMvYg/communityMembersQuery",
       "response": {
         "data": {
           "community_results_by_rest_id": {
@@ -10744,7 +10744,7 @@
       ]
     },
     "communities-moderators": {
-      "identity": "GET https://api.x.com /graphql/QXHk0dt8c3zTnBbY73i0ZA/communityModeratorsQuery",
+      "identity": "GET https://api.x.com /graphql/MNjWy56owm2mWGuTCXt-0Q/communityModeratorsQuery",
       "response": {
         "data": {
           "community_results_by_rest_id": {
@@ -10889,7 +10889,7 @@
       ]
     },
     "drafts-post": {
-      "identity": "GET https://api.x.com /graphql/tUvvDUpn1GKgBA9IWl6F_Q/TweetResultByRestId",
+      "identity": "GET https://api.x.com /graphql/srWRQ24SKx_MciiMs1CUbA/TweetResultByRestId",
       "response": {
         "data": {
           "tweet_result_by_rest_id": {
@@ -11515,7 +11515,7 @@
       ]
     },
     "drafts-list": {
-      "identity": "GET https://api.x.com /graphql/8_Ux5THLG3xm3w2w2XlIfg/draftPostsQuery",
+      "identity": "GET https://api.x.com /graphql/L2fs-sAqZLDtAmuBhOHJEA/draftPostsQuery",
       "response": {
         "data": {
           "viewer_v2": {
@@ -11609,7 +11609,7 @@
       ]
     },
     "drafts-scheduled": {
-      "identity": "GET https://api.x.com /graphql/NKmg5DsPK8mHWMXewKVMEQ/scheduledPostsQuery",
+      "identity": "GET https://api.x.com /graphql/sURgL-_z2yhy1wjC7U9JtQ/scheduledPostsQuery",
       "response": {
         "data": {
           "viewer_v2": {
@@ -11719,7 +11719,7 @@
       ]
     },
     "explore-page": {
-      "identity": "GET https://api.x.com /graphql/S4CQ3ic6tXw5lwbqFYspmg/explorePageQuery",
+      "identity": "GET https://api.x.com /graphql/zpMEomoQtIMVkiKTucXIjA/explorePageQuery",
       "response": {
         "data": {
           "explore_page": {
@@ -12381,7 +12381,7 @@
       ]
     },
     "explore-tab": {
-      "identity": "GET https://api.x.com /graphql/b6gXHkTrR-par58OL96nBw/genericTimelineQuery",
+      "identity": "GET https://api.x.com /graphql/Svdp7ebHzTzPradhQq4v_w/genericTimelineQuery",
       "response": {
         "data": {
           "timeline": {
@@ -12541,7 +12541,7 @@
       ]
     },
     "explore-story": {
-      "identity": "GET https://api.x.com /graphql/8PHy4CSnL31HC_3EKMpv3A/AiTrendById",
+      "identity": "GET https://api.x.com /graphql/uCGWhNmdMRN-K2xNt0065A/AiTrendById",
       "response": {
         "data": {
           "ai_trend_by_rest_id": {
@@ -14081,7 +14081,7 @@
       ]
     },
     "home-timeline": {
-      "identity": "POST https://api.x.com /graphql/JQH7Fdx5lQd73Qgycf-BNg/HomeTimeline",
+      "identity": "POST https://api.x.com /graphql/FkuL11P0UCpzWfHneOc9cw/HomeTimeline",
       "response": {
         "data": {
           "home": {
@@ -15672,7 +15672,7 @@
       ]
     },
     "home-following": {
-      "identity": "POST https://api.x.com /graphql/sFLKAE3ANfxMeG59Ck3JiQ/HomeLatestTimelineQuery",
+      "identity": "POST https://api.x.com /graphql/R18v7AnGDBqeNiOnHove3Q/HomeLatestTimelineQuery",
       "response": {
         "data": {
           "home": {
@@ -17612,7 +17612,7 @@
       ]
     },
     "lists-mine": {
-      "identity": "GET https://api.x.com /graphql/qyg1Lu54p0sHPHWV0a3nWQ/listsManagementQuery",
+      "identity": "GET https://api.x.com /graphql/llu4tRkqY8es5LVxdevKWg/listsManagementQuery",
       "response": {
         "data": {
           "viewer_v2": {
@@ -17759,7 +17759,7 @@
       ]
     },
     "lists-suggested": {
-      "identity": "GET https://api.x.com /graphql/MeQPqpHimbFEc6sjVRyRow/ListsDiscovery",
+      "identity": "GET https://api.x.com /graphql/BbKb5cVD0TvzxCuN4BPipQ/ListsDiscovery",
       "response": {
         "data": {
           "list_discovery_list_mixer_timeline": {
@@ -17919,7 +17919,7 @@
       ]
     },
     "lists-search": {
-      "identity": "GET https://api.x.com /graphql/nhlExp-z4uvd2iJpnTNrVA/listsSearchQuery",
+      "identity": "GET https://api.x.com /graphql/yPKzV-U1uzNhz_mPZWehqQ/listsSearchQuery",
       "response": {
         "data": {
           "search_by_raw_query": {
@@ -18051,7 +18051,7 @@
       ]
     },
     "lists-of": {
-      "identity": "GET https://api.x.com /graphql/-j65zeAi0X3RomEGSS2pqw/userListsQuery",
+      "identity": "GET https://api.x.com /graphql/MNjJky1SrT2IpxqwR9Pa8A/userListsQuery",
       "response": {
         "data": {
           "user_result_by_screen_name": {
@@ -18163,7 +18163,7 @@
       ]
     },
     "lists-with": {
-      "identity": "GET https://api.x.com /graphql/Sq9VrMfmcH__UWu7P1_V6A/listsMembershipsQuery",
+      "identity": "GET https://api.x.com /graphql/c_yfY-VvlMNWhAJfs8Y_2g/listsMembershipsQuery",
       "response": {
         "data": {
           "user_result_by_screen_name": {
@@ -18332,7 +18332,7 @@
       ]
     },
     "lists-posts": {
-      "identity": "GET https://api.x.com /graphql/XgynBgrO9xvL-GkrPf3nvA/ListTimeline",
+      "identity": "GET https://api.x.com /graphql/6CoHEVKgFTzinWR4V74CyQ/ListTimeline",
       "response": {
         "data": {
           "list_by_rest_id_v2": {
@@ -19912,7 +19912,7 @@
       ]
     },
     "lists-members": {
-      "identity": "GET https://api.x.com /graphql/O8NbaO2Pl192KOL9M4G5jA/listMembersQuery",
+      "identity": "GET https://api.x.com /graphql/MaTEVBOj5ZNoWyqCH1O-jw/listMembersQuery",
       "response": {
         "data": {
           "list_by_rest_id_v2": {
@@ -20030,7 +20030,7 @@
       ]
     },
     "lists-followers": {
-      "identity": "GET https://api.x.com /graphql/j-pG2g5RooIme_1bFD8Fww/listSubscribersQuery",
+      "identity": "GET https://api.x.com /graphql/Xz9L28Uys8q1Pk8BHCO-zQ/listSubscribersQuery",
       "response": {
         "data": {
           "list_by_rest_id_v2": {
@@ -20342,7 +20342,7 @@
       ]
     },
     "manage-post": {
-      "identity": "GET https://api.x.com /graphql/tUvvDUpn1GKgBA9IWl6F_Q/TweetResultByRestId",
+      "identity": "GET https://api.x.com /graphql/srWRQ24SKx_MciiMs1CUbA/TweetResultByRestId",
       "response": {
         "data": {
           "tweet_result_by_rest_id": {
@@ -21037,7 +21037,7 @@
       ]
     },
     "manage-hidden": {
-      "identity": "GET https://api.x.com /graphql/zlD84Gj42X0zG3Rs4J9W6w/hiddenRepliesModeratedTimelineQuery",
+      "identity": "GET https://api.x.com /graphql/vAHUCoR42ZWLb70xsmF-JQ/hiddenRepliesModeratedTimelineQuery",
       "response": {
         "data": {
           "tweet_result_by_rest_id": {
@@ -21068,7 +21068,7 @@
       ]
     },
     "manage-asked": {
-      "identity": "GET https://api.x.com /graphql/pUbMvCHhwQNBfPwUvwSJ_g/noteRequestIntroSlotQuery",
+      "identity": "GET https://api.x.com /graphql/StMN-v4XPdaNRwAsJ13oNw/noteRequestIntroSlotQuery",
       "response": {
         "data": {
           "note_request": {
@@ -21528,7 +21528,7 @@
       ]
     },
     "notifications-list": {
-      "identity": "GET https://api.x.com /graphql/_MTQnvosHlYAg_C61e6wlA/NotificationsTimeline",
+      "identity": "GET https://api.x.com /graphql/RCtPKym4fKYKfBr2M4ULbg/NotificationsTimeline",
       "response": {
         "data": {
           "viewer_v2": {
@@ -22022,7 +22022,7 @@
       ]
     },
     "notifications-posts": {
-      "identity": "GET https://api.x.com /graphql/FEp1tqOgDQE8d_iefhycqg/tweetNotificationsQuery",
+      "identity": "GET https://api.x.com /graphql/n0-NZJSG3WoAYrqRvX5aXw/tweetNotificationsQuery",
       "response": {
         "data": {
           "viewer_v2": {
@@ -22690,7 +22690,7 @@
       ]
     },
     "people-posts": {
-      "identity": "GET https://api.x.com /graphql/aU7x1A4h5OHsus85-Hjv_w/UserOriginalsTimeline",
+      "identity": "GET https://api.x.com /graphql/xVdXIBtRqlmSdNtJFJv-Ug/UserOriginalsTimeline",
       "response": {
         "data": {
           "user_result_by_screen_name": {
@@ -23280,7 +23280,7 @@
       ]
     },
     "people-replies": {
-      "identity": "GET https://api.x.com /graphql/QG9XO3xC_tDCcw5zrocFHw/UserRepliesTimeline",
+      "identity": "GET https://api.x.com /graphql/r5m_a6zqYG6ME7usixe5BQ/UserRepliesTimeline",
       "response": {
         "data": {
           "user_result_by_screen_name": {
@@ -24018,7 +24018,7 @@
       ]
     },
     "people-reposts": {
-      "identity": "GET https://api.x.com /graphql/c2_NfsnKE0IVEMppV33o3w/UserRepostsTimeline",
+      "identity": "GET https://api.x.com /graphql/BGl0d-EbazADFgZ8qbjlHQ/UserRepostsTimeline",
       "response": {
         "data": {
           "user_result_by_screen_name": {
@@ -24877,7 +24877,7 @@
       ]
     },
     "people-photos": {
-      "identity": "GET https://api.x.com /graphql/Xvd-ZRIZHnuUBJ_zo2pF8w/UserPhotoTimeline",
+      "identity": "GET https://api.x.com /graphql/2pYYeC3MBq5qhG_Xl6PsZw/UserPhotoTimeline",
       "response": {
         "data": {
           "user_result_by_screen_name": {
@@ -25049,7 +25049,7 @@
       ]
     },
     "people-videos": {
-      "identity": "GET https://api.x.com /graphql/nBhmuj9aWeJpTDdP8WE68Q/UserVideoTimeline",
+      "identity": "GET https://api.x.com /graphql/1scHe7QbxkPzrmBT7D8qzw/UserVideoTimeline",
       "response": {
         "data": {
           "user_result_by_screen_name": {
@@ -25330,7 +25330,7 @@
       ]
     },
     "people-articles": {
-      "identity": "GET https://api.x.com /graphql/i3YJ22jh5u2j_L1h_HlR1Q/UserArticlesTweets",
+      "identity": "GET https://api.x.com /graphql/otFz2zsGQj8jUvWlHthBfw/UserArticlesTweets",
       "response": {
         "data": {
           "user_result_by_screen_name": {
@@ -25563,7 +25563,7 @@
       ]
     },
     "people-highlights": {
-      "identity": "GET https://api.x.com /graphql/IGfufZYEfWtZDVkL3nLEOQ/UserHighlightsTweets",
+      "identity": "GET https://api.x.com /graphql/zZk4M0FW7m3tJIMek4M61A/UserHighlightsTweets",
       "response": {
         "data": {
           "user_result_by_screen_name": {
@@ -25876,7 +25876,7 @@
       ]
     },
     "people-search": {
-      "identity": "GET https://api.x.com /graphql/AkFZ4-ZZ1IHvU36IZ7E5hA/SearchByRawQuery",
+      "identity": "GET https://api.x.com /graphql/27SEaLg8xbZ1B6h29v_CLA/SearchByRawQuery",
       "response": {
         "data": {
           "search_by_raw_query": {
@@ -27538,7 +27538,7 @@
       ]
     },
     "people-post": {
-      "identity": "GET https://api.x.com /graphql/tUvvDUpn1GKgBA9IWl6F_Q/TweetResultByRestId",
+      "identity": "GET https://api.x.com /graphql/srWRQ24SKx_MciiMs1CUbA/TweetResultByRestId",
       "response": {
         "data": {
           "tweet_result_by_rest_id": {
@@ -28211,7 +28211,7 @@
       ]
     },
     "people-followers": {
-      "identity": "GET https://api.x.com /graphql/XO1grMZIsFy1YSyn6VDfkA/followersQuery",
+      "identity": "GET https://api.x.com /graphql/bdf-PEvXrWajRsy6pmLLnQ/followersQuery",
       "response": {
         "data": {
           "user_result_by_screen_name": {
@@ -28339,7 +28339,7 @@
       ]
     },
     "people-verified-followers": {
-      "identity": "GET https://api.x.com /graphql/Evs-Swk4J_-mlXXpi2vxyQ/verifiedFollowersQuery",
+      "identity": "GET https://api.x.com /graphql/EdzYbjQr2N7Kb3XljajCkg/verifiedFollowersQuery",
       "response": {
         "data": {
           "user_result_by_screen_name": {
@@ -28433,7 +28433,7 @@
       ]
     },
     "people-known-followers": {
-      "identity": "GET https://api.x.com /graphql/N-d4coIjXJCjEZTMAsJyDw/followersYouFollowQuery",
+      "identity": "GET https://api.x.com /graphql/2JaGiaq14ucGbnfL78IbBQ/followersYouFollowQuery",
       "response": {
         "data": {
           "user_result_by_screen_name": {
@@ -28559,7 +28559,7 @@
       ]
     },
     "people-following": {
-      "identity": "GET https://api.x.com /graphql/CXZm7bhLdirFljJhiA2mKg/followingQuery",
+      "identity": "GET https://api.x.com /graphql/pvgh-_mfRNGxVyT3iPUrCw/followingQuery",
       "response": {
         "data": {
           "user_result_by_screen_name": {
@@ -28720,7 +28720,7 @@
       ]
     },
     "people-affiliates": {
-      "identity": "GET https://api.x.com /graphql/eMmXQ4Fl2jvR9FBlQFbSJA/affiliatesQuery",
+      "identity": "GET https://api.x.com /graphql/QglAm2N0xjRZM_gJiI6O3w/affiliatesQuery",
       "response": {
         "data": {
           "user_result_by_screen_name": {
@@ -28854,7 +28854,7 @@
       ]
     },
     "people-muted": {
-      "identity": "GET https://api.x.com /graphql/fWBNVpvreEJHifiJG0sEig/mutedAccountsQuery",
+      "identity": "GET https://api.x.com /graphql/mdI1rPXwNBrWCgGVt98KOQ/mutedAccountsQuery",
       "response": {
         "data": {
           "viewer_v2": {
@@ -28889,7 +28889,7 @@
       ]
     },
     "people-blocked": {
-      "identity": "GET https://api.x.com /graphql/P6FQi5PZO5wqaZKbgXXiRQ/blockedAccountsQuery",
+      "identity": "GET https://api.x.com /graphql/8iKe_NLhRgkS4JGWMeMKkA/blockedAccountsQuery",
       "response": {
         "data": {
           "viewer_v2": {
@@ -28988,7 +28988,7 @@
       ]
     },
     "people-requests": {
-      "identity": "GET https://api.x.com /graphql/WVusFZppk2CTDExloqVvGg/followerRequestsQuery",
+      "identity": "GET https://api.x.com /graphql/MmoMaslIjb0cqQR4hecjig/followerRequestsQuery",
       "response": {
         "data": {
           "viewer_v2": {
@@ -29102,7 +29102,7 @@
       ]
     },
     "post-page": {
-      "identity": "GET https://api.x.com /graphql/EPqEz6z4WlUBptr1zuatYA/TweetDetail",
+      "identity": "GET https://api.x.com /graphql/HZWNn_49t0wTuTbt_KKd2w/TweetDetail",
       "response": {
         "data": {
           "threaded_conversation_with_injections_v2": {
@@ -30655,7 +30655,7 @@
       ]
     },
     "post-one": {
-      "identity": "GET https://api.x.com /graphql/tUvvDUpn1GKgBA9IWl6F_Q/TweetResultByRestId",
+      "identity": "GET https://api.x.com /graphql/srWRQ24SKx_MciiMs1CUbA/TweetResultByRestId",
       "response": {
         "data": {
           "tweet_result_by_rest_id": {
@@ -31281,7 +31281,7 @@
       ]
     },
     "post-quotes": {
-      "identity": "GET https://api.x.com /graphql/AkFZ4-ZZ1IHvU36IZ7E5hA/SearchByRawQuery",
+      "identity": "GET https://api.x.com /graphql/27SEaLg8xbZ1B6h29v_CLA/SearchByRawQuery",
       "response": {
         "data": {
           "search_by_raw_query": {
@@ -32943,7 +32943,7 @@
       ]
     },
     "post-reposters": {
-      "identity": "GET https://api.x.com /graphql/E67pBK6msJIUzMfQ9D5ZAA/tweetRetweetersQuery",
+      "identity": "GET https://api.x.com /graphql/H2o5UnkQ8uTe3hIONdpADg/tweetRetweetersQuery",
       "response": {
         "data": {
           "retweeters_timeline": {
@@ -33068,7 +33068,7 @@
       ]
     },
     "post-history": {
-      "identity": "GET https://api.x.com /graphql/KWcT8pQCgxw0nHoLfUMpWQ/tweetEditHistoryQuery",
+      "identity": "GET https://api.x.com /graphql/ReI6zBNPMtgSHBy3HndMgg/tweetEditHistoryQuery",
       "response": {
         "data": {
           "tweet_result_by_rest_id": {
@@ -33410,7 +33410,7 @@
       ]
     },
     "react-post": {
-      "identity": "GET https://api.x.com /graphql/tUvvDUpn1GKgBA9IWl6F_Q/TweetResultByRestId",
+      "identity": "GET https://api.x.com /graphql/srWRQ24SKx_MciiMs1CUbA/TweetResultByRestId",
       "response": {
         "data": {
           "tweet_result_by_rest_id": {
@@ -34036,7 +34036,7 @@
       ]
     },
     "react-likes": {
-      "identity": "GET https://api.x.com /graphql/hN8LUg1j3KJbbt5PcDk73A/likesQuery",
+      "identity": "GET https://api.x.com /graphql/cspn8zvqEqFWBCSIrz6EMw/likesQuery",
       "response": {
         "data": {
           "user_result_by_rest_id": {
@@ -34728,7 +34728,7 @@
       ]
     },
     "search-results": {
-      "identity": "GET https://api.x.com /graphql/AkFZ4-ZZ1IHvU36IZ7E5hA/SearchByRawQuery",
+      "identity": "GET https://api.x.com /graphql/27SEaLg8xbZ1B6h29v_CLA/SearchByRawQuery",
       "response": {
         "data": {
           "search_by_raw_query": {
@@ -36485,7 +36485,7 @@
       ]
     },
     "write-post": {
-      "identity": "GET https://api.x.com /graphql/tUvvDUpn1GKgBA9IWl6F_Q/TweetResultByRestId",
+      "identity": "GET https://api.x.com /graphql/srWRQ24SKx_MciiMs1CUbA/TweetResultByRestId",
       "response": {
         "data": {
           "tweet_result_by_rest_id": {
@@ -37234,7 +37234,7 @@
       ]
     },
     "write-communities": {
-      "identity": "GET https://api.x.com /graphql/edMDKk_cUXsBpvneYxvLQw/communitiesMembershipsQuery",
+      "identity": "GET https://api.x.com /graphql/xZXxDfNi5Jn1-oDjbmsR4g/communitiesMembershipsQuery",
       "response": {
         "data": {
           "viewer_v2": {
@@ -37357,7 +37357,7 @@
   },
   "surface": {
     "bundles": {
-      "entry": "entry-client-c14c271ee9309.js"
+      "entry": "entry-client-cf7aa8c4a2df7.js"
     },
     "endpoints": {
       "4fWOBmgRzCRVRSQqYTtB0Q/grokTabEducationQuery": [],
@@ -37397,13 +37397,14 @@
       ],
       "18VM_ncdme7og0LuAoxrhQ/ViewerClaimsQuery": [],
       "mCx0DCAbLUpUa-1C2RIl8A/sportsRailScoresFollowsQuery": [],
-      "6qX3gA2D1mcE0Sme9H_smQ/newsSidebarQuery": [],
-      "D616HbxUntcTEC2qzmm01Q/whoToFollowListQuery": [
+      "V6b1M5Xfe476xMu7z7as2Q/newsSidebarQuery": [],
+      "hDVwrYKjAtr96h3RG_LFBw/whoToFollowListQuery": [
         "xclientsfeaturesappviewerisloggedin"
       ],
-      "VaK8zxCyNSMK4PW0wDl0eg/exploreSidebarQuery": [
+      "nKXzovn5WdOzoN2mFp-tpg/exploreSidebarQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -37417,9 +37418,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "sFLKAE3ANfxMeG59Ck3JiQ/HomeLatestTimelineQuery": [
+      "R18v7AnGDBqeNiOnHove3Q/HomeLatestTimelineQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -37433,9 +37435,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "JQH7Fdx5lQd73Qgycf-BNg/HomeTimeline": [
+      "FkuL11P0UCpzWfHneOc9cw/HomeTimeline": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -37467,9 +37470,10 @@
       ],
       "PVQEyH5HrPQJcdaqsZHmUw/taggedPeopleTweetQuery": [],
       "VlBEfy2MnJlKucq6-NQbLw/conversationParticipantsTweetQuery": [],
-      "lkXKd7blmuY0G6SCKBNE-Q/immersiveProfileTimelineQuery": [
+      "n8TbBhspCp3vNXSCbXZonQ/immersiveProfileTimelineQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -37483,9 +37487,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "mKyn93CVjH_1vgrdM91bKw/immersiveTimelineQuery": [
+      "x9RiT19f_5sEt1D_rWxekg/immersiveTimelineQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -37499,14 +37504,14 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "8rV_dRJcz1hEZSRPGGqJqQ/immersiveViewerPinnedTweetQuery": [
+      "_GODorzrYTb0bvRpVhyTCw/immersiveViewerPinnedTweetQuery": [
         "xclientsfeaturesappviewerisloggedin",
         "xclientsfeaturestranslationgroktranslatedpostenabled",
         "xclientsfeaturestweetcomponentsmediavideochaptersfetchenabled"
       ],
       "dM-4oxadt0yKnWHbvIAQBw/premiumBusinessLandingQuery": [],
       "p-n_kXyEjtWuKXhpgG5MUQ/postLabelExplanationQuery": [],
-      "9Sx_s5kH-XCQJi8pztNctg/postLabelWebviewQuery": [
+      "CZbyyt8X0QQrgf-RWJn_6Q/postLabelWebviewQuery": [
         "xclientsfeaturesappviewerisloggedin",
         "xclientsfeaturestranslationgroktranslatedpostenabled",
         "xclientsfeaturestranslationnoteautotranslationenabled",
@@ -37515,16 +37520,16 @@
       "Okrdlk2V2nSeNxXI0b1BZA/accountSwitchSlotUsersQuery": [
         "xclientsfeaturesappviewerisloggedin"
       ],
-      "rlx0Ou3Ovs-AQ21T6XRVjg/composeOpeningsDraftListQuery": [],
-      "8VWERkLYOLwYVS6HbRHrRA/composeOpeningsScheduledListQuery": [],
-      "19XPQ3nCbqIfUpS4q1KLxQ/editTweetOpeningQuery": [],
-      "gzrF8HxZOTOPPQKTHdihag/quotePostPreviewQuery": [
+      "zLY6HZwZIWNs5UXn7bhrDQ/composeOpeningsDraftListQuery": [],
+      "hsg5A3CxbwVvLGZBdCnPkg/composeOpeningsScheduledListQuery": [],
+      "cGrasfsGxGkK3zGLepFgAA/editTweetOpeningQuery": [],
+      "mr4FxRs04paxS2lIVxIo-A/quotePostPreviewQuery": [
         "xclientsfeaturesappviewerisloggedin",
         "xclientsfeaturestranslationgroktranslatedpostenabled",
         "xclientsfeaturestranslationnoteautotranslationenabled",
         "xclientsfeaturestweetcomponentsmediavideochaptersfetchenabled"
       ],
-      "ZrWbStl0UspZZuRFjQ4jsw/replyContextParentQuery": [
+      "7KFK351Z3w8FCbybOipKlg/replyContextParentQuery": [
         "xclientsfeaturesappviewerisloggedin",
         "xclientsfeaturestranslationgroktranslatedpostenabled",
         "xclientsfeaturestranslationnoteautotranslationenabled"
@@ -37532,13 +37537,13 @@
       "dtlRz5MqxjwWNFevJierMw/bookmarksAddToFolderFoldersQuery": [],
       "8ik2hzA1PFsSicJl6GV51A/bookmarksAddToFolderQuery": [],
       "PFOtcGic5MuQcXY03AjO8g/WriteNotePrinciplesQuery": [],
-      "q5Sg0YVGxhFAyARhNEWv6g/WriteNoteFormQuery": [
+      "ug24z-KSWbRKYV5mnO082Q/WriteNoteFormQuery": [
         "urlnotesenabled",
         "xclientsfeaturesappviewerisloggedin",
         "xclientsfeaturestranslationgroktranslatedpostenabled",
         "xclientsfeaturestweetcomponentsmediavideochaptersfetchenabled"
       ],
-      "FkvmV2IPDTHuqNjs57CX1w/NotePageQuery": [
+      "HQd3395FTVzeFSEaD5y2wA/NotePageQuery": [
         "fastnotesbadgeenabled",
         "noteinternalinsightsenabled",
         "notewritingenabled",
@@ -37550,12 +37555,12 @@
         "xclientsfeaturestranslationnoteautotranslationenabled",
         "xclientsfeaturestweetcomponentsmediavideochaptersfetchenabled"
       ],
-      "pUbMvCHhwQNBfPwUvwSJ_g/noteRequestIntroSlotQuery": [
+      "StMN-v4XPdaNRwAsJ13oNw/noteRequestIntroSlotQuery": [
         "xclientsfeaturesappviewerisloggedin",
         "xclientsfeaturestranslationgroktranslatedpostenabled",
         "xclientsfeaturestweetcomponentsmediavideochaptersfetchenabled"
       ],
-      "3-KdJQkqh3faIMo3YYe4WQ/noteRequestCompleteSlotQuery": [
+      "iA1kRjMlFYftIHgzwhwF2Q/noteRequestCompleteSlotQuery": [
         "xclientsfeaturesappviewerisloggedin",
         "xclientsfeaturestranslationgroktranslatedpostenabled",
         "xclientsfeaturestweetcomponentsmediavideochaptersfetchenabled"
@@ -37612,7 +37617,7 @@
         "xclientsfeaturesappviewerisloggedin"
       ],
       "FQVsMREOh1JRgsLxgvr7wQ/paidPartnershipsQuery": [],
-      "hhe4yNHcwnwRUUOSjAsLyQ/paidPartnershipPostsQuery": [
+      "gGD0NMc49p9B40hJF8Z4HA/paidPartnershipPostsQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
         "xclientsfeaturesappviewerisloggedin",
@@ -37627,14 +37632,15 @@
       "Z085wTQFoJ3RoOpOF1fqoA/sessionDetailQuery": [],
       "5MpD7Ed0e3wA6nYcmF1OUw/accountInformationQuery": [],
       "YCiPgPDyolyRAdJwt5roIA/pinnedTimelinesQuery": [],
-      "GKel4CWaF_QgTXfO5guBEA/UserByScreenName": [
+      "gFItwaarqCVk6mXBeVywRA/UserByScreenName": [
         "xclientsfeaturesappviewercansendmoney",
         "xclientsfeaturesappviewerisloggedin"
       ],
       "7VV2UO8dLiW7uD-q9BInmA/verifiedPortalAccessQuery": [],
-      "jko7NTRZ0TokLi0mmEF8sQ/CommunityNotesHomePageQuery": [
+      "3Uv8aQDtE3Cnr3oBOb4-uw/CommunityNotesHomePageQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -37648,7 +37654,7 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "G_w-635X0-_vKXmi8cB-4g/CommunityNotesSidebarQuery": [
+      "RDTNhD9mRojdYmAYe9Xjiw/CommunityNotesSidebarQuery": [
         "xclientsfeaturesappviewerisloggedin"
       ],
       "SY3RcsE7fteNeI-A74Do9g/xmoneyApiLinkAccountExchangePreviewQuery": [],
@@ -37660,7 +37666,7 @@
       "Aa7UhvJ4lm0rBh8gnZzY3Q/paymentsSessionCreateAuthTokenMutation": [],
       "9amYKj8yqCtObOKE6RlZwg/paymentsSessionRefreshAuthTokenMutation": [],
       "IB0ApLxKXos3tLkxr71_gA/moneyAuthorizeConfigQuery": [],
-      "Ptd2QLxIllbQy3a_jDr9Xw/relevantPeopleSidebarUsersQuery": [
+      "GP3kYqyWnaA82yoWMVGNjw/relevantPeopleSidebarUsersQuery": [
         "xclientsfeaturesappviewerisloggedin"
       ],
       "C8DzwFXHy4pBrx03M0EL4A/MLBTeams": [],
@@ -37704,14 +37710,15 @@
       "6JKptu7iKTYgNQ9QRSZZkA/acceptFollowRequestMutation": [],
       "p84eSehoKctjtH5ijUwAYA/denyFollowRequestMutation": [],
       "_RwW3rlRHIrKcaLlyDQJTw/feedbackContextApplyMutation": [],
-      "9559L3Eb62SZndMSVHIeNw/BookmarkAdd": [],
       "1mXMV6Qgswyapym-Gfl_0A/useRedirectToGraduatedAccessQuery": [],
       "jTTS9lZmxUq-eYwmY8pHiA/BookmarkDelete": [],
+      "9559L3Eb62SZndMSVHIeNw/BookmarkAdd": [],
       "gWHQmsY1Atd_XuOoMR2v5A/FavoriteTweet": [],
       "jd_5MSDRzKH4MJ3c4BmrqQ/likeButtonControlUnfavoriteMutation": [],
       "TSIYEnua4u_yleM5nrWzFw/retweetButtonUnretweetMutation": [],
       "lBRHQaQKWQwF0eaGzH209w/CreateRetweet": [],
       "nnBWIT3igGpvPWts7FXwiw/shareButtonCreateShareLinkMutation": [],
+      "SY9QbhwNFyBWejAW_g3OmQ/shareButtonRemoveFromFolderMutation": [],
       "iNDCuvN2zM4LksdD3jnl6g/proxseeSpacesLoginQuery": [],
       "X8DuU7Rn0lZi2aAhgnQ7eQ/spaceDockHostPostMutation": [],
       "NsUORAhMB-mxoRO5ANiuOA/spaceRoomReactionMutation": [],
@@ -37732,7 +37739,7 @@
       "knn7fvjeO93OCUHDO7M6oQ/NFLLiveGame": [],
       "vHkltHvpo9xjusP0CUARQA/NFLGameOdds": [],
       "gjtbQ40QBIU3Gbra1geD0w/NFLGamePlayerProps": [],
-      "I57FJm4RYGx4mYJMOUHFNQ/NFLGameRoster": [
+      "UfWJN7vhUU7gbfiHDukzAA/NFLGameRoster": [
         "xclientsfeaturesappviewerisloggedin"
       ],
       "tZNA6k6YIk1yLiGzqMkCXQ/NFLMatchupSeason": [],
@@ -37742,14 +37749,15 @@
       "Ar2LpVc7uqic1geUHMP9MA/faceLivenessHostResultsQuery": [],
       "aHmopE7e1zPCHPq_Kg12uw/palmLivenessHostCreateSessionMutation": [],
       "ldD4MtI3fbeWn748aRFeeg/palmLivenessHostConfirmSessionMutation": [],
-      "sO83p51EBq8AbKlRg_mX7w/BroadcastQuery": [
+      "_-yDvH7wz0yO4W8eTF3WLQ/BroadcastQuery": [
         "broadcastsendmoneyenabled",
         "liveclippingenabled",
         "xclientsfeaturesappviewercansendmoney",
         "xclientsfeaturesappviewerisloggedin"
       ],
       "wFTcxlvdzE_sGOARhfP_rg/broadcastViewerSessionMutation": [],
-      "5Hsl0pqylyruy8ncjbtkPQ/spaceDockSessionQuery": [
+      "qKSVrLfx-fC2TpqfBIohGg/spaceDockSessionQuery": [
+        "spotlightroom",
         "xclientsfeaturesappviewerisloggedin",
         "xclientsfeaturestranslationgroktranslatedpostenabled",
         "xclientsfeaturestweetcomponentsmediavideochaptersfetchenabled"
@@ -37758,7 +37766,7 @@
       "djpHIRQ7pqeHnfnD5pY25g/proxseeLoginQuery": [],
       "6OcG5XCZ_U7ab6I7pwAlMw/spaceCardSubscribeMutation": [],
       "DJ4lpmwhlzH2YHvyx3x2aQ/spaceCardUnsubscribeMutation": [],
-      "Uh3Niz-Ups6BZdbMLi4JkQ/AudioSpaceById": [
+      "gJTZ8exyBGdnOwFxCLTfBg/AudioSpaceById": [
         "xclientsfeaturesappviewerisloggedin"
       ],
       "SPLjCVRG7GYz2dEn6j9ZXg/spaceClipQuery": [
@@ -37773,7 +37781,7 @@
       "wv9VPgIHoLWidutPoFDU1w/communityJoinButtonRequestMutation": [
         "xclientsfeaturesappviewerisloggedin"
       ],
-      "ZRSRyM-lIEcLypTy38Vj2Q/communityMembersTypeaheadQuery": [
+      "BgYEmr5SqkowSUaDVta78Q/communityMembersTypeaheadQuery": [
         "xclientsfeaturesappviewerisloggedin"
       ],
       "pfJael3vj_x6QT7-gV2yDw/communityMembersRoleMutation": [],
@@ -37782,9 +37790,10 @@
         "xclientsfeaturesappviewerisloggedin"
       ],
       "oLb4eIj5Lr8bt8YJ7JoXGw/communityMembersInviteMutation": [],
-      "vIBbHJ9n1QViU9Moo6AtFQ/communityMembersQuery": [
+      "NJaQXmNQyG7cIBRQnwMvYg/communityMembersQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -37798,9 +37807,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "QXHk0dt8c3zTnBbY73i0ZA/communityModeratorsQuery": [
+      "MNjWy56owm2mWGuTCXt-0Q/communityModeratorsQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -37816,9 +37826,10 @@
       ],
       "d4xIcusscQ1tzVMQ3BPQ-Q/useClientEducationFlagMutation": [],
       "2zXGhi0qxsDb9FsN0JLg-Q/selfThreadNeighborsQuery": [],
-      "EPqEz6z4WlUBptr1zuatYA/TweetDetail": [
+      "HZWNn_49t0wTuTbt_KKd2w/TweetDetail": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -37832,9 +37843,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "uY-kn93HTUKNXlHswoYjeA/CachedFocalTweetQuery": [
+      "g_q9z4Z_xSznY5xsrTpAHA/CachedFocalTweetQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "xclientsfeaturesappviewerisloggedin",
@@ -37846,9 +37858,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "tUvvDUpn1GKgBA9IWl6F_Q/TweetResultByRestId": [
+      "srWRQ24SKx_MciiMs1CUbA/TweetResultByRestId": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "xclientsfeaturesappviewerisloggedin",
@@ -37884,10 +37897,10 @@
         "newboostanalytics"
       ],
       "sEmqJB9tsmQ0KjoGGkqkmw/promotionInfoRejectionReasonsQuery": [],
-      "xwh7YdOkH7WYK44ZF2wftA/taggedPeopleUsersQuery": [
+      "UtKkN4eFbmNLNHnnQ1hvBg/taggedPeopleUsersQuery": [
         "xclientsfeaturesappviewerisloggedin"
       ],
-      "gYT_yX0qICBfoNGqtxakwg/conversationParticipantsUsersQuery": [
+      "26Xm8X_2vGziOimZm8el9g/conversationParticipantsUsersQuery": [
         "xclientsfeaturesappviewerisloggedin"
       ],
       "m1Tph_TGuu_Gk8QYhInOnQ/quickPromoteFlowQuery": [],
@@ -37935,22 +37948,23 @@
       "mnU-iFMb_tmDcoLIPL0-2Q/composerReplyRecipientsPickerQuery": [
         "xclientsfeaturesappviewerisloggedin"
       ],
-      "yjECV5fJhw2d4tMY8yx6Fw/draftTweetComposerQuery": [],
-      "zCEIfN9lhVXbHxJPlEQ6GA/composerReplyContextQuery": [
+      "XijlrZdjhFVML579VyNyrA/draftTweetComposerQuery": [],
+      "72X5gU5zvwK1rR0RSerMdg/composerReplyContextQuery": [
         "xclientsfeaturesappviewerisloggedin",
         "xclientsfeaturestranslationgroktranslatedpostenabled",
         "xclientsfeaturestranslationnoteautotranslationenabled"
       ],
-      "s3CTOm5qfIJzYSE5ApIphA/editTweetComposerQuery": [],
-      "XnMekYiWyeVa1cXe7yvclA/scheduledTweetComposerQuery": [],
+      "0VK16I3xchopY7zIHY6V0Q/editTweetComposerQuery": [],
+      "4KbHPnHgoBGQ73--bFlLQQ/scheduledTweetComposerQuery": [],
       "ZB8jZiDAhMdJPZ9uUVcNzw/composerCardPreviewQuery": [],
       "wNaBkzVfM21koxRr3iCuAQ/videoEditModalVideoDownloadsQuery": [],
       "VrEkUh11rXqw9Lm9YNlnHw/cashtagAttachmentsExactMatchQuery": [],
       "LOCSEHeZPL-CxOOw3kUgxw/mediaUploadFromMediaIdQuery": [],
       "sFKwzoLBwtm9vXzpVNF5lA/altTextReminderPreferenceQuery": [],
-      "poHXzt5F8IDQiUpKL2R0QQ/CreateTweet": [
+      "D8jFLicTsFB1yha04pP-nA/CreateTweet": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "xclientsfeaturesappviewerisloggedin",
@@ -37962,9 +37976,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "adaOQ8Qb9RIM_5SV4duXAQ/createTweetNoteTweetMutation": [
+      "7OOEmTZUMLAMSUA4uBtnYA/createTweetNoteTweetMutation": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "xclientsfeaturesappviewerisloggedin",
@@ -37990,7 +38005,7 @@
       "4vIG4Slv94JeAqwh2-jMTw/AudienceMenuChoicesQuery": [],
       "LN1_2kNl4elvVxLqEERgFw/AudienceMenuCommunitiesQuery": [],
       "feyH5_1AHJ1nKZGGYePTJQ/ConversationControlsSettingsQuery": [],
-      "aGCnKwx9qrSbvA16c8bV6w/composerQuotedTweetQuery": [
+      "pSCQVF8ZOtcUyGU3Y8Rz1Q/composerQuotedTweetQuery": [
         "xclientsfeaturesappviewerisloggedin",
         "xclientsfeaturestranslationgroktranslatedpostenabled",
         "xclientsfeaturestranslationnoteautotranslationenabled",
@@ -37999,17 +38014,18 @@
       "rthvcL0BvHV1FNg2mgddYg/tweetMediaQuery": [
         "xclientsfeaturesappviewerisloggedin"
       ],
-      "8_Ux5THLG3xm3w2w2XlIfg/draftPostsQuery": [],
-      "BDJSxwkPXeOU7FG4jqJ_RA/unsentPostQuotedPostQuery": [
+      "L2fs-sAqZLDtAmuBhOHJEA/draftPostsQuery": [],
+      "ApljR4xSspUZ5v5vJXFddg/unsentPostQuotedPostQuery": [
         "xclientsfeaturesappviewerisloggedin",
         "xclientsfeaturestranslationgroktranslatedpostenabled",
         "xclientsfeaturestranslationnoteautotranslationenabled",
         "xclientsfeaturestweetcomponentsmediavideochaptersfetchenabled"
       ],
-      "NKmg5DsPK8mHWMXewKVMEQ/scheduledPostsQuery": [],
-      "WVusFZppk2CTDExloqVvGg/followerRequestsQuery": [
+      "sURgL-_z2yhy1wjC7U9JtQ/scheduledPostsQuery": [],
+      "MmoMaslIjb0cqQR4hecjig/followerRequestsQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -38044,7 +38060,7 @@
       "Wr6q1qzs2VIFSJWABEtCQQ/useNoteDeletionMutation": [],
       "hTUvKwhbRaSUJaGt8Wu8_w/useNoteRequestFormMutation": [],
       "DieymkMK5OtmbX4Oeqzk7w/useNoteRequestDeletionMutation": [],
-      "nw5Bs8v6pcRBDose7wED7w/setupProfileFlowSlotViewerProfileQuery": [
+      "cgoObCruYFS_iUunmgXdow/setupProfileFlowSlotViewerProfileQuery": [
         "xclientsfeaturesappviewercansendmoney",
         "xclientsfeaturesappviewerisloggedin"
       ],
@@ -38054,9 +38070,10 @@
       "CdfhyBdG2b-1JPKML79ziw/listEditSlotDeleteMutation": [],
       "1ImNJfOJfeJO38c5zFAHAw/ListMemberAdd": [],
       "yI4F-0PJwTaQ6tTZp4_Ihg/setListMembershipRemoveMutation": [],
-      "O8NbaO2Pl192KOL9M4G5jA/listMembersQuery": [
+      "MaTEVBOj5ZNoWyqCH1O-jw/listMembersQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -38074,9 +38091,10 @@
         "xclientsfeaturesappviewerisloggedin"
       ],
       "4HsQLCc103E7YurlKmFzBw/listMembersSuggestedSlotSearchMembershipQuery": [],
-      "zZZhv29p5Y8JBhmpFYrN-w/listCreationRecommendedUsersQuery": [
+      "rTbVRf4pbimXpDOohryXgw/listCreationRecommendedUsersQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -38090,9 +38108,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "dvmnPM5aast6PTA7q0-7NQ/listEditRecommendedUsersQuery": [
+      "4rFe2cqQj05UQYoCCVqkFQ/listEditRecommendedUsersQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -38113,6 +38132,7 @@
         "xclientsfeaturesappviewerisloggedin"
       ],
       "Vn32I1HIzERH8fwuqZfc3A/moneyAccessGateQuery": [],
+      "mRjXASDdUiVhQyR9Tt2FQg/MoneyClaimMetadataQuery": [],
       "7Ghj0yFZFdgh9WTcLpeKlA/moneyErrorQuery": [],
       "lEkPBJ9auGTweKJoDPIKhA/moneyCreatorHandoffUpdateEntityMutation": [],
       "AXUjpcNrJx-RJgyF2YOvYw/moneyCreatorHandoffLinkPayoutMutation": [],
@@ -38177,9 +38197,10 @@
       "akGgOBWc86O_mAPhQ6LfzQ/idVerificationSettingsMutation": [],
       "lQnSFWjJ3aczcYPFWGBzfg/id_verification_startMutation": [],
       "dJTFvyUAtKP91q8mrdm8fA/AccountParodyUpdateLabelMutation": [],
-      "P6FQi5PZO5wqaZKbgXXiRQ/blockedAccountsQuery": [
+      "8iKe_NLhRgkS4JGWMeMKkA/blockedAccountsQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -38193,9 +38214,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "rcjBtkPaXbEa6DRDbIclcA/importedBlockedAccountsQuery": [
+      "fBVERbOiOYzgKL_zDTjBBQ/importedBlockedAccountsQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -38216,9 +38238,10 @@
       "dNPiT-U_fCuwMFmlo44acw/delegateGroupsRejectInviteMutation": [],
       "TE34NnGXrTAmRwifR5YFzA/delegateInvitationMutation": [],
       "TdLjgUnX0RnQ-SYlgd_QoQ/email_notificationsMutation": [],
-      "b6gXHkTrR-par58OL96nBw/genericTimelineQuery": [
+      "Svdp7ebHzTzPradhQq4v_w/genericTimelineQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -38232,9 +38255,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "S4CQ3ic6tXw5lwbqFYspmg/explorePageQuery": [
+      "zpMEomoQtIMVkiKTucXIjA/explorePageQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -38248,9 +38272,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "d4Ji0LHdqn6Eda8IX6Z7dg/exploreForYouQuery": [
+      "wTJ0Zcnh1KgBcLeIfAGGnQ/exploreForYouQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -38264,9 +38289,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "pZCv7Ax7t1tWQIO2Nx3I1A/exploreTrendsQuery": [
+      "CKc10guD5RLw7MxyUhjndg/exploreTrendsQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -38288,9 +38314,10 @@
       "h3oWyHnYlZyxrRNCzHaSnw/grokSuggestionsQuery": [],
       "kkPLC3ZbjDZD3hA82JZ-PQ/interestRequestMutation": [],
       "nmJ7h9pupWy_3Yj1KUYahA/linkSharingPreferencesMutation": [],
-      "fWBNVpvreEJHifiJG0sEig/mutedAccountsQuery": [
+      "mdI1rPXwNBrWCgGVt98KOQ/mutedAccountsQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -38329,19 +38356,20 @@
       "uXJu5uxJIHKccV94t0pb_A/recentSearchesUsersQuery": [
         "xclientsfeaturesappviewerisloggedin"
       ],
-      "6l-_0RngsgjFdWQ29L9hPA/userHoverCardBodyQuery": [
+      "WodyJh_g8T0B-_e-V00x8Q/userHoverCardBodyQuery": [
         "xclientsfeaturesappviewercansendmoney",
         "xclientsfeaturesappviewerisloggedin"
       ],
-      "gXZt6j4wmxxYluAmVHGZrw/userHoverCardCachedQuery": [
+      "lTy5WIMja8Ge_iop0jXcVA/userHoverCardCachedQuery": [
         "xclientsfeaturesappviewercansendmoney",
         "xclientsfeaturesappviewerisloggedin"
       ],
       "aaRRQsWdC-imBPB_Cjzbzg/GrokCategoryTopics": [],
       "fbdUMldqEPrFgd4gcYXLtg/GrokTags": [],
-      "kZ3DGKMYz5BQWIzZKeDNbA/GlobalTrendingTimelineLoggedOut": [
+      "pJGrsavNHuNXG_Mz2ZPefw/GlobalTrendingTimelineLoggedOut": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -38357,9 +38385,10 @@
       ],
       "dnWjFlbN5ZsANRl__xqvLQ/GlobalTrendingPostsLoggedOut": [],
       "RROic4EKYBAUzQLwBUSj6Q/snoozeTopicsMenuQuery": [],
-      "AkFZ4-ZZ1IHvU36IZ7E5hA/SearchByRawQuery": [
+      "27SEaLg8xbZ1B6h29v_CLA/SearchByRawQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -38382,9 +38411,10 @@
       "Canl2z397nNwjbbqofddVw/userExtendedProfileQuery": [
         "xclientsfeaturesappviewerisloggedin"
       ],
-      "Q8QlIcFe2jt_iO3RFqFS6w/connectQuery": [
+      "ePs80hgkWzfb6ZVVtN8LLg/connectQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -38400,9 +38430,10 @@
       ],
       "Zmyb9bqiflSPR4_dAlXNUg/electionLiveResultsQuery": [],
       "NkcpdXoksvupUDKRe_bJHQ/electionChamberOverviewsQuery": [],
-      "lcyoSqrCTTh8LERrQAfxpQ/bookmarkSearchQuery": [
+      "TMt6evNKNQMTqPg9J7KXnQ/bookmarkSearchQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -38422,9 +38453,10 @@
       "cp3PRLtZ5o3qilAJGVbfaA/professionalHomeQuery": [
         "xclientsfeaturesappviewerisloggedin"
       ],
-      "ilr_V0hTNLnA82SD_WddIg/notificationDetailQuery": [
+      "bzGvxrYcK9AVIJFs0UrGQQ/notificationDetailQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -38441,9 +38473,10 @@
       "z5BFVdmniBwm12IFMLefjg/intentFollowUserByScreenNameQuery": [],
       "CuehBOPlrGqWpV17vSL_OQ/intentFollowUserByRestIdQuery": [],
       "qjVBYvf1WsIVu0SsR3jW_Q/useReportNotificationsSeenMutation": [],
-      "_MTQnvosHlYAg_C61e6wlA/NotificationsTimeline": [
+      "RCtPKym4fKYKfBr2M4ULbg/NotificationsTimeline": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -38460,9 +38493,10 @@
       "a37WGQWY0JWQp_2nml64OA/leaveConversationPromptQuery": [
         "xclientsfeaturesappviewerisloggedin"
       ],
-      "FEp1tqOgDQE8d_iefhycqg/tweetNotificationsQuery": [
+      "n0-NZJSG3WoAYrqRvX5aXw/tweetNotificationsQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -38476,9 +38510,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "eMmXQ4Fl2jvR9FBlQFbSJA/affiliatesQuery": [
+      "QglAm2N0xjRZM_gJiI6O3w/affiliatesQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -38492,9 +38527,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "XO1grMZIsFy1YSyn6VDfkA/followersQuery": [
+      "bdf-PEvXrWajRsy6pmLLnQ/followersQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -38508,9 +38544,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "N-d4coIjXJCjEZTMAsJyDw/followersYouFollowQuery": [
+      "2JaGiaq14ucGbnfL78IbBQ/followersYouFollowQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -38524,9 +38561,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "CXZm7bhLdirFljJhiA2mKg/followingQuery": [
+      "pvgh-_mfRNGxVyT3iPUrCw/followingQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -38540,9 +38578,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "Evs-Swk4J_-mlXXpi2vxyQ/verifiedFollowersQuery": [
+      "EdzYbjQr2N7Kb3XljajCkg/verifiedFollowersQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -38556,9 +38595,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "aU7x1A4h5OHsus85-Hjv_w/UserOriginalsTimeline": [
+      "xVdXIBtRqlmSdNtJFJv-Ug/UserOriginalsTimeline": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -38572,9 +38612,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "tLLHhQsPRaCEmDWj0x4j1w/UserTweets": [
+      "a_ivH_mDBc9cqU6cu2SX6Q/UserTweets": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -38588,9 +38629,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "i3YJ22jh5u2j_L1h_HlR1Q/UserArticlesTweets": [
+      "otFz2zsGQj8jUvWlHthBfw/UserArticlesTweets": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -38604,9 +38646,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "IGfufZYEfWtZDVkL3nLEOQ/UserHighlightsTweets": [
+      "zZk4M0FW7m3tJIMek4M61A/UserHighlightsTweets": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -38620,9 +38663,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "Dg1B6hNzhDUj6QKlpox1lQ/UserLiveTimeline": [
+      "xl1Sx1OPtkN0dqYvGwp3kQ/UserLiveTimeline": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -38636,9 +38680,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "Xvd-ZRIZHnuUBJ_zo2pF8w/UserPhotoTimeline": [
+      "2pYYeC3MBq5qhG_Xl6PsZw/UserPhotoTimeline": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -38652,9 +38697,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "nBhmuj9aWeJpTDdP8WE68Q/UserVideoTimeline": [
+      "1scHe7QbxkPzrmBT7D8qzw/UserVideoTimeline": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -38668,9 +38714,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "c2_NfsnKE0IVEMppV33o3w/UserRepostsTimeline": [
+      "BGl0d-EbazADFgZ8qbjlHQ/UserRepostsTimeline": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -38684,9 +38731,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "zAnMQPuPFc-HCzW1dTRM-Q/UserSuperFollowTweets": [
+      "971Fd0PtBaPWfOlpyUuM4Q/UserSuperFollowTweets": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -38700,9 +38748,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "QG9XO3xC_tDCcw5zrocFHw/UserRepliesTimeline": [
+      "r5m_a6zqYG6ME7usixe5BQ/UserRepliesTimeline": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -38717,9 +38766,10 @@
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
       "yaRgKv9yyXJYgmEUfQFzng/listSearchBoxQuery": [],
-      "qyg1Lu54p0sHPHWV0a3nWQ/listsManagementQuery": [
+      "llu4tRkqY8es5LVxdevKWg/listsManagementQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -38733,9 +38783,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "-j65zeAi0X3RomEGSS2pqw/userListsQuery": [
+      "MNjJky1SrT2IpxqwR9Pa8A/userListsQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -38751,9 +38802,10 @@
       ],
       "DerWI5X-ThU66hEiWhjJ-A/listsTitleQuery": [],
       "xcS52Umx3FxiBZs4Rz2fww/listSlugRedirectQuery": [],
-      "Sq9VrMfmcH__UWu7P1_V6A/listsMembershipsQuery": [
+      "c_yfY-VvlMNWhAJfs8Y_2g/listsMembershipsQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -38777,9 +38829,9 @@
       "gIjRcyA7yLBB-ehZpRZ1Xg/premiumBusinessTierSwitchInitiateMutation": [],
       "5Is2K141-xdPhsetI5rz3A/premiumBusinessTierSwitchCommitMutation": [],
       "8iSjPnFfMhHi9sz7g6SbYQ/articleComposerCreateDraftMutation": [],
-      "-lPKyQL6Cxth627rvUELNw/articleComposerListQuery": [],
+      "fgqmBKhOQpF4FukPPo8O0A/articleComposerListQuery": [],
       "Z9MbuTBV7CxPnZe2BVZj7Q/broadcastLiveFacepileGuestNameQuery": [],
-      "UTjHkNBV71xJ2i7mgq3Nkw/broadcastLiveFacepileUsersQuery": [
+      "CXtLvnmpSfGzehzfJjqKSg/broadcastLiveFacepileUsersQuery": [
         "xclientsfeaturesappviewerisloggedin"
       ],
       "oQZJyKaOeRHtirpbZbC2Dg/BroadcasterNotificationsButtonQuery": [
@@ -38788,7 +38840,7 @@
       "Cp6uHW7zvKlEujuHP5foGw/broadcastChatSessionSendersQuery": [
         "xclientsfeaturesappviewerisloggedin"
       ],
-      "m4h8qgNCk1geB2xZeIaFnw/broadcastNotLivePageQuery": [
+      "RbwQLHIvk2_LmEcH8-qP6A/broadcastNotLivePageQuery": [
         "xclientsfeaturesappviewerisloggedin"
       ],
       "VKQ1WPy3RpU345N7jJbTdA/broadcastClipEditorQuery": [
@@ -38804,9 +38856,10 @@
       "H47r_cVD9Uu-qMQLktBCKA/audienceOverviewDataQuery": [],
       "cdlQRFp3jA0rkHZOQqZM7Q/ArticleByTweetId": [],
       "Iy-TSU1r5fJgj7cu_0j_EQ/ArticleByEntityIdQuery": [],
-      "TKplCWQgH2q8dUPZtySMGQ/boostedPostsQuery": [
+      "ak1Yjxc3RYA2-9aVH90OtQ/boostedPostsQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -38820,9 +38873,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "8pONFjsxu7UKs04pLpPThg/boostSearchQuery": [
+      "Orn8Y3byj-6--8TyL1FoOg/boostSearchQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -38836,9 +38890,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "dceGCnGdLnJeub9vNDV21Q/boostMyPostsQuery": [
+      "0GyJVjLiDUKoDGFn69wTdQ/boostMyPostsQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -38853,9 +38908,10 @@
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
       "icCmjn7Frz2p0dkHLfeQTQ/businessInsightsGroupsTabQuery": [],
-      "JEX5ZbdDYSZypjSQ_G3OKg/businessInsightsGroupsTabSelectedClusterQuery": [
+      "UVKIf3xATJqRN_dJ07ZEPQ/businessInsightsGroupsTabSelectedClusterQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "xclientsfeaturesappviewerisloggedin",
@@ -38868,9 +38924,10 @@
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
       "L3i_MnJ9BGlilqAT280EfQ/businessInsightsMonitorTabFiltersQuery": [],
-      "H3qnESqa-ycGG58EUw3aqg/businessInsightsMonitorTabPostsQuery": [
+      "kRsyCx6mfVgTCnbncW1msA/businessInsightsMonitorTabPostsQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "xclientsfeaturesappviewerisloggedin",
@@ -38882,9 +38939,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "32E-dvCennzt2kWYR0IwMw/businessInsightsOverviewTabQuery": [
+      "heYKFrW3nUGRGF_euOL0Ug/businessInsightsOverviewTabQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "xclientsfeaturesappviewerisloggedin",
@@ -38897,9 +38955,10 @@
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
       "1jbyHdvysB3vV-58_-DlfQ/communitiesExploreTopicsQuery": [],
-      "daGtWSKp7rNh-a5sP9BCMw/communitiesExploreQuery": [
+      "sLkbnfj5wHyGk35UZnEXMg/communitiesExploreQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -38931,9 +38990,10 @@
       "jqAz_Ha5jAveqGzDH3rxuw/electionRaceLivePulseQuery": [],
       "HScJoKjJqy4kPlBjCm777g/electionRaceMapQuery": [],
       "jpLWGUgmDi_eX35lEo-0vQ/electionRaceForecastQuery": [],
-      "9_vXnLns-Y3gXSrxXi281g/electionsTimelineFeedQuery": [
+      "PLqmcuPOjEAA5CoIKxrAig/electionsTimelineFeedQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -38968,9 +39028,10 @@
       "yhQ0A6a2eBDRKR00BuGZ3w/SportsProductGameReminders": [],
       "dmCalhCZr-kK8D7H3k4CKQ/liveEventReminderButtonMutation": [],
       "kinP-3xrZVsSSru-17VdkA/liveEventReminderButtonQuery": [],
-      "3ZbTfWhdl_zIIBTXzAHygQ/liveEventTimelineQuery": [
+      "Rhhx4VL88samrEPg96zDFw/liveEventTimelineQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -38987,9 +39048,10 @@
       "5eGCkLdacfxWsCvQishXAw/liveEventTimelineTabsQuery": [],
       "jgSEepC3sVWa8EVgUJoKlA/liveEventHeaderQuery": [],
       "gKvNKVTCQGtfkpggQahPig/EventIdTitleQuery": [],
-      "zdOCBXQfwDyy6ZJ0aTtvQw/BookmarkTimeline": [
+      "0RhRIzQv7onjQ0UIZkEU3g/BookmarkTimeline": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -39003,9 +39065,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "hN8LUg1j3KJbbt5PcDk73A/likesQuery": [
+      "cspn8zvqEqFWBCSIrz6EMw/likesQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -39020,9 +39083,10 @@
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
       "jc4X9eJ-uFVP5fTiKpnvQA/ListIdLayoutQuery": [],
-      "nhlExp-z4uvd2iJpnTNrVA/listsSearchQuery": [
+      "yPKzV-U1uzNhz_mPZWehqQ/listsSearchQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -39036,9 +39100,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "MeQPqpHimbFEc6sjVRyRow/ListsDiscovery": [
+      "BbKb5cVD0TvzxCuN4BPipQ/ListsDiscovery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -39053,9 +39118,10 @@
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
       "Mh9uIr7VNStNvm4TBJ6x7g/NflTop100": [],
-      "dpUZ4bmed60wGHn5V0p9yQ/professionalHomePromotionsQuery": [
+      "n8KCcbS-CnM9AMDA4JZQ7A/professionalHomePromotionsQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -39086,9 +39152,10 @@
       ],
       "X2KRoXwiJviNoLn7VhKoNA/screenNameMessagesCreateQuery": [],
       "IBaIopwbi-17pFmRmkXTJQ/expandedBioSettingsVisibilityMutation": [],
-      "s8yfRTM0TXQAr_sMQFQ0nA/creatorSubscribersQuery": [
+      "Z0JF-y4cPyx6q0-WbEvE7g/creatorSubscribersQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -39102,9 +39169,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "Gv0bO_DhEbKEOAyDlCn_NA/creatorSubscriptionsQuery": [
+      "BwslxbZRIc-FtZetFR_klw/creatorSubscriptionsQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -39119,7 +39187,7 @@
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
       "PMA6R6V7nO0e2p310EULEQ/subscriptionsTitleQuery": [],
-      "jrQbvtW50AtxKPOoshP6xg/articleReaderModeByTweetIdQuery": [
+      "vk-C73ZCe7y96BHomXdp_A/articleReaderModeByTweetIdQuery": [
         "replydownvoteenabled",
         "xclientsfeaturesappviewerisloggedin"
       ],
@@ -39129,9 +39197,10 @@
       "PRx2zkbTATtda6xQmEq3eQ/communitiesTabsMembershipsQuery": [],
       "9_QFCLFLm5FpXRN6M7zaGg/pinCommunityButtonPinMutation": [],
       "lGn0aulgCO57WdkJE7qxUA/pinCommunityButtonUnpinMutation": [],
-      "edMDKk_cUXsBpvneYxvLQw/communitiesMembershipsQuery": [
+      "xZXxDfNi5Jn1-oDjbmsR4g/communitiesMembershipsQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -39145,9 +39214,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "zlD84Gj42X0zG3Rs4J9W6w/hiddenRepliesModeratedTimelineQuery": [
+      "vAHUCoR42ZWLb70xsmF-JQ/hiddenRepliesModeratedTimelineQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -39161,9 +39231,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "KWcT8pQCgxw0nHoLfUMpWQ/tweetEditHistoryQuery": [
+      "ReI6zBNPMtgSHBy3HndMgg/tweetEditHistoryQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -39215,9 +39286,10 @@
       "O4A0hnXGE_61myzRaTBJIA/CommunityRulesQuery": [
         "xclientsfeaturesappviewerisloggedin"
       ],
-      "MiW2ES-R8oj0IgPvrldErQ/searchCommunityPostsQuery": [
+      "zR4Kr59hzEy7mTxaXhPYvQ/searchCommunityPostsQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -39231,9 +39303,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "Vq2W6ZKPudP22542qG716A/latestCommunitiesPostSearchQuery": [
+      "7fd2QRWdIOHFR6qKrGTtMg/latestCommunitiesPostSearchQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -39248,9 +39321,10 @@
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
       "im-4hggnnCx25wmJIfk2Lw/communitiesSearchResultsQuery": [],
-      "FUCXYhjpeVgonIukY-RkZQ/topCommunitiesPostSearchQuery": [
+      "g59Dvb_PeFGXqYS3eSwc4w/topCommunitiesPostSearchQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -39265,9 +39339,10 @@
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
       "LLu4eDkJJLdDoVcN5NTkLQ/MediaHistoryPageQuery": [],
-      "EtG_RTrrTKD2IcNFs3zs0w/NoteMatchPageQuery": [
+      "k3Ic-n2MDQZqGpD5jtvOYQ/NoteMatchPageQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "xclientsfeaturesappviewerisloggedin",
@@ -39279,7 +39354,7 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "5pGGBG5d7HqnTM10wywUSA/SuggestionFeedbackPageQuery": [
+      "mIpoHkUMAxquuFvnRLjAnQ/SuggestionFeedbackPageQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
         "fastnotesbadgeenabled",
@@ -39290,7 +39365,7 @@
         "xclientsfeaturestranslationnoteautotranslationenabled",
         "xclientsfeaturestweetcomponentsmediavideochaptersfetchenabled"
       ],
-      "pKTflHQ5JRFzhV6WwJiluA/TweetNotesPageQuery": [
+      "v2aNYtWOIWRZ_OcbbmVgyQ/TweetNotesPageQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
         "communityboostformenabled",
@@ -39305,7 +39380,7 @@
         "xclientsfeaturestweetcomponentsmediavideochaptersfetchenabled"
       ],
       "YZrwpIdiNlRhngglI2xCfQ/SelfProfilePageQuery": [],
-      "dfyaxilbGc_pyjghFpes9A/RevisionHistoryPageQuery": [
+      "lGG3goKzunB6DKXWnew3gA/RevisionHistoryPageQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
         "fastnotesbadgeenabled",
@@ -39320,9 +39395,10 @@
       "2JTQ4N9GAl5P0eMTR9TD5Q/UserSportsProfile": [],
       "cLt8Pfydu9pLtKeRb4SuWg/tickerPageViewQuery": [],
       "PsbMnEb4O7eXPgF9lByO7Q/TickerOverviewQuery": [],
-      "g3W0O6YKNrxxbFpp9ZkqEw/TickerPostsQuery": [
+      "VpJd7XTmi0RFsWdd4mlKjA/TickerPostsQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -39337,9 +39413,10 @@
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
       "v212XUeckJitjdSZZ4k7_A/FolderIdHistoryNameQuery": [],
-      "BLBLkpg3mS7gTbBK-RBT7g/bookmarkCollectionQuery": [
+      "A4WyRB-RITAjMbe8tBXshA/bookmarkCollectionQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -39359,9 +39436,10 @@
       "YXLtVJUGIdz7CgL5rjPsTw/ListByIdQuery": [
         "xclientsfeaturesappviewerisloggedin"
       ],
-      "XgynBgrO9xvL-GkrPf3nvA/ListTimeline": [
+      "6CoHEVKgFTzinWR4V74CyQ/ListTimeline": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -39375,9 +39453,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "j-pG2g5RooIme_1bFD8Fww/listSubscribersQuery": [
+      "Xz9L28Uys8q1Pk8BHCO-zQ/listSubscribersQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -39410,7 +39489,6 @@
       "aRXzNp863anQuiFM7tyIrg/SportsGameUnfurlNhlQuery": [],
       "WOhNz_LwL7QjVTmm7NTsYA/SportsGameUnfurlNcaafbQuery": [],
       "tQkcIsQPHESWtFTFSlUuQA/MoneyAccountInvitationMetadataQuery": [],
-      "mRjXASDdUiVhQyR9Tt2FQg/MoneyClaimMetadataQuery": [],
       "9K1Cipjhwc2bqJa0Dr68gg/NBASchedule": [],
       "ptjqDwolRuPrLztMlDmEvw/NBAScheduleDays": [],
       "85yumLq2NsEjPNrg_QWVbA/NBALeaders": [],
@@ -39425,9 +39503,10 @@
       "8gsLlgVu4S9rdFVjwghnqw/NHLLeaders": [],
       "L_v0kvyzWyb8g0D3SUlXXQ/NHLStandings": [],
       "paqr_STxNnwgnGETY0VoDg/NHLGameHydrate": [],
-      "8PHy4CSnL31HC_3EKMpv3A/AiTrendById": [
+      "uCGWhNmdMRN-K2xNt0065A/AiTrendById": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -39442,9 +39521,10 @@
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
       "cz7kc3kXDJu3OhlBeHZSPw/trendActionsMenuMutation": [],
-      "76PxUR173cmI-MbM5onS-A/trendingHistoryQuery": [
+      "qjLwwP75HLzmpYVzWz44xA/trendingHistoryQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -39460,9 +39540,10 @@
       ],
       "WloVIWpIWarIdb1FgDctSA/articleMediaViewerQuery": [],
       "qjnDZhh49KNh8Zbq22vYaA/communitiesCarouselQuery": [],
-      "RW1xktK5voaQJ3DOXOUNkA/communitiesHomeQuery": [
+      "JV84GOsn7w2OEYkrRN6ScQ/communitiesHomeQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -39476,9 +39557,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "ImBZX75Vr4Bcn-Wbu4Layw/communitiesHomeRankedQuery": [
+      "vMJDmZ6jsoDlUFPLpo-Nww/communitiesHomeRankedQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -39492,9 +39574,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "TyafgM1n4D-E-AkWc-lLlw/tweetFavoritersQuery": [
+      "9-2-rKdom2Arb-z6AcZMhQ/tweetFavoritersQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -39508,9 +39591,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "E67pBK6msJIUzMfQ9D5ZAA/tweetRetweetersQuery": [
+      "H2o5UnkQ8uTe3hIONdpADg/tweetRetweetersQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -39527,9 +39611,10 @@
       "39v9W1MwVsx-BwKxZ30v9A/chatInviteHandoffQuery": [
         "xclientsfeaturesappviewerisloggedin"
       ],
-      "OSEvRqm1Yi4bxHTZWXV2vQ/communityTimelineRankedQuery": [
+      "PFtl3eQj4BbP9kRGjKLINA/communityTimelineRankedQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -39543,9 +39628,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "P78_SJOXwOx1vcm9KYoSKA/communityTimelineQuery": [
+      "kMUq3P-DttwFDGz2aORzYg/communityTimelineQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -39559,9 +39645,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "bSQT2DbpJbh-LsTZr6GchQ/communityTimelineMediaQuery": [
+      "HlGXOTuCJFxa17E0ln8gow/communityTimelineMediaQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -39575,9 +39662,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "0Ycqb56GNlJ8yVLk2p_YDw/HashtagCommunityPostsQuery": [
+      "hOyn6-xul69I7G57uPEwRA/HashtagCommunityPostsQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -39594,9 +39682,10 @@
       "eYuLUVSdrGvsDLlFHyoMeQ/communityMemberRequestsQuery": [
         "xclientsfeaturesappviewerisloggedin"
       ],
-      "zsEWpl5vLhIb-s2jb3xhQw/communityModerationLogQuery": [
+      "AwpnPumyQDBAdihm68gNhQ/communityModerationLogQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "xclientsfeaturesappviewerisloggedin",
@@ -39608,9 +39697,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "FLj1aS-h8FuqrHihaLml4Q/communityReportedPostsQuery": [
+      "ZaWyqB1zVnVI8bqbL0C00g/communityReportedPostsQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "xclientsfeaturesappviewerisloggedin",
@@ -39630,9 +39720,10 @@
       "a38DoD0gjloM8Xo6xXHTvw/communityRulesSettingsQuery": [],
       "tdH9LHE0TSTpAMzROVUNrw/communitySettingsQuery": [],
       "DX2ZRDw__n8UBWkfNpVk8Q/communitySpamSettingsQuery": [],
-      "l6IU3N7nzrXSBFWGDbnwpA/MediaHistoryRecentMatchesQuery": [
+      "lZdvBYJuRf-nmOAkQI8SFw/MediaHistoryRecentMatchesQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "xclientsfeaturesappviewerisloggedin",
@@ -39644,9 +39735,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "MmrnZuFJWYmeGEgVihdn4w/MediaHistoryMostLikedMatchesQuery": [
+      "ULxxaym1xoCNhdVG96KOlg/MediaHistoryMostLikedMatchesQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "xclientsfeaturesappviewerisloggedin",
@@ -39658,9 +39750,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "s_CiWG4kUiPI0snPqH9mUA/MediaHistorySimilarMatchesQuery": [
+      "Y_Seqaa2tyRkME2IWEtT0g/MediaHistorySimilarMatchesQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "xclientsfeaturesappviewerisloggedin",
@@ -39672,7 +39765,7 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "BfFDb2BWnTcmgxuhF_6jMA/ContributorProfileNotesListQuery": [
+      "VtM0XJhHIaglEza5zfXYgQ/ContributorProfileNotesListQuery": [
         "fastnotesbadgeenabled",
         "noteinternalinsightsenabled",
         "urlnotesenabled",
@@ -39681,7 +39774,7 @@
         "xclientsfeaturestranslationnoteautotranslationenabled",
         "xclientsfeaturestweetcomponentsmediavideochaptersfetchenabled"
       ],
-      "OBbeRTfCAWxvdTSAzoLunA/ContributorProfileSuggestionsListQuery": [
+      "1jscQZOrVdIsIga9flHteA/ContributorProfileSuggestionsListQuery": [
         "xclientsfeaturesappviewerisloggedin",
         "xclientsfeaturestranslationgroktranslatedpostenabled",
         "xclientsfeaturestweetcomponentsmediavideochaptersfetchenabled"
@@ -39689,7 +39782,7 @@
       "zKWNeaPFujR0xotAu3xICQ/spaceAnalyticsDialogQuery": [
         "xclientsfeaturesappviewerisloggedin"
       ],
-      "IxJPKQJ1GHL4Pw-tsJU7NA/articleComposerQuery": [],
+      "UrpuZzERpWvmG5_kS_KlMg/articleComposerQuery": [],
       "MoYtdp0I_7UQH9MADV9Y5g/articleComposerUpdateTitleMutation": [],
       "2AWwC96QEtkXAYclwPbVvQ/articleComposerUpdateContentMutation": [],
       "jKkLAy3KAyVeudCao9199A/articleComposerUpdateCoverMutation": [],
@@ -39697,9 +39790,10 @@
       "A_DQ2YsG-8qtuaE_c9JXGw/articleComposerUnpublishMutation": [],
       "L42P7cWvBM2zkmN8GHKaDg/articleComposerDeleteMutation": [],
       "Lo9NnxO-pvGS6HFoXZORvQ/communitySpamKeywordsQuery": [],
-      "fEKtqHwKs8Ltk_5_O5D9Dg/GlobalTrendingSearchTimelineLoggedOut": [
+      "LHFU3fIjdjDsKWOCmjdfqA/GlobalTrendingSearchTimelineLoggedOut": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -39760,8 +39854,10 @@
       "_Jv2LKeUpKTfOn4JN8qIAQ/unhideReplyMutation": [],
       "1krd8b9SDstju5nwug0ZpA/contentDisclosureModalUpdateMutation": [],
       "I9onr3Eop_ZumF0fOWc8EQ/contentDisclosureModalRemoveMutation": [],
+      "TbmpQkfEw3uSB6FSHC2puA/brandPartnerPickerQuery": [
+        "xclientsfeaturesappviewerisloggedin"
+      ],
       "mOFFV0205ENeaj1IqZNWKQ/leaveConversationMutation": [],
-      "SY9QbhwNFyBWejAW_g3OmQ/shareButtonRemoveFromFolderMutation": [],
       "ENSw6dNxCzVnNJyvH8erwA/useRetweetMutation": [],
       "Wbf3LejIgzMSUitP5cnwmg/broadcastChatModerationRemoveMutation": [],
       "oydfWJC4yJ0VzbuiAafbAA/broadcastChatModerationMuteMutation": [],
@@ -39783,7 +39879,7 @@
       "VxkuQ45N3YxSiDcQZb3IVg/ocfUserRecommendationsUrtQuery": [
         "xclientsfeaturesappviewerisloggedin"
       ],
-      "c4L-A4LhGbzqhuXdRLDa-w/tweetSelectionUrtQuery": [
+      "AcnqjzwL9CHn6yP6nKAe5g/tweetSelectionUrtQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
         "xclientsfeaturesappviewerisloggedin",
@@ -39814,7 +39910,7 @@
       "MeFOgW9HRKjXxpSeXLZaxQ/intentModalPostQuery": [
         "xclientsfeaturesappviewerisloggedin"
       ],
-      "G_jlmTM9VBPkxa0awp2lvw/profileClusterFollowQuery": [
+      "-STYjhhEIyt0Lto_5ajxMw/profileClusterFollowQuery": [
         "xclientsfeaturesappviewerisloggedin"
       ],
       "pl0ovZ6Fy7N-NkWoK2maRA/profileMoneyAccessQuery": [],
@@ -39827,30 +39923,31 @@
       ],
       "0qlZJOjHEc5CBItScHXXPA/useNotificationFrequencyMutation": [],
       "M49RJDdGOARTZjnuIjlxpw/useLeaveProgramMutation": [],
-      "Ymi3rqjFKGNAPg6uIQ5SWQ/athleteTrayUserQuery": [
+      "hQcbsyXzrZexU3h-rWoG_g/athleteTrayUserQuery": [
         "xclientsfeaturesappviewerisloggedin"
       ],
-      "3w5MrxbrOaTHNJkp9cJnSA/footballAthleteTrayQuery": [
+      "z_USnZrI61ALEc_zERsqMg/footballAthleteTrayQuery": [
         "xclientsfeaturesappviewerisloggedin"
       ],
-      "n_BrHgnYl6FhU5gah_DUOA/mlbAthleteTrayQuery": [
+      "yhqR9-Gor9V_qodVt1Ck0g/mlbAthleteTrayQuery": [
         "xclientsfeaturesappviewerisloggedin"
       ],
-      "kwDw7IeU5vy_ZjMZTvC-ng/mlbAthleteTrayAccountQuery": [
+      "FLW-8vjctxfD9xGvoODZ4w/mlbAthleteTrayAccountQuery": [
         "xclientsfeaturesappviewerisloggedin"
       ],
-      "nQFgJGX9nwSpkDOtfdoRYw/NBAPlayerProfile": [
+      "2UwV7JCR_1gdz0ZGNq_KEg/NBAPlayerProfile": [
         "xclientsfeaturesappviewerisloggedin"
       ],
-      "r_EITsA5fpnyts61iwtLbA/NHLPlayerProfile": [
+      "Ktat8RXGfrej35KSlocV_g/NHLPlayerProfile": [
         "xclientsfeaturesappviewerisloggedin"
       ],
       "zBtRpJxomwRPVLOC4HpXvw/SoccerAthleteTrayBio": [],
       "nWs_qmC8SfY6fopxeYVJ_A/articleNativeEventsSummaryQuery": [],
       "cs2V144rWCJrivksTZQzzg/CommunityTweetsLoggedOutTimeline": [],
-      "UQkGXNl6eKzb5C674UWOIg/noteMatchesNextPageQuery": [
+      "sPHwq-Wr79y1fy1Mf-veOg/noteMatchesNextPageQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "xclientsfeaturesappviewerisloggedin",
@@ -39862,7 +39959,7 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "bdWeI68olgjchgp_NoSyIg/sourceLinksNextPageQuery": [
+      "whCLszHRWy-3taG0qICZ2Q/sourceLinksNextPageQuery": [
         "xclientsfeaturesappviewerisloggedin",
         "xclientsfeaturestranslationgroktranslatedpostenabled",
         "xclientsfeaturestweetcomponentsmediavideochaptersfetchenabled"
@@ -39871,7 +39968,7 @@
       "lfZXSWFu8GgWWAaJ05HiTA/useCommunityBoostRatingDeleteMutation": [],
       "w851RsejL8PBP7_BgVpj3w/leftProgramCalloutRejoinMutation": [],
       "S_9B2AsStS6xSwz5nQKOyQ/contributorNotesTabDeletedNotesCountQuery": [],
-      "4eeVFhwwguBI5GFPjepndQ/contributorNotesTabNextPageQuery": [
+      "aNRwKHyR_sQxRZRvyElgBg/contributorNotesTabNextPageQuery": [
         "fastnotesbadgeenabled",
         "noteinternalinsightsenabled",
         "urlnotesenabled",
@@ -39880,7 +39977,7 @@
         "xclientsfeaturestranslationnoteautotranslationenabled",
         "xclientsfeaturestweetcomponentsmediavideochaptersfetchenabled"
       ],
-      "43AhZ6biBdDbTzOP7C4iwQ/deletedNotesQuery": [
+      "TQ9xT2CQ418FZ7J4bfbdQA/deletedNotesQuery": [
         "fastnotesbadgeenabled",
         "noteinternalinsightsenabled",
         "urlnotesenabled",
@@ -39889,7 +39986,7 @@
         "xclientsfeaturestranslationnoteautotranslationenabled",
         "xclientsfeaturestweetcomponentsmediavideochaptersfetchenabled"
       ],
-      "j-YllnZ5O7UF1HqWSV8VRA/deletedNotesNextPageQuery": [
+      "Prir6kOgfe2lXmChxOYlqA/deletedNotesNextPageQuery": [
         "fastnotesbadgeenabled",
         "noteinternalinsightsenabled",
         "urlnotesenabled",
@@ -39898,7 +39995,7 @@
         "xclientsfeaturestranslationnoteautotranslationenabled",
         "xclientsfeaturestweetcomponentsmediavideochaptersfetchenabled"
       ],
-      "io52vvOeOv5j6b4Kae-WQQ/contributorSuggestionsTabNextPageQuery": [
+      "BVv3ddw6xyjSImP24mMSuw/contributorSuggestionsTabNextPageQuery": [
         "xclientsfeaturesappviewerisloggedin",
         "xclientsfeaturestranslationgroktranslatedpostenabled",
         "xclientsfeaturestweetcomponentsmediavideochaptersfetchenabled"
@@ -39911,9 +40008,10 @@
       ],
       "IYQhJtndjln44l9SoPk8AQ/SportsProductLiveViewers": [],
       "1-QTtY_YbUKfaewzh8uNiw/SportsTeamLastGameHighlights": [],
-      "GhoOXSZykgD4IlED9Fjg-g/SportsGameTopTimeline": [
+      "SKUajJEBz8VR4sDIESkW_Q/SportsGameTopTimeline": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -39927,9 +40025,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "CO96mgU0LoIyADtS5tWDLg/SportsGameLatestTimeline": [
+      "11UF-1wLUlWGWLjqiWkbHg/SportsGameLatestTimeline": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "timelineuserbioautotranslation",
@@ -39972,9 +40071,10 @@
       ],
       "ytFCenqDB0RZ8ViaUgFwbg/communityMemberRequestsApproveMutation": [],
       "UU0b2XHnfyomE0FTQxeNoA/communityMemberRequestsDenyMutation": [],
-      "7ADRidder5FBeoGLu3_AHA/communityModerationLogPostsPageQuery": [
+      "DCr5ATd0kHlz7FCBo2OL4w/communityModerationLogPostsPageQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "xclientsfeaturesappviewerisloggedin",
@@ -39986,9 +40086,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "mP7wfzOcHA7xcTZMLY-dQQ/communityModerationLogMembersPageQuery": [
+      "RyF8TXwxf2v-Ffjv_o2eRw/communityModerationLogMembersPageQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "xclientsfeaturesappviewerisloggedin",
@@ -40000,9 +40101,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "egcIzXOocmUaST_YP-dl4Q/communityModerationLogBannedPageQuery": [
+      "ET98YBMfaA5o5jUrHCK4Ig/communityModerationLogBannedPageQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "xclientsfeaturesappviewerisloggedin",
@@ -40017,9 +40119,10 @@
       "3yQbTTYjaZMY9Y4eGGDgrw/communityModerationLogUnhideMutation": [],
       "IC55sbqN99yIrzADRnAqZA/communityModerationLogReinstateMutation": [],
       "Si6byq13tuZjZDfFnmj2Sg/communityModerationLogReapproveMutation": [],
-      "okExdcPBzBsLgy4FYWNdyQ/communityReportedPostsNextPageQuery": [
+      "ys8t0KELvnrOxOZqqZT9IQ/communityReportedPostsNextPageQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "xclientsfeaturesappviewerisloggedin",
@@ -40058,9 +40161,10 @@
       "UTnCCh4oJRMbSRsU08dINQ/communityTopicSettingMutation": [],
       "DaD9K1i74-1UW0Dlt2yIJQ/communitySpamSettingsFilterMutation": [],
       "GW9vKLWevznPg3IT5JMewg/communitySpamSettingsAutoReportMutation": [],
-      "nQlb8zE6dJvXLyzBzJ_SEw/mediaHistoryRecentMatchesNextPageQuery": [
+      "Qf_AkR2wljgluIP6cVUX_A/mediaHistoryRecentMatchesNextPageQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "xclientsfeaturesappviewerisloggedin",
@@ -40072,9 +40176,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "YSY9WKPfaN1bravQKFYYJg/mediaHistoryMostLikedMatchesNextPageQuery": [
+      "DlnBLHQgjvZMCQPYjyD5dA/mediaHistoryMostLikedMatchesNextPageQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "xclientsfeaturesappviewerisloggedin",
@@ -40086,9 +40191,10 @@
         "xclientsfeaturestweetliveeventpostcontextliveeventpostcontextenabled",
         "xclientsfeaturestweetsportspostcontextenabled"
       ],
-      "Up4CbXmFbeY4le8I42C4Kg/mediaHistorySimilarMatchesNextPageQuery": [
+      "kLFpko6tDwvH5aPyPJv82w/mediaHistorySimilarMatchesNextPageQuery": [
         "brandpartnerlabelenabled",
         "brandpartnerreviewenabled",
+        "brandpartnertaggingenabled",
         "composerv2enabled",
         "replydownvoteenabled",
         "xclientsfeaturesappviewerisloggedin",
@@ -40218,6 +40324,6 @@
       "the start page names the entry bundle": true,
       "the manifest of Chat names its core": true
     },
-    "captured_at": "2026-12-22T04:30:04.858Z"
+    "captured_at": "2026-12-23T02:45:20.956Z"
   }
 }
