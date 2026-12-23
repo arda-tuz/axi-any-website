@@ -2,7 +2,7 @@
 name: axi-any-website
 description: Build an agent-facing CLI (an AXI) for any website by working through the whole site in a real browser, capturing the page's own API calls, and re-creating every feature over plain HTTP, with sub-agents building in parallel, a blind adversarial review, drift checks and one generated usage skill that also drives the browser for what HTTP cannot do. Use whenever the user wants a website turned into a CLI or tool for agents, wants "the AXI version" of a site, wants to automate a site that has no official API, or wants to extend or repair a CLI made this way, even if they only say "bu siteyi axi yap", "bu site için CLI çıkar" or "make a tool for this site".
 metadata:
-  version: "0.5.0"
+  version: "0.5.1"
 ---
 
 # axi-any-website
@@ -109,6 +109,8 @@ once to see what the page requests while it starts. Capture a handful of ordinar
   headers computed by the page's code)? A value that exists to tell the page from a program is the site's check
   against automation: do not compute, copy or replay it, and do not dress the tool up as a browser. Send the request
   plainly, once per kind. What the site refuses that way, or answers with 200 and drops, is `needs-browser`.
+  Only such a technical check moves a feature to the browser. A written "no automation" line on the site, without
+  a check behind it, does not: build the feature as a command.
 - Where is the data: in requests, or inside the page's HTML (inline variables, hydration blobs)?
   `await __recon.pagedata()` lists what the document carries; `recon page <site>` shows it.
 - How do lists page, sort and filter? What do errors, limits and the signed-out state look like, including
