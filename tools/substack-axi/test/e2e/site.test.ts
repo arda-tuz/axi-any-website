@@ -83,8 +83,8 @@ test("how Substack says no: a pause it asks for is waited out, and each refusal 
   assert.match((await world.run(["post", "view", "p-901"])).stdout, /code: RATE_LIMITED/);
   world.fake.override("post-one", { status: 402, body: { error: "" } }, 1);
   assert.match((await world.run(["post", "view", "p-901"])).stdout, /only paid subscribers/);
-  world.fake.override("post-one", { status: 403, body: "<html>challenge-platform</html>" }, 1);
-  assert.match((await world.run(["post", "view", "p-901"])).stdout, /only a browser[\s\S]*code: FORBIDDEN/);
+  world.fake.override("post-one", { status: 403, headers: { "content-type": "text/html" }, body: '<html><title>Just a moment...</title><script src="/cdn-cgi/challenge-platform/x"></script></html>' }, 1);
+  assert.match((await world.run(["post", "view", "p-901"])).stdout, /check against automation[\s\S]*code: BLOCKED/);
   world.fake.override("post-one", { status: 401, body: { errors: [{ msg: "Please sign in" }] } }, 1);
   assert.match((await world.run(["post", "view", "p-901"])).stdout, /code: AUTH_REQUIRED/);
 });

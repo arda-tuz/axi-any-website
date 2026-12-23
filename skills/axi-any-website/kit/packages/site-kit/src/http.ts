@@ -1,9 +1,10 @@
 import { appendFileSync, mkdirSync } from "node:fs";
 import { dirname } from "node:path";
+import { isBlockPage, isCheckHost, WAITING_PAGE_CHARS } from "./block.ts";
 import { answerKey, clearAnswers, readAnswer, writeAnswer, type StoredAnswer } from "./cache.ts";
 import { expectRequires, reportDrift, shapeOf } from "./contract.ts";
 import { absorbSetCookies, cookieHeader } from "./cookies.ts";
-import { fail, isAxiError } from "./errors.ts";
+import { fail, isAxiError, NOTHING_CHANGED } from "./errors.ts";
 import { noteCachedRead, noteFreshRead, wantsFresh } from "./invocation.ts";
 import { at, isDict, mapLimit, oneLine, type Dict } from "./json.ts";
 import { locatorText, readSpot, type PageSpot } from "./page-data.ts";
@@ -746,7 +747,7 @@ export class SiteClient {
         }
         fail("NETWORK_ERROR", `could not reach ${url.host} (${failure.text})`, ["Check the network connection and run the command again"], { meta: { sent: failure.sent } });
       }
-      if (attempt < (res.status === 429 ? LIMIT_RETRIES : retries) && this.asksAgain(res.status)) {
+      if (attempt < (res.status === 429 ? LIMIT_RETRIES : retries) && this.asksAgain(res.status) && !(await this.isBlocked(res))) {
         const wait = retryAfterMs(res.headers) ?? backoff(attempt);
         if (waited + wait <= this.waitBudgetMs) {
           res.drop();
@@ -757,6 +758,21 @@ export class SiteClient {
       }
       return res;
     }
+  }
+
+  /** A page of a check against automation comes with statuses that are else worth asking again for; asking again only draws more of them. */
+  private async isBlocked(res: Answer): Promise<boolean> {
+    return isBlockPage(viewOf("", { status: res.status, headers: Object.fromEntries(res.headers), text: await res.text().catch(() => "") }));
+  }
+
+  /** Report such a page before its status is read as a refusal, a lost session, a limit or a change of the site. */
+  private stopAtBlock(view: ResponseView, url: URL): void {
+    if (!isBlockPage(view)) return;
+    fail("BLOCKED", `a check against automation (or a firewall) at ${url.host} stopped this request (${view.operation}, HTTP ${view.status})`, [
+      `Do it in the user's own browser: ${resolveOrigin(this.site)}`,
+      `Do not repeat the command: more requests can make the block last longer${this.site.sessionless ? "" : ". It is no sign of an expired session: sign in again only if the page in the browser asks for it"}`,
+      NOTHING_CHANGED,
+    ]);
   }
 
   private absorb(res: Answer): void {
@@ -828,7 +844,7 @@ export class SiteClient {
 
   private rateLimited(retryAfter: number | undefined): never {
     const seconds = retryAfter === undefined ? undefined : Math.max(1, Math.ceil(retryAfter / 1000));
-    fail("RATE_LIMITED", `${this.site.name} asked this tool to slow down`, [seconds ? `Wait ${seconds} s, then run the same command again` : "Wait a little, then run the same command again", "Nothing was changed by this request"], {
+    fail("RATE_LIMITED", `${this.site.name} asked this tool to slow down`, [seconds ? `Wait ${seconds} s, then run the same command again` : "Wait a little, then run the same command again", NOTHING_CHANGED], {
       retry: seconds ? `yes: after ${seconds} s` : "yes: after a pause",
     });
   }
@@ -902,6 +918,7 @@ export class SiteClient {
       }
       const retryAfter = retryAfterMs(res.headers);
       const view = await this.view(id, res, prepared.url);
+      this.stopAtBlock(view, prepared.url);
       const space = moves < 3 ? this.newSpace(op, input, view) : undefined;
       if (space) {
         // The request is made anew for the new address, so what belongs to the session goes along only where the site definition says so.
@@ -1001,6 +1018,7 @@ export class SiteClient {
           fail(this.site.errorCode, `HTTP ${response.status} without a redirect target while downloading`);
         }
         const next = new URL(location, url);
+        if (isCheckHost(next.hostname)) this.stopAtBlock(await this.view("download", response, url), url);
         if (withCredentials && this.site.hooks.signedOut?.(await this.view("download", response, url))) {
           fail("AUTH_REQUIRED", `${this.site.name} sent the download to its sign-in page`, loginHelp(this.site));
         }
@@ -1008,6 +1026,10 @@ export class SiteClient {
         url = next;
         continue;
       }
+      // A check can answer with a status of success, and must not be saved as the file. Only a page is looked into: files stay a stream.
+      const type = (response.headers.get("content-type") ?? "").toLowerCase();
+      const text = response.status >= 400 ? await response.text().catch(() => "") : !type || type.includes("html") ? await response.head(WAITING_PAGE_CHARS) : "";
+      this.stopAtBlock(viewOf("download", { status: response.status, headers: Object.fromEntries(response.headers), text }), url);
       return { response, url, credentialed: withCredentials };
     }
     fail(this.site.errorCode, "too many redirects while downloading");

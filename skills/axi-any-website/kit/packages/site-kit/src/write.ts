@@ -2,7 +2,7 @@ import { appendFileSync } from "node:fs";
 import { DRY_RUN_FLAG, flagBool, type CommandSpec, type FlagSpec, type Parsed } from "./args.ts";
 import type { Command, Output } from "./command.ts";
 import type { AxiError } from "axi-sdk-js";
-import { fail, isAxiError, KitError, usage } from "./errors.ts";
+import { fail, isAxiError, KitError, NOTHING_CHANGED, retryHint, usage } from "./errors.ts";
 import type { Api, CallInput, ResponseView, SiteClient } from "./http.ts";
 import type { Site } from "./site.ts";
 import { asOf, changed, diffState, type State } from "./snapshot.ts";
@@ -115,7 +115,7 @@ function stepsOf(path: string, plan: WritePlan): WriteStep[] {
 const otherwise = (sets: State | undefined, state: State): Array<[string, string]> => Object.entries(sets ?? {}).filter(([key, value]) => key in state && String(state[key]) !== String(value));
 
 /** The site refused the request as a whole, before it looked at the change; or its answer has another form, which is for the maintain skill. */
-const believed = (code: string): boolean => ["AUTH_REQUIRED", "RATE_LIMITED"].includes(code) || code.endsWith("_CHANGED");
+const believed = (code: string): boolean => ["AUTH_REQUIRED", "RATE_LIMITED", "BLOCKED"].includes(code) || code.endsWith("_CHANGED");
 
 /** The pauses of `settle: true` between its reads. */
 export const SETTLE_MS = [300, 900, 2800] as const;
@@ -139,9 +139,9 @@ export function halfway(plan: Pick<WritePlan, "target" | "resumes">, steps: Writ
   return new KitError(
     `${at} of ${steps.length} steps were done, then '${failed.says}' ${mayBeSent ? "lost its answer" : "failed"}: ${error.message}`,
     error.code,
-    [...error.suggestions, ...look, ...(plan.resumes ? [] : ["Do not repeat the command before you have looked: it would send the steps again that are done"])],
+    [...error.suggestions.filter((line) => line !== NOTHING_CHANGED), ...look, ...(plan.resumes ? [] : ["Do not repeat the command before you have looked: it would send the steps again that are done"])],
     {
-      retry: plan.resumes ? "yes: the command sends only the steps that are missing" : "no: look first",
+      retry: error.code === "BLOCKED" ? retryHint(error.code) : plan.resumes ? "yes: the command sends only the steps that are missing" : "no: look first",
       fields: {
         target: plan.target,
         outcome: at > 0 ? "partial" : "unknown",
@@ -268,7 +268,7 @@ export function defineWrite<Id extends string>(api: Api<Id>, definition: WriteDe
         } catch (error) {
           if (!isAxiError(error) || error.code === "AUTH_REQUIRED") throw error;
           if (lost) fail("NETWORK_ERROR", `the connection failed while ${plan.target} was being changed, and it could not be read back`, unknownHelp, unknown);
-          return { result: `${plan.done}: the site accepted the request`, target: plan.target, outcome: "unknown", changed: `could not be read back (${error.code}): ${error.message}`, help: [...new Set([...error.suggestions, ...unknownHelp])] };
+          return { result: `${plan.done}: the site accepted the request`, target: plan.target, outcome: "unknown", changed: `could not be read back (${error.code}): ${error.message}`, help: [...new Set([...error.suggestions.filter((line) => line !== NOTHING_CHANGED), ...unknownHelp])] };
         }
       }
 

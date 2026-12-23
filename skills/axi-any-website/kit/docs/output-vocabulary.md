@@ -430,6 +430,7 @@ help[3]: Run `bookshop-axi doctor` for a full diagnosis,Load the `bookshop-axi-m
 | `<SITE>_CHANGED` | 1 | the site's answer no longer has what the tool reads; a drift report was written | no: the tool needs the maintain flow |
 | `NETWORK_ERROR` | 1 | the site could not be reached | yes: later, as it is |
 | `RATE_LIMITED` | 1 | the site asked for a pause that is too long to wait out | yes: after the pause it names |
+| `BLOCKED` | 1 | a check against automation or a firewall answered instead of the site; asked once, never got around | no: open the page in a browser |
 | `NEEDS_BROWSER` | 1 | the site takes this from its own page only; the input was checked and the steps are printed; at most what `prepared` names was done | no: do the steps in a browser |
 | `IO_ERROR` | 1 | a local file or folder could not be read or written | after the path is fixed |
 | `INTERNAL_ERROR` | 1 | a bug in the tool; the details are on stderr, stdout stays structured | no |

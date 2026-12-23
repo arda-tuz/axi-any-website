@@ -1,6 +1,6 @@
 {
   "name": "medium-axi",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Agent-facing CLI for Medium, built on axi-site-kit",
   "private": true,
   "type": "module",
@@ -20,11 +20,11 @@
     "check": "npm run typecheck && site-kit skill --check && site-kit baseline --check && site-kit verify-fixtures && site-kit verify-skill && site-kit verify-parity && npm test && site-kit verify-params && site-kit verify-nav",
     "check:final": "npm run check && site-kit verify-parity --final"
   },
-  "dependencies": {
-    "axi-site-kit": "file:vendor/axi-site-kit-0.7.0.tgz"
-  },
   "devDependencies": {
     "@types/node": "22.20.8",
     "typescript": "7.0.2"
+  },
+  "dependencies": {
+    "axi-site-kit": "file:vendor/axi-site-kit-0.8.0.tgz"
   }
 }

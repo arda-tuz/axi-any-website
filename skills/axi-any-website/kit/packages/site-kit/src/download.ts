@@ -2,7 +2,7 @@ import { once } from "node:events";
 import { createReadStream, createWriteStream, existsSync, mkdirSync, renameSync, rmSync, statSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
 import { fail, isAxiError } from "./errors.ts";
-import type { SiteClient } from "./http.ts";
+import { resolveOrigin, type SiteClient } from "./http.ts";
 import { mapLimit } from "./json.ts";
 import { concurrency } from "./state.ts";
 import { loginHelp } from "./site.ts";
@@ -169,15 +169,19 @@ export interface DownloadRow {
  * which file, its size and hash. A file the manifest knows and that is still on disk with the
  * same size is not fetched again, so repeating a download costs nothing and never overwrites.
  * One failed file does not stop the others; it comes back as a `failed` row (a signed-out
- * session does stop the run, since nothing after it can succeed).
+ * session does stop the run, since nothing after it can succeed). A host whose check against automation
+ * stopped one file is not asked for the others.
  */
 export async function downloadAll(client: SiteClient, items: DownloadItem[], outDir: string, options: { concurrency?: number } = {}): Promise<{ rows: DownloadRow[]; manifest: string }> {
   const manifestPath = join(outDir, "manifest.json");
   const manifest = readJson<{ manifest_version: 1; files: Record<string, ManifestEntry> }>(manifestPath) ?? { manifest_version: 1, files: {} };
+  const blocked = new Set<string>();
   const rows = await mapLimit(items, options.concurrency ?? concurrency(client.site), async (item): Promise<DownloadRow> => {
     const dest = join(outDir, item.path);
     const known = manifest.files[item.id];
     if (known && known.path === item.path && existsSync(dest) && sizeOf(dest) === known.bytes) return { id: item.id, path: item.path, status: "exists", bytes: known.bytes };
+    const { host } = new URL(item.source, resolveOrigin(client.site));
+    if (blocked.has(host)) return { id: item.id, path: item.path, status: "failed", bytes: 0, detail: `BLOCKED: not asked for, because the check at ${host} stopped another file: open it in the user's own browser` };
     try {
       const result = await download(client, item.source, dest);
       const sha256 = result.sha256 ?? (await sha256Of(dest));
@@ -185,6 +189,7 @@ export async function downloadAll(client: SiteClient, items: DownloadItem[], out
       return { id: item.id, path: item.path, status: result.status, bytes: result.bytes, ...(result.host ? { host: result.host } : {}) };
     } catch (error) {
       if (!isAxiError(error) || error.code === "AUTH_REQUIRED") throw error;
+      if (error.code === "BLOCKED") blocked.add(host);
       return { id: item.id, path: item.path, status: "failed", bytes: 0, detail: `${error.code}: ${error.message}` };
     }
   });

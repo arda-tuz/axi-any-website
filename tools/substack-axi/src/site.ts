@@ -86,8 +86,6 @@ export const site = defineSite({
       const answer = isDict(response.json) ? response.json : {};
       const first = dict(dicts(answer.errors)[0]);
       const said = str(first.msg) || str(answer.error) || str(answer.message);
-      // Cloudflare's own page in front of a few addresses: only a browser gets past it.
-      if (response.status === 403 && /challenge-platform|Just a moment/.test(response.text)) return { kind: "forbidden", message: "Substack lets only a browser in here" };
       if (response.status === 401 || said === "Please sign in") return { kind: "auth", message: said || "not signed in" };
       if (response.status === 429) return { kind: "rate_limited", message: "Substack asked for a pause" };
       if (response.status === 402) return { kind: "forbidden", message: "only paid subscribers of this publication can see or do this" };

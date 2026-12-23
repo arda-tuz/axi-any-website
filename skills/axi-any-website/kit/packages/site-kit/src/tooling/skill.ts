@@ -268,6 +268,7 @@ Most failures are not drift. Check the \`code\` first:
 | code | It is | Do |
 |---|---|---|
 ${site.sessionless ? "" : `| \`AUTH_REQUIRED\` | An expired or missing session | Get a session again (\`${bin} auth --help\`). Stop here. |\n`}| \`NETWORK_ERROR\`, \`RATE_LIMITED\` | The network, or the site asking for a pause | Retry later. Stop here. |
+| \`BLOCKED\` | The site's check against automation | Do the task in the user's own browser. When a command meets it every time, its feature belongs to the browser: make it a \`needs-browser\` row. Stop here. |
 | \`FORBIDDEN\`, \`NOT_FOUND\`, \`VALIDATION_ERROR\`, \`${site.errorCode}\` | Normal answers | Not a maintenance case. |
 | \`INTERNAL_ERROR\` | A bug in the tool | Read stderr of the failing command, then fix it like any bug (steps 3 to 5); no drift involved. |
 | \`${site.changedCode}\` | Drift | Continue below. |

@@ -13,6 +13,7 @@ export const GENERIC_CODES = [
   "NEEDS_BROWSER",
   "NETWORK_ERROR",
   "RATE_LIMITED",
+  "BLOCKED",
   "IO_ERROR",
   "INTERNAL_ERROR",
 ] as const;
@@ -42,6 +43,9 @@ export class KitError extends AxiError {
     this.meta = extra.meta;
   }
 }
+
+/** Said of one request. An error about a whole change leaves it out: another request of it may have changed something. */
+export const NOTHING_CHANGED = "Nothing was changed by this request";
 
 export function fail(code: ErrorCode, message: string, help: string[] = [], extra: ErrorExtra = {}): never {
   throw new KitError(message, code, help, extra);
@@ -80,6 +84,8 @@ export function retryHint(code: string): string {
       return "yes: later, as it is";
     case "RATE_LIMITED":
       return "yes: after a pause";
+    case "BLOCKED":
+      return "no: open the page in a browser";
     case "IO_ERROR":
       return "after the path is fixed";
     case "INTERNAL_ERROR":
@@ -99,6 +105,7 @@ export function errorTable(siteError: string, siteChanged: string, bin: string, 
     { code: "NOT_FOUND", meaning: "No such item", todo: "Check the id with a list command" },
     ...(handsOver ? [{ code: "NEEDS_BROWSER", meaning: `The site takes this from its own page only; ${prepares ? "at most what `prepared` names was done" : "nothing was done"}`, todo: "Do the `steps` in a browser, then run the command in `read_back`" }] : []),
     { code: "RATE_LIMITED", meaning: "The site asked the tool to slow down", todo: "Wait for the time in `retry`, then run the command again" },
+    { code: "BLOCKED", meaning: "A check against automation or a firewall stopped the request; it is no sign of an expired session or a broken tool", todo: "Do it in the user's own browser; do not repeat the command" },
     { code: "NETWORK_ERROR", meaning: "The site could not be reached", todo: "Retry later; reads were already retried" },
     { code: siteError, meaning: "The site refused the request", todo: "Read the site's own message in `error`" },
     { code: siteChanged, meaning: "The site no longer matches the tool", todo: `Load the \`${maintainSkill}\` skill` },

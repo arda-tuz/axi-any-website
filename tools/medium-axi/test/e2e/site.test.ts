@@ -31,4 +31,6 @@ test("Medium's check for browsers in front of a feed is named as what it is", as
   const refused = await it.no("topic", "posts", "herbs");
   assert.match(refused, /check for browsers/);
   assert.doesNotMatch(refused, new RegExp(site.changedCode));
+  it.world.fake.override("feed-topic", { status: 403, headers: { "content-type": "text/html" }, body: "<html><title>Just a moment...</title></html>" }, 1);
+  assert.match(await it.no("topic", "posts", "herbs"), /code: BLOCKED/);
 });

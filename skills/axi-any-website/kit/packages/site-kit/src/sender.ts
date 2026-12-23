@@ -1,6 +1,6 @@
 import { once } from "node:events";
 import type { IncomingMessage } from "node:http";
-import type { Readable, Transform } from "node:stream";
+import { Readable, type Transform } from "node:stream";
 
 /**
  * One request, sent plainly over `node:http`: it carries the headers it was given and the few that HTTP itself needs (`host`,
@@ -29,12 +29,13 @@ export class Answer {
   readonly headers = new Map<string, string>();
   /** The `set-cookie` lines, each as it came. */
   readonly cookies: string[] = [];
-  readonly body: Readable;
+  body: Readable;
+  private readonly source: Readable;
   private whole?: Promise<string>;
 
   constructor(message: IncomingMessage, body: Readable) {
     this.status = message.statusCode ?? 0;
-    this.body = body;
+    this.body = this.source = body;
     for (let i = 0; i < message.rawHeaders.length; i += 2) {
       const [name, value] = [(message.rawHeaders[i] as string).toLowerCase(), message.rawHeaders[i + 1] as string];
       if (name === "set-cookie") this.cookies.push(value);
@@ -50,9 +51,46 @@ export class Answer {
     })());
   }
 
+  /** The start of the text, at least `chars` long when there is that much. `body` still gives all of it, and a failure when its turn comes. */
+  async head(chars: number): Promise<string> {
+    if (this.whole) return this.whole;
+    const rest = this.source[Symbol.asyncIterator]();
+    const pieces: Buffer[] = [];
+    let ended = false;
+    let failure: unknown;
+    for (let bytes = 0; bytes < chars && !ended && !failure; ) {
+      try {
+        const next = await rest.next();
+        if (next.done) ended = true;
+        else {
+          pieces.push(next.value as Buffer);
+          bytes += (next.value as Buffer).length;
+        }
+      } catch (error) {
+        failure = error;
+      }
+    }
+    const read = [...pieces];
+    this.body = Readable.from(
+      (async function* () {
+        yield* read;
+        if (failure) throw failure;
+        while (!ended) {
+          const next = await rest.next();
+          if (next.done) return;
+          yield next.value as Buffer;
+        }
+      })(),
+      { objectMode: false },
+    );
+    this.body.on("error", () => undefined);
+    return new TextDecoder().decode(Buffer.concat(pieces));
+  }
+
   /** The rest of the body is not wanted. */
   drop(): void {
-    if (!this.body.readableEnded) this.body.destroy();
+    if (!this.source.readableEnded) this.source.destroy();
+    if (this.body !== this.source) this.body.destroy();
   }
 }
 

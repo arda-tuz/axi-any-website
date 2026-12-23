@@ -568,6 +568,13 @@ test("a change of two requests: the dry run shows both, and a failure in between
   assert.equal(error.retry, "no: look first");
   assert.deepEqual([error.done, error.not_done, error.now], [["change the title"], ["tell the newsletter"], { title: "Dusk" }]);
 
+  // The second step met a check against automation: the first one is done all the same.
+  world.fake.override("newsletter-set", { status: 403, headers: { "content-type": "text/html" }, body: "<html><title>Just a moment...</title></html>" }, 1);
+  const stopped = await run("books", "relaunch", "b-111", "--title", "Night");
+  assert.match(stopped.stdout, /code: BLOCKED[\s\S]*retry: "no: open the page in a browser"/);
+  assert.match(stopped.stdout, /outcome: partial/);
+  assert.doesNotMatch(stopped.stdout, /Nothing was changed/);
+
   // The first step refused: nothing was done, and it is an ordinary refusal.
   world.fake.override("book-rename", { status: 403, body: { error: { code: "not_allowed", message: "no" } } }, 1);
   const refused = await run("books", "relaunch", "b-112", "--title", "Dusk");

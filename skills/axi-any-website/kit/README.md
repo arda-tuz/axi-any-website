@@ -1,7 +1,7 @@
 # kit
 
 The reusable foundation of every website AXI: a library, a set of checks, a project template and the
-scaffolder that turns the template into a project. Version 0.7.0.
+scaffolder that turns the template into a project. Version 0.8.0.
 
 A website AXI is an agent-facing command line for one website. It does what the site's own page does, over
 the site's own HTTP API, and prints compact, structured output an agent can act on. Everything such a tool

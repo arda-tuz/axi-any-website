@@ -131,3 +131,40 @@ test("a web page where a file was expected is an error, not a saved file", async
   assert.match(result.json().files[0].size, /^BOOKSHOP_ERROR: Bookshop answered with a web page where a file was expected/);
   assert.equal(existsSync(dir) && readdirSync(dir).some((name) => name.endsWith(".pdf")), false);
 });
+
+test("a check against automation in place of a file is BLOCKED with any status, and nothing is saved", async () => {
+  const html = { "content-type": "text/html" };
+  for (const answer of [
+    { status: 202, headers: { "x-amzn-waf-action": "challenge" }, body: "" },
+    { status: 200, headers: html, body: '<html><p id="wci" class="_wafchallengeid"></p></html>' },
+    { status: 403, headers: html, body: "<html><title>Just a moment...</title></html>" },
+  ]) {
+    const dir = out();
+    world.fake.clear();
+    world.fake.override("sample-file", answer);
+    const result = await run("books", "sample", "b-101", "--out", dir, "--json");
+    assert.equal(result.code, 1);
+    assert.match(result.json().files[0].size, /^BLOCKED: a check against automation/);
+    assert.equal(downloads().length, 1);
+    assert.equal(existsSync(dir) && readdirSync(dir).some((name) => /\.pdf|\.part/.test(name)), false);
+  }
+});
+
+test("a file without a content type is looked into and still saved byte for byte", async () => {
+  const dir = out();
+  const big = Buffer.alloc(200_000, "a page < of > bytes \u00ff");
+  world.fake.override("sample-file", { headers: { "content-type": "" }, body: big });
+  const result = (await run("books", "sample", "b-101", "--out", dir, "--json")).json();
+  assert.equal(result.files[0].status, "downloaded");
+  assert.ok(readFileSync(join(dir, result.files[0].file)).equals(big));
+});
+
+test("after a check stopped one file, the host is not asked for the rest", async () => {
+  world.fake.override("sample-file", { status: 403, headers: { "content-type": "text/html" }, body: "<html><title>Just a moment...</title></html>" });
+  const ids = Array.from({ length: 24 }, (_, i) => `b-${104 + i}`);
+  const result = (await run("books", "sample", ...ids, "--out", out(), "--json")).json();
+  assert.equal(result.files.length, ids.length);
+  assert.ok(result.files.every((f: { size: string }) => f.size.startsWith("BLOCKED: ")));
+  assert.ok(result.files.some((f: { size: string }) => f.size.includes("not asked for")));
+  assert.ok(downloads().length <= 8, `${downloads().length} requests`);
+});

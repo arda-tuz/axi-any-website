@@ -106,6 +106,77 @@ test("a long rate limit is reported as RATE_LIMITED with when to retry, without 
   assert.ok(Date.now() - started < 5000);
 });
 
+const HTML = { "content-type": "text/html; charset=utf-8" };
+const page = (status: number, body: string, headers: Record<string, string> = HTML) => ({ status, headers, body });
+const BLOCK_PAGES: Record<string, { status: number; headers: Record<string, string>; body: string | Record<string, unknown> }> = {
+  "Cloudflare's challenge, by its header": page(403, "<html><title>One moment</title></html>", { ...HTML, "cf-mitigated": "challenge" }),
+  "Cloudflare's challenge, by its page": page(503, "<html><title>Just a moment...</title></html>"),
+  "Cloudflare's block": page(403, "<html><title>Attention Required! | Cloudflare</title></html>"),
+  "AWS WAF, whose challenge has a status of success": page(202, "", { "x-amzn-waf-action": "challenge" }),
+  "Vercel, with the status of a limit and no page": page(429, "Checkpoint", { "content-type": "text/plain", "x-vercel-mitigated": "challenge" }),
+  "Akamai, with its address written in entities": page(403, "<html><H1>Access Denied</H1>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;18&#46;a1b2</html>"),
+  "Reddit's block at the end of a long page": page(403, `<html>${"<p>style</p>".repeat(15_000)}<div class="a">You've been blocked by network security.</div></html>`),
+  "a block with the status of a limit": page(429, "<html><b>You've been blocked by network security.</b></html>", { "content-type": "Text/HTML" }),
+  "Reddit's waiting page": page(200, '<html><form hidden><input type="hidden" name="js_challenge" value="1"/></form></html>'),
+  "TikTok's waiting page": page(200, '<html><body>Please wait... <p id="wci" class="_wafchallengeid"></p></body></html>'),
+  "DataDome's page": page(403, '<html><script src="https://ct.captcha-delivery.com/c.js"></script></html>'),
+  "DataDome's answer to a request for JSON": page(403, '{"url":"https://geo.captcha-delivery.com/captcha/?cid=1"}', { "content-type": "application/json" }),
+  "HUMAN's answer to a request for JSON": page(403, '{"appId":"PX1","jsClientSrc":"/x.js","blockScript":"/c.js"}', { "content-type": "application/json" }),
+  "a page without a content type": page(403, "<html><title>Just a moment...</title></html>", { "content-type": "" }),
+  "a redirect to a host that only checks": page(302, "", { location: "https://geo.captcha-delivery.com/captcha/" }),
+};
+
+for (const [name, answer] of Object.entries(BLOCK_PAGES)) {
+  test(`a check against automation is BLOCKED, no other error and no drift, and is asked once: ${name}`, async () => {
+    world.fake.clear();
+    const reports = drift().length;
+    world.fake.override("books-list", answer);
+    const result = await run("books");
+    assert.equal(result.code, 1, result.stdout);
+    assert.match(result.stdout, /^code: BLOCKED$/m);
+    assert.match(result.stdout, /^retry: "no: open the page in a browser"$/m);
+    assert.match(result.stdout, /no sign of an expired session/);
+    assert.match(result.stdout, /Nothing was changed by this request/);
+    assert.equal(world.fake.sent("books-list").length, 1, "a blocked request is not sent again");
+    assert.equal(drift().length, reports, "a block is no drift");
+    assert.doesNotMatch(result.stdout, /<html|captcha-delivery|blockScript/, "the page itself must not leak into the output");
+  });
+}
+
+test("what only looks like a check keeps its own code", async () => {
+  const script = '<script src="/cdn-cgi/challenge-platform/scripts/jsd/main.js"></script>';
+  const cases: Array<[ReturnType<typeof page>, RegExp]> = [
+    [page(404, `<html>${script}No such page</html>`), /code: NOT_FOUND/],
+    [page(401, `<html>${script}Sign in</html>`), /code: AUTH_REQUIRED/],
+    [page(403, '{"message":"The captcha and js_challenge of this page are for members, see captcha-delivery.com"}', { "content-type": "application/json" }), /code: FORBIDDEN/],
+    [page(500, "<html>errors.edgesuite.net/11.a1 Service Unavailable</html>"), /code: BOOKSHOP_ERROR/],
+    [page(200, "<html><p>What are _wafchallengeid, js_challenge and SlardarWAF?</p></html>"), /code: BOOKSHOP_CHANGED/],
+  ];
+  for (const [answer, code] of cases) {
+    world.fake.override("books-list", answer);
+    const { stdout } = await run("books");
+    assert.match(stdout, code);
+    assert.doesNotMatch(stdout, /BLOCKED/);
+  }
+  // JSON that a site calls HTML, with a text about such pages.
+  world.fake.override("books-list", page(200, JSON.stringify({ total: 1, items: [{ id: "b-101", title: '<p class="_wafchallengeid">', author: "A", year: 1990, price_cents: 900, in_stock: true }] })));
+  const quoted = await run("books");
+  assert.equal(quoted.code, 0, quoted.stdout);
+  await run("doctor", "--clear");
+});
+
+test("a write that met a check was not done: it is sent once, nothing is read after it, and the output says so", async () => {
+  world.fake.clear();
+  world.fake.override("book-rename", BLOCK_PAGES["Cloudflare's block"]!);
+  const result = await run("books", "rename", "b-101", "--title", "The Glass Orchard III");
+  assert.equal(result.code, 1);
+  assert.match(result.stdout, /^code: BLOCKED$/m);
+  assert.match(result.stdout, /Nothing was changed by this request/);
+  assert.doesNotMatch(result.stdout, /outcome: (applied|unknown)/);
+  assert.equal(world.fake.sent("book-rename").length, 1);
+  assert.equal(world.fake.requests.at(-1)?.method, "PATCH", "a read follows the blocked write");
+});
+
 test("a read is retried over a passing server error; a lasting one is the site's error", async () => {
   world.fake.clear();
   world.fake.override("books-list", { status: 503, body: "busy" }, 1);
