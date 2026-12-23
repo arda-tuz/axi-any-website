@@ -1,0 +1,121 @@
+{
+ "fixture_version": 1,
+ "id": "feeds-one",
+ "feature": "what a feed holds",
+ "captured_at": "2026-12-23T09:51:18.438Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.threads.com",
+  "path": "/api/graphql",
+  "query": {},
+  "discriminator": {
+   "in": "body",
+   "key": "fb_api_req_friendly_name",
+   "value": "BarcelonaCustomFeedColumnMetadataQuery"
+  },
+  "headers": [
+   "accept",
+   "x-ig-app-id",
+   "content-type",
+   "x-csrftoken",
+   "cookie"
+  ],
+  "body": {
+   "kind": "form",
+   "shape": {
+    "fb_api_req_friendly_name": "string",
+    "doc_id": "string",
+    "variables": "string",
+    "fb_dtsg": "string"
+   }
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "feed": {
+     "id": "string",
+     "feed_name": "string",
+     "description": "string",
+     "feed_owner": {
+      "username": "string",
+      "id": "string"
+     },
+     "feed_followers": {
+      "total_followers_count": "number"
+     },
+     "is_public": "boolean",
+     "added_topics": {
+      "total_topics_count": "number"
+     },
+     "added_users": {
+      "total_user_count": "number"
+     },
+     "is_following": "boolean",
+     "is_viewer_owner": "boolean",
+     "tag_community_info": {
+      "is_community": "boolean",
+      "users_with_tag_count": "number",
+      "id": "string"
+     },
+     "entireListOfAddedUsers_FIXME": {
+      "edges": [
+       {
+        "node": {
+         "pk": "string",
+         "id": "string"
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "feed": {
+     "id": "10000000000000001",
+     "feed_name": "text 2",
+     "description": "",
+     "feed_owner": {
+      "username": "text 3",
+      "id": "10000000004"
+     },
+     "feed_followers": {
+      "total_followers_count": 5
+     },
+     "is_public": false,
+     "added_topics": {
+      "total_topics_count": 5
+     },
+     "added_users": {
+      "total_user_count": 5
+     },
+     "is_following": true,
+     "is_viewer_owner": true,
+     "tag_community_info": {
+      "is_community": true,
+      "users_with_tag_count": 6,
+      "id": "10000000000000007"
+     },
+     "entireListOfAddedUsers_FIXME": {
+      "edges": [
+       {
+        "node": {
+         "pk": "10000000008",
+         "id": "10000000008"
+        }
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

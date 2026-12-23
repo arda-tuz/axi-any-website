@@ -91,13 +91,13 @@ export function retryHint(code: string): string {
 }
 
 /** What each code means and what to do about it; the usage skill's table is generated from this. `NEEDS_BROWSER` is in it for a tool that has a command which hands over. */
-export function errorTable(siteError: string, siteChanged: string, bin: string, maintainSkill: string, handsOver = false): Array<{ code: string; meaning: string; todo: string }> {
+export function errorTable(siteError: string, siteChanged: string, bin: string, maintainSkill: string, handsOver = false, sessionless = false, prepares = false): Array<{ code: string; meaning: string; todo: string }> {
   return [
     { code: "VALIDATION_ERROR", meaning: "Wrong flag, argument or value (exit 2)", todo: "Read the message: it lists the valid flags or choices" },
-    { code: "AUTH_REQUIRED", meaning: "Not signed in, or the session expired", todo: `Get a session: \`${bin} auth --help\` lists the ways` },
-    { code: "FORBIDDEN", meaning: "The signed-in account may not do this", todo: "Tell the user; there is nothing to retry" },
+    ...(sessionless ? [] : [{ code: "AUTH_REQUIRED", meaning: "Not signed in, or the session expired", todo: `Get a session: \`${bin} auth --help\` lists the ways` }]),
+    { code: "FORBIDDEN", meaning: sessionless ? "The site does not give this to everyone" : "The signed-in account may not do this", todo: "Tell the user; there is nothing to retry" },
     { code: "NOT_FOUND", meaning: "No such item", todo: "Check the id with a list command" },
-    ...(handsOver ? [{ code: "NEEDS_BROWSER", meaning: "The site takes this from its own page only; nothing was done", todo: "Do the `steps` in a browser, then run the command in `read_back`" }] : []),
+    ...(handsOver ? [{ code: "NEEDS_BROWSER", meaning: `The site takes this from its own page only; ${prepares ? "at most what `prepared` names was done" : "nothing was done"}`, todo: "Do the `steps` in a browser, then run the command in `read_back`" }] : []),
     { code: "RATE_LIMITED", meaning: "The site asked the tool to slow down", todo: "Wait for the time in `retry`, then run the command again" },
     { code: "NETWORK_ERROR", meaning: "The site could not be reached", todo: "Retry later; reads were already retried" },
     { code: siteError, meaning: "The site refused the request", todo: "Read the site's own message in `error`" },

@@ -12,7 +12,7 @@ export type { Command, Entry, Group, LeafCommand, Output, Registry } from "./com
 export type { Act } from "./recipe.ts";
 export { framesFor, lookDir, sheets, spoken, subtitles, words, type Line, type Sheet, type Shot, type Words } from "./look.ts";
 export { noteRows, place } from "./trail.ts";
-export { defineHandOver, handOver, type HandOver, type HandOverDefinition } from "./hand-over.ts";
+export { defineHandOver, handOver, type HandOver, type HandOverDefinition, type Preparation } from "./hand-over.ts";
 export { addedKeys, checkRequires, conforms, expectRequires, expectShape, isMapShape, mergeShapes, normalizeShape, reportDrift, shapeOf } from "./contract.ts";
 export type { DriftDetail, Shape, Violation } from "./contract.ts";
 export { absorbSetCookies, cookieHeader, detectFormat, domainMatches, parseCookieHeader, parseImport, parseJsonSession, parseNetscape } from "./cookies.ts";
@@ -21,7 +21,7 @@ export type { DownloadItem, DownloadOptions, DownloadResult, DownloadRow, Manife
 export { errorTable, exitCodeFor, fail, GENERIC_CODES, ImpossibleOutput, isAxiError, KitError, retryHint, usage } from "./errors.ts";
 export type { ErrorCode, ErrorExtra, GenericCode } from "./errors.ts";
 export { formatBytes, safeDirname, safeFilename, splitExt, uniqueNames } from "./files.ts";
-export { defineApi, fillPath, form, graphql, isAuthRequired, isLoopback, multipart, page, pageData, persisted, resolveOrigin, rest, rpc, SiteClient } from "./http.ts";
+export { defineApi, fillPath, form, graphql, isAuthRequired, isLoopback, multipart, page, pageData, persisted, resolveOrigin, rest, rpc, SiteClient, upload } from "./http.ts";
 export type { Api, BodyKind, CallInput, ClientOptions, Discriminator, Method, Operation, PlannedRequest, ResponseView, UploadFile } from "./http.ts";
 export { at, dict, dicts, isDict, list, mapLimit, num, oneLine, str, strings, type Dict } from "./json.ts";
 export { KIT_VERSION } from "./kit-version.ts";

@@ -1,0 +1,13 @@
+# pub: Publications
+
+| ID | Feature | Where on the page | Command | Status | Evidence |
+|---|---|---|---|---|---|
+| pub-about | See a publication and the own subscription to it | `<name>.substack.com`, About | `substack-axi pub view <publication>` | covered | fixtures: publication-one, pub-mine; test: "a publication: what it is, what it costs, and the reader's subscription"; live: 2026-12-23 |
+| pub-archive | Its posts: newest, most liked, most discussed, by words | `<name>.substack.com/archive` | `substack-axi pub posts <publication>`, `substack-axi pub posts <publication> --sort top`, `substack-axi pub posts <publication> --search <words>` | covered | fixtures: pub-archive; test: "its posts by order and words, its people and what it recommends"; live: 2026-12-23 |
+| pub-writers | Who writes it | About, People | `substack-axi pub people <publication>` | covered | fixtures: pub-people; test: "its posts by order and words, its people and what it recommends"; live: 2026-12-23 |
+| pub-recommends | What it recommends | `/recommendations` | `substack-axi pub recommends <publication>` | covered | fixtures: pub-recommends, pub-one-list; test: "everything a publication recommends, those the account subscribes to as well"; live: 2026-12-23 |
+| pub-lists | The lists it keeps, what is in one, and the newest posts of one | a profile, Lists | `substack-axi pub lists <publication>`, `substack-axi pub one-list <publication> <list>`, `substack-axi pub list-feed <publication> <list>` | covered | fixtures: pub-lists, pub-one-list, pub-list-feed; test: "the lists a publication keeps, by number or short name, and the newest posts of one"; live: 2026-12-23 |
+| pub-mine | The own subscriptions | Settings, Subscriptions | `substack-axi pub list` | covered | fixtures: pub-mine; test: "its posts by order and words, its people and what it recommends"; live: 2026-12-23 |
+| pub-subscribe | Subscribe for free, and end it | a publication, Subscribe | `substack-axi pub subscribe <publication>`, `substack-axi pub unsubscribe <publication>` | covered | fixtures: pub-subscribe, pub-unsubscribe, my-address; test: "subscribe for free with the account's own address, and end it"; live: 2026-12-23 |
+| pub-emails | E-mails of a subscription off and on | Settings, a subscription | `substack-axi pub emails-off <publication>`, `substack-axi pub emails-on <publication>` | covered | fixtures: pub-emails; test: "e-mails off and on, hidden and shown on the profile"; live: 2026-12-23 |
+| pub-visible | Hide and show a subscription on the profile | Settings, a subscription | `substack-axi pub hide <publication>`, `substack-axi pub show <publication>` | covered | fixtures: pub-visibility; test: "e-mails off and on, hidden and shown on the profile"; live: 2026-12-23 |

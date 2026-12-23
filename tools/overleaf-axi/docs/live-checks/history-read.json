@@ -1,0 +1,27 @@
+{
+  "live_check_version": 1,
+  "row": "history-read",
+  "command": [
+    "overleaf-axi",
+    "history",
+    "read",
+    "<project>",
+    "<path>",
+    "<version>"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://www.overleaf.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 138,
+    "lines": 6,
+    "sha256": "5a651e11c5d6490e4be062eba941da72ffad8ebddf8c1f6feb5dda9d696488ff",
+    "shape": "text"
+  }
+}

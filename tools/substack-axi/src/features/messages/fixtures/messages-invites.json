@@ -1,0 +1,54 @@
+{
+ "fixture_version": 1,
+ "id": "messages-invites",
+ "feature": "requests from people you do not know; there was none, so the rows are written by hand after those of the inbox",
+ "captured_at": "2026-12-23T06:34:13.241Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://substack.com",
+  "path": "/api/v1/messages/dm/invites",
+  "query": {},
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "threads": [
+    {
+     "type": "string",
+     "id": "string",
+     "title": "string",
+     "subtitleBody": "string",
+     "timestamp": "string"
+    }
+   ],
+   "spamThreads": [
+    {
+     "type": "string",
+     "id": "string",
+     "title": "string",
+     "subtitleBody": "string",
+     "timestamp": "string"
+    }
+   ],
+   "more": "boolean",
+   "pendingInviteCount": "number"
+  },
+  "body": {
+   "threads": [],
+   "spamThreads": [],
+   "more": false,
+   "pendingInviteCount": 0
+  }
+ }
+}

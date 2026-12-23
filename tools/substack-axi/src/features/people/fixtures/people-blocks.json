@@ -1,0 +1,82 @@
+{
+ "fixture_version": 1,
+ "id": "people-blocks",
+ "feature": "whom the account blocks and mutes",
+ "captured_at": "2026-12-23T06:33:16.092Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://substack.com",
+  "path": "/api/v1/blocks",
+  "query": {},
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "blocks": [
+    {
+     "user": {
+      "id": "number",
+      "name": "string",
+      "handle": "string",
+      "bio": "string"
+     },
+     "publication": {
+      "id": "number",
+      "subdomain": "string",
+      "name": "string",
+      "user_id": "number",
+      "payments_state": "string"
+     }
+    }
+   ],
+   "mutes": [
+    {
+     "user": {
+      "id": "number",
+      "name": "string",
+      "handle": "string",
+      "bio": "string"
+     },
+     "publication": {
+      "id": "number",
+      "subdomain": "string",
+      "name": "string",
+      "user_id": "number",
+      "payments_state": "string"
+     }
+    }
+   ]
+  },
+  "body": {
+   "blocks": [],
+   "mutes": [
+    {
+     "user": {
+      "id": 1,
+      "name": "text 2",
+      "handle": "text 3",
+      "bio": "text 4"
+     },
+     "publication": {
+      "id": 5,
+      "subdomain": "text 3",
+      "name": "text 6",
+      "user_id": 1,
+      "payments_state": "text 7"
+     }
+    }
+   ]
+  }
+ }
+}

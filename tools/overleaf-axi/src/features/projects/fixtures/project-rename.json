@@ -1,0 +1,32 @@
+{
+ "fixture_version": 1,
+ "id": "project-rename",
+ "feature": "rename a project",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.overleaf.com",
+  "path": "/project/{project}/rename",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "newProjectName": "string"
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "text/plain; charset=utf-8"
+  },
+  "body_kind": "text",
+  "shape": null,
+  "body": "OK"
+ }
+}

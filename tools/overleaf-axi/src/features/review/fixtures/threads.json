@@ -1,0 +1,81 @@
+{
+ "fixture_version": 1,
+ "id": "threads",
+ "feature": "all comments with their messages",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://www.overleaf.com",
+  "path": "/project/{project}/threads",
+  "query": {},
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "*": {
+    "messages": [
+     {
+      "id": "string",
+      "content": "string",
+      "timestamp": "number",
+      "user_id": "string",
+      "user": {
+       "id": "string",
+       "first_name": "string",
+       "last_name": "string",
+       "email": "string"
+      },
+      "edited_at?": "number"
+     }
+    ],
+    "resolved?": "boolean"
+   }
+  },
+  "body": {
+   "key-1": {
+    "messages": [
+     {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaa2",
+      "content": "text 3",
+      "timestamp": 981173106004,
+      "user_id": "aaaaaaaaaaaaaaaaaaaaaaa5",
+      "user": {
+       "id": "aaaaaaaaaaaaaaaaaaaaaaa5",
+       "first_name": "text 6",
+       "last_name": "text 7",
+       "email": "user8@example.test"
+      }
+     },
+     {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaa9",
+      "content": "text 10",
+      "timestamp": 981173106011,
+      "user_id": "aaaaaaaaaaaaaaaaaaaaaaa5",
+      "user": {
+       "id": "aaaaaaaaaaaaaaaaaaaaaaa5",
+       "first_name": "text 6",
+       "last_name": "text 7",
+       "email": "user8@example.test"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "x_recon": {
+  "maps": [
+   "$"
+  ]
+ }
+}

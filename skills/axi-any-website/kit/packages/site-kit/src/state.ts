@@ -2,6 +2,7 @@ import { chmodSync, closeSync, existsSync, mkdirSync, openSync, readdirSync, rea
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { fail } from "./errors.ts";
+import { resolveOrigin } from "./http.ts";
 import type { Site } from "./site.ts";
 
 /**
@@ -86,6 +87,7 @@ const settingsPath = (site: Site): string => join(stateDir(site), "settings.json
 
 /** The stored session, or undefined when there is none or it lacks what the site declares as required. */
 export function readSession(site: Site): Session | undefined {
+  if (site.sessionless) return { origin: resolveOrigin(site), via: "import", cookies: {}, tokens: {}, savedAt: "" };
   const s = readJson<Session>(sessionPath(site));
   if (!s || typeof s !== "object" || typeof s.origin !== "string") return undefined;
   if (typeof s.cookies !== "object" || s.cookies === null) return undefined;

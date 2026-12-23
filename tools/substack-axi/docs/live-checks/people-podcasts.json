@@ -1,0 +1,45 @@
+{
+  "live_check_version": 1,
+  "row": "people-podcasts",
+  "command": [
+    "substack-axi",
+    "people",
+    "podcasts",
+    "<person>"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://substack.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 1014,
+    "lines": 10,
+    "sha256": "d763d311d4ac50500292347880b0a391a6bf59ceae01ae31bc6defc5b3c84d74",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "tabs": "string",
+      "as_of": "string",
+      "count": "string",
+      "showing": "string",
+      "open": "string",
+      "podcasts": [
+        {
+          "id": "string",
+          "title": "string",
+          "by": "string",
+          "about": "string",
+          "link": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

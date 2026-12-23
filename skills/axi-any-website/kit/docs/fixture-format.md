@@ -129,7 +129,7 @@ The fake server and `verify-params` share one definition of request identity:
 
 1. same `method`;
 2. same `origin`;
-3. the request's path fits `request.path` (each `{name}` matches one non-empty segment; everything else literally);
+3. the request's path fits `request.path` (each `{name}` matches one non-empty segment, or the part of one it stands for, as in `c-{id}`; everything else literally);
 4. if the fixture has a `discriminator`, the request carries that value in that place.
 
 When several fixtures fit, the more specific one wins: more literal path segments first, then a discriminator,
@@ -154,11 +154,12 @@ For every request the fake server received in the end-to-end run and matched to 
 - the query keys must be the fixture's (a key written `name?` may be present or absent);
 - the body kind must be the same, and the body keys must be the fixture's, at every depth, with the same kinds
   (`"*"` in the fixture is a map: any key, each value of that shape; an optional key `name?` may be absent; `"null"` says nothing about a kind; a file part of a multipart body is `"file"`);
+- for the upload of a file's bytes (`binary`) no header may be sent that the fixture does not name, with the same exceptions as below;
 - every header the fixture names must have been sent, whatever its name, except the ones the HTTP runtime
   sets by itself or that carry the session: `accept`, `accept-encoding`, `accept-language`, `cache-control`,
   `connection`, `content-length`, `content-type`, `cookie`, `dnt`, `host`, `if-modified-since`,
   `if-none-match`, `if-range`, `origin`, `pragma`, `priority`, `range`, `referer`, `te`,
-  `upgrade-insecure-requests`, `user-agent`, every `sec-...` and every `:pseudo` header. So list in
+  `upgrade-insecure-requests`, `user-agent`, every `sec-...` and every `:pseudo` header. (The kit sends no `sec-...` header at all.) So list in
   `request.headers` what the page's own code set (`x-csrf-token`, `csrf-token`, `client-version`,
   `authorization`); a full browser export does no harm.
 

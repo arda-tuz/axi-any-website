@@ -1,0 +1,11 @@
+# account: The account
+
+| ID | Feature | Where on the page | Command | Status | Evidence |
+|---|---|---|---|---|---|
+| account-view | See name, addresses and what the plan allows | `/user/settings`; `/user/subscription` | `overleaf-axi account view` | covered | fixtures: me, features, emails; test: "the account says who it is, what the plan allows, and whom one has worked with"; live: 2026-12-23 |
+| account-contacts | See whom one has shared projects with | The editor, Share, the suggestions below the address | `overleaf-axi account contacts` | covered | fixtures: contacts; test: "the account says who it is, what the plan allows, and whom one has worked with"; live: 2026-12-23 |
+| account-settings | See and change the settings of the editor | The editor, Settings, Editor and Appearance | `overleaf-axi account settings`, `overleaf-axi account set <setting> <value>` | covered | fixtures: page-editor, settings-set; test: "a setting of the editor is read with what it can be, set, and refused when it cannot be that"; live: 2026-12-23 |
+| account-words | See, add and take out own words of the spelling check | The editor, Settings, Dictionary | `overleaf-axi account words`, `overleaf-axi account learn <word>`, `overleaf-axi account unlearn <word>` | covered | fixtures: word-learn, word-forget; test: "words are taught to the spelling check and taken back"; live: 2026-12-23 |
+| account-notices | See the notices | `/project`, above the list | `overleaf-axi account notifications` | covered | fixtures: notifications, system-messages; test: "an invitation among the notices comes with the command that accepts it, and a notice is put away"; live: 2026-12-23 |
+| account-dismiss | Put a notice away | `/project`, a notice, its cross | `overleaf-axi account dismiss <id>` | built: no-live-instance: the account has no notice | fixtures: notification-dismiss; test: "an invitation among the notices comes with the command that accepts it, and a notice is put away" |
+| account-emails | See and choose which e-mails a project sends | The editor, Settings, Project notifications | `overleaf-axi account emails <project>`, `overleaf-axi account email <project> <level>` | covered | fixtures: mail-prefs, mail-prefs-set; test: "which e-mails a project sends is read and chosen"; live: 2026-12-23 |

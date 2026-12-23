@@ -1,0 +1,37 @@
+{
+  "live_check_version": 1,
+  "row": "history-deleted",
+  "command": [
+    "overleaf-axi",
+    "history",
+    "restore-file",
+    "<project>",
+    "<path>"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://www.overleaf.com",
+  "exit_code": 0,
+  "requests": 3,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 275,
+    "lines": 8,
+    "sha256": "abd52cc23b55de9cda36f8d59f32d88f75bf26685d4ad1e8a09ce6949de41361",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string"
+    }
+  }
+}

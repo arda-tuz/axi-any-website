@@ -1,0 +1,93 @@
+{
+ "fixture_version": 1,
+ "id": "feed-tabs",
+ "feature": "the tabs of Home in their order",
+ "captured_at": "2026-12-23T11:35:00.000Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.threads.com",
+  "path": "/api/graphql",
+  "query": {},
+  "discriminator": {
+   "in": "body",
+   "key": "fb_api_req_friendly_name",
+   "value": "BarcelonaEditFeedsDialogQuery"
+  },
+  "headers": [
+   "accept",
+   "x-ig-app-id",
+   "content-type",
+   "x-csrftoken",
+   "cookie"
+  ],
+  "body": {
+   "kind": "form",
+   "shape": {
+    "fb_api_req_friendly_name": "string",
+    "doc_id": "string",
+    "variables": "string",
+    "fb_dtsg": "string"
+   }
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "xdt_text_app_all_followed_interest_feeds": {
+     "interest_feeds": [
+      {
+       "feed_name": "string",
+       "feed_type": "string",
+       "id": "string",
+       "added_topics": {
+        "total_topics_count": "number"
+       },
+       "added_users": {
+        "total_user_count": "number"
+       },
+       "tag_community_info": "null"
+      }
+     ]
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "xdt_text_app_all_followed_interest_feeds": {
+     "interest_feeds": [
+      {
+       "feed_name": "text 1",
+       "feed_type": "for_you",
+       "id": "10000000000000002",
+       "added_topics": {
+        "total_topics_count": 3
+       },
+       "added_users": {
+        "total_user_count": 4
+       },
+       "tag_community_info": null
+      },
+      {
+       "feed_name": "text 5",
+       "feed_type": "composite_list",
+       "id": "10000000000000006",
+       "added_topics": {
+        "total_topics_count": 7
+       },
+       "added_users": {
+        "total_user_count": 8
+       },
+       "tag_community_info": null
+      }
+     ]
+    }
+   }
+  }
+ }
+}

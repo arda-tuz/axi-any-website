@@ -1,0 +1,61 @@
+{
+ "fixture_version": 1,
+ "id": "lib-edit",
+ "feature": "change an entry",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "PUT",
+  "origin": "https://www.overleaf.com",
+  "path": "/library/references/{entry}",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "key": "string",
+    "type": "string",
+    "fields": [
+     {
+      "name": "string",
+      "editableValue": "string"
+     }
+    ]
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "id": "string",
+   "key": "string",
+   "type": "string",
+   "fields": [
+    {
+     "name": "string",
+     "editableValue": "string"
+    }
+   ],
+   "updatedAt": "string"
+  },
+  "body": {
+   "id": "aaaaaaaaaaaaaaaaaaaaaaa1",
+   "key": "text 2",
+   "type": "article",
+   "fields": [
+    {
+     "name": "text 3",
+     "editableValue": "text 4"
+    }
+   ],
+   "updatedAt": "2001-02-03T04:05:06.000Z"
+  }
+ }
+}

@@ -1,0 +1,41 @@
+{
+  "live_check_version": 1,
+  "row": "saved-make",
+  "command": [
+    "threads-axi",
+    "saved",
+    "edit-folder",
+    "<folder>",
+    "--name",
+    "<name>",
+    "--color",
+    "blue"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://www.threads.com",
+  "exit_code": 0,
+  "requests": 3,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 244,
+    "lines": 7,
+    "sha256": "1ac7470bed75932edb81faf8f4499c46dafc2180216f0d0c6c140480b94d0e99",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "before": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string"
+    }
+  }
+}

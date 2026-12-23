@@ -1,0 +1,89 @@
+{
+ "fixture_version": 1,
+ "id": "compile",
+ "feature": "compile a project",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.overleaf.com",
+  "path": "/project/{project}/compile",
+  "query": {
+   "enable_pdf_caching?": "string"
+  },
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "rootDoc_id": "string|null",
+    "rootResourcePath?": "string",
+    "draft": "boolean",
+    "check": "string",
+    "incrementalCompilesEnabled": "boolean",
+    "stopOnFirstError": "boolean",
+    "editorId?": "string"
+   }
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "status": "string",
+   "buildId": "string",
+   "outputFiles": [
+    {
+     "path": "string",
+     "url": "string",
+     "type": "string",
+     "build": "string",
+     "ranges?": [
+      {
+       "start": "number",
+       "end": "number",
+       "hash": "string"
+      }
+     ],
+     "size?": "number",
+     "createdAt?": "string"
+    }
+   ],
+   "compileGroup": "string",
+   "clsiServerId": "string",
+   "pdfDownloadDomain": "string"
+  },
+  "body": {
+   "status": "success",
+   "buildId": "text 2",
+   "outputFiles": [
+    {
+     "path": "text 3",
+     "url": "/synthesized/4",
+     "type": "aux",
+     "build": "text 2"
+    },
+    {
+     "path": "text 5",
+     "url": "/synthesized/6",
+     "type": "bbl",
+     "build": "text 2"
+    },
+    {
+     "path": "text 7",
+     "url": "/synthesized/8",
+     "type": "blg",
+     "build": "text 2"
+    }
+   ],
+   "compileGroup": "text 9",
+   "clsiServerId": "text 10",
+   "pdfDownloadDomain": "https://example.test/synthesized/11"
+  }
+ }
+}

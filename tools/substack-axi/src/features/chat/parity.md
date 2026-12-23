@@ -1,0 +1,12 @@
+# chat: Chats of publications
+
+| ID | Feature | Where on the page | Command | Status | Evidence |
+|---|---|---|---|---|---|
+| chat-threads | Read the chat of a publication: its threads, newest first | `/chat`, a publication | `substack-axi chat list <channel>` | covered | fixtures: chat-channel, chat-threads; test: "a chat: its threads by pages, newest first, and what the reader may do there"; live: 2026-12-23 |
+| chat-thread | Read a thread with its replies | a thread of a chat | `substack-axi chat view <thread>` | covered | fixtures: chat-thread, chat-replies; test: "a thread is read with its replies and what each answers; one for paying readers says why there are none"; live: 2026-12-23 |
+| chat-who-reacted | See who reacted to a thread, and the names of the reactions | a thread, the reactions | `substack-axi chat reactors <thread>`, `substack-axi chat reactions` | covered | fixtures: chat-reactions, reaction-names; test: "the reactions: who gave which, and the names there are"; live: 2026-12-23 |
+| chat-find | Search in a chat | a chat, Search | `substack-axi chat search <channel> <words>` | covered | fixtures: chat-search; test: "search finds threads and replies, each with the thread to open"; live: 2026-12-23 |
+| chat-answer | Answer a thread, quote a reply, delete an own reply | a thread, the text box | `substack-axi chat reply <thread> --text <text>`, `substack-axi chat delete <thread> <reply>` | built: no-live-instance: in every chat this account can open, only paying readers may answer | fixtures: chat-reply, chat-delete; test: "a reply is written with a quote and deleted again; another person's reply is not" |
+| chat-reaction | React to a thread and take it back | a thread, Add reaction | `substack-axi chat react <thread>`, `substack-axi chat unreact <thread>` | covered | fixtures: chat-react, chat-unreact; test: "react and unreact change the reader's own reaction only"; live: 2026-12-23 |
+| chat-quiet | Mute and unmute a chat | a chat, the three dots | `substack-axi chat mute <channel>`, `substack-axi chat unmute <channel>` | covered | fixtures: chat-mute; test: "mute and pin of a chat, and back"; live: 2026-12-23 |
+| chat-top | Pin and unpin a chat | a chat, the three dots | `substack-axi chat pin <channel>`, `substack-axi chat unpin <channel>` | covered | fixtures: chat-pin, chat-unpin; test: "mute and pin of a chat, and back"; live: 2026-12-23 |

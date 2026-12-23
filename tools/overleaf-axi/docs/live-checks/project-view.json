@@ -1,0 +1,57 @@
+{
+  "live_check_version": 1,
+  "row": "project-view",
+  "command": [
+    "overleaf-axi",
+    "projects",
+    "view",
+    "<project>"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://www.overleaf.com",
+  "exit_code": 0,
+  "requests": 5,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 2159,
+    "lines": 34,
+    "sha256": "0d7011575e66e744e5a414500f44a89463035b4b483a4740955db45714d89623",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "tabs": "string",
+      "as_of": "string",
+      "project": {
+        "id": "string",
+        "name": "string",
+        "role": "string",
+        "owner": "string",
+        "changed": "string",
+        "stands": "string",
+        "tags": "string",
+        "main_file": "string",
+        "compiler": "string",
+        "tex_live": "string",
+        "spelling": "string",
+        "people": "string",
+        "files": "string"
+      },
+      "place": {
+        "in": "string",
+        "row": "string",
+        "above": "string",
+        "below": "string"
+      },
+      "actions": [
+        {
+          "action": "string",
+          "command": "string"
+        }
+      ]
+    }
+  }
+}

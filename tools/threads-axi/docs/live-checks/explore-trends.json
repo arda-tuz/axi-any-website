@@ -1,0 +1,30 @@
+{
+  "live_check_version": 1,
+  "row": "explore-trends",
+  "command": [
+    "threads-axi",
+    "explore",
+    "trends"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://www.threads.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 340,
+    "lines": 5,
+    "sha256": "3a3e756c53af9a46d08f027e609d9c23627d041ede6cd987c014f6474c66ae6c",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "tabs": "string",
+      "as_of": "string",
+      "trends": "string"
+    }
+  }
+}

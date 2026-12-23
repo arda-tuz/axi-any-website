@@ -1,0 +1,28 @@
+{
+ "fixture_version": 1,
+ "id": "notification-dismiss",
+ "feature": "put a notice away",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "DELETE",
+  "origin": "https://www.overleaf.com",
+  "path": "/notifications/{notification}",
+  "query": {},
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "text/plain; charset=utf-8"
+  },
+  "body_kind": "text",
+  "body": "OK",
+  "shape": null
+ }
+}

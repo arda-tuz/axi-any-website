@@ -239,6 +239,7 @@ const askWrite = defineWrite(api, {
     ],
     examples: [`${BIN} instr-live ask --summary "deneme hoca canli soru" --body "deneme" --folders other --class <id>`, `${BIN} instr-live ask --summary "deneme hoca canli soru" --body-file question.md --folders other --dry-run`],
   },
+  noDiff: `a new post has no state before it: \`${BIN} instr-live session\` shows it`,
   plan: async (parsed) => {
     const nid = classOf(parsed).value;
     const type = flagString(parsed, "type") ?? "question";

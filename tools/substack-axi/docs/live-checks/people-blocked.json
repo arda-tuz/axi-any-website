@@ -1,0 +1,29 @@
+{
+  "live_check_version": 1,
+  "row": "people-blocked",
+  "command": [
+    "substack-axi",
+    "people",
+    "blocked"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://substack.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 150,
+    "lines": 4,
+    "sha256": "a57fa6066affb78b62ff41fcee5d1237f241b88a59aa53ccd138264b9e49a6da",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "as_of": "string",
+      "people": "string"
+    }
+  }
+}

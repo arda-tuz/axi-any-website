@@ -1,0 +1,30 @@
+{
+ "fixture_version": 1,
+ "id": "people-unblock",
+ "feature": "take a block or a mute back",
+ "captured_at": "2026-12-23T06:35:05.607Z",
+ "request": {
+  "method": "DELETE",
+  "origin": "https://substack.com",
+  "path": "/api/v1/blocks/{id}",
+  "query": {
+   "surface": "string"
+  },
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {},
+  "body": {}
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "fixture_version": 1,
+ "id": "chat-channel",
+ "feature": "one channel",
+ "captured_at": "2026-12-23T06:33:49.224Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://substack.com",
+  "path": "/api/v1/chat/channels/{id}",
+  "query": {},
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "channel": {
+    "id": "string",
+    "publication_id": "number",
+    "name": "string",
+    "description": "null|string",
+    "post_permission": "string",
+    "reply_permission": "string",
+    "member_count_string": "string",
+    "is_member": "boolean"
+   }
+  },
+  "body": {
+   "channel": {
+    "id": "00000000-0000-4000-8000-000000000001",
+    "publication_id": 2,
+    "name": "text 3",
+    "description": null,
+    "post_permission": "text 4",
+    "reply_permission": "text 4",
+    "member_count_string": "text 5",
+    "is_member": true
+   }
+  }
+ }
+}

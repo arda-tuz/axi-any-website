@@ -1,0 +1,150 @@
+{
+ "fixture_version": 1,
+ "id": "draft",
+ "feature": "one draft",
+ "captured_at": "2026-12-23T06:34:10.470Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://substack.com",
+  "path": "/api/v1/feed/drafts/{id}",
+  "query": {},
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "draft": {
+    "id": "number",
+    "body": "string",
+    "body_json": {
+     "type": "string",
+     "content": [
+      {
+       "type": "string",
+       "content?": [
+        {
+         "type": "string",
+         "text?": "string",
+         "marks?": [
+          {
+           "type": "string",
+           "attrs?": {
+            "*": "string"
+           }
+          }
+         ],
+         "attrs?": {
+          "*": "string"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "publication_id": "null|number",
+    "post_id": "null",
+    "user_id": "number",
+    "type": "string",
+    "date": "string",
+    "edited_at": "null|string",
+    "ancestor_path": "string",
+    "reply_minimum_role": "string",
+    "trigger_at": "null|string",
+    "attachments": [
+     {
+      "id": "string",
+      "type": "string",
+      "imageUrl?": "string",
+      "imageWidth?": "number",
+      "imageHeight?": "number",
+      "linkMetadata?": {
+       "url": "string",
+       "host": "string",
+       "title": "string"
+      },
+      "is_saved?": "boolean",
+      "options?": [
+       {
+        "id": "number",
+        "label": "string",
+        "votes": "number"
+       }
+      ],
+      "totalVotes?": "number",
+      "endsAt?": "string",
+      "myVoteOptionId?": "null|number",
+      "expiry?": "number"
+     }
+    ]
+   }
+  },
+  "body": {
+   "draft": {
+    "id": 1,
+    "body": "text 2",
+    "body_json": {
+     "type": "doc",
+     "content": [
+      {
+       "type": "paragraph",
+       "content": [
+        {
+         "type": "text",
+         "text": "text 3"
+        }
+       ]
+      }
+     ]
+    },
+    "publication_id": null,
+    "post_id": null,
+    "user_id": 4,
+    "type": "feed",
+    "date": "2001-02-03T04:05:06.000Z",
+    "edited_at": null,
+    "ancestor_path": "",
+    "reply_minimum_role": "everyone",
+    "trigger_at": null,
+    "attachments": [
+     {
+      "id": "00000000-0000-4000-8000-000000000007",
+      "type": "image",
+      "imageUrl": "https://example.test/synthesized/8",
+      "imageWidth": 9,
+      "imageHeight": 10
+     },
+     {
+      "id": "00000000-0000-4000-8000-000000000011",
+      "type": "poll",
+      "options": [
+       {
+        "id": 12,
+        "label": "text 13",
+        "votes": 0
+       },
+       {
+        "id": 14,
+        "label": "text 15",
+        "votes": 0
+       }
+      ],
+      "totalVotes": 0,
+      "endsAt": "2001-02-03T04:05:06.000Z",
+      "myVoteOptionId": null,
+      "expiry": 17
+     }
+    ]
+   }
+  }
+ }
+}

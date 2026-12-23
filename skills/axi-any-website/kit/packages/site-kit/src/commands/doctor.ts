@@ -74,7 +74,8 @@ export function doctorCommand<Id extends string>(api: Api<Id>): Command {
       });
 
       let client: SiteClient | undefined;
-      if (!readSession(site)) skip("session", "not signed in: the checks that need the account are skipped");
+      if (site.sessionless) client = api.client();
+      else if (!readSession(site)) skip("session", "not signed in: the checks that need the account are skipped");
       else {
         client = await run("session", async () => {
           const c = api.client();

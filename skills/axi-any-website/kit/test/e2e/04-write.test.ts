@@ -54,6 +54,12 @@ const newsletter = defineWrite(api, {
   }),
 });
 
+const unsubscribe = defineWrite(api, {
+  spec: { path: "books unsubscribe", summary: "Leave the newsletter", examples: [\`\${BIN} books unsubscribe\`] },
+  noDiff: "the shop shows the setting nowhere: look into your mail",
+  plan: async () => ({ target: "the newsletter setting", effect: "the account leaves the newsletter", operation: "newsletter-set", input: { body: { subscribed: "false" } }, done: "left the newsletter" }),
+});
+
 const relabel = defineWrite(api, {
   spec: { path: "books relabel", summary: "Rename a book and print all the site answers", positionals: [{ name: "book", desc: "Book id", required: true }], examples: [\`\${BIN} books relabel b-101\`] },
   plan: async (parsed) => ({
@@ -77,6 +83,14 @@ const reshelve = defineWrite(api, {
   },
 });
 
+const restock = defineWrite(api, {
+  spec: { path: "books restock", summary: "Rename a book and look at it afterwards only", positionals: [{ name: "book", desc: "Book id", required: true }], examples: [\`\${BIN} books restock b-101\`] },
+  plan: async (parsed) => {
+    const path = { id: String(parsed.positionals[0]) };
+    return { target: "a book", effect: "the book gets the title Restocked", operation: "book-rename", input: { path, body: { title: "Restocked" } }, read: async () => ({ title: String((await api.call("book-get", { path }) as { title: string }).title) }), done: "restocked" };
+  },
+});
+
 const shelf: Command = {
   spec: { path: "books shelf", summary: "Say which shelf a command would work on", flags: [{ name: "shelf", type: "string", value: "<id>", desc: "Shelf id" }], examples: [\`\${BIN} books shelf --shelf s-1\`] },
   run: async (parsed) => ({ ...target(api.site, parsed, "shelf") }),
@@ -89,7 +103,7 @@ before(async () => {
   edit(join(copy.root, BOOKS, "commands.ts"), (text) =>
     text
       .replace("const books: Group = {", PLANTED)
-      .replace("subcommands: { list, view: show, rename, sample },", "subcommands: { list, view: show, rename, sample, retitle, newsletter, relabel, reshelve, shelf },")
+      .replace("subcommands: { list, view: show, rename, sample },", "subcommands: { list, view: show, rename, sample, retitle, newsletter, unsubscribe, relabel, reshelve, restock, shelf },")
       .replace("  safeFilename,\n", "  safeFilename,\n  target,\n"),
   );
   // The site names one book of a target, and cannot name any other: that never fails a command.
@@ -218,6 +232,14 @@ test("accepted by the site but the item reads as before: outcome unknown, not ap
   assert.equal(renames().length, 1);
 });
 
+test("the read after a write fails: outcome unknown, with the reason the site gave", async () => {
+  world.fake.override("book-get", { status: 422, body: { error: { code: "closed", message: "the shelf is being counted" } } }, 1);
+  const result = await run("books", "restock", "b-111", "--json");
+  assert.equal(result.code, 0, result.stdout);
+  assert.equal(result.json().outcome, "unknown");
+  assert.match(result.json().changed, /^could not be read back \(.+\): .*the shelf is being counted/);
+});
+
 test("a field that reads back otherwise than asked is not `applied`: the note gives both values", async () => {
   world.fake.override("book-rename", { body: { id: "b-106", title: "A Title Cut", updated_at: "2026-01-05T10:00:00Z" } });
   const result = await run("books", "rename", "b-106", "--title", "A Title Cut Short", "--json");
@@ -269,6 +291,19 @@ test("a write with nothing to read back costs one request and says accepted, wit
   assert.equal(world.fake.requests.length, 0);
 });
 
+test("a write that says why it has no --diff does not offer it: the help and the answer to the flag say the reason", async () => {
+  world.fake.clear();
+  const help = (await run("books", "unsubscribe", "--help", "--json")).json();
+  assert.ok("--dry-run" in help.flags && !("--diff" in help.flags), JSON.stringify(help.flags));
+  assert.ok(help.notes.includes("No --diff here: the shop shows the setting nowhere: look into your mail"));
+  const asked = await run("books", "unsubscribe", "--diff");
+  assert.equal(asked.code, 2);
+  assert.match(asked.stdout, /flag --diff is not valid for `books unsubscribe`/);
+  assert.match(asked.stdout, /the shop shows the setting nowhere/);
+  assert.equal(world.fake.requests.length, 0);
+  assert.equal((await run("books", "unsubscribe", "--json")).json().outcome, "accepted");
+});
+
 test("the answer to a write is lost but the change is there: applied, on the evidence of one read", async () => {
   world.fake.clear();
   world.fake.cut("book-rename", 0);
@@ -304,6 +339,23 @@ test("the answer to a write is lost and the change is not there: an error with o
   assert.equal(bare.json().code, "NETWORK_ERROR");
   assert.equal(bare.json().outcome, "unknown");
   assert.equal(world.fake.sent("newsletter-set").length, 1);
+});
+
+test("the site answers a change with an error and has made it all the same: one read says so; an error about a change that is not there stays an error", async () => {
+  const error = { status: 422, body: { error: { code: "busy", message: "error performing query" } } };
+  world.fake.clear();
+  world.fake.override("book-rename", error, 1);
+  world.site.books.find((book) => book.id === "b-110")!.title = "Made";
+  const made = await run("books", "rename", "b-110", "--title", "Made", "--json");
+  assert.equal(made.code, 0, made.stdout);
+  assert.equal(made.json().outcome, "applied");
+  assert.match(made.json().note, /^the site answered with an error, but .* reads as asked for: .*error performing query/);
+  assert.deepEqual(fixturesSent(), ["book-rename", "book-get"]);
+
+  world.fake.override("book-rename", error, 1);
+  const refused = await run("books", "rename", "b-110", "--title", "Not made", "--json");
+  assert.equal(refused.code, 1);
+  assert.match(refused.json().error, /error performing query/);
 });
 
 test("a write is not retried over a server error, and a refusal carries the site's reason", async () => {

@@ -1,0 +1,593 @@
+{
+ "fixture_version": 1,
+ "id": "note-one",
+ "feature": "one note or comment",
+ "captured_at": "2026-12-23T06:32:04.854Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://substack.com",
+  "path": "/api/v1/reader/comment/{id}",
+  "query": {},
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "item": {
+    "entity_key": "string",
+    "type": "string",
+    "context": {
+     "users": [],
+     "timestamp": "string",
+     "type": "string",
+     "source": "string"
+    },
+    "publication": {
+     "copyright": "string",
+     "created_at": "string",
+     "custom_domain": "null|string",
+     "hero_text": "string",
+     "id": "number",
+     "language": "string",
+     "name": "string",
+     "payments_state": "string",
+     "subdomain": "string",
+     "type": "string",
+     "plans": [
+      {
+       "id": "string",
+       "object": "string",
+       "active": "boolean",
+       "amount": "number",
+       "currency": "string",
+       "interval": "string"
+      }
+     ],
+     "author_name": "string",
+     "rankingDetail": "string",
+     "rankingDetailFreeIncluded": "string",
+     "sections": [],
+     "contributors": [
+      {
+       "name": "string",
+       "handle": "string",
+       "role": "string",
+       "owner": "boolean",
+       "user_id": "number",
+       "bio": "string",
+       "status": {
+        "leaderboard": "null"
+       }
+      }
+     ],
+     "bundles": [],
+     "hostname": "string"
+    },
+    "post": {
+     "id": "number",
+     "publication_id": "number",
+     "title": "string",
+     "social_title": "string",
+     "type": "string",
+     "slug": "string",
+     "post_date": "string",
+     "audience": "string",
+     "podcast_duration": "null|number",
+     "write_comment_permissions": "string",
+     "canonical_url": "string",
+     "restacks": "number",
+     "reactions": {
+      "*": "number"
+     },
+     "subtitle": "string",
+     "cover_image": "string",
+     "podcast_url": "null|string",
+     "podcastUpload": "null",
+     "description": "string",
+     "body_json": "null",
+     "body_html": "null|string",
+     "truncated_body_text": "string",
+     "wordcount": "number",
+     "language": "string",
+     "postTags": [],
+     "publishedBylines": [
+      {
+       "id": "number",
+       "name": "string",
+       "handle": "string",
+       "bio": "string",
+       "publicationUsers": [
+        {
+         "id": "number",
+         "user_id": "number",
+         "publication_id": "number",
+         "role": "string",
+         "public": "boolean",
+         "publication": {
+          "id": "number",
+          "name": "string",
+          "subdomain": "string",
+          "custom_domain": "null|string",
+          "hero_text": "string",
+          "created_at": "string",
+          "copyright": "string",
+          "payments_state": "string",
+          "language": "null|string"
+         }
+        }
+       ],
+       "status": {
+        "leaderboard": "null"
+       },
+       "primary_publication": {
+        "id": "number",
+        "subdomain": "string",
+        "name": "string",
+        "user_id": "number",
+        "payments_state": "string"
+       }
+      }
+     ],
+     "reaction": "boolean",
+     "reaction_count": "number",
+     "comment_count": "number",
+     "is_saved": "boolean",
+     "saved_at": "null|string",
+     "max_read_progress": "number",
+     "max_audio_progress": "number",
+     "max_video_progress": "number",
+     "restacked": "boolean",
+     "is_ai_generated_text": "boolean"
+    },
+    "comment": {
+     "id": "number",
+     "body": "string",
+     "body_json": {
+      "type": "string",
+      "content": [
+       {
+        "type": "string",
+        "content?": [
+         {
+          "type": "string",
+          "text?": "string",
+          "marks?": [
+           {
+            "type": "string",
+            "attrs?": {
+             "*": "string"
+            }
+           }
+          ],
+          "attrs?": {
+           "*": "string"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "publication_id": "null|number",
+     "post_id": "null|number",
+     "user_id": "number",
+     "type": "string",
+     "date": "string",
+     "edited_at": "null|string",
+     "ancestor_path": "string",
+     "reply_minimum_role": "null|string",
+     "name": "string",
+     "bio": "null|string",
+     "handle": "string",
+     "reaction_count": "number",
+     "reactions": {
+      "*": "number"
+     },
+     "restacks": "number",
+     "restacked": "boolean",
+     "children_count": "number",
+     "descendants_count": "number",
+     "attachments": [
+      {
+       "id": "string",
+       "type": "string",
+       "imageUrl?": "string",
+       "imageWidth?": "number",
+       "imageHeight?": "number",
+       "linkMetadata?": {
+        "url": "string",
+        "host": "string",
+        "title": "string"
+       },
+       "is_saved?": "boolean",
+       "options?": [
+        {
+         "id": "number",
+         "label": "string",
+         "votes": "number"
+        }
+       ],
+       "totalVotes?": "number",
+       "endsAt?": "string",
+       "myVoteOptionId?": "null|number",
+       "expiry?": "number",
+       "publication?": {
+        "copyright": "string",
+        "created_at": "string",
+        "custom_domain": "null|string",
+        "hero_text": "string",
+        "id": "number",
+        "language": "string",
+        "name": "string",
+        "payments_state": "string",
+        "subdomain": "string",
+        "type": "string",
+        "plans": [
+         {
+          "id": "string",
+          "object?": "string",
+          "active": "boolean",
+          "amount": "number",
+          "currency": "string",
+          "interval": "string",
+          "name?": "string"
+         }
+        ],
+        "author_name": "string",
+        "rankingDetail": "string",
+        "rankingDetailFreeIncluded": "string",
+        "sections": [],
+        "contributors": [
+         {
+          "name": "string",
+          "handle": "string",
+          "role": "string",
+          "owner": "boolean",
+          "user_id": "number",
+          "bio": "string",
+          "status": {
+           "leaderboard": "null"
+          }
+         }
+        ],
+        "bundles": [],
+        "hostname": "string"
+       },
+       "post?": {
+        "id": "number",
+        "publication_id": "number",
+        "title": "string",
+        "social_title": "null|string",
+        "type": "string",
+        "slug": "string",
+        "post_date": "string",
+        "audience": "string",
+        "podcast_duration": "null|number",
+        "write_comment_permissions": "string",
+        "canonical_url": "string",
+        "restacks": "number",
+        "reactions": {
+         "*": "number"
+        },
+        "subtitle": "string",
+        "cover_image": "string",
+        "podcast_url": "null|string",
+        "podcastUpload": "null",
+        "description": "string",
+        "body_json": "null",
+        "body_html": "null|string",
+        "truncated_body_text": "string",
+        "wordcount": "number",
+        "language": "string",
+        "postTags": [],
+        "publishedBylines": [
+         {
+          "id": "number",
+          "name": "string",
+          "handle": "string",
+          "bio": "string",
+          "publicationUsers": [
+           {
+            "id": "number",
+            "user_id": "number",
+            "publication_id": "number",
+            "role": "string",
+            "public": "boolean",
+            "publication": {
+             "id": "number",
+             "name": "string",
+             "subdomain": "string",
+             "custom_domain": "null|string",
+             "hero_text": "string",
+             "created_at": "string",
+             "copyright": "string",
+             "payments_state": "string",
+             "language": "null|string"
+            }
+           }
+          ],
+          "status": {
+           "leaderboard": "null"
+          },
+          "primary_publication": {
+           "id": "number",
+           "subdomain": "string",
+           "custom_domain": "string",
+           "name": "string",
+           "user_id": "number",
+           "payments_state": "string"
+          }
+         }
+        ],
+        "reaction": "boolean",
+        "reaction_count": "number",
+        "comment_count": "number",
+        "is_saved": "boolean",
+        "saved_at": "null|string",
+        "max_read_progress": "number",
+        "max_audio_progress": "number",
+        "max_video_progress": "number",
+        "restacked": "boolean"
+       },
+       "postSelection?": "null",
+       "publicationRecommendation?": {
+        "id": "number",
+        "recommended_publication_id": "number",
+        "recommending_publication_id": "number",
+        "created_at": "string",
+        "description": "null|string",
+        "recommendingPublication": {
+         "id": "number",
+         "name": "string",
+         "subdomain": "string",
+         "custom_domain": "null|string",
+         "hero_text": "string",
+         "author_name": "string"
+        },
+        "recommendedPublication": {
+         "id": "number",
+         "name": "string",
+         "subdomain": "string",
+         "custom_domain": "null|string",
+         "hero_text": "string",
+         "author_name": "string"
+        }
+       }
+      }
+     ],
+     "language": "null|string",
+     "is_ai_generated_text": "boolean",
+     "reaction?": "string",
+     "is_saved?": "boolean"
+    },
+    "parentComments": [],
+    "canReply": "boolean"
+   }
+  },
+  "body": {
+   "item": {
+    "entity_key": "text 1",
+    "type": "comment",
+    "context": {
+     "users": [],
+     "timestamp": "2001-02-03T04:05:06.000Z",
+     "type": "note",
+     "source": "text 3"
+    },
+    "publication": null,
+    "post": null,
+    "comment": {
+     "id": 4,
+     "body": "",
+     "body_json": null,
+     "publication_id": null,
+     "post_id": null,
+     "user_id": 5,
+     "type": "feed",
+     "date": "2001-02-03T04:05:06.000Z",
+     "edited_at": null,
+     "ancestor_path": "",
+     "reply_minimum_role": "everyone",
+     "name": "text 7",
+     "bio": "text 8",
+     "handle": "text 9",
+     "reaction_count": 10,
+     "reactions": {},
+     "restacks": 0,
+     "restacked": false,
+     "children_count": 0,
+     "descendants_count": 0,
+     "attachments": [
+      {
+       "id": "00000000-0000-4000-8000-000000000011",
+       "type": "post",
+       "publication": {
+        "copyright": "text 7",
+        "created_at": "2001-02-03T04:05:06.000Z",
+        "custom_domain": null,
+        "hero_text": "text 13",
+        "id": 14,
+        "language": "text 15",
+        "name": "text 16",
+        "payments_state": "text 17",
+        "subdomain": "text 18",
+        "type": "newsletter",
+        "plans": [
+         {
+          "id": "text 19",
+          "object": "text 20",
+          "active": true,
+          "amount": 21,
+          "currency": "text 22",
+          "interval": "text 23"
+         },
+         {
+          "id": "text 24",
+          "object": "text 20",
+          "active": true,
+          "amount": 25,
+          "currency": "text 22",
+          "interval": "text 26"
+         }
+        ],
+        "author_name": "text 7",
+        "rankingDetail": "text 27",
+        "rankingDetailFreeIncluded": "text 28",
+        "sections": [],
+        "contributors": [
+         {
+          "name": "text 7",
+          "handle": "text 9",
+          "role": "text 29",
+          "owner": true,
+          "user_id": 5,
+          "bio": "text 8",
+          "status": {
+           "leaderboard": null
+          }
+         }
+        ],
+        "bundles": [],
+        "hostname": "text 30"
+       },
+       "post": {
+        "id": 31,
+        "publication_id": 14,
+        "title": "text 32",
+        "social_title": null,
+        "type": "newsletter",
+        "slug": "text 33",
+        "post_date": "2001-02-03T04:05:06.000Z",
+        "audience": "everyone",
+        "podcast_duration": null,
+        "write_comment_permissions": "text 6",
+        "canonical_url": "https://example.test/synthesized/35",
+        "restacks": 10,
+        "reactions": {},
+        "subtitle": "",
+        "cover_image": "https://example.test/synthesized/36",
+        "podcast_url": null,
+        "podcastUpload": null,
+        "description": "text 37",
+        "body_json": null,
+        "body_html": null,
+        "truncated_body_text": "text 38",
+        "wordcount": 39,
+        "language": "text 40",
+        "postTags": [],
+        "publishedBylines": [
+         {
+          "id": 5,
+          "name": "text 7",
+          "handle": "text 9",
+          "bio": "text 8",
+          "publicationUsers": [
+           {
+            "id": 41,
+            "user_id": 5,
+            "publication_id": 42,
+            "role": "text 29",
+            "public": true,
+            "publication": {
+             "id": 42,
+             "name": "text 43",
+             "subdomain": "text 9",
+             "custom_domain": "text 44",
+             "hero_text": "text 45",
+             "created_at": "2001-02-03T04:05:06.000Z",
+             "copyright": "text 47",
+             "payments_state": "text 17",
+             "language": null
+            }
+           },
+           {
+            "id": 48,
+            "user_id": 5,
+            "publication_id": 49,
+            "role": "text 29",
+            "public": true,
+            "publication": {
+             "id": 49,
+             "name": "text 50",
+             "subdomain": "text 51",
+             "custom_domain": null,
+             "hero_text": "text 52",
+             "created_at": "2001-02-03T04:05:06.000Z",
+             "copyright": "text 7",
+             "payments_state": "text 17",
+             "language": null
+            }
+           }
+          ],
+          "status": {
+           "leaderboard": null
+          },
+          "primary_publication": {
+           "id": 42,
+           "subdomain": "text 9",
+           "custom_domain": "text 44",
+           "name": "text 43",
+           "user_id": 5,
+           "payments_state": "text 17"
+          }
+         }
+        ],
+        "reaction": false,
+        "reaction_count": 54,
+        "comment_count": 0,
+        "is_saved": false,
+        "saved_at": null,
+        "max_read_progress": 0,
+        "max_audio_progress": 0,
+        "max_video_progress": 0,
+        "restacked": false
+       },
+       "postSelection": null
+      }
+     ],
+     "language": "text 40",
+     "is_ai_generated_text": false
+    },
+    "parentComments": [],
+    "canReply": true
+   }
+  }
+ },
+ "x_recon": {
+  "maps": [
+   "$.item.publication.plans[].currency_options",
+   "$.item.publication.android_external_link_plans[].currency_options",
+   "$.item.publication.podcastPalette",
+   "$.item.publication.appTheme.colors.accent.dark",
+   "$.item.publication.appTheme.colors.fg.dark",
+   "$.item.publication.appTheme.colors.bg.dark",
+   "$.item.publication.portalAppTheme.colors.accent.dark",
+   "$.item.publication.portalAppTheme.colors.fg.dark",
+   "$.item.publication.portalAppTheme.colors.bg.dark",
+   "$.item.publication.logoPalette",
+   "$.item.post.coverImagePalette",
+   "$.item.post.inboxItem.coverImagePalette",
+   "$.item.comment.attachments[].publication.plans[].currency_options",
+   "$.item.comment.attachments[].publication.iap_founding_plan.alternate_currencies",
+   "$.item.comment.attachments[].publication.android_external_link_plans[].currency_options",
+   "$.item.comment.attachments[].publication.podcastPalette",
+   "$.item.comment.attachments[].publication.appTheme.colors.accent.dark",
+   "$.item.comment.attachments[].publication.appTheme.colors.fg.dark",
+   "$.item.comment.attachments[].publication.appTheme.colors.bg.dark",
+   "$.item.comment.attachments[].publication.portalAppTheme.colors.accent.dark",
+   "$.item.comment.attachments[].publication.portalAppTheme.colors.fg.dark",
+   "$.item.comment.attachments[].publication.portalAppTheme.colors.bg.dark",
+   "$.item.comment.attachments[].publication.logoPalette",
+   "$.item.comment.attachments[].post.coverImagePalette"
+  ]
+ }
+}

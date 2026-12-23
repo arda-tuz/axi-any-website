@@ -1,0 +1,141 @@
+{
+ "fixture_version": 1,
+ "id": "communities-page",
+ "feature": "the own communities and the ones Threads suggests",
+ "captured_at": "2026-12-23T09:46:45.005Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.threads.com",
+  "path": "/api/graphql",
+  "query": {},
+  "discriminator": {
+   "in": "body",
+   "key": "fb_api_req_friendly_name",
+   "value": "BarcelonaCommunitiesPageQuery"
+  },
+  "headers": [
+   "accept",
+   "x-ig-app-id",
+   "content-type",
+   "x-csrftoken",
+   "cookie"
+  ],
+  "body": {
+   "kind": "form",
+   "shape": {
+    "fb_api_req_friendly_name": "string",
+    "doc_id": "string",
+    "variables": "string",
+    "fb_dtsg": "string"
+   }
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "viewer": {
+     "user": {
+      "profile_tags": {
+       "edges": [
+        {
+         "node": {
+          "display_name": "string",
+          "id": "string"
+         }
+        }
+       ]
+      },
+      "id": "string"
+     }
+    },
+    "xdt_community_discovery_connection": {
+     "edges": [
+      {
+       "node": {
+        "id": "string",
+        "name": "string",
+        "display_name": "string",
+        "tag_cluster_name": "string",
+        "users_with_tag_count": "number",
+        "community_notable_users": [
+         {
+          "username": "string",
+          "id": "string"
+         }
+        ],
+        "__typename": "string"
+       },
+       "cursor": "null"
+      }
+     ],
+     "page_info": {
+      "end_cursor": "string",
+      "has_next_page": "boolean"
+     }
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "viewer": {
+     "user": {
+      "profile_tags": {
+       "edges": [
+        {
+         "node": {
+          "display_name": "text 1",
+          "id": "10000000000000002"
+         }
+        }
+       ]
+      },
+      "id": "10000000003"
+     }
+    },
+    "xdt_community_discovery_connection": {
+     "edges": [
+      {
+       "node": {
+        "id": "10000000000000004",
+        "name": "text 5",
+        "display_name": "text 6",
+        "tag_cluster_name": "text 7",
+        "users_with_tag_count": 8,
+        "community_notable_users": [],
+        "__typename": "XDTTextAppTagDict"
+       },
+       "cursor": null
+      },
+      {
+       "node": {
+        "id": "10000000000000009",
+        "name": "text 10",
+        "display_name": "text 10",
+        "tag_cluster_name": "text 11",
+        "users_with_tag_count": 12,
+        "community_notable_users": [
+         {
+          "username": "text 13",
+          "id": "10000000014"
+         }
+        ],
+        "__typename": "XDTTextAppTagDict"
+       },
+       "cursor": null
+      }
+     ],
+     "page_info": {
+      "end_cursor": "15",
+      "has_next_page": true
+     }
+    }
+   }
+  }
+ }
+}

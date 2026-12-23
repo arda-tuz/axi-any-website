@@ -1,0 +1,36 @@
+{
+ "fixture_version": 1,
+ "id": "activity-unread",
+ "feature": "how much is new on the page Activity",
+ "captured_at": "2026-12-23T06:34:06.197Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://substack.com",
+  "path": "/api/v1/activity/unread",
+  "query": {},
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "count": "number",
+   "max": "boolean",
+   "lastViewedAt": "null|string"
+  },
+  "body": {
+   "count": 0,
+   "max": false,
+   "lastViewedAt": "2001-02-03T04:05:06.000Z"
+  }
+ }
+}

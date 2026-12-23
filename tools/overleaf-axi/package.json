@@ -1,0 +1,30 @@
+{
+  "name": "overleaf-axi",
+  "version": "0.1.0",
+  "description": "Agent-facing CLI for Overleaf, built on axi-site-kit",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "overleaf-axi": "dist/bin/overleaf-axi.js"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json && node -e \"require('node:fs').chmodSync('dist/bin/overleaf-axi.js',0o755)\"",
+    "typecheck": "tsc -p tsconfig.json",
+    "build:skills": "site-kit skill",
+    "baseline": "site-kit baseline",
+    "test": "npm run build && site-kit e2e-log --reset && site-kit test",
+    "test:group": "site-kit group",
+    "check": "npm run typecheck && site-kit skill --check && site-kit baseline --check && site-kit verify-fixtures && site-kit verify-skill && site-kit verify-parity && npm test && site-kit verify-params && site-kit verify-nav",
+    "check:final": "npm run check && site-kit verify-parity --final"
+  },
+  "dependencies": {
+    "axi-site-kit": "file:vendor/axi-site-kit-0.7.0.tgz"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "typescript": "7.0.2"
+  }
+}

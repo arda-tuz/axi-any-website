@@ -1,0 +1,34 @@
+{
+  "live_check_version": 1,
+  "row": "refs-has",
+  "command": [
+    "overleaf-axi",
+    "refs",
+    "has",
+    "<project>",
+    "<doi>"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://www.overleaf.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 80,
+    "lines": 3,
+    "sha256": "e9839d2b97714f278a3bf635d4ee8284eb83700834440a38dc30de5c06035e10",
+    "shape": {
+      "project": "string",
+      "dois": [
+        {
+          "doi": "string",
+          "there": "string"
+        }
+      ]
+    }
+  }
+}

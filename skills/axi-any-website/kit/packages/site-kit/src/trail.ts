@@ -1,3 +1,6 @@
+import { createHash } from "node:crypto";
+import { readdirSync, rmSync } from "node:fs";
+import { join } from "node:path";
 import type { Output } from "./command.ts";
 import type { Site } from "./site.ts";
 import { cachePath, readJson, writeJsonAtomic } from "./state.ts";
@@ -31,7 +34,23 @@ export type Edges = Partial<Pick<Seen, "more" | "above" | "after" | "next">>;
 const LISTS = 30;
 const ROWS = 500;
 const DAY = 86_400_000;
-const file = (site: Site): string => cachePath(site, "trail.json");
+/** One file for each list: commands that run at the same time then never write over each other's note. */
+const folder = (site: Site): string => cachePath(site, "trail");
+/** The kept lists, the newest first. */
+function kept(site: Site): Array<Seen & { file: string }> {
+  let names: string[] = [];
+  try {
+    names = readdirSync(folder(site)).filter((name) => name.endsWith(".json"));
+  } catch {
+    // Nothing was kept yet.
+  }
+  return names
+    .flatMap((name) => {
+      const seen = readJson<Seen>(join(folder(site), name));
+      return seen ? [{ ...seen, file: join(folder(site), name) }] : [];
+    })
+    .sort((a, b) => b.at.localeCompare(a.at));
+}
 const short = (text: string, max: number): string => (text.length <= max ? text : `${text.slice(0, max).trimEnd()}...`);
 
 let printed: Omit<Seen, "command" | "at"> | undefined;
@@ -69,8 +88,8 @@ export function saveTrail(site: Site, command: string, output: Output): void {
   const now: Seen = { ...printed, command, at: new Date().toISOString() };
   printed = undefined;
   try {
-    const before = (readJson<Seen[]>(file(site)) ?? []).filter((one) => one.command !== command && Date.now() - Date.parse(one.at) < DAY);
-    writeJsonAtomic(file(site), [now, ...before].slice(0, LISTS), 0o600);
+    writeJsonAtomic(join(folder(site), `${createHash("sha256").update(command).digest("hex").slice(0, 16)}.json`), now, 0o600);
+    if (readdirSync(folder(site)).length > LISTS) for (const old of kept(site).slice(LISTS)) rmSync(old.file, { force: true });
   } catch {
     // The trail is a convenience.
   }
@@ -78,8 +97,7 @@ export function saveTrail(site: Site, command: string, output: Output): void {
 
 /** `place`: where the item stood in the list it was last seen in. Empty when no list of the last day held it. */
 export function place(site: Site, id: string): Output {
-  const lists = readJson<Seen[]>(file(site));
-  if (!Array.isArray(lists)) return {};
+  const lists = kept(site);
   for (const list of lists) {
     const at = list.rows.findIndex((row) => row.id === id);
     if (at < 0 || Date.now() - Date.parse(list.at) > DAY) continue;

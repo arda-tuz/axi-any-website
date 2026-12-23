@@ -1,0 +1,11 @@
+# history: History
+
+| ID | Feature | Where on the page | Command | Status | Evidence |
+|---|---|---|---|---|---|
+| history-list | See the versions, with who, when and what | The editor, History, All history | `overleaf-axi history list <project>` | covered | fixtures: updates; test: "versions are listed page by page to the first one, and compared line by line and word by word"; live: 2026-12-23 |
+| history-diff | See what a version changed, or what differs between two | The editor, History, a version; Compare | `overleaf-axi history diff <project>` | covered | fixtures: tree-diff, text-diff; test: "versions are listed page by page to the first one, and compared line by line and word by word"; live: 2026-12-23 |
+| history-read | Read a file as it was | The editor, History, a version, a file | `overleaf-axi history read <project> <path> <version>` | covered | fixtures: text-diff, version-files; test: "an old file and an old project are read and saved as they were"; live: 2026-12-23 |
+| history-download | Save the project as it was | The editor, History, a version, More, Download this version | `overleaf-axi history download <project> <version>` | covered | fixtures: version-files; test: "an old file and an old project are read and saved as they were"; live: 2026-12-23 |
+| history-labels | See, give and take off names of versions | The editor, History, Labels; a version, Label this version | `overleaf-axi history labels <project>`, `overleaf-axi history label <project> <name>`, `overleaf-axi history unlabel <project> <label>` | covered | fixtures: labels, label-new, label-delete; test: "a version gets a name and loses it"; live: 2026-12-23 |
+| history-deleted | See the deleted files and bring one back | The editor, History, a deleted file, Restore this file | `overleaf-axi history deleted <project>`, `overleaf-axi history restore-file <project> <path>` | covered | fixtures: file-restore, file-revert; test: "a deleted file is listed and comes back; a file and a project go back to a version"; live: 2026-12-23 |
+| history-restore | Set the whole project back | The editor, History, a version, Restore project to this version | `overleaf-axi history restore-project <project> <version>` | covered | fixtures: project-revert; test: "a deleted file is listed and comes back; a file and a project go back to a version"; live: 2026-12-23 |

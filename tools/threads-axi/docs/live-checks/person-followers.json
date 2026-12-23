@@ -1,0 +1,48 @@
+{
+  "live_check_version": 1,
+  "row": "person-followers",
+  "command": [
+    "threads-axi",
+    "people",
+    "followers",
+    "<person>",
+    "--limit",
+    "<value>"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://www.threads.com",
+  "exit_code": 0,
+  "requests": 3,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 1789,
+    "lines": 34,
+    "sha256": "c40e1723f44ed672eae5b73e5a1ddc92f894b0ab9769687f884530d702cc2884",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "tabs": "string",
+      "as_of": "string",
+      "count": "string",
+      "showing": "string",
+      "open": "string",
+      "people": [
+        {
+          "id": "string",
+          "name": "string",
+          "followers": "number",
+          "verified": "string",
+          "private": "string",
+          "you": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

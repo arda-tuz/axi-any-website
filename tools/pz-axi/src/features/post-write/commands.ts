@@ -157,6 +157,7 @@ const create = defineWrite(api, {
       `${BIN} post-write create --summary "deneme" --body "ekte" --folders hw1 --attach ./deneme.txt --dry-run`,
     ],
   },
+  noDiff: `a new post has no state before it: \`${BIN} post-read view <number>\` shows it`,
   plan: async (parsed) => {
     const nid = classOf(parsed).value;
     const draftId = flagString(parsed, "draft");
@@ -408,6 +409,7 @@ const draftSave = defineWrite(api, {
     ],
     examples: [`${BIN} post-write draft-save --class <id> --summary "deneme taslak" --body "deneme" --folders other`, `${BIN} post-write draft-save --draft <draft id> --summary "deneme taslak 2"`],
   },
+  noDiff: `Piazza's answer names the draft: \`${BIN} feed drafts\` shows the drafts before and after`,
   plan: async (parsed) => {
     const nid = classOf(parsed).value;
     const summary = flagString(parsed, "summary")?.trim() ?? "";
@@ -550,6 +552,7 @@ const upload = defineWrite(api, {
     ],
     examples: [`${BIN} post-write upload ./deneme.txt --class <id>`, `${BIN} post-write upload ./sekil.png --dry-run`],
   },
+  noDiff: `a new file has no state before it: \`${BIN} post-write files\` lists it`,
   plan: async (parsed) => {
     const nid = classOf(parsed).value;
     const path = String(parsed.positionals[0]);
@@ -749,6 +752,7 @@ const duplicate = defineWrite(api, {
     ],
     examples: [`${BIN} post-write duplicate 12 --of 8 --class <id> --dry-run`, `${BIN} post-write duplicate <post id> --of <other post id> --message "deneme"`],
   },
+  noDiff: `two posts become one for good: \`${BIN} post-read view <post>\` shows each of them before, and the one that is left after`,
   plan: async (parsed) => {
     const nid = classOf(parsed).value;
     const dupe = refOf(parsed);

@@ -1,0 +1,41 @@
+{
+  "live_check_version": 1,
+  "row": "saved-folders",
+  "command": [
+    "threads-axi",
+    "saved",
+    "folders"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://www.threads.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 671,
+    "lines": 9,
+    "sha256": "f4d4a67b8b13c0e1a9fe49f175edab0ab98542e345f89e5ca949fc9bcdc5a350",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "tabs": "string",
+      "as_of": "string",
+      "count": "string",
+      "showing": "string",
+      "open": "string",
+      "folders": [
+        {
+          "id": "string",
+          "name": "string",
+          "posts": "number",
+          "color": "string",
+          "icon": "string"
+        }
+      ]
+    }
+  }
+}

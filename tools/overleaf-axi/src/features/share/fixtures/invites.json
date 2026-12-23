@@ -1,0 +1,46 @@
+{
+ "fixture_version": 1,
+ "id": "invites",
+ "feature": "the invitations nobody has taken yet",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://www.overleaf.com",
+  "path": "/project/{project}/invites",
+  "query": {},
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "body": {
+   "invites": [
+    {
+     "_id": "aaaaaaaaaaaaaaaaaaaaaa01",
+     "email": "ada@example.org",
+     "privileges": "readOnly"
+    }
+   ]
+  },
+  "shape": {
+   "invites": [
+    {
+     "_id": "string",
+     "email": "string",
+     "privileges": "string",
+     "expires?": "string",
+     "createdAt?": "string"
+    }
+   ]
+  }
+ }
+}

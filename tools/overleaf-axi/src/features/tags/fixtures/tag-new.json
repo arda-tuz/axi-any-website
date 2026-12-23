@@ -1,0 +1,45 @@
+{
+ "fixture_version": 1,
+ "id": "tag-new",
+ "feature": "make a tag",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.overleaf.com",
+  "path": "/tag",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "name": "string",
+    "color": "string"
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "user_id": "string",
+   "name": "string",
+   "color": "string",
+   "project_ids": [],
+   "_id": "string"
+  },
+  "body": {
+   "user_id": "aaaaaaaaaaaaaaaaaaaaaaa1",
+   "name": "text 2",
+   "color": "text 3",
+   "project_ids": [],
+   "_id": "aaaaaaaaaaaaaaaaaaaaaaa4"
+  }
+ }
+}

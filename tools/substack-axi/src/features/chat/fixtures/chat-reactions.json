@@ -1,0 +1,64 @@
+{
+ "fixture_version": 1,
+ "id": "chat-reactions",
+ "feature": "who reacted to a thread",
+ "captured_at": "2026-12-23T06:33:37.817Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://substack.com",
+  "path": "/api/v1/community/posts/{id}/reactions",
+  "query": {},
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "reactions": [
+    {
+     "user": {
+      "id": "number",
+      "name": "string",
+      "handle": "string",
+      "bio": "null|string"
+     },
+     "created_at": "string",
+     "reaction": "string"
+    }
+   ]
+  },
+  "body": {
+   "reactions": [
+    {
+     "user": {
+      "id": 1,
+      "name": "text 2",
+      "handle": "text 3",
+      "bio": "text 4"
+     },
+     "created_at": "2001-02-03T04:05:06.000Z",
+     "reaction": "upvote"
+    },
+    {
+     "user": {
+      "id": 7,
+      "name": "text 8",
+      "handle": "text 9",
+      "bio": "text 10"
+     },
+     "created_at": "2001-02-03T04:05:06.000Z",
+     "reaction": "hundred_points"
+    }
+   ]
+  }
+ }
+}

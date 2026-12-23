@@ -1,0 +1,122 @@
+{
+ "fixture_version": 1,
+ "id": "messages-open",
+ "feature": "open the conversation with somebody",
+ "captured_at": "2026-12-23T09:48:10.737Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.threads.com",
+  "path": "/api/graphql",
+  "query": {},
+  "discriminator": {
+   "in": "body",
+   "key": "fb_api_req_friendly_name",
+   "value": "WmiSlideThreadMutationsCreate1To1Mutation"
+  },
+  "headers": [
+   "accept",
+   "x-ig-app-id",
+   "content-type",
+   "x-csrftoken",
+   "cookie"
+  ],
+  "body": {
+   "kind": "form",
+   "shape": {
+    "fb_api_req_friendly_name": "string",
+    "doc_id": "string",
+    "variables": "string",
+    "fb_dtsg": "string"
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "*": {
+     "id": "string",
+     "as_micg_interface": {
+      "__typename": "string",
+      "timestamp_ms": "string",
+      "folder": "string",
+      "id": "string",
+      "mute_until_ms": "string",
+      "latest_snippet_activity_context": "null"
+     },
+     "__typename": "string",
+     "members": {
+      "nodes": [
+       {
+        "as_micg_interface": {
+         "__typename": "string",
+         "blocking": "boolean",
+         "following": "boolean",
+         "id": "string",
+         "igid": "string",
+         "is_verified": "boolean",
+         "name": "string",
+         "username": "string"
+        },
+        "__typename": "string",
+        "id": "string"
+       }
+      ],
+      "count": "number"
+     },
+     "messages": {
+      "edges": []
+     }
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "key-1": {
+     "id": "1000000000000002",
+     "as_micg_interface": {
+      "__typename": "text 3",
+      "timestamp_ms": "text 4",
+      "folder": "text 5",
+      "id": "1000000000000002",
+      "mute_until_ms": "text 4",
+      "latest_snippet_activity_context": null
+     },
+     "__typename": "SlideThread",
+     "members": {
+      "nodes": [
+       {
+        "as_micg_interface": {
+         "__typename": "THMessagingUser",
+         "blocking": false,
+         "following": false,
+         "id": "10000000000000006",
+         "igid": "10000000007",
+         "is_verified": false,
+         "name": "text 8",
+         "username": "text 9"
+        },
+        "__typename": "SlideUser",
+        "id": "10000000000000006"
+       }
+      ],
+      "count": 10
+     },
+     "messages": {
+      "edges": []
+     }
+    }
+   }
+  }
+ },
+ "x_recon": {
+  "maps": [
+   "$.data"
+  ]
+ }
+}

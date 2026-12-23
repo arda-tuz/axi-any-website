@@ -35,10 +35,10 @@ test("--version stays near the cost of starting node at all", () => {
     execFileSync(process.execPath, args, { stdio: "ignore", env: world.env });
     return Number(process.hrtime.bigint() - started) / 1e6;
   };
-  const best = (args: string[], runs: number): number => Math.min(...Array.from({ length: runs }, () => time(args)));
-  const floor = best(["-e", "console.log(1)"], 5);
-  const version = best([world.cli, "--version"], 5);
-  const help = best([world.cli, "--help"], 3);
+  // In turn, so that a machine that is busy for a moment is so for all three; the best of each counts.
+  const kinds = [["-e", "console.log(1)"], [world.cli, "--version"], [world.cli, "--help"]];
+  const rounds = Array.from({ length: 9 }, () => kinds.map(time));
+  const [floor, version, help] = kinds.map((_, i) => Math.min(...rounds.map((round) => round[i] as number))) as [number, number, number];
   assert.ok(version < floor * 2 + 40, `--version took ${version.toFixed(0)} ms; the node floor is ${floor.toFixed(0)} ms`);
   // The fast path must really skip the command graph: the full CLI costs visibly more.
   assert.ok(version < help, `--version (${version.toFixed(0)} ms) is not cheaper than --help (${help.toFixed(0)} ms)`);

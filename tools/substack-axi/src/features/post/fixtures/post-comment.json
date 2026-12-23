@@ -1,0 +1,132 @@
+{
+ "fixture_version": 1,
+ "id": "post-comment",
+ "feature": "comment on a post, or answer a comment",
+ "captured_at": "2026-12-23T06:33:14.677Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://substack.com",
+  "path": "/api/v1/post/{id}/comment",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "bodyJson": {
+     "type": "string",
+     "attrs": {
+      "schemaVersion": "string",
+      "title": "null"
+     },
+     "content": [
+      {
+       "type": "string",
+       "content?": [
+        {
+         "type": "string",
+         "text": "string",
+         "marks?": [
+          {
+           "type": "string",
+           "attrs?": {
+            "*": "string"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "publication_id": "number",
+    "parent_id?": "number"
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "user_id": "number",
+   "body": "string",
+   "body_json": {
+    "type": "string",
+    "content": [
+     {
+      "type": "string",
+      "content?": [
+       {
+        "type": "string",
+        "text?": "string",
+        "marks?": [
+         {
+          "type": "string",
+          "attrs?": {
+           "*": "string"
+          }
+         }
+        ],
+        "attrs?": {
+         "*": "string"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "post_id": "number",
+   "publication_id": "number",
+   "ancestor_path": "string",
+   "type": "string",
+   "status": "string",
+   "reply_minimum_role": "null|string",
+   "id": "number",
+   "deleted": "boolean",
+   "date": "string",
+   "name": "string",
+   "reactions": {
+    "*": "number"
+   },
+   "reaction": "null",
+   "children": []
+  },
+  "body": {
+   "user_id": 1,
+   "body": "text 2",
+   "body_json": {
+    "type": "doc",
+    "content": [
+     {
+      "type": "paragraph",
+      "content": [
+       {
+        "type": "text",
+        "text": "text 3"
+       }
+      ]
+     }
+    ]
+   },
+   "post_id": 4,
+   "publication_id": 5,
+   "ancestor_path": "",
+   "type": "comment",
+   "status": "published",
+   "reply_minimum_role": null,
+   "id": 7,
+   "deleted": false,
+   "date": "2001-02-03T04:05:06.000Z",
+   "name": "text 9",
+   "reactions": {},
+   "reaction": null,
+   "children": []
+  }
+ }
+}

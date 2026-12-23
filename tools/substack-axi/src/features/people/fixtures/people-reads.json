@@ -1,0 +1,59 @@
+{
+ "fixture_version": 1,
+ "id": "people-reads",
+ "feature": "the publications a person reads",
+ "captured_at": "2026-12-23T06:33:04.979Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://substack.com",
+  "path": "/api/v1/users/{id}/reads",
+  "query": {
+   "include_byline_publications": "string",
+   "cursor?": "string"
+  },
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "items": [
+    {
+     "publication": {
+      "id": "number",
+      "name": "string",
+      "subdomain": "string",
+      "custom_domain": "null|string",
+      "hero_text": "null|string",
+      "author": {
+       "id": "number",
+       "name": "string",
+       "handle": "null|string"
+      }
+     },
+     "subscription": {
+      "membership_state": "string"
+     }
+    }
+   ],
+   "total": "number",
+   "publication_id": "number",
+   "next_cursor": "null|string"
+  },
+  "body": {
+   "items": [],
+   "total": 0,
+   "publication_id": 1,
+   "next_cursor": null
+  }
+ }
+}

@@ -1,0 +1,52 @@
+{
+  "live_check_version": 1,
+  "row": "people-tabs",
+  "command": [
+    "substack-axi",
+    "people",
+    "notes",
+    "<person>",
+    "--limit",
+    "<value>"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://substack.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 2427,
+    "lines": 14,
+    "sha256": "988564891bfe8aeb67c8c5a108d986798b3cb0ee4a4e70863de91798ec0651b3",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "tabs": "string",
+      "as_of": "string",
+      "count": "string",
+      "showing": "string",
+      "open": "string",
+      "items": [
+        {
+          "id": "string",
+          "by": "string",
+          "at": "string",
+          "text": "string",
+          "has": "string",
+          "likes": "number",
+          "replies": "number",
+          "restacks": "number",
+          "you": "string",
+          "why": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

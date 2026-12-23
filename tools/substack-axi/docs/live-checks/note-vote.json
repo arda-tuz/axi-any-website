@@ -1,0 +1,38 @@
+{
+  "live_check_version": 1,
+  "row": "note-vote",
+  "command": [
+    "substack-axi",
+    "note",
+    "vote",
+    "<note>",
+    "<answer>"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://substack.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 343,
+    "lines": 7,
+    "sha256": "f2c2748a542adfbb16ef2e8fe4779458d032f07b694502364b00d2b5b85a3a4d",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "before": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string"
+    }
+  }
+}

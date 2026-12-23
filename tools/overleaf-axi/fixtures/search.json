@@ -1,0 +1,48 @@
+{
+ "fixture_version": 1,
+ "id": "search",
+ "feature": "the search box of the gallery and of the help",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://sk53gl4jly-dsn.algolia.net",
+  "path": "/1/indexes/{index}/query",
+  "query": {
+   "x-algolia-application-id": "string",
+   "x-algolia-api-key": "string"
+  },
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "query": "string",
+    "offset": "number",
+    "length": "number",
+    "attributesToRetrieve": [
+     "string"
+    ],
+    "attributesToHighlight": [],
+    "attributesToSnippet": []
+   }
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "body": {
+   "hits": [],
+   "nbHits": 0
+  },
+  "shape": {
+   "hits": [],
+   "nbHits": "number"
+  }
+ }
+}

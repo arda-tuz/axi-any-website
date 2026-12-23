@@ -1,0 +1,37 @@
+{
+ "fixture_version": 1,
+ "id": "feed-hide",
+ "feature": "hide a note from the feed",
+ "captured_at": "2026-12-23T06:35:16.798Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://substack.com",
+  "path": "/api/v1/note/c-{id}/hide",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "tabId": "string",
+    "surface": "string"
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "hidden": "boolean"
+  },
+  "body": {
+   "hidden": true
+  }
+ }
+}

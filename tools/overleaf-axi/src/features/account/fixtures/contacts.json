@@ -1,0 +1,55 @@
+{
+ "fixture_version": 1,
+ "id": "contacts",
+ "feature": "people one has shared projects with",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://www.overleaf.com",
+  "path": "/user/contacts",
+  "query": {},
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "contacts": [
+    {
+     "id": "string",
+     "email": "string",
+     "first_name": "string",
+     "last_name": "string",
+     "type": "string"
+    }
+   ]
+  },
+  "body": {
+   "contacts": [
+    {
+     "id": "aaaaaaaaaaaaaaaaaaaaaaa1",
+     "email": "user2@example.test",
+     "first_name": "text 3",
+     "last_name": "text 4",
+     "type": "user"
+    },
+    {
+     "id": "aaaaaaaaaaaaaaaaaaaaaaa5",
+     "email": "user6@example.test",
+     "first_name": "text 7",
+     "last_name": "text 8",
+     "type": "user"
+    }
+   ]
+  }
+ }
+}

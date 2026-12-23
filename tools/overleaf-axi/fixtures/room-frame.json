@@ -1,0 +1,33 @@
+{
+ "fixture_version": 1,
+ "id": "room-frame",
+ "feature": "one frame on the live channel: a question or a change, told apart by its text alone",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.overleaf.com",
+  "path": "/socket.io/1/xhr-polling/{sid}",
+  "query": {
+   "projectId": "string",
+   "t?": "string"
+  },
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "text",
+   "shape": null
+  },
+  "effect": "unknown"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "text/plain; charset=utf-8"
+  },
+  "body_kind": "text",
+  "body": "1",
+  "shape": null
+ }
+}

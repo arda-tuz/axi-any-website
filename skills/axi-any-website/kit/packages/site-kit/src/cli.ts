@@ -34,7 +34,7 @@ export interface CliOptions<Id extends string = string> {
 /** The kit's own commands, each loaded only when it runs. A site may replace one by registering the same name. */
 export function builtins<Id extends string>(api: Api<Id>): Registry {
   const bin = api.site.bin;
-  return {
+  const all: Registry = {
     auth: {
       kind: "setup",
       summary: ["Check the session, take it from a browser, import it from a file", ...(api.site.without?.includes("auth login") ? [] : ["sign in"]), ...(api.site.without?.includes("auth logout") ? [] : ["sign out"])].join(", "),
@@ -48,6 +48,8 @@ export function builtins<Id extends string>(api: Api<Id>): Registry {
     setup: { kind: "setup", summary: "Install the command and its two agent skills", load: async () => (await import("./commands/setup.ts")).setupGroup(api) },
     update: { kind: "setup", summary: "How to update this locally built tool", load: async () => (await import("./commands/setup.ts")).updateCommand(api) },
   };
+  if (api.site.sessionless) delete all.auth;
+  return all;
 }
 
 /** The site's commands first, then the kit's; a site command of the same name wins. */

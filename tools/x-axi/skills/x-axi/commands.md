@@ -2,7 +2,7 @@
 
 # x-axi, group by group
 
-Read the group you need: `grep -n "^## "` of this file lists them. Every command that changes state also takes `--dry-run` (print the target and the exact request, without sending it) and `--diff` (read the item before and after). `x-axi <command> --help` prints what each flag takes, with examples.
+Read the group you need: `grep -n "^## "` of this file lists them. Every command that changes state also takes `--dry-run` (print the target and the exact request, without sending it) and `--diff` (read the item before and after); `x-axi feed not-interested` has no `--diff`. `x-axi <command> --help` prints what each flag takes, with examples.
 
 ## api
 

@@ -1,0 +1,41 @@
+{
+  "live_check_version": 1,
+  "row": "refs-delete",
+  "command": [
+    "overleaf-axi",
+    "refs",
+    "delete",
+    "<project>",
+    "<key>"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://www.overleaf.com",
+  "exit_code": 0,
+  "requests": 7,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 345,
+    "lines": 7,
+    "sha256": "2a30a94cae18ad9110d4acb034d949d4d936f50a6eab844bc774a2be01b651cb",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "before": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+ "fixture_version": 1,
+ "id": "my-feeds",
+ "feature": "the feeds the account made or follows",
+ "captured_at": "2026-12-23T09:46:29.450Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.threads.com",
+  "path": "/api/graphql",
+  "query": {},
+  "discriminator": {
+   "in": "body",
+   "key": "fb_api_req_friendly_name",
+   "value": "useBarcelonaGetCommunityCustomFeedQuery"
+  },
+  "headers": [
+   "accept",
+   "x-ig-app-id",
+   "content-type",
+   "x-csrftoken",
+   "cookie"
+  ],
+  "body": {
+   "kind": "form",
+   "shape": {
+    "fb_api_req_friendly_name": "string",
+    "doc_id": "string",
+    "variables": "string",
+    "fb_dtsg": "string"
+   }
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "custom_feeds": {
+     "interest_feeds": [
+      {
+       "feed_name": "string",
+       "id": "string",
+       "tag_community_info": {
+        "tag_cluster_name": "string",
+        "name": "string",
+        "id": "string"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "custom_feeds": {
+     "interest_feeds": [
+      {
+       "feed_name": "text 1",
+       "id": "10000000000000002",
+       "tag_community_info": {
+        "tag_cluster_name": "text 1",
+        "name": "text 3",
+        "id": "10000000000000004"
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

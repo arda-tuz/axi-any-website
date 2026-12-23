@@ -1,0 +1,40 @@
+{
+  "live_check_version": 1,
+  "row": "messages-unpin",
+  "command": [
+    "substack-axi",
+    "messages",
+    "unpin",
+    "<conversation>"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://substack.com",
+  "exit_code": 0,
+  "requests": 3,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 306,
+    "lines": 7,
+    "sha256": "b225a9e6d1f52753078a8d996293a1fd3a185026d337cd4725c3af052abb8364",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "before": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

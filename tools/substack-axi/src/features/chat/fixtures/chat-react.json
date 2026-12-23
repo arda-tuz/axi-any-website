@@ -1,0 +1,49 @@
+{
+ "fixture_version": 1,
+ "id": "chat-react",
+ "feature": "react to a thread",
+ "captured_at": "2026-12-23T06:33:40.535Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://substack.com",
+  "path": "/api/v1/community/posts/{id}/reaction",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "reaction": "string"
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "reactions": {
+    "*": "number"
+   },
+   "reaction": "string",
+   "reactions_mine": [
+    "string"
+   ]
+  },
+  "body": {
+   "reactions": {
+    "thumbs_up": 1,
+    "upvote": 2
+   },
+   "reaction": "thumbs_up",
+   "reactions_mine": [
+    "text 3"
+   ]
+  }
+ }
+}

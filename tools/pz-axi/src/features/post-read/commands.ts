@@ -578,6 +578,7 @@ const summarize = defineWrite(api, {
     ],
     examples: [`${BIN} post-read summarize 59`, `${BIN} post-read summarize <post id> --class <id>`],
   },
+  noDiff: `the answer holds the whole new summary: \`${BIN} post-read view <post>\` shows the one before`,
   plan: async (parsed) => {
     const nid = classOf(parsed).value;
     const ref = refOf(parsed);

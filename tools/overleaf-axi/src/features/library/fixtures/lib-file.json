@@ -1,0 +1,38 @@
+{
+ "fixture_version": 1,
+ "id": "lib-file",
+ "feature": "make a .bib file of entries",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.overleaf.com",
+  "path": "/library/references/download",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "ids": [
+     "string"
+    ]
+   }
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "downloadUrl": "string"
+  },
+  "body": {
+   "downloadUrl": "/synthesized/1"
+  }
+ }
+}

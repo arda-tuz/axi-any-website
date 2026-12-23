@@ -1,0 +1,38 @@
+{
+  "live_check_version": 1,
+  "row": "note-delete",
+  "command": [
+    "substack-axi",
+    "note",
+    "delete",
+    "<note>"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://substack.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 205,
+    "lines": 6,
+    "sha256": "72dcafa904afcbbf9a1424cc9a0c79b45da7ff28d8a30349a78bb81e70f7aa05",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "sent": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

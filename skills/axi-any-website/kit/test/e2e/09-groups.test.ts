@@ -43,6 +43,7 @@ const list: Command = {
 
 const add = defineWrite(api, {
   spec: { path: "notes add", summary: "Add a note", flags: [{ name: "text", type: "string", value: "<text>", desc: "The note" }], examples: ['bookshop-axi notes add --text "read this"'] },
+  noDiff: "a note that is added was not there before",
   plan: async (parsed) => {
     const text = flagString(parsed, "text");
     if (!text) usage("\`notes add\` needs --text <text>", []);
@@ -297,6 +298,7 @@ const tag: Command = {
 
 const order = defineWrite(api, {
   spec: { path: "shelf order", summary: "Put the notes in the order of their text", examples: ["bookshop-axi shelf order"] },
+  noDiff: "the shelf shows its order nowhere",
   plan: async () => {
     // The whole order is saved at once, so it is built from what is there: a read, also for a dry run.
     const texts = dicts(dict(await api.call("shelf-notes")).notes).map((note) => str(note.text)).sort();

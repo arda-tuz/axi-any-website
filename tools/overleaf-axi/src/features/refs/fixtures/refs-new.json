@@ -1,0 +1,85 @@
+{
+ "fixture_version": 1,
+ "id": "refs-new",
+ "feature": "add entries field by field",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.overleaf.com",
+  "path": "/project/{project}/references",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "entries": [
+     {
+      "key": "string",
+      "type": "string",
+      "fields": [
+       {
+        "name": "string",
+        "editableValue": "string"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 201,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "keys": [
+    "string"
+   ],
+   "filePath": "string",
+   "references": [
+    {
+     "id": "string",
+     "key": "string",
+     "type": "string",
+     "fields": [
+      {
+       "name": "string",
+       "value": "string"
+      }
+     ],
+     "pathname": "string"
+    }
+   ]
+  },
+  "body": {
+   "keys": [
+    "text 1"
+   ],
+   "filePath": "/synthesized/2",
+   "references": [
+    {
+     "id": "aaaaaaaaaaaaaaaaaaaaaaa3",
+     "key": "text 1",
+     "type": "book",
+     "fields": [
+      {
+       "name": "text 4",
+       "value": "text 5"
+      },
+      {
+       "name": "text 6",
+       "value": "text 7"
+      }
+     ],
+     "pathname": "text 8"
+    }
+   ]
+  }
+ }
+}

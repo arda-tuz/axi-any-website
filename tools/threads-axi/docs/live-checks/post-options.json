@@ -1,0 +1,44 @@
+{
+  "live_check_version": 1,
+  "row": "post-options",
+  "command": [
+    "threads-axi",
+    "manage",
+    "options",
+    "<post>",
+    "--who",
+    "mentioned",
+    "--approval",
+    "on"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://www.threads.com",
+  "exit_code": 0,
+  "requests": 3,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 463,
+    "lines": 8,
+    "sha256": "239767e749e535e25a1396708bc3e953d7ab559f14da354deefbf30263746cc3",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "before": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+ "fixture_version": 1,
+ "id": "settings-set",
+ "feature": "one of the other switches",
+ "captured_at": "2026-12-23T06:31:32.307Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://substack.com",
+  "path": "/api/v1/settings",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "settingName": "string",
+    "settingValue": "boolean"
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {},
+  "body": {}
+ }
+}

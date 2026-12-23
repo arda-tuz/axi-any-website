@@ -1,0 +1,30 @@
+{
+ "fixture_version": 1,
+ "id": "chat-pin",
+ "feature": "keep a channel on top",
+ "captured_at": "2026-12-23T06:34:02.260Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://substack.com",
+  "path": "/api/v1/chat/channels/{id}/pin",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {}
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {},
+  "body": {}
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "fixture_version": 1,
+ "id": "entity-rename",
+ "feature": "rename a file or folder",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.overleaf.com",
+  "path": "/project/{project}/{kind}/{entity}/rename",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "name": "string"
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 204,
+  "headers": {},
+  "body_kind": "none",
+  "shape": null
+ }
+}

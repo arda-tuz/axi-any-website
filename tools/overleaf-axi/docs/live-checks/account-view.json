@@ -1,0 +1,59 @@
+{
+  "live_check_version": 1,
+  "row": "account-view",
+  "command": [
+    "overleaf-axi",
+    "account",
+    "view"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://www.overleaf.com",
+  "exit_code": 0,
+  "requests": 3,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 967,
+    "lines": 29,
+    "sha256": "c10badbb881111950fe1c47429130674e672a14ec595b67913c2870042cc344c",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "as_of": "string",
+      "account": {
+        "name": "string",
+        "id": "string",
+        "emails": "string"
+      },
+      "plan_allows": {
+        "people who can edit a project, you not counted (-1: any number)": "number",
+        "seconds a compile may take": "number",
+        "compile servers": "string",
+        "whole history, not only the last 24 hours": "string",
+        "tracked changes": "string",
+        "git": "string",
+        "GitHub": "string",
+        "Dropbox": "string",
+        "Mendeley": "string",
+        "Zotero": "string",
+        "Papers": "string",
+        "advanced search of references": "string",
+        "symbol palette": "string",
+        "editing without a connection": "string",
+        "AI assistant": "string"
+      },
+      "actions": [
+        {
+          "action": "string",
+          "command": "string"
+        }
+      ],
+      "unavailable": [
+        "string"
+      ]
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "live_check_version": 1,
+  "row": "compile-log",
+  "command": [
+    "overleaf-axi",
+    "compile",
+    "log",
+    "<project>",
+    "--last"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://www.overleaf.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "compiles"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 17865,
+    "lines": 373,
+    "sha256": "3320f1b582586ee7828c686be756cee214b44cd6bf6203ae5c16f7ec8e84b099",
+    "shape": "text"
+  }
+}

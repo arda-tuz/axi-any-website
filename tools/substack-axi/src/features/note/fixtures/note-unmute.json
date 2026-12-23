@@ -1,0 +1,25 @@
+{
+ "fixture_version": 1,
+ "id": "note-unmute",
+ "feature": "notifications about a note again",
+ "captured_at": "2026-12-23T06:32:42.067Z",
+ "request": {
+  "method": "DELETE",
+  "origin": "https://substack.com",
+  "path": "/api/v1/notification_settings/comment/{id}/mute",
+  "query": {},
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {},
+  "body_kind": "none",
+  "shape": null
+ }
+}

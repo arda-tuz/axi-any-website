@@ -1,0 +1,84 @@
+{
+ "fixture_version": 1,
+ "id": "note-likers",
+ "feature": "who liked a note",
+ "captured_at": "2026-12-23T06:32:09.254Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://substack.com",
+  "path": "/api/v1/comment/{id}/reactors",
+  "query": {},
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": [
+   {
+    "id": "number",
+    "name": "string",
+    "primary_publication?": {
+     "id": "number",
+     "subdomain": "string",
+     "custom_domain?": "string",
+     "name": "string",
+     "user_id": "number",
+     "payments_state": "string",
+     "language?": "string"
+    },
+    "status": {
+     "leaderboard": "null"
+    },
+    "is_subscribed": "boolean",
+    "is_following": "boolean",
+    "writes": "null|string"
+   }
+  ],
+  "body": [
+   {
+    "id": 1,
+    "name": "text 2",
+    "primary_publication": {
+     "id": 3,
+     "subdomain": "text 4",
+     "custom_domain": "text 5",
+     "name": "text 6",
+     "user_id": 1,
+     "payments_state": "text 7"
+    },
+    "status": {
+     "leaderboard": null
+    },
+    "is_subscribed": false,
+    "is_following": true,
+    "writes": "text 6"
+   },
+   {
+    "id": 8,
+    "name": "text 9",
+    "primary_publication": {
+     "id": 10,
+     "subdomain": "text 11",
+     "name": "text 9",
+     "user_id": 8,
+     "payments_state": "text 12"
+    },
+    "status": {
+     "leaderboard": null
+    },
+    "is_subscribed": false,
+    "is_following": false,
+    "writes": "text 9"
+   }
+  ]
+ }
+}

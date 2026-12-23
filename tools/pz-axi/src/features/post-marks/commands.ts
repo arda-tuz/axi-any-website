@@ -370,6 +370,7 @@ const flag = defineWrite(api, {
     ],
     examples: [`${BIN} post-marks flag @7 --dry-run`, `${BIN} post-marks flag @7_f1 --dry-run`, `${BIN} post-marks flag 7 --answer students --dry-run`],
   },
+  noDiff: "a flag goes to the Piazza team, and nothing this tool reads shows it on the post",
   plan: async (parsed) => {
     const nid = classOf(parsed).value;
     return flagPlan(parsed, nid, wantedOf(parsed, true, "answer"));

@@ -1,0 +1,1511 @@
+{
+  "baseline_version": 1,
+  "site": "Overleaf",
+  "operations": {
+    "me": {
+      "identity": "GET https://www.overleaf.com /user/personal_info",
+      "response": {
+        "id": "string",
+        "first_name": "string",
+        "last_name": "string",
+        "email": "string"
+      },
+      "fixtures": [
+        "me"
+      ]
+    },
+    "projects": {
+      "identity": "POST https://www.overleaf.com /api/project",
+      "response": {
+        "totalSize": "number",
+        "projects": [
+          {
+            "id": "string",
+            "name": "string",
+            "archived": "boolean",
+            "trashed": "boolean",
+            "accessLevel": "string",
+            "source": "string",
+            "joined": "boolean",
+            "lastUpdated": "string",
+            "lastUpdatedBy": {
+              "id": "string",
+              "email": "string",
+              "firstName": "string",
+              "lastName": "string"
+            },
+            "owner": {
+              "id": "string",
+              "email": "string",
+              "firstName": "string",
+              "lastName": "string"
+            }
+          }
+        ]
+      },
+      "fixtures": [
+        "projects"
+      ]
+    },
+    "tags": {
+      "identity": "GET https://www.overleaf.com /tag",
+      "response": [
+        {
+          "_id": "string",
+          "user_id": "string",
+          "name": "string",
+          "color": "string",
+          "project_ids": [
+            "string"
+          ]
+        }
+      ],
+      "fixtures": [
+        "tags"
+      ]
+    },
+    "entities": {
+      "identity": "GET https://www.overleaf.com /project/{}/entities",
+      "response": {
+        "project_id": "string",
+        "entities": [
+          {
+            "path": "string",
+            "type": "string"
+          }
+        ]
+      },
+      "fixtures": [
+        "entities"
+      ]
+    },
+    "doc-text": {
+      "identity": "GET https://www.overleaf.com /project/{}/doc/{}/download",
+      "response": null,
+      "fixtures": [
+        "doc-text"
+      ]
+    },
+    "upload": {
+      "identity": "POST https://www.overleaf.com /project/{}/upload",
+      "response": {
+        "success?": "boolean",
+        "entity_id?": "string",
+        "entity_type?": "string",
+        "hash?": "string",
+        "project_id?": "string"
+      },
+      "fixtures": [
+        "upload",
+        "project-zip"
+      ]
+    },
+    "room-open": {
+      "identity": "GET https://www.overleaf.com /socket.io/1/",
+      "response": null,
+      "fixtures": [
+        "room-open"
+      ]
+    },
+    "room-hear": {
+      "identity": "GET https://www.overleaf.com /socket.io/1/xhr-polling/{}",
+      "response": null,
+      "fixtures": [
+        "room-hear"
+      ]
+    },
+    "room-ask": {
+      "identity": "POST https://www.overleaf.com /socket.io/1/xhr-polling/{}",
+      "response": null,
+      "fixtures": [
+        "room-frame"
+      ]
+    },
+    "room-change": {
+      "identity": "POST https://www.overleaf.com /socket.io/1/xhr-polling/{}",
+      "response": null,
+      "fixtures": [
+        "room-frame"
+      ]
+    },
+    "page-projects": {
+      "identity": "GET https://www.overleaf.com /project",
+      "response": null,
+      "fixtures": [
+        "page-projects"
+      ]
+    },
+    "search": {
+      "identity": "POST https://sk53gl4jly-dsn.algolia.net /1/indexes/{}/query",
+      "response": {
+        "hits": [],
+        "nbHits": "number"
+      },
+      "fixtures": [
+        "search"
+      ]
+    },
+    "page-templates": {
+      "identity": "GET https://www.overleaf.com /latex/templates",
+      "response": null,
+      "fixtures": [
+        "page-templates"
+      ]
+    },
+    "asset-part": {
+      "identity": "GET https://cdn.overleaf.com /js/{}",
+      "response": null,
+      "fixtures": [
+        "asset-part"
+      ]
+    },
+    "asset-page": {
+      "identity": "GET https://cdn.overleaf.com /js/pages/{}",
+      "response": null,
+      "fixtures": [
+        "asset-page"
+      ]
+    },
+    "features": {
+      "identity": "GET https://www.overleaf.com /user/features",
+      "response": {
+        "collaborators": "number",
+        "versioning": "boolean",
+        "dropbox": "boolean",
+        "github": "boolean",
+        "gitBridge": "boolean",
+        "compileTimeout": "number",
+        "compileGroup": "string",
+        "references": "boolean",
+        "trackChanges": "boolean",
+        "mendeley": "boolean",
+        "zotero": "boolean",
+        "referencesSearch": "boolean",
+        "symbolPalette": "boolean",
+        "papers": "boolean",
+        "aiUsageQuota": "string",
+        "offlineMode": "boolean"
+      },
+      "fixtures": [
+        "features"
+      ]
+    },
+    "emails": {
+      "identity": "GET https://www.overleaf.com /user/emails",
+      "response": [
+        {
+          "email": "string",
+          "createdAt": "string",
+          "_id": "string",
+          "confirmedAt": "string",
+          "default": "boolean"
+        }
+      ],
+      "fixtures": [
+        "emails"
+      ]
+    },
+    "contacts": {
+      "identity": "GET https://www.overleaf.com /user/contacts",
+      "response": {
+        "contacts": [
+          {
+            "id": "string",
+            "email": "string",
+            "first_name": "string",
+            "last_name": "string",
+            "type": "string"
+          }
+        ]
+      },
+      "fixtures": [
+        "contacts"
+      ]
+    },
+    "notifications": {
+      "identity": "GET https://www.overleaf.com /notifications",
+      "response": [
+        {
+          "_id": "string",
+          "templateKey?": "string",
+          "html?": "string",
+          "messageOpts?": {
+            "userName": "string",
+            "projectName": "string",
+            "projectId": "string",
+            "token": "string"
+          }
+        }
+      ],
+      "fixtures": [
+        "notifications"
+      ]
+    },
+    "notification-dismiss": {
+      "identity": "DELETE https://www.overleaf.com /notifications/{}",
+      "response": null,
+      "fixtures": [
+        "notification-dismiss"
+      ]
+    },
+    "system-messages": {
+      "identity": "GET https://www.overleaf.com /system/messages",
+      "response": [
+        {
+          "_id": "string",
+          "content": "string"
+        }
+      ],
+      "fixtures": [
+        "system-messages"
+      ]
+    },
+    "mail-prefs": {
+      "identity": "GET https://www.overleaf.com /notifications/preferences/project/{}",
+      "response": {
+        "commentOnOwnProject": "boolean",
+        "commentOnInvitedProject": "boolean",
+        "repliesOnAuthoredThread": "boolean",
+        "repliesOnParticipatingThread": "boolean",
+        "mentionsInThread": "boolean",
+        "commentResolvedOnAuthoredThread": "boolean",
+        "commentResolvedOnParticipatingThread": "boolean",
+        "commentReopenedOnAuthoredThread": "boolean",
+        "commentReopenedOnParticipatingThread": "boolean",
+        "trackedChangesOnOwnProject": "boolean",
+        "trackedChangesOnInvitedProject": "boolean",
+        "trackChangesAcceptedOnAuthoredChange": "boolean",
+        "trackChangesRejectedOnAuthoredChange": "boolean",
+        "muteAllNotifications": "boolean"
+      },
+      "fixtures": [
+        "mail-prefs"
+      ]
+    },
+    "mail-prefs-set": {
+      "identity": "POST https://www.overleaf.com /notifications/preferences/project/{}",
+      "response": null,
+      "fixtures": [
+        "mail-prefs-set"
+      ]
+    },
+    "settings-set": {
+      "identity": "POST https://www.overleaf.com /user/settings",
+      "response": null,
+      "fixtures": [
+        "settings-set"
+      ]
+    },
+    "word-learn": {
+      "identity": "POST https://www.overleaf.com /spelling/learn",
+      "response": null,
+      "fixtures": [
+        "word-learn"
+      ]
+    },
+    "word-forget": {
+      "identity": "POST https://www.overleaf.com /spelling/unlearn",
+      "response": null,
+      "fixtures": [
+        "word-forget"
+      ]
+    },
+    "editor-page": {
+      "identity": "GET https://www.overleaf.com /project/{}",
+      "response": null,
+      "fixtures": [
+        "page-editor"
+      ]
+    },
+    "chat": {
+      "identity": "GET https://www.overleaf.com /project/{}/messages",
+      "response": [
+        {
+          "id": "string",
+          "content": "string",
+          "timestamp": "number",
+          "user_id": "string",
+          "user": {
+            "id": "string",
+            "first_name": "string",
+            "last_name": "string",
+            "email": "string"
+          },
+          "edited_at?": "number"
+        }
+      ],
+      "fixtures": [
+        "chat"
+      ]
+    },
+    "chat-send": {
+      "identity": "POST https://www.overleaf.com /project/{}/messages",
+      "response": null,
+      "fixtures": [
+        "chat-send"
+      ]
+    },
+    "chat-edit": {
+      "identity": "POST https://www.overleaf.com /project/{}/messages/{}/edit",
+      "response": null,
+      "fixtures": [
+        "chat-edit"
+      ]
+    },
+    "chat-delete": {
+      "identity": "DELETE https://www.overleaf.com /project/{}/messages/{}",
+      "response": null,
+      "fixtures": [
+        "chat-delete"
+      ]
+    },
+    "compile": {
+      "identity": "POST https://www.overleaf.com /project/{}/compile",
+      "response": {
+        "status": "string",
+        "buildId": "string",
+        "outputFiles": [
+          {
+            "path": "string",
+            "url": "string",
+            "type": "string",
+            "build": "string",
+            "ranges?": [
+              {
+                "start": "number",
+                "end": "number",
+                "hash": "string"
+              }
+            ],
+            "size?": "number",
+            "createdAt?": "string"
+          }
+        ],
+        "compileGroup": "string",
+        "clsiServerId": "string",
+        "pdfDownloadDomain": "string"
+      },
+      "fixtures": [
+        "compile"
+      ]
+    },
+    "output-text": {
+      "identity": "GET https://compiles.overleafusercontent.com /zone/{}/project/{}/user/{}/build/{}/output/{}",
+      "response": null,
+      "fixtures": [
+        "output-text"
+      ]
+    },
+    "compile-stop": {
+      "identity": "POST https://www.overleaf.com /project/{}/compile/stop",
+      "response": null,
+      "fixtures": [
+        "compile-stop"
+      ]
+    },
+    "output-clear": {
+      "identity": "DELETE https://www.overleaf.com /project/{}/output",
+      "response": null,
+      "fixtures": [
+        "output-clear"
+      ]
+    },
+    "sync-code": {
+      "identity": "GET https://www.overleaf.com /project/{}/sync/code",
+      "response": {
+        "pdf": [
+          {
+            "page": "number",
+            "h": "number",
+            "v": "number",
+            "width": "number",
+            "height": "number"
+          }
+        ]
+      },
+      "fixtures": [
+        "sync-code"
+      ]
+    },
+    "sync-pdf": {
+      "identity": "GET https://www.overleaf.com /project/{}/sync/pdf",
+      "response": {
+        "code": [
+          {
+            "file": "string",
+            "line": "number",
+            "column": "number"
+          }
+        ]
+      },
+      "fixtures": [
+        "sync-pdf"
+      ]
+    },
+    "convert": {
+      "identity": "GET https://www.overleaf.com /project/{}/download/conversion/{}",
+      "response": {
+        "downloadUrl": "string"
+      },
+      "fixtures": [
+        "convert"
+      ]
+    },
+    "folder-new": {
+      "identity": "POST https://www.overleaf.com /project/{}/folder",
+      "response": {
+        "name": "string",
+        "_id": "string",
+        "docs": [],
+        "fileRefs": [],
+        "folders": []
+      },
+      "fixtures": [
+        "folder-new"
+      ]
+    },
+    "entity-rename": {
+      "identity": "POST https://www.overleaf.com /project/{}/{}/{}/rename",
+      "response": null,
+      "fixtures": [
+        "entity-rename"
+      ]
+    },
+    "entity-move": {
+      "identity": "POST https://www.overleaf.com /project/{}/{}/{}/move",
+      "response": null,
+      "fixtures": [
+        "entity-move"
+      ]
+    },
+    "entity-delete": {
+      "identity": "DELETE https://www.overleaf.com /project/{}/{}/{}",
+      "response": null,
+      "fixtures": [
+        "entity-delete"
+      ]
+    },
+    "file-link": {
+      "identity": "POST https://www.overleaf.com /project/{}/linked_file",
+      "response": {
+        "new_file_id": "string"
+      },
+      "fixtures": [
+        "file-link"
+      ]
+    },
+    "file-refresh": {
+      "identity": "POST https://www.overleaf.com /project/{}/linked_file/{}/refresh",
+      "response": {
+        "new_file_id": "string"
+      },
+      "fixtures": [
+        "file-refresh"
+      ]
+    },
+    "compile-for-link": {
+      "identity": "POST https://www.overleaf.com /project/{}/compile",
+      "response": {
+        "status": "string",
+        "buildId": "string",
+        "outputFiles": [
+          {
+            "path": "string",
+            "url": "string",
+            "type": "string",
+            "build": "string",
+            "ranges?": [
+              {
+                "start": "number",
+                "end": "number",
+                "hash": "string"
+              }
+            ],
+            "size?": "number",
+            "createdAt?": "string"
+          }
+        ],
+        "compileGroup": "string",
+        "clsiServerId": "string",
+        "pdfDownloadDomain": "string"
+      },
+      "fixtures": [
+        "compile"
+      ]
+    },
+    "updates": {
+      "identity": "GET https://www.overleaf.com /project/{}/updates",
+      "response": {
+        "updates": [
+          {
+            "fromV": "number",
+            "toV": "number",
+            "meta": {
+              "users": [
+                {
+                  "first_name": "string",
+                  "last_name": "string",
+                  "email": "string",
+                  "id": "string"
+                }
+              ],
+              "end_ts": "number",
+              "origin?": {
+                "kind": "string",
+                "version?": "number",
+                "timestamp?": "string",
+                "path?": "string"
+              }
+            },
+            "labels": [
+              {
+                "id": "string",
+                "comment": "string",
+                "version": "number",
+                "user_id": "string",
+                "created_at": "string",
+                "user_display_name": "string"
+              }
+            ],
+            "pathnames": [
+              "string"
+            ],
+            "project_ops": [
+              {
+                "remove?": {
+                  "pathname": "string"
+                },
+                "add?": {
+                  "pathname": "string"
+                },
+                "rename?": {
+                  "pathname": "string",
+                  "newPathname": "string"
+                }
+              }
+            ]
+          }
+        ],
+        "nextBeforeTimestamp?": "number"
+      },
+      "fixtures": [
+        "updates"
+      ]
+    },
+    "tree-diff": {
+      "identity": "GET https://www.overleaf.com /project/{}/filetree/diff",
+      "response": {
+        "diff": [
+          {
+            "pathname": "string",
+            "editable?": "boolean",
+            "operation?": "string",
+            "deletedAtV?": "number",
+            "newPathname?": "string"
+          }
+        ]
+      },
+      "fixtures": [
+        "tree-diff"
+      ]
+    },
+    "text-diff": {
+      "identity": "GET https://www.overleaf.com /project/{}/diff",
+      "response": {
+        "diff": "array|object"
+      },
+      "fixtures": [
+        "text-diff"
+      ]
+    },
+    "labels": {
+      "identity": "GET https://www.overleaf.com /project/{}/labels",
+      "response": [
+        {
+          "id": "string",
+          "comment": "string",
+          "version": "number",
+          "user_id": "string",
+          "created_at": "string",
+          "user_display_name": "string"
+        }
+      ],
+      "fixtures": [
+        "labels"
+      ]
+    },
+    "label-new": {
+      "identity": "POST https://www.overleaf.com /project/{}/labels",
+      "response": {
+        "id": "string",
+        "comment": "string",
+        "version": "number",
+        "user_id": "string",
+        "created_at": "string",
+        "user_display_name": "string"
+      },
+      "fixtures": [
+        "label-new"
+      ]
+    },
+    "label-delete": {
+      "identity": "DELETE https://www.overleaf.com /project/{}/labels/{}",
+      "response": null,
+      "fixtures": [
+        "label-delete"
+      ]
+    },
+    "file-restore": {
+      "identity": "POST https://www.overleaf.com /project/{}/restore_file",
+      "response": {
+        "type": "string",
+        "id": "string"
+      },
+      "fixtures": [
+        "file-restore"
+      ]
+    },
+    "file-revert": {
+      "identity": "POST https://www.overleaf.com /project/{}/revert_file",
+      "response": {
+        "type": "string",
+        "id": "string"
+      },
+      "fixtures": [
+        "file-revert"
+      ]
+    },
+    "project-revert": {
+      "identity": "POST https://www.overleaf.com /project/{}/revert-project",
+      "response": [
+        {
+          "id": "string",
+          "type": "string",
+          "path": "string"
+        }
+      ],
+      "fixtures": [
+        "project-revert"
+      ]
+    },
+    "learn-page": {
+      "identity": "GET https://www.overleaf.com /learn/{}/{}",
+      "response": null,
+      "fixtures": [
+        "learn-page"
+      ]
+    },
+    "docs-page": {
+      "identity": "GET https://docs.overleaf.com /{}",
+      "response": null,
+      "fixtures": [
+        "docs-page"
+      ]
+    },
+    "docs-page-2": {
+      "identity": "GET https://docs.overleaf.com /{}/{}",
+      "response": null,
+      "fixtures": [
+        "docs-page-2"
+      ]
+    },
+    "docs-page-3": {
+      "identity": "GET https://docs.overleaf.com /{}/{}/{}",
+      "response": null,
+      "fixtures": [
+        "docs-page-3"
+      ]
+    },
+    "docs-page-4": {
+      "identity": "GET https://docs.overleaf.com /{}/{}/{}/{}",
+      "response": null,
+      "fixtures": [
+        "docs-page-4"
+      ]
+    },
+    "docs-page-5": {
+      "identity": "GET https://docs.overleaf.com /{}/{}/{}/{}/{}",
+      "response": null,
+      "fixtures": [
+        "docs-page-5"
+      ]
+    },
+    "lib-list": {
+      "identity": "GET https://www.overleaf.com /library/references",
+      "response": {
+        "items": [
+          {
+            "id": "string",
+            "key": "string",
+            "type": "string",
+            "fields": [
+              {
+                "name": "string",
+                "editableValue": "string"
+              }
+            ],
+            "updatedAt": "string"
+          }
+        ],
+        "nextCursor?": "string"
+      },
+      "fixtures": [
+        "lib-list"
+      ]
+    },
+    "lib-add": {
+      "identity": "POST https://www.overleaf.com /library/references",
+      "response": {
+        "items": [
+          {
+            "id": "string",
+            "key": "string",
+            "type": "string",
+            "fields": [
+              {
+                "name": "string",
+                "editableValue": "string"
+              }
+            ],
+            "updatedAt": "string"
+          }
+        ]
+      },
+      "fixtures": [
+        "lib-add"
+      ]
+    },
+    "lib-edit": {
+      "identity": "PUT https://www.overleaf.com /library/references/{}",
+      "response": {
+        "id": "string",
+        "key": "string",
+        "type": "string",
+        "fields": [
+          {
+            "name": "string",
+            "editableValue": "string"
+          }
+        ],
+        "updatedAt": "string"
+      },
+      "fixtures": [
+        "lib-edit"
+      ]
+    },
+    "lib-delete": {
+      "identity": "POST https://www.overleaf.com /library/references/delete",
+      "response": {
+        "deletedCount": "number"
+      },
+      "fixtures": [
+        "lib-delete"
+      ]
+    },
+    "lib-restore": {
+      "identity": "POST https://www.overleaf.com /library/references/restore",
+      "response": {
+        "restoredCount": "number"
+      },
+      "fixtures": [
+        "lib-restore"
+      ]
+    },
+    "lib-file": {
+      "identity": "POST https://www.overleaf.com /library/references/download",
+      "response": {
+        "downloadUrl": "string"
+      },
+      "fixtures": [
+        "lib-file"
+      ]
+    },
+    "project-new": {
+      "identity": "POST https://www.overleaf.com /project/new",
+      "response": {
+        "project_id": "string",
+        "owner": {
+          "first_name": "string",
+          "last_name": "string",
+          "email": "string",
+          "_id": "string"
+        }
+      },
+      "fixtures": [
+        "project-new"
+      ]
+    },
+    "project-zip": {
+      "identity": "POST https://www.overleaf.com /project/new/upload",
+      "response": {
+        "success?": "boolean",
+        "entity_id?": "string",
+        "entity_type?": "string",
+        "hash?": "string",
+        "project_id?": "string"
+      },
+      "fixtures": [
+        "upload",
+        "project-zip"
+      ]
+    },
+    "project-import": {
+      "identity": "POST https://www.overleaf.com /project/new/import-document",
+      "response": {
+        "project_id": "string"
+      },
+      "fixtures": [
+        "project-import"
+      ]
+    },
+    "project-clone": {
+      "identity": "POST https://www.overleaf.com /project/{}/clone",
+      "response": {
+        "name": "string",
+        "lastUpdated": "string",
+        "project_id": "string",
+        "owner": {
+          "first_name": "string",
+          "last_name": "string",
+          "email": "string",
+          "_id": "string"
+        }
+      },
+      "fixtures": [
+        "project-clone"
+      ]
+    },
+    "project-rename": {
+      "identity": "POST https://www.overleaf.com /project/{}/rename",
+      "response": null,
+      "fixtures": [
+        "project-rename"
+      ]
+    },
+    "project-archive": {
+      "identity": "POST https://www.overleaf.com /project/{}/archive",
+      "response": null,
+      "fixtures": [
+        "project-archive"
+      ]
+    },
+    "project-unarchive": {
+      "identity": "DELETE https://www.overleaf.com /project/{}/archive",
+      "response": null,
+      "fixtures": [
+        "project-unarchive"
+      ]
+    },
+    "project-trash": {
+      "identity": "POST https://www.overleaf.com /project/{}/trash",
+      "response": null,
+      "fixtures": [
+        "project-trash"
+      ]
+    },
+    "project-untrash": {
+      "identity": "DELETE https://www.overleaf.com /project/{}/trash",
+      "response": null,
+      "fixtures": [
+        "project-untrash"
+      ]
+    },
+    "project-delete": {
+      "identity": "DELETE https://www.overleaf.com /project/{}",
+      "response": null,
+      "fixtures": [
+        "project-delete"
+      ]
+    },
+    "project-leave": {
+      "identity": "POST https://www.overleaf.com /project/{}/leave",
+      "response": null,
+      "fixtures": [
+        "project-leave"
+      ]
+    },
+    "project-settings": {
+      "identity": "POST https://www.overleaf.com /project/{}/settings",
+      "response": null,
+      "fixtures": [
+        "project-settings"
+      ]
+    },
+    "project-words": {
+      "identity": "GET https://www.overleaf.com /project/{}/wordcount",
+      "response": {
+        "texcount": {
+          "textWords": "number",
+          "headWords": "number",
+          "outside": "number",
+          "headers": "number",
+          "elements": "number",
+          "mathInline": "number",
+          "mathDisplay": "number",
+          "errors": "number",
+          "messages": "string"
+        }
+      },
+      "fixtures": [
+        "project-words"
+      ]
+    },
+    "project-page": {
+      "identity": "GET https://www.overleaf.com /project/{}",
+      "response": null,
+      "fixtures": [
+        "page-editor"
+      ]
+    },
+    "refs-list": {
+      "identity": "GET https://www.overleaf.com /project/{}/references",
+      "response": {
+        "items": [
+          {
+            "id": "string",
+            "key": "string",
+            "type": "string",
+            "fields": [
+              {
+                "name": "string",
+                "value": "string"
+              }
+            ],
+            "pathname": "string"
+          }
+        ],
+        "count": "number",
+        "nextCursor?": "string"
+      },
+      "fixtures": [
+        "refs-list"
+      ]
+    },
+    "refs-add": {
+      "identity": "POST https://www.overleaf.com /project/{}/add-bibtex-entry",
+      "response": {
+        "citationKey": "string",
+        "filePath": "string"
+      },
+      "fixtures": [
+        "refs-add"
+      ]
+    },
+    "refs-new": {
+      "identity": "POST https://www.overleaf.com /project/{}/references",
+      "response": {
+        "keys": [
+          "string"
+        ],
+        "filePath": "string",
+        "references": [
+          {
+            "id": "string",
+            "key": "string",
+            "type": "string",
+            "fields": [
+              {
+                "name": "string",
+                "value": "string"
+              }
+            ],
+            "pathname": "string"
+          }
+        ]
+      },
+      "fixtures": [
+        "refs-new"
+      ]
+    },
+    "refs-dois": {
+      "identity": "POST https://www.overleaf.com /project/{}/references/match-dois",
+      "response": {
+        "dois": [
+          "string"
+        ]
+      },
+      "fixtures": [
+        "refs-dois"
+      ]
+    },
+    "threads": {
+      "identity": "GET https://www.overleaf.com /project/{}/threads",
+      "response": {
+        "*": {
+          "messages": [
+            {
+              "id": "string",
+              "content": "string",
+              "timestamp": "number",
+              "user_id": "string",
+              "user": {
+                "id": "string",
+                "first_name": "string",
+                "last_name": "string",
+                "email": "string"
+              },
+              "edited_at?": "number"
+            }
+          ],
+          "resolved?": "boolean"
+        }
+      },
+      "fixtures": [
+        "threads"
+      ]
+    },
+    "ranges": {
+      "identity": "GET https://www.overleaf.com /project/{}/ranges",
+      "response": [
+        {
+          "id": "string",
+          "ranges": {
+            "comments?": [
+              {
+                "id": "string",
+                "op": {
+                  "c": "string",
+                  "p": "number",
+                  "t": "string"
+                },
+                "metadata": {
+                  "user_id": "string",
+                  "ts": "string"
+                }
+              }
+            ],
+            "changes?": [
+              {
+                "id": "string",
+                "op": {
+                  "p": "number",
+                  "i?": "string",
+                  "d?": "string"
+                },
+                "metadata": {
+                  "user_id": "string",
+                  "ts": "string"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "fixtures": [
+        "ranges"
+      ]
+    },
+    "comment-say": {
+      "identity": "POST https://www.overleaf.com /project/{}/thread/{}/messages",
+      "response": null,
+      "fixtures": [
+        "comment-say"
+      ]
+    },
+    "comment-edit": {
+      "identity": "POST https://www.overleaf.com /project/{}/thread/{}/messages/{}/edit",
+      "response": null,
+      "fixtures": [
+        "comment-edit"
+      ]
+    },
+    "comment-unsay": {
+      "identity": "DELETE https://www.overleaf.com /project/{}/thread/{}/messages/{}",
+      "response": null,
+      "fixtures": [
+        "comment-unsay"
+      ]
+    },
+    "comment-resolve": {
+      "identity": "POST https://www.overleaf.com /project/{}/doc/{}/thread/{}/resolve",
+      "response": null,
+      "fixtures": [
+        "comment-resolve"
+      ]
+    },
+    "comment-reopen": {
+      "identity": "POST https://www.overleaf.com /project/{}/doc/{}/thread/{}/reopen",
+      "response": null,
+      "fixtures": [
+        "comment-reopen"
+      ]
+    },
+    "comment-delete": {
+      "identity": "DELETE https://www.overleaf.com /project/{}/doc/{}/thread/{}",
+      "response": null,
+      "fixtures": [
+        "comment-delete"
+      ]
+    },
+    "changes-accept": {
+      "identity": "POST https://www.overleaf.com /project/{}/doc/{}/changes/accept",
+      "response": null,
+      "fixtures": [
+        "changes-accept"
+      ]
+    },
+    "changes-track": {
+      "identity": "POST https://www.overleaf.com /project/{}/track_changes",
+      "response": null,
+      "fixtures": [
+        "changes-track"
+      ]
+    },
+    "members": {
+      "identity": "GET https://www.overleaf.com /project/{}/members",
+      "response": {
+        "members": [
+          {
+            "_id": "string",
+            "email?": "string",
+            "first_name?": "string",
+            "last_name?": "string",
+            "privileges?": "string"
+          }
+        ]
+      },
+      "fixtures": [
+        "members"
+      ]
+    },
+    "invites": {
+      "identity": "GET https://www.overleaf.com /project/{}/invites",
+      "response": {
+        "invites": [
+          {
+            "_id": "string",
+            "email": "string",
+            "privileges": "string",
+            "expires?": "string",
+            "createdAt?": "string"
+          }
+        ]
+      },
+      "fixtures": [
+        "invites"
+      ]
+    },
+    "link-tokens": {
+      "identity": "GET https://www.overleaf.com /project/{}/tokens",
+      "response": {
+        "readAndWrite": "string",
+        "readOnly": "string"
+      },
+      "fixtures": [
+        "link-tokens"
+      ]
+    },
+    "access-requests": {
+      "identity": "GET https://www.overleaf.com /project/{}/access-requests",
+      "response": {
+        "editAccessRequests": [
+          {
+            "user": {
+              "_id": "string",
+              "email": "string",
+              "first_name": "string",
+              "last_name": "string"
+            },
+            "requestedPrivilegeLevel": "string",
+            "requestedAt": "string"
+          }
+        ]
+      },
+      "fixtures": [
+        "access-requests"
+      ]
+    },
+    "invite-send": {
+      "identity": "POST https://www.overleaf.com /project/{}/invite",
+      "response": {
+        "invite": "object|null",
+        "error?": "string"
+      },
+      "fixtures": [
+        "invite-send"
+      ]
+    },
+    "invite-again": {
+      "identity": "POST https://www.overleaf.com /project/{}/invite/{}/resend",
+      "response": null,
+      "fixtures": [
+        "invite-again"
+      ]
+    },
+    "invite-revoke": {
+      "identity": "DELETE https://www.overleaf.com /project/{}/invite/{}",
+      "response": null,
+      "fixtures": [
+        "invite-revoke"
+      ]
+    },
+    "invite-accept": {
+      "identity": "POST https://www.overleaf.com /project/{}/invite/token/{}/accept",
+      "response": null,
+      "fixtures": [
+        "invite-accept"
+      ]
+    },
+    "member-role": {
+      "identity": "PUT https://www.overleaf.com /project/{}/users/{}",
+      "response": null,
+      "fixtures": [
+        "member-role"
+      ]
+    },
+    "member-remove": {
+      "identity": "DELETE https://www.overleaf.com /project/{}/users/{}",
+      "response": null,
+      "fixtures": [
+        "member-remove"
+      ]
+    },
+    "owner-change": {
+      "identity": "POST https://www.overleaf.com /project/{}/transfer-ownership",
+      "response": null,
+      "fixtures": [
+        "owner-change"
+      ]
+    },
+    "link-switch": {
+      "identity": "POST https://www.overleaf.com /project/{}/settings/admin",
+      "response": null,
+      "fixtures": [
+        "link-switch"
+      ]
+    },
+    "access-ask": {
+      "identity": "POST https://www.overleaf.com /project/{}/request-access",
+      "response": null,
+      "fixtures": [
+        "access-ask"
+      ]
+    },
+    "access-grant": {
+      "identity": "POST https://www.overleaf.com /project/{}/access-requests/{}/grant",
+      "response": null,
+      "fixtures": [
+        "access-grant"
+      ]
+    },
+    "access-decline": {
+      "identity": "DELETE https://www.overleaf.com /project/{}/access-requests/{}",
+      "response": null,
+      "fixtures": [
+        "access-decline"
+      ]
+    },
+    "tag-new": {
+      "identity": "POST https://www.overleaf.com /tag",
+      "response": {
+        "user_id": "string",
+        "name": "string",
+        "color": "string",
+        "project_ids": [],
+        "_id": "string"
+      },
+      "fixtures": [
+        "tag-new"
+      ]
+    },
+    "tag-edit": {
+      "identity": "POST https://www.overleaf.com /tag/{}/edit",
+      "response": null,
+      "fixtures": [
+        "tag-edit"
+      ]
+    },
+    "tag-delete": {
+      "identity": "DELETE https://www.overleaf.com /tag/{}",
+      "response": null,
+      "fixtures": [
+        "tag-delete"
+      ]
+    },
+    "tag-put": {
+      "identity": "POST https://www.overleaf.com /tag/{}/projects",
+      "response": null,
+      "fixtures": [
+        "tag-put"
+      ]
+    },
+    "tag-take": {
+      "identity": "POST https://www.overleaf.com /tag/{}/projects/remove",
+      "response": null,
+      "fixtures": [
+        "tag-take"
+      ]
+    },
+    "gallery-tag": {
+      "identity": "GET https://www.overleaf.com /gallery/tagged/{}/page/{}",
+      "response": null,
+      "fixtures": [
+        "gallery-tag"
+      ]
+    },
+    "gallery-recent": {
+      "identity": "GET https://www.overleaf.com /latex/templates/recent/page/{}",
+      "response": null,
+      "fixtures": [
+        "gallery-recent"
+      ]
+    },
+    "gallery-item": {
+      "identity": "GET https://www.overleaf.com /latex/templates/{}/{}",
+      "response": null,
+      "fixtures": [
+        "gallery-item"
+      ]
+    },
+    "gallery-front": {
+      "identity": "GET https://www.overleaf.com /latex/templates",
+      "response": null,
+      "fixtures": [
+        "page-templates"
+      ]
+    },
+    "template-use": {
+      "identity": "POST https://www.overleaf.com /project/new/template",
+      "response": null,
+      "fixtures": [
+        "template-use"
+      ]
+    }
+  },
+  "surface": {
+    "bundles": {
+      "runtime": "runtime-c58670d856defd39c90a.js",
+      "pages/project-list": "pages/project-list-75685b28e6274c62d143.js"
+    },
+    "endpoints": {
+      "/learn/{}/{}{}": [],
+      "/learn/kb": [],
+      "/project/{}/clone": [],
+      "/project/{}/sharing-link": [],
+      "/project/{}/invite": [],
+      "/project/{}/invite/check": [],
+      "/project/{}/invite/{}/resend": [],
+      "/project/{}/invite/{}": [],
+      "/project/{}/users/{}": [],
+      "/project/{}/request-access": [],
+      "/project/{}/access-requests/{}": [],
+      "/project/{}/access-requests/{}/grant": [],
+      "/project/{}/access-requests/grant": [],
+      "/project/{}/access-requests/decline": [],
+      "/project/{}/transfer-ownership": [],
+      "/project/{}/settings/admin": [],
+      "/project/{}/members": [],
+      "/project/{}/access-requests": [],
+      "/project/{}/invites": [],
+      "/system/messages": [],
+      "/user/settings": [],
+      "/project/{}/settings": [],
+      "/library": [],
+      "/project/trashed": [],
+      "/library/trashed": [],
+      "/project": [],
+      "/user/subscription/new": [],
+      "/user/subscription/choose-your-plan": [],
+      "/api/project": [],
+      "/api/workspaces/{}/projects": [],
+      "/project/{}/move-to-workspace": [],
+      "/project/{}/move-to-owner": [],
+      "/api/workspaces/{}/members": [],
+      "/tag": [],
+      "/tag/{}/edit": [],
+      "/tag/{}": [],
+      "/tag/{}/projects": [],
+      "/tag/{}/project/{}": [],
+      "/tag/{}/projects/remove": [],
+      "/project/{}/archive": [],
+      "/project/{}": [],
+      "/project/{}/leave": [],
+      "/project/{}/rename": [],
+      "/project/{}/trash": [],
+      "/user/subscription": [],
+      "/user/subscription/plans": [],
+      "/project/{}/references{}": [],
+      "/project/{}/references/match-dois": [],
+      "/project/{}/references": [],
+      "/project/{}/edit-reference": [],
+      "/project/{}/references/delete": [],
+      "/project/{}/tokens": [],
+      "/user/emails/resend-confirmation-code": [],
+      "/user/emails/confirm-code": [],
+      "/user/emails/send-confirmation-code": [],
+      "/user/subscription/cancel": [],
+      "/user/subscription/reactivate": [],
+      "/user/subscription/retention-offer": [],
+      "/user/subscription/payment/billing-details": [],
+      "/user/subscription/extend": [],
+      "/user/subscription/payment/account-management": [],
+      "/user/subscription/canceled": [],
+      "/user/subscription/retention-offer/checkout": [],
+      "/user/subscription/cancel-pending": [],
+      "/user/subscription/update": [],
+      "/user/subscription/retention-offer/accept": [],
+      "/notifications/{}": [],
+      "/user/notification/{}": [],
+      "/project/{}/invite/token/{}/accept": [],
+      "/user/settings#project-sync": [],
+      "/user/subscription/billing-address": [],
+      "/user/github-sync/status": [],
+      "/user/github-sync/repos": [],
+      "/project/new/github-sync": [],
+      "/project/new": [],
+      "/project/{}/download/zip": [],
+      "/project/{}/output/cached/output.overleaf.json": [],
+      "/project/{}/compile": [],
+      "/project/download/zip": [],
+      "/project/{}/upload": [],
+      "/project/{}/library/references": [],
+      "/library/references": [],
+      "/library/references/match": [],
+      "/library/references/{}": [],
+      "/library/references/delete": [],
+      "/library/references/download": [],
+      "/library/references/restore": [],
+      "/library/references/count": [],
+      "/user/settings#references": [],
+      "/project/{}/updates": [],
+      "/project/{}/labels": [],
+      "/project/{}/filetree/diff": [],
+      "/project/{}/restore_file": [],
+      "/project/{}/revert_file": [],
+      "/project/{}/diff": [],
+      "/project/{}/labels/{}": [],
+      "/project/{}/version/{}/zip": [],
+      "/project/{}/revert-project": [],
+      "/user/contacts/{}": [],
+      "/user/contacts": [],
+      "/project/{}/workspace-privilege-level": [],
+      "/project/{}/linked_file": [],
+      "/project/{}/add-bibtex-entry": [],
+      "/library/references/citation-key-suggestions": [],
+      "/project/{}/track_changes": [],
+      "/project/new/upload": [],
+      "/library/find-evidence": [],
+      "/project/{}/doc/{}/changes/accept": [],
+      "/project/{}/threads": [],
+      "/project/{}/thread/{}": [],
+      "/project/{}/thread/{}/messages": [],
+      "/project/{}/doc/{}/thread/{}/resolve": [],
+      "/project/{}/doc/{}/thread/{}/reopen": [],
+      "/project/{}/doc/{}/thread/{}": [],
+      "/project/{}/thread/{}/messages/{}/edit": [],
+      "/project/{}/thread/{}/messages/{}": [],
+      "/project/{}/thread/{}/own-messages/{}": [],
+      "/project/{}/ranges": [],
+      "/spelling/learn": [],
+      "/project/{}/export/{}": [],
+      "/project/{}/export/{}/{}": [],
+      "/project/new/import-document": [],
+      "/project/{}/suggest-fix": [],
+      "/api/chat": []
+    },
+    "markers": {
+      "the list of projects names the runtime file": true
+    },
+    "captured_at": "2026-12-23T11:44:22.406Z"
+  }
+}

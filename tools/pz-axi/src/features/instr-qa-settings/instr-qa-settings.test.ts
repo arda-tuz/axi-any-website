@@ -446,6 +446,7 @@ test("a Q&A save the site refuses is an error with the site's sentence, and noth
   const { code, stdout } = await run(["duplicates", "off", "--class", PROF]);
   assert.equal(code, 1, stdout);
   assert.match(stdout, /You are not an instructor of this class/);
-  assert.deepEqual(delta(start), { [PAGE]: 1, [UPDATE]: 1 });
+  // The second read looks whether the site made the change in spite of its error.
+  assert.deepEqual(delta(start), { [PAGE]: 2, [UPDATE]: 1 });
   assert.equal(config(PROF).show_dupes, true);
 });

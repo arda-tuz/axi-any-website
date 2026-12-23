@@ -76,7 +76,7 @@ export async function download(client: SiteClient, source: string, dest: string,
     const { response, url } = await client.openStream(source, headers);
     if (response.status === 416) {
       // The part on disk is longer than the file is now: start over.
-      await response.body?.cancel().catch(() => undefined);
+      response.drop();
       rmSync(part, { force: true });
       rmSync(notePath, { force: true });
       note = undefined;
@@ -104,10 +104,8 @@ export async function download(client: SiteClient, source: string, dest: string,
     const out = createWriteStream(part, { flags: resumed ? "a" : "w", mode: 0o644 });
     let complete = false;
     try {
-      if (response.body) {
-        for await (const chunk of response.body) {
-          if (!out.write(chunk)) await once(out, "drain");
-        }
+      for await (const chunk of response.body) {
+        if (!out.write(chunk)) await once(out, "drain");
       }
       out.end();
       await once(out, "finish");

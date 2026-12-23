@@ -1,0 +1,44 @@
+{
+  "live_check_version": 1,
+  "row": "chat-read",
+  "command": [
+    "overleaf-axi",
+    "chat",
+    "list",
+    "<project>"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://www.overleaf.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 583,
+    "lines": 10,
+    "sha256": "816ca7e74b0886825d7efb4b55dc88fe008098920d926a97866f61977eee1dbb",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "tabs": "string",
+      "as_of": "string",
+      "count": "string",
+      "showing": "string",
+      "open": "string",
+      "messages": [
+        {
+          "id": "string",
+          "at": "string",
+          "by": "string",
+          "said": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+ "fixture_version": 1,
+ "id": "pub-recommends",
+ "feature": "the publications a publication recommends",
+ "captured_at": "2026-12-23T06:33:41.866Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://substack.com",
+  "path": "/api/v1/recommendations/from/{id}",
+  "query": {},
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": [
+   {
+    "description": "null|string",
+    "recommendedPublication": {
+     "copyright": "string",
+     "created_at": "string",
+     "custom_domain": "null|string",
+     "hero_text": "string",
+     "id": "number",
+     "language": "string",
+     "name": "string",
+     "payments_state": "string",
+     "subdomain": "string",
+     "type": "string",
+     "plans": [
+      {
+       "id": "string",
+       "object?": "string",
+       "active": "boolean",
+       "amount": "number",
+       "currency": "string",
+       "interval": "string",
+       "name?": "string"
+      }
+     ],
+     "author_name": "string",
+     "rankingDetail": "string",
+     "rankingDetailFreeIncluded": "string",
+     "sections": [
+      {
+       "id": "number",
+       "created_at": "string",
+       "updated_at": "string",
+       "publication_id": "number",
+       "name": "string",
+       "description": "string",
+       "slug": "string"
+      }
+     ],
+     "contributors": [
+      {
+       "name": "string",
+       "handle": "string",
+       "role": "string",
+       "owner": "boolean",
+       "user_id": "number",
+       "bio": "string",
+       "status": {
+        "leaderboard": "null"
+       }
+      }
+     ],
+     "bundles": [],
+     "hostname": "string"
+    }
+   }
+  ],
+  "body": []
+ }
+}

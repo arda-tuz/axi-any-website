@@ -1,0 +1,28 @@
+{
+ "fixture_version": 1,
+ "id": "asset-part",
+ "feature": "written by hand from the client code: no live instance was at hand",
+ "captured_at": "2026-12-23T08:00:00.000Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://substackcdn.com",
+  "path": "/bundle/static/js/async/{file}",
+  "query": {},
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/javascript"
+  },
+  "body_kind": "text",
+  "body": "",
+  "shape": null
+ }
+}

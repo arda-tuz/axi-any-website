@@ -1,0 +1,45 @@
+{
+ "fixture_version": 1,
+ "id": "upload-video",
+ "feature": "send the bytes of a video",
+ "captured_at": "2026-12-23T09:48:10.359Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.threads.com",
+  "path": "/rupload_igvideo/{name}",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "accept",
+   "x-ig-app-id",
+   "content-type",
+   "offset",
+   "x-entity-length",
+   "x-entity-name",
+   "x-entity-type",
+   "x-instagram-rupload-params",
+   "x-csrftoken",
+   "cookie"
+  ],
+  "body": {
+   "kind": "binary",
+   "shape": null
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json"
+  },
+  "body_kind": "json",
+  "shape": {
+   "media_id": "number",
+   "status": "string"
+  },
+  "body": {
+   "media_id": 1,
+   "status": "text 2"
+  }
+ }
+}

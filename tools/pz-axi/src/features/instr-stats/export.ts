@@ -311,6 +311,7 @@ export const exportClass = defineWrite(api, {
       "It sends an email to the account. Statistics are a paid feature: a class whose licence lacks them is refused after the class page",
     ],
   },
+  noDiff: "it orders an export that comes by email, and nothing in the class changes",
   plan: async (parsed) => {
     const page = await classPage(parsed, false, "class-extra stats");
     needStats(page, parsed);

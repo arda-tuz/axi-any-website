@@ -1,0 +1,29 @@
+{
+ "fixture_version": 1,
+ "id": "inbox-unarchive",
+ "feature": "put a post back into the inbox",
+ "captured_at": "2026-12-23T06:38:43.954Z",
+ "request": {
+  "method": "DELETE",
+  "origin": "https://substack.com",
+  "path": "/api/v1/inbox/archive",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "contentKey": "string"
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {},
+  "body_kind": "none",
+  "shape": null
+ }
+}

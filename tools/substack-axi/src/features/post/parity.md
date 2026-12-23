@@ -1,0 +1,13 @@
+# post: Posts
+
+| ID | Feature | Where on the page | Command | Status | Evidence |
+|---|---|---|---|---|---|
+| post-read | Read a post whole, by id or address, with its neighbours | a post | `substack-axi post view <post>`, `substack-axi post view <post> --full` | covered | fixtures: post-one, post-slug, publication-newest; test: "a post by id or address: its text as the page draws it, its numbers, its neighbours"; live: 2026-12-23 |
+| post-paid | See what is free of a post for paying readers | a post with a paywall | `substack-axi post view <post>` | covered | fixtures: post-one; test: "a long text is cut with its size and whole with --full; the free part of a paid post is named as such"; live: 2026-12-23 |
+| post-translate | Read a post in the own language | a post, Translate | `substack-axi post view <post> --translate` | covered | fixtures: post-translation; test: "post view --translate gives title and text in the reader's language and says so"; live: 2026-12-23 |
+| post-comments | Read the comments as a tree, in each order | a post, Comments | `substack-axi post comments <post>`, `substack-axi post comments <post> --sort newest` | covered | fixtures: post-comments; test: "the comments as a tree, in the order asked for, the deleted one too"; live: 2026-12-23 |
+| post-who | Who liked and who restacked a post | a post, its numbers | `substack-axi post likers <post>`, `substack-axi post restackers <post>` | covered | fixtures: post-likers, post-restackers; test: "who liked and restacked a post"; live: 2026-12-23 |
+| post-comment | Comment on a post, answer a comment | a post, Comments, the text box | `substack-axi post comment <post> --text <text>`, `substack-axi post comment <post> --to <comment> --text <text>` | covered | fixtures: post-comment; test: "a comment is written under the post or below another comment, and nothing goes out on a dry run"; live: 2026-12-23 |
+| post-like | Like and unlike a post | a post, the heart | `substack-axi post like <post>`, `substack-axi post unlike <post>` | covered | fixtures: post-like, post-unlike; test: "like, save and restack a post, and back"; live: 2026-12-23 |
+| post-save | Save and unsave a post | a post, the three dots, Save | `substack-axi post save <post>`, `substack-axi post unsave <post>` | covered | fixtures: post-save, post-unsave; test: "like, save and restack a post, and back"; live: 2026-12-23 |
+| post-restack | Restack a post and undo it | a post, Restack | `substack-axi post restack <post>`, `substack-axi post unrestack <post>` | covered | fixtures: post-restack, post-unrestack; test: "like, save and restack a post, and back"; live: 2026-12-23 |

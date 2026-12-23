@@ -401,6 +401,7 @@ export const studentMessage = defineWrite(api, {
     examples: [`${BIN} careers student-message kabc123def456 --text "Hello" --dry-run`],
     notes: [`Two requests: the student's profile (the name), then memo.send_message_student_student {content, secondary_id}. It reaches the student and cannot be taken back; it is then in \`${BIN} careers messages --box outbox\``],
   },
+  noDiff: `a new message has no state before it: \`${BIN} careers messages --box outbox\` shows it`,
   plan: async (parsed): Promise<WritePlan> => {
     const id = String(parsed.positionals[0]).trim();
     const content = messageHtml(parsed);

@@ -1,0 +1,32 @@
+{
+ "fixture_version": 1,
+ "id": "project-settings",
+ "feature": "change a setting of a project",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.overleaf.com",
+  "path": "/project/{project}/settings",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "compiler?": "string",
+    "rootDocId?": "string",
+    "imageName?": "string",
+    "spellCheckLanguage?": "string"
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 204,
+  "headers": {},
+  "body_kind": "none",
+  "shape": null
+ }
+}

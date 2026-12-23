@@ -1,0 +1,41 @@
+{
+  "live_check_version": 1,
+  "row": "file-delete",
+  "command": [
+    "overleaf-axi",
+    "files",
+    "delete",
+    "<project>",
+    "<path>"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://www.overleaf.com",
+  "exit_code": 0,
+  "requests": 7,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 336,
+    "lines": 7,
+    "sha256": "88108c9f981f811c1ddbccfe43e0406e403c726380d53d2e667c7fb8cc188100",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "before": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

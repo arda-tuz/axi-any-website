@@ -1,0 +1,46 @@
+{
+  "live_check_version": 1,
+  "row": "write-files",
+  "command": [
+    "threads-axi",
+    "write",
+    "post",
+    "--text",
+    "<text>",
+    "--file",
+    "<path>",
+    "--file",
+    "<path>",
+    "--alt",
+    "<words>"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://www.threads.com",
+  "exit_code": 0,
+  "requests": 3,
+  "writes": 3,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 452,
+    "lines": 10,
+    "sha256": "d333e7dcbb7fda619a1fe938717e4aef2bffeb8ac39f98f438af279551812456",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

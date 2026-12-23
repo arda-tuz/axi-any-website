@@ -1,0 +1,29 @@
+{
+ "fixture_version": 1,
+ "id": "changes-track",
+ "feature": "turn the tracking of changes on or off; 403 on the free plan",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.overleaf.com",
+  "path": "/project/{project}/track_changes",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "on": "boolean"
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 204,
+  "headers": {},
+  "body_kind": "none",
+  "shape": null
+ }
+}

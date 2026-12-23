@@ -1,0 +1,36 @@
+{
+  "live_check_version": 1,
+  "row": "messages-unreact",
+  "command": [
+    "substack-axi",
+    "messages",
+    "unreact",
+    "<conversation>",
+    "<message>"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://substack.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 209,
+    "lines": 5,
+    "sha256": "b85d0736492752a331e02a02b52028d995a691dc5e3d43270e24d57ef5beffa1",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "sent": "string"
+        }
+      ]
+    }
+  }
+}

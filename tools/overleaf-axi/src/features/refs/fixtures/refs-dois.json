@@ -1,0 +1,40 @@
+{
+ "fixture_version": 1,
+ "id": "refs-dois",
+ "feature": "which DOIs the project has already",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.overleaf.com",
+  "path": "/project/{project}/references/match-dois",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "dois": [
+     "string"
+    ]
+   }
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "dois": [
+    "string"
+   ]
+  },
+  "body": {
+   "dois": []
+  }
+ }
+}

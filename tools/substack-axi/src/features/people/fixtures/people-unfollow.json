@@ -1,0 +1,32 @@
+{
+ "fixture_version": 1,
+ "id": "people-unfollow",
+ "feature": "stop following somebody",
+ "captured_at": "2026-12-23T06:35:14.709Z",
+ "request": {
+  "method": "DELETE",
+  "origin": "https://substack.com",
+  "path": "/api/v1/feed/{id}/follow",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "surface": "string"
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {},
+  "body": {}
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "fixture_version": 1,
+ "id": "file-video",
+ "feature": "a video of a post, from the public file host",
+ "captured_at": "2026-12-23T12:00:00.000Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://scontent.cdninstagram.com",
+  "path": "/o1/{file}",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "accept"
+  ],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "video/mp4",
+   "accept-ranges": "bytes"
+  },
+  "body_kind": "base64",
+  "shape": null,
+  "body": "AAAAGGZ0eXBtcDQyYW4gaW52ZW50ZWQgZmlsZSBhbiBpbnZlbnRlZCBmaWxlIGFuIGludmVudGVkIGZpbGUgYW4gaW52ZW50ZWQgZmlsZSBhbiBpbnZlbnRlZCBmaWxlIGFuIGludmVudGVkIGZpbGUgYW4gaW52ZW50ZWQgZmlsZSBhbiBpbnZlbnRlZCBmaWxlIGFuIGludmVudGVkIGZpbGUgYW4gaW52ZW50ZWQgZmlsZSBhbiBpbnZlbnRlZCBmaWxlIGFuIGludmVudGVkIGZpbGUgYW4gaW52ZW50ZWQgZmlsZSBhbiBpbnZlbnRlZCBmaWxlIGFuIGludmVudGVkIGZpbGUgYW4gaW52ZW50ZWQgZmlsZSBhbiBpbnZlbnRlZCBmaWxlIGFuIGludmVudGVkIGZpbGUgYW4gaW52ZW50ZWQgZmlsZSBhbiBpbnZlbnRlZCBmaWxlIGFuIGludmVudGVkIGZpbGUgYW4gaW52ZW50ZWQgZmlsZSBhbiBpbnZlbnRlZCBmaWxlIGFuIGludmVudGVkIGZpbGUgYW4gaW52ZW50ZWQgZmlsZSBhbiBpbnZlbnRlZCBmaWxlIGFuIGludmVudGVkIGZpbGUgYW4gaW52ZW50ZWQgZmlsZSBhbiBpbnZlbnRlZCBmaWxlIGFuIGludmVudGVkIGZpbGUgYW4gaW52ZW50ZWQgZmlsZSBhbiBpbnZlbnRlZCBmaWxlIGFuIGludmVudGVkIGZpbGUgYW4gaW52ZW50ZWQgZmlsZSBhbiBpbnZlbnRlZCBmaWxlIGFuIGludmVudGVkIGZpbGUgYW4gaW52ZW50ZWQgZmlsZSBhbiBpbnZlbnRlZCBmaWxlIGFuIGludmVudGVkIGZpbGUgYW4gaW52ZW50ZWQgZmlsZSA="
+ }
+}

@@ -7,6 +7,7 @@ import { fail, isAxiError } from "./errors.ts";
 import { noteCachedRead, noteFreshRead, wantsFresh } from "./invocation.ts";
 import { at, isDict, mapLimit, oneLine, type Dict } from "./json.ts";
 import { locatorText, readSpot, type PageSpot } from "./page-data.ts";
+import { send, type Answer, type Send } from "./sender.ts";
 import { loginHelp, type Site, type TokenSpec } from "./site.ts";
 import { concurrency, missingFromSession, readSession, writeSession, type Session } from "./state.ts";
 
@@ -21,7 +22,8 @@ export type Method = "GET" | "HEAD" | "POST" | "PUT" | "PATCH" | "DELETE";
 
 /** A request with one of these methods is a read by HTTP itself. */
 export const isSafeMethod = (method: string): boolean => method === "GET" || method === "HEAD";
-export type BodyKind = "none" | "json" | "form" | "multipart";
+/** `bytes`: the body is one file as it is. */
+export type BodyKind = "none" | "json" | "form" | "multipart" | "bytes";
 
 export interface Discriminator {
   in: "query" | "body" | "header";
@@ -30,7 +32,7 @@ export interface Discriminator {
 }
 
 export interface Operation {
-  kind: "rest" | "rpc" | "graphql" | "form" | "multipart" | "page" | "page-data";
+  kind: "rest" | "rpc" | "graphql" | "form" | "multipart" | "upload" | "page" | "page-data";
   method: Method;
   /** Host alias from `defineSite({hosts})`; absent means the site's main origin. */
   host?: string;
@@ -51,7 +53,7 @@ export interface Operation {
   data?: Record<string, PageSpot>;
   response: "json" | "text";
   /**
-   * Changes something on the site. A write is sent once and never retried; a read is retried on a
+   * Changes something on the site. A write is sent once (again only after a 429, which the site turned away unread); a read is retried on a
    * network failure. Help and the usage skill mark the commands that send a write.
    */
   write: boolean;
@@ -61,7 +63,7 @@ export interface Operation {
   tokens?: false;
   /** Paths the commands read from the answer (see `checkRequires`); their absence is drift. */
   requires?: string[];
-  /** The name this operation has in the site's client code, for `discover` (`hooks.discoverSurface`). */
+  /** The name this operation has in the site's client code, for `discover` (`hooks.discoverSurface`). A `rest` operation without one: its path, with `{}` for every value (a GET of a text is a file or a page, no endpoint: none). */
   surfaceKey?: string;
   /** One line for `api --list`. */
   summary?: string;
@@ -101,7 +103,7 @@ interface Common {
 /** A REST call: the method and the path say what it is. `body` defaults to JSON for methods that carry one; everything but GET and HEAD is a write unless it says otherwise (`write: false` for a search sent as POST). */
 export function rest(method: Method, path: string, options: Common & { body?: BodyKind; response?: "json" | "text" } = {}): Operation {
   const body = options.body ?? (isSafeMethod(method) || method === "DELETE" ? "none" : "json");
-  return { kind: "rest", method, path, body, response: options.response ?? "json", write: options.write ?? !isSafeMethod(method), ...pick(options) };
+  return { kind: "rest", method, path, body, response: options.response ?? "json", write: options.write ?? !isSafeMethod(method), ...(isSafeMethod(method) && options.response === "text" ? {} : { surfaceKey: path.replace(/\{[^}]*\}/g, "{}") }), ...pick(options) };
 }
 
 /**
@@ -215,6 +217,14 @@ export function multipart(path: string, options: Common & { method?: Method; res
   return { kind: "multipart", method: options.method ?? "POST", path, body: "multipart", response: options.response ?? "json", write: options.write ?? true, ...pick(options) };
 }
 
+/**
+ * An upload whose body is the bytes of one file, as they are: `api.call(id, { path, headers, files: { file: { name, data, type } } })`.
+ * `content-type` is the file's type; what the page says about the file in headers (its length, its name) goes in `input.headers`.
+ */
+export function upload(path: string, options: Common & { method?: "POST" | "PUT"; response?: "json" | "text" } = {}): Operation {
+  return { kind: "upload", method: options.method ?? "POST", path, body: "bytes", response: options.response ?? "json", write: options.write ?? true, ...pick(options) };
+}
+
 /** A page or a script of the site, fetched as text; same-site redirects are followed. */
 export function page(path: string, options: Common = {}): Operation {
   return { kind: "page", method: "GET", path, body: "none", response: "text", write: false, ...pick(options) };
@@ -265,8 +275,15 @@ export interface CallInput {
   query?: Record<string, string | number | boolean | string[] | undefined>;
   /** The caller's values: the JSON body, the form fields, the RPC params, the GraphQL variables. */
   body?: Dict;
-  /** Multipart file parts by field name. */
+  /** Multipart file parts by field name; for an `upload` operation the one file, under any name. */
   files?: Record<string, UploadFile>;
+  /** For an `upload` operation only: headers whose values differ from call to call. */
+  headers?: Record<string, string | number>;
+  /**
+   * For an operation whose host declares `spaces`: the space's name below that host, or its own domain. When the space has moved
+   * (a 301 or 308 to the same path on another host), a read goes on there; a write does not.
+   */
+  space?: string;
 }
 
 /** An answer as the site hooks see it. */
@@ -307,12 +324,15 @@ interface Prepared {
 
 const sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
 
+/** How often a request that met the site's rate limit is sent again; the wait budget of the command ends it sooner. */
+const LIMIT_RETRIES = 4;
+
 function backoff(attempt: number): number {
   return Math.min(8000, 400 * 3 ** attempt + Math.floor(Math.random() * 200));
 }
 
 /** How long the site asked us to wait, from `Retry-After` (seconds or a date). */
-function retryAfterMs(headers: Headers): number | undefined {
+function retryAfterMs(headers: ReadonlyMap<string, string>): number | undefined {
   const raw = headers.get("retry-after");
   if (!raw) return undefined;
   if (/^\d+$/.test(raw.trim())) return Number(raw.trim()) * 1000;
@@ -327,7 +347,7 @@ function describeFailure(error: unknown): { text: string; sent: "no" | "maybe" }
   if (name === "TimeoutError" || name === "AbortError") return { text: "no answer in time", sent: "maybe" };
   if (code === "ECONNREFUSED") return { text: "connection refused", sent: "no" };
   if (code === "ENOTFOUND" || code === "EAI_AGAIN") return { text: "host name not found", sent: "no" };
-  if (code === "ECONNRESET" || code === "UND_ERR_SOCKET" || code === "EPIPE") return { text: "connection closed", sent: "maybe" };
+  if (code === "ECONNRESET" || code === "ERR_STREAM_PREMATURE_CLOSE" || code === "EPIPE") return { text: "connection closed", sent: "maybe" };
   if (/^CERT_|_CERT_|^ERR_TLS|SELF_SIGNED/.test(code)) return { text: "TLS certificate not accepted", sent: "no" };
   return { text: "request failed", sent: "maybe" };
 }
@@ -388,6 +408,23 @@ export function resolveOrigin(site: Site, alias = "main"): string {
   return url.origin;
 }
 
+/**
+ * The address of one space of a site that gives every space a host of its own: a name (`importai`) is the host below the
+ * declared origin, a whole host name (`www.interconnects.ai`) the space's own domain. An address put in the origin's place
+ * (a test world, a staging instance) stands for all of them.
+ */
+function spaceOrigin(site: Site, alias: string, space: string): string {
+  const spec = site.hosts?.[alias];
+  if (!spec?.spaces) throw new Error(`host alias "${alias}" does not declare \`spaces\` in defineSite`);
+  if (!/^[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?$/i.test(space) || /^[\d.]+$/.test(space)) fail("VALIDATION_ERROR", `'${space}' is not the address of a space on ${site.name}`);
+  const origin = resolveOrigin(site, alias);
+  if (origin !== spec.origin) return origin;
+  return space.includes(".") ? `https://${space.toLowerCase()}` : origin.replace("://", `://${space.toLowerCase()}.`);
+}
+
+/** Is this space below the declared origin? One with a domain of its own is another site: it gets neither the cookies nor the tokens. */
+const isBelow = (site: Site, alias: string, space: string): boolean => !space.includes(".") || space.toLowerCase().endsWith(`.${new URL(site.hosts?.[alias]?.origin ?? site.origin).hostname}`);
+
 /** Fill `{name}` segments; a missing value is a bug in the command, not a user error. */
 export function fillPath(template: string, values: Record<string, string | number> = {}): string {
   return template.replace(/\{([^}]+)\}/g, (_, name: string) => {
@@ -416,6 +453,8 @@ export class SiteClient {
   private readonly persist: boolean;
   private readonly timeoutMs: number;
   private readonly refreshing = new Set<string>();
+  /** The new address of a space that has moved, by host alias and old name: the next read of this run goes there at once. */
+  private readonly moved = new Map<string, string>();
   /** Total time one command may spend waiting on the site's rate limit before it reports RATE_LIMITED. */
   private readonly waitBudgetMs = 20000;
 
@@ -484,9 +523,9 @@ export class SiteClient {
     return origins;
   }
 
-  private tokensFor(op: Operation): Array<[string, TokenSpec]> {
-    if (op.tokens === false) return [];
+  private tokensFor(op: Operation, space?: string): Array<[string, TokenSpec]> {
     const alias = op.host ?? "main";
+    if (op.tokens === false || (space !== undefined && !isBelow(this.site, alias, space))) return [];
     return Object.entries(this.site.session.tokens ?? {}).filter(([name, spec]) => {
       if (this.refreshing.has(name)) return false;
       if (!(spec.hosts ?? ["main"]).includes(alias)) return false;
@@ -532,13 +571,13 @@ export class SiteClient {
   }
 
   private store(): void {
-    if (this.persist) writeSession(this.site, { ...this.session, savedAt: new Date().toISOString() });
+    if (this.persist && !this.site.sessionless) writeSession(this.site, { ...this.session, savedAt: new Date().toISOString() });
   }
 
   private async prepare(id: string, input: CallInput, mode: "send" | "plan", forceToken?: string): Promise<Prepared> {
     const op = this.operation(id);
     const alias = op.host ?? "main";
-    const url = new URL(fillPath(op.path, input.path), resolveOrigin(this.site, alias));
+    const url = new URL(fillPath(op.path, input.path), input.space === undefined ? resolveOrigin(this.site, alias) : spaceOrigin(this.site, alias, input.space));
     const setQuery = (key: string, value: string | number | boolean | string[] | undefined): void => {
       if (value === undefined) return;
       if (Array.isArray(value)) for (const item of value) url.searchParams.append(key, item);
@@ -549,7 +588,7 @@ export class SiteClient {
     if (op.paramsIn === "query" && op.paramsAt) url.searchParams.set(op.paramsAt, JSON.stringify(input.body ?? {}));
 
     let body: Dict | undefined;
-    if (op.body !== "none") {
+    if (op.body !== "none" && op.body !== "bytes") {
       const values = input.body ?? {};
       body = op.paramsAt ? { ...op.fixed?.body, [op.paramsAt]: values } : { ...op.fixed?.body, ...values };
     }
@@ -557,14 +596,20 @@ export class SiteClient {
     if (op.body === "json") headers["content-type"] = "application/json";
     if (op.body === "form") headers["content-type"] = "application/x-www-form-urlencoded";
     Object.assign(headers, lower(op.fixed?.headers ?? {}));
+    const files = Object.values(input.files ?? {});
+    if (op.body === "bytes") {
+      if (files.length !== 1 || input.body) throw new Error(`${id}: an upload takes exactly one file and no body`);
+      headers["content-type"] = files[0]?.type ?? "application/octet-stream";
+      for (const [name, value] of Object.entries(input.headers ?? {})) headers[name.toLowerCase()] = String(value);
+    } else if (input.headers) throw new Error(`${id}: \`headers\` of a call are for an upload operation; constant ones belong in \`fixed\``);
 
-    for (const [name, spec] of this.tokensFor(op)) {
+    for (const [name, spec] of this.tokensFor(op, input.space)) {
       const value = mode === "plan" ? `(the ${name} token)` : await this.tokenValue(name, spec, forceToken === name);
       if ("header" in spec.send) headers[spec.send.header.toLowerCase()] = `${spec.send.prefix ?? ""}${value}`;
       else if ("query" in spec.send) url.searchParams.set(spec.send.query, value);
       else if (body) body[spec.send.body] = value;
     }
-    const credentials = this.credentialed(alias);
+    const credentials = this.credentialed(alias) && (input.space === undefined || isBelow(this.site, alias, input.space));
     if (credentials) {
       const cookie = cookieHeader(this.session.cookies);
       if (cookie) headers.cookie = cookie;
@@ -583,7 +628,7 @@ export class SiteClient {
     const files = Object.fromEntries(Object.entries(prepared.files).map(([field, file]) => [field, `${file.name} (${file.data.byteLength} bytes)`]));
     return {
       operation: id,
-      request: `${prepared.op.method} ${prepared.url.pathname}`,
+      request: `${prepared.op.method} ${input.space === undefined ? "" : `(${input.space}) `}${prepared.url.pathname}`,
       ...(Object.keys(query).length ? { query } : {}),
       body_kind: prepared.op.body,
       ...(prepared.body !== undefined ? { body: prepared.body } : {}),
@@ -592,8 +637,9 @@ export class SiteClient {
     };
   }
 
-  private encodeBody(prepared: Prepared): { body?: string | FormData; headers: Record<string, string> } {
+  private encodeBody(prepared: Prepared): { body?: string | FormData | Uint8Array<ArrayBuffer>; headers: Record<string, string> } {
     const { op, body, files } = prepared;
+    if (op.body === "bytes") return { body: Object.values(files)[0]?.data as Uint8Array<ArrayBuffer>, headers: prepared.headers };
     if (op.body === "none" || body === undefined) return { headers: prepared.headers };
     if (op.body === "json") return { body: JSON.stringify(body), headers: prepared.headers };
     const text = (value: unknown): string => (typeof value === "string" ? value : JSON.stringify(value));
@@ -630,6 +676,7 @@ export class SiteClient {
       body_kind: prepared.op.body,
       body: prepared.body === undefined ? null : shapeOf(prepared.body),
       files: Object.keys(prepared.files),
+      ...(prepared.op.body === "bytes" ? { bytes: Object.values(prepared.files)[0]?.data.byteLength } : {}),
       headers: Object.keys(prepared.headers).sort(),
       write: prepared.op.write,
     };
@@ -673,25 +720,24 @@ export class SiteClient {
   /**
    * One fetch with the retry policy: a network failure or a status worth asking again for is
    * retried `retries` times with a growing pause, and a `Retry-After` is honoured as long as
-   * the total wait stays inside the budget.
+   * the total wait stays inside the budget. A 429 was turned away before the site did anything,
+   * so a write waits it out as well: that is the one case in which a write is sent again.
    */
-  private readonly bodies = new WeakMap<Response, string>();
-
-  private async send(url: URL, init: RequestInit, retries: number, readBody = false): Promise<Response> {
+  private async send(url: URL, init: Pick<Send, "method" | "headers" | "body">, retries: number, readBody = false): Promise<Answer> {
     // A test world stands in for the site's hosts it knows of; a request to any other would leave the machine.
     if (process.env[`${this.site.envPrefix}_BASE_URL`] && isLoopback(new URL(resolveOrigin(this.site))) && !isLoopback(url)) {
       fail("NETWORK_ERROR", `${url.host} was not asked: this run works on a test address, and that host is a real one`, [`Give it an alias in \`hosts\` of src/site.ts and an origin in the test harness, or point ${this.site.envPrefix}_BASE_URL_<ALIAS> at a test address`], { retry: "no: the test world lacks this host", meta: { sent: "no" } });
     }
     if (url.protocol === "https:") await tuneTls(this.site);
     // A tool names itself: some sites answer the runtime's own name ("node") with an empty page.
-    const headers = { "user-agent": lower(this.site.http?.headers ?? {})["user-agent"] ?? `${this.site.bin}/${this.site.version}`, ...(init.headers as Record<string, string> | undefined) };
+    const headers = { "user-agent": lower(this.site.http?.headers ?? {})["user-agent"] ?? `${this.site.bin}/${this.site.version}`, ...init.headers };
     let waited = 0;
     for (let attempt = 0; ; attempt++) {
-      let res: Response;
+      let res: Answer;
       try {
-        res = await fetch(url, { ...init, headers, redirect: "manual", signal: AbortSignal.timeout(this.timeoutMs) });
+        res = await send(url, { ...init, headers, timeoutMs: this.timeoutMs });
         // An answer whose body breaks off is a failed request, not an empty answer: read it here, inside the retry.
-        if (readBody) this.bodies.set(res, await res.text());
+        if (readBody) await res.text();
       } catch (error) {
         const failure = describeFailure(error);
         if (attempt < retries) {
@@ -700,10 +746,10 @@ export class SiteClient {
         }
         fail("NETWORK_ERROR", `could not reach ${url.host} (${failure.text})`, ["Check the network connection and run the command again"], { meta: { sent: failure.sent } });
       }
-      if (attempt < retries && this.asksAgain(res.status)) {
+      if (attempt < (res.status === 429 ? LIMIT_RETRIES : retries) && this.asksAgain(res.status)) {
         const wait = retryAfterMs(res.headers) ?? backoff(attempt);
         if (waited + wait <= this.waitBudgetMs) {
-          await res.body?.cancel().catch(() => undefined);
+          res.drop();
           await sleep(wait);
           waited += wait;
           continue;
@@ -713,18 +759,13 @@ export class SiteClient {
     }
   }
 
-  private absorb(res: Response): void {
-    const changed = absorbSetCookies(this.session.cookies, res.headers.getSetCookie());
+  private absorb(res: Answer): void {
+    const changed = absorbSetCookies(this.session.cookies, res.cookies);
     if (changed.some((name) => this.site.session.requiredCookies.includes(name)) && missingRequired(this.site, this.session) === 0) this.store();
   }
 
-  private async view(id: string, res: Response, url: URL): Promise<ResponseView> {
-    const headers: Record<string, string> = {};
-    res.headers.forEach((value, key) => {
-      if (key !== "set-cookie") headers[key] = value;
-    });
-    const text = this.bodies.get(res) ?? (await res.text().catch(() => ""));
-    const view = viewOf(id, { status: res.status, headers, text });
+  private async view(id: string, res: Answer, url: URL): Promise<ResponseView> {
+    const view = viewOf(id, { status: res.status, headers: Object.fromEntries(res.headers), text: await res.text().catch(() => "") });
     const location = res.status >= 300 && res.status < 400 ? res.headers.get("location") : null;
     if (location) {
       try {
@@ -746,14 +787,14 @@ export class SiteClient {
       const message = oneLine(own.message);
       if (own.kind === "auth") fail("AUTH_REQUIRED", `the ${site.name} session is missing or has expired (${message})`, loginHelp(site));
       if (own.kind === "forbidden") fail("FORBIDDEN", `${site.name} does not allow this: ${message}`, ["The signed-in account may not do this; there is nothing to retry"]);
-      if (own.kind === "not_found") fail("NOT_FOUND", message);
+      if (own.kind === "not_found") fail("NOT_FOUND", message, this.whereToLook(view));
       if (own.kind === "rate_limited") this.rateLimited(retryAfter);
       fail(site.errorCode, `${site.name} refused ${view.operation}: ${message}`);
     }
     const status = view.status;
     if (status === 401) fail("AUTH_REQUIRED", `the ${site.name} session is missing or has expired (HTTP 401)`, loginHelp(site));
     if (status === 403) fail("FORBIDDEN", `${site.name} does not allow this (${siteMessage(view)})`, ["The signed-in account may not do this; there is nothing to retry"]);
-    if (status === 404) fail("NOT_FOUND", `${who} has no such item (${siteMessage(view)})`);
+    if (status === 404) fail("NOT_FOUND", `${who} has no such item (${siteMessage(view)})`, this.whereToLook(view));
     if (status === 429) this.rateLimited(retryAfter);
     if (status >= 500) fail(site.errorCode, `${who} answered HTTP ${status}`, [`${site.name} may be having trouble; run the command again later`], { retry: "yes: later, as it is" });
     if (status >= 400) fail(site.errorCode, `${site.name} refused ${view.operation}: ${siteMessage(view)}`);
@@ -778,10 +819,12 @@ export class SiteClient {
       }
       if (code === "UNAUTHENTICATED") fail("AUTH_REQUIRED", `the ${site.name} session is missing or has expired (${message})`, loginHelp(site));
       if (code === "FORBIDDEN") fail("FORBIDDEN", `${site.name} does not allow this: ${message}`);
-      if (code === "NOT_FOUND") fail("NOT_FOUND", message);
+      if (code === "NOT_FOUND") fail("NOT_FOUND", message, this.whereToLook(view));
       fail(site.errorCode, `${site.name} refused ${view.operation}: ${message}`);
     }
   }
+
+  private whereToLook = (view: ResponseView): string[] => this.site.hooks.notFoundHelp?.(view) ?? [];
 
   private rateLimited(retryAfter: number | undefined): never {
     const seconds = retryAfter === undefined ? undefined : Math.max(1, Math.ceil(retryAfter / 1000));
@@ -795,6 +838,18 @@ export class SiteClient {
     return (await this.exchange(id, input)).data;
   }
 
+  /**
+   * Where a space has moved to: a 301 or 308 of a read to the same path on another host. Any other redirect (to a sign-in page, to
+   * a start page) is no move, and neither is one to the site's own origin, a port or an address of numbers.
+   */
+  private newSpace(op: Operation, input: CallInput, view: ResponseView): string | undefined {
+    const to = view.location;
+    const spec = this.site.hosts?.[op.host ?? "main"];
+    if (op.write || input.space === undefined || !spec || !to || (view.status !== 301 && view.status !== 308)) return undefined;
+    if (to.protocol !== "https:" || to.port || to.pathname !== fillPath(op.path, input.path) || to.origin === spec.origin || to.hostname === input.space) return undefined;
+    return /^[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z][a-z0-9-]*$/i.test(to.hostname) && !this.site.hooks.signedOut?.(view) ? to.hostname : undefined;
+  }
+
   /** Like `call`, and also returns the answer as received (status, headers, text). */
   async exchange(id: string, input: CallInput = {}): Promise<{ data: unknown; response: ResponseView }> {
     const op = this.operation(id);
@@ -802,10 +857,16 @@ export class SiteClient {
     // A limit told in an answer that looks fine (HTTP 200 and a sentence): a read waits and asks again, as `send` does for a 429.
     let limited = 0;
     let waited = 0;
+    let moves = 0;
+    const known = op.write || input.space === undefined ? undefined : this.moved.get(`${op.host} ${input.space}`);
+    const from = input.space;
+    if (known) input = { ...input, space: known };
     for (let round = 0; ; round++) {
       let prepared = await this.prepare(id, input, "send", forceToken);
       // An operation that declares `cache`: the stored answer, when it is young enough, is the answer.
-      const key = op.cache !== undefined && !op.write ? await answerKey([id, op.method, prepared.url.href, prepared.body ?? null]) : undefined;
+      // The answer of a space is kept under the name that was asked for: a later run finds it wherever the space has moved to.
+      const { href, pathname, search } = prepared.url;
+      const key = op.cache !== undefined && !op.write ? await answerKey([id, op.method, from === undefined ? href : `${from}${pathname}${search}`, prepared.body ?? null]) : undefined;
       const stored = key ? readAnswer(this.site, key) : undefined;
       if (stored && !wantsFresh() && Date.parse(stored.savedAt) + (op.cache ?? 0) * 1000 > Date.now()) {
         noteCachedRead(new Date(stored.savedAt), id);
@@ -816,7 +877,7 @@ export class SiteClient {
         if (stored.headers.etag) prepared.headers["if-none-match"] = stored.headers.etag;
         else if (stored.headers["last-modified"]) prepared.headers["if-modified-since"] = stored.headers["last-modified"];
       }
-      let res: Response;
+      let res: Answer;
       for (let hop = 0; ; hop++) {
         const encoded = this.encodeBody(prepared);
         if (hop === 0) this.logSend(prepared);
@@ -828,19 +889,28 @@ export class SiteClient {
         const next = new URL(location, prepared.url);
         if (next.origin !== prepared.url.origin) break;
         if (this.site.hooks.signedOut?.(await this.view(id, res, prepared.url))) fail("AUTH_REQUIRED", `the ${this.site.name} session is missing or has expired`, loginHelp(this.site));
-        await res.body?.cancel().catch(() => undefined);
+        res.drop();
         prepared = { ...prepared, url: next, body: undefined, files: {} };
       }
       // What was read before a write says nothing about the site after it, whatever became of the write.
       if (op.write) clearAnswers(this.site);
       if (res.status === 304 && stored && key) {
-        await res.body?.cancel().catch(() => undefined);
+        res.drop();
         writeAnswer(this.site, key, { ...stored, savedAt: new Date().toISOString() });
         noteFreshRead();
         return this.read(id, op, viewOf(id, stored));
       }
       const retryAfter = retryAfterMs(res.headers);
       const view = await this.view(id, res, prepared.url);
+      const space = moves < 3 ? this.newSpace(op, input, view) : undefined;
+      if (space) {
+        // The request is made anew for the new address, so what belongs to the session goes along only where the site definition says so.
+        input = { ...input, space };
+        this.moved.set(`${op.host} ${from}`, space);
+        moves++;
+        round--;
+        continue;
+      }
       const rejected = round === 0 ? this.site.hooks.tokenRejected?.(view) : undefined;
       const spec = rejected ? this.site.session.tokens?.[rejected] : undefined;
       if (rejected && spec && spec.refresh.from !== "import" && spec.refresh.from !== "cookie") {
@@ -908,7 +978,7 @@ export class SiteClient {
    * own credentialed hosts (a cookie belongs to its site) and not to a host the chain moved on to.
    * For downloads.
    */
-  async openStream(source: string, headers: Record<string, string> = {}): Promise<{ response: Response; url: URL; credentialed: boolean }> {
+  async openStream(source: string, headers: Record<string, string> = {}): Promise<{ response: Answer; url: URL; credentialed: boolean }> {
     const own = this.credentialedOrigins();
     let url = new URL(source, resolveOrigin(this.site));
     let left = false;
@@ -927,14 +997,14 @@ export class SiteClient {
       if (response.status >= 300 && response.status < 400) {
         const location = response.headers.get("location");
         if (!location) {
-          await response.body?.cancel().catch(() => undefined);
+          response.drop();
           fail(this.site.errorCode, `HTTP ${response.status} without a redirect target while downloading`);
         }
         const next = new URL(location, url);
         if (withCredentials && this.site.hooks.signedOut?.(await this.view("download", response, url))) {
           fail("AUTH_REQUIRED", `${this.site.name} sent the download to its sign-in page`, loginHelp(this.site));
         }
-        await response.body?.cancel().catch(() => undefined);
+        response.drop();
         url = next;
         continue;
       }
@@ -944,7 +1014,7 @@ export class SiteClient {
   }
 
   /** Classify a failed download answer; shares the taxonomy with `call`. */
-  async failDownload(response: Response, url: URL): Promise<never> {
+  async failDownload(response: Answer, url: URL): Promise<never> {
     const retryAfter = retryAfterMs(response.headers);
     const view = await this.view("download", response, url);
     this.classify(view, page(url.pathname), retryAfter);

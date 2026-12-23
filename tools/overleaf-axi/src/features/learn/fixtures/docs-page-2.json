@@ -1,0 +1,28 @@
+{
+ "fixture_version": 1,
+ "id": "docs-page-2",
+ "feature": "one page of the help on the editor, as Markdown",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://docs.overleaf.com",
+  "path": "/{a}/{b}",
+  "query": {},
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "text/html; charset=utf-8"
+  },
+  "body_kind": "text",
+  "shape": null,
+  "body": "# Sample page\n\nText.\n"
+ }
+}

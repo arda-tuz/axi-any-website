@@ -1,0 +1,47 @@
+{
+ "fixture_version": 1,
+ "id": "note-restack",
+ "feature": "restack a note",
+ "captured_at": "2026-12-23T06:32:44.500Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://substack.com",
+  "path": "/api/v1/restack/feed",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "postId": "null",
+    "commentId": "number",
+    "tabId": "string",
+    "surface": "string"
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "publication": "null",
+   "comment": {
+    "id": "number",
+    "body": "string"
+   }
+  },
+  "body": {
+   "publication": null,
+   "comment": {
+    "id": 4,
+    "body": ""
+   }
+  }
+ }
+}

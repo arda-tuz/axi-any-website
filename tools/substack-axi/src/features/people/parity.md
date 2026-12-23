@@ -1,0 +1,16 @@
+# people: People
+
+| ID | Feature | Where on the page | Command | Status | Evidence |
+|---|---|---|---|---|---|
+| people-profile | See a profile, the own one too | `/@<handle>` | `substack-axi people view <person>` | covered | fixtures: person-one; test: "a profile: who somebody is, what they write, and what is between the two of you"; live: 2026-12-23 |
+| people-tabs | What somebody wrote, answered and liked | `/@<handle>`, the tabs | `substack-axi people notes <person>`, `substack-axi people posts <person>`, `substack-axi people replies <person>`, `substack-axi people likes <person>` | covered | fixtures: people-feed, people-posts; test: "the tabs of a profile"; live: 2026-12-23 |
+| people-podcasts | The podcasts of somebody's publication | `/@<handle>/podcasts` | `substack-axi people podcasts <person>` | covered | fixtures: people-podcasts; test: "the tabs of a profile"; live: 2026-12-23 |
+| people-chat | The chat of somebody's publication | `/@<handle>`, the tab Chat, which opens the publication's chat page | `substack-axi chat list <publication>` | covered | fixtures: chat-page, chat-channel; test: "a chat: its threads by pages, newest first, and what the reader may do there"; live: 2026-12-23 |
+| people-search | Search in what somebody wrote | `/@<handle>`, Search | `substack-axi people search <person> <words>` | covered | fixtures: people-search; test: "the tabs of a profile"; live: 2026-12-23 |
+| people-reads | What somebody reads | `/@<handle>/reads` | `substack-axi people reads <person>` | covered | fixtures: people-reads; test: "the tabs of a profile"; live: 2026-12-23 |
+| people-suggested | Whom Substack suggests to follow | `/home`, Up next | `substack-axi people suggested` | covered | fixtures: people-suggested; test: "whom Substack suggests, whom you block, and followers through the page"; live: 2026-12-23 |
+| people-blocked | Whom the account blocks and mutes | Settings, Privacy | `substack-axi people blocked` | covered | fixtures: people-blocks; test: "whom Substack suggests, whom you block, and followers through the page"; live: 2026-12-23 |
+| people-followers | Who follows somebody, and whom they follow | `/@<handle>/followers` | `substack-axi people followers <person>`, `substack-axi people followers <person> --following` | needs-browser | fixtures: person-one; test: "whom Substack suggests, whom you block, and followers through the page"; steps followed: 2026-12-23 |
+| people-follow | Follow and unfollow | a profile, Follow | `substack-axi people follow <person>`, `substack-axi people unfollow <person>` | covered | fixtures: people-follow, people-unfollow; test: "follow, mute and block, each with its way back"; live: 2026-12-23 |
+| people-mute | Mute and unmute | a profile, the three dots | `substack-axi people mute <person>`, `substack-axi people unmute <person>` | covered | fixtures: people-block, people-unblock; test: "follow, mute and block, each with its way back"; live: 2026-12-23 |
+| people-block | Block and unblock | a profile, the three dots | `substack-axi people block <person>`, `substack-axi people unblock <person>` | covered | fixtures: people-block, people-unblock; test: "follow, mute and block, each with its way back"; live: 2026-12-23 |

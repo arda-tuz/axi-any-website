@@ -1,8 +1,10 @@
+import { appendFileSync } from "node:fs";
 import { DRY_RUN_FLAG, flagBool, type CommandSpec, type FlagSpec, type Parsed } from "./args.ts";
 import type { Command, Output } from "./command.ts";
 import type { AxiError } from "axi-sdk-js";
 import { fail, isAxiError, KitError, usage } from "./errors.ts";
-import type { Api, CallInput, ResponseView } from "./http.ts";
+import type { Api, CallInput, ResponseView, SiteClient } from "./http.ts";
+import type { Site } from "./site.ts";
 import { asOf, changed, diffState, type State } from "./snapshot.ts";
 
 /**
@@ -24,6 +26,10 @@ import { asOf, changed, diffState, type State } from "./snapshot.ts";
  * took the request and nothing was read back, `no-op` when nothing was sent, and `unknown` when
  * the answer was lost, the state reads exactly as before, or a field of `sets` does not read back
  * as it was asked for (`note` then names it with both values).
+ *
+ * An error of the site is not taken at its word where the item can be read (`read` and `sets`): some sites answer a change with
+ * an error and have made it all the same. One read decides: `applied` with a `note` when the item shows what was asked for, else
+ * the error as it came.
  *
  * A change that takes several requests is a plan with `steps`, sent in order. When one fails after
  * another was done, the command fails with `outcome: partial` and says which are done and which are
@@ -108,6 +114,9 @@ function stepsOf(path: string, plan: WritePlan): WriteStep[] {
 /** The fields the caller asked for that the state shows otherwise. A field the state does not hold cannot be judged. */
 const otherwise = (sets: State | undefined, state: State): Array<[string, string]> => Object.entries(sets ?? {}).filter(([key, value]) => key in state && String(state[key]) !== String(value));
 
+/** The site refused the request as a whole, before it looked at the change; or its answer has another form, which is for the maintain skill. */
+const believed = (code: string): boolean => ["AUTH_REQUIRED", "RATE_LIMITED"].includes(code) || code.endsWith("_CHANGED");
+
 /** The pauses of `settle: true` between its reads. */
 export const SETTLE_MS = [300, 900, 2800] as const;
 
@@ -125,7 +134,7 @@ async function readAfter(plan: WritePlan, before: State | undefined): Promise<St
 }
 
 /** Some steps are done and others are not, or the first of several may be: the error that says exactly which. */
-function halfway(plan: WritePlan, steps: WriteStep[], at: number, error: AxiError, mayBeSent: boolean, now: State | undefined, look: string[]): KitError {
+export function halfway(plan: Pick<WritePlan, "target" | "resumes">, steps: WriteStep[], at: number, error: AxiError, mayBeSent: boolean, now: State | undefined, look: string[]): KitError {
   const failed = steps[at] as WriteStep;
   return new KitError(
     `${at} of ${steps.length} steps were done, then '${failed.says}' ${mayBeSent ? "lost its answer" : "failed"}: ${error.message}`,
@@ -147,6 +156,12 @@ function halfway(plan: WritePlan, steps: WriteStep[], at: number, error: AxiErro
 export interface WriteDefinition {
   spec: CommandSpec;
   /**
+   * For a change whose item cannot be read before and after, so that the plan has no `read`: why, and the command to look with
+   * instead (`a new comment has no state before it: \`<bin> post comments <post>\` shows it`). The command then has no `--diff`, its
+   * help says this sentence, and the skill names it among the exceptions. `verify-nav` finds a command that lacks it.
+   */
+  noDiff?: string;
+  /**
    * Work out the target and the request. It runs for a dry run too, so it never sends a write. It
    * reads only what the request cannot be built or its target not be named without.
    */
@@ -156,12 +171,26 @@ export interface WriteDefinition {
 /** The second flag of every write command. */
 export const DIFF_FLAG: FlagSpec = { name: "diff", type: "boolean", desc: "Read the item before the change too, and print before and after of every field that differs (one more request)" };
 
+/** What a run sends, one request or several, as a dry run prints it. */
+export async function wouldSend(client: SiteClient, steps: WriteStep[], numbered: boolean): Promise<unknown> {
+  if (!numbered) return client.plan((steps[0] as WriteStep).operation, (steps[0] as WriteStep).input);
+  return Promise.all(steps.map(async (step, i) => ({ step: `${i + 1}. ${step.says}`, ...(await client.plan(step.operation, step.input)) })));
+}
+
+/** For `verify-nav`: did the plan of this run know how to read its item back? The test harness names the file. */
+function logPlan(site: Site, path: string, reads: boolean): void {
+  const file = process.env[`${site.envPrefix}_PLAN_LOG`];
+  if (file) appendFileSync(file, `${JSON.stringify({ path, reads })}\n`);
+}
+
 export function defineWrite<Id extends string>(api: Api<Id>, definition: WriteDefinition): Command {
+  const { noDiff } = definition;
   const spec: CommandSpec = {
     ...definition.spec,
     kind: "write",
-    flags: [...(definition.spec.flags ?? []), DRY_RUN_FLAG, DIFF_FLAG],
-    notes: [...(definition.spec.notes ?? []), "Changes state: run it when the user asked for this change. --dry-run prints the exact request and does not send it"],
+    flags: [...(definition.spec.flags ?? []), DRY_RUN_FLAG, ...(noDiff ? [] : [DIFF_FLAG])],
+    ...(noDiff ? { renamed: { ...definition.spec.renamed, "--diff": `No --diff here: ${noDiff}` } } : {}),
+    notes: [...(definition.spec.notes ?? []), ...(noDiff ? [`No --diff here: ${noDiff}`] : []), "Changes state: run it when the user asked for this change. --dry-run prints the exact request and does not send it"],
   };
   return {
     spec,
@@ -170,6 +199,7 @@ export function defineWrite<Id extends string>(api: Api<Id>, definition: WriteDe
       const diff = flagBool(parsed, "diff");
       const plan = await definition.plan(parsed);
       const steps = stepsOf(spec.path, plan);
+      logPlan(api.site, spec.path, Boolean(plan.read));
       if (plan.noop && !plan.read && !plan.first) throw new Error(`write plan of "${spec.path}": noop needs read`);
       if (dryRun) {
         const client = api.client();
@@ -180,7 +210,7 @@ export function defineWrite<Id extends string>(api: Api<Id>, definition: WriteDe
           target: plan.target,
           effect: plan.effect,
           ...(plan.unchecked ? { not_checked: plan.unchecked } : {}),
-          would_send: plan.steps ? await Promise.all(steps.map(async (step, i) => ({ step: `${i + 1}. ${step.says}`, ...(await client.plan(step.operation, step.input)) }))) : await client.plan((steps[0] as WriteStep).operation, (steps[0] as WriteStep).input),
+          would_send: await wouldSend(client, steps, Boolean(plan.steps)),
         };
       }
       if (diff && !plan.read) usage("this command cannot read its item back, so there is no --diff", plan.check ? [`Run \`${plan.check}\` before and after instead`] : []);
@@ -193,6 +223,8 @@ export function defineWrite<Id extends string>(api: Api<Id>, definition: WriteDe
       const unknownHelp = [...look, "Do not repeat the command before you have looked: it may have been applied"];
       const unknown = { retry: "no: look first", fields: { target: plan.target, outcome: "unknown" } };
       let lost: string | undefined;
+      let refused: string | undefined;
+      const { writes } = api.client().sent;
       let after: State | undefined;
       let readBack = false;
       const answers: unknown[] = [];
@@ -213,9 +245,20 @@ export function defineWrite<Id extends string>(api: Api<Id>, definition: WriteDe
           after = now;
           readBack = true;
         }
-        if (!mayBeSent) throw error;
-        if (!plan.read) fail("NETWORK_ERROR", `the connection failed while ${plan.target} was being changed`, unknownHelp, unknown);
-        lost = error.message;
+        if (!mayBeSent) {
+          // Nothing was done yet: an ordinary refusal, with the step it belongs to.
+          if (steps.length > 1 && at === 0 && error instanceof KitError && api.client().sent.writes > writes)
+            throw new KitError(error.message, error.code, error.suggestions, { ...(error.retry ? { retry: error.retry } : {}), ...(error.meta ? { meta: error.meta } : {}), fields: { ...error.fields, failed_step: `1 of ${steps.length}: ${(steps[0] as WriteStep).says}` } });
+          const { read, sets = {} } = plan;
+          if (!isAxiError(error) || !read || readBack || steps.length > 1 || !Object.keys(sets).length || believed(error.code) || api.client().sent.writes === writes) throw error;
+          const now = await read().catch(() => undefined);
+          const asked = (state: State | undefined): boolean => Boolean(state) && Object.entries(sets).every(([key, value]) => String(state?.[key]) === String(value));
+          if (!now || !asked(now) || asked(before)) throw error;
+          after = now;
+          readBack = true;
+          refused = error.message;
+        } else if (!plan.read) fail("NETWORK_ERROR", `the connection failed while ${plan.target} was being changed`, unknownHelp, unknown);
+        else lost = error.message;
       }
 
       if (plan.read && !readBack && (lost || !after)) {
@@ -225,7 +268,7 @@ export function defineWrite<Id extends string>(api: Api<Id>, definition: WriteDe
         } catch (error) {
           if (!isAxiError(error) || error.code === "AUTH_REQUIRED") throw error;
           if (lost) fail("NETWORK_ERROR", `the connection failed while ${plan.target} was being changed, and it could not be read back`, unknownHelp, unknown);
-          return { result: `${plan.done}: the site accepted the request`, target: plan.target, outcome: "unknown", changed: `could not be read back (${error.code})`, help: unknownHelp };
+          return { result: `${plan.done}: the site accepted the request`, target: plan.target, outcome: "unknown", changed: `could not be read back (${error.code}): ${error.message}`, help: [...new Set([...error.suggestions, ...unknownHelp])] };
         }
       }
 
@@ -253,6 +296,7 @@ export function defineWrite<Id extends string>(api: Api<Id>, definition: WriteDe
       }
       if (after) out.as_of = asOf(new Date(), readBack ? "read back from the site after the request" : "from the site's answer to the request");
       if (lost) out.note = "the site's answer to the request was lost; the state above was read back from the site";
+      if (refused) out.note = `the site answered with an error, but ${plan.target} reads as asked for: ${refused}`;
       if (differs.length) out.note = `not as asked: ${differs.map(([key, value]) => `${key} is ${JSON.stringify(state[key])}, asked for ${JSON.stringify(value)}`).join("; ")}`;
       const help = out.outcome === "unknown" ? unknownHelp : [...(plan.help ?? [])];
       if (help.length) out.help = help;

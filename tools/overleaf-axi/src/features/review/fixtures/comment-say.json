@@ -1,0 +1,29 @@
+{
+ "fixture_version": 1,
+ "id": "comment-say",
+ "feature": "write a comment or an answer",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.overleaf.com",
+  "path": "/project/{project}/thread/{thread}/messages",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "content": "string"
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 204,
+  "headers": {},
+  "body_kind": "none",
+  "shape": null
+ }
+}

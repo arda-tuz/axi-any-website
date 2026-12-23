@@ -1,0 +1,391 @@
+{
+ "fixture_version": 1,
+ "id": "note-restacks",
+ "feature": "who restacked a note, with their words",
+ "captured_at": "2026-12-23T06:32:11.222Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://substack.com",
+  "path": "/api/v1/note/c-{id}/restacks",
+  "query": {
+   "cursor?": "string"
+  },
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "nextCursor": "null|string",
+   "items": [
+    {
+     "entity_key": "string",
+     "type": "string",
+     "context": {
+      "users": [],
+      "timestamp": "string",
+      "type": "string",
+      "source": "string"
+     },
+     "publication": "null",
+     "post": "null",
+     "comment": {
+      "id": "number",
+      "body": "string",
+      "body_json": {
+       "type": "string",
+       "content": [
+        {
+         "type": "string",
+         "content?": [
+          {
+           "type": "string",
+           "text?": "string",
+           "marks?": [
+            {
+             "type": "string",
+             "attrs?": {
+              "*": "string"
+             }
+            }
+           ],
+           "attrs?": {
+            "*": "string"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      "publication_id": "null|number",
+      "post_id": "null",
+      "user_id": "number",
+      "type": "string",
+      "date": "string",
+      "edited_at": "null|string",
+      "ancestor_path": "string",
+      "reply_minimum_role": "null|string",
+      "name": "string",
+      "bio": "null|string",
+      "reaction_count": "number",
+      "reactions": {
+       "*": "number"
+      },
+      "restacks": "number",
+      "restacked": "boolean",
+      "children_count": "number",
+      "descendants_count": "number",
+      "attachments": [
+       {
+        "id": "string",
+        "type": "string",
+        "publication": "null",
+        "post": "null",
+        "comment": {
+         "id": "number",
+         "body": "string",
+         "body_json": {
+          "type": "string",
+          "content": [
+           {
+            "type": "string",
+            "content?": [
+             {
+              "type": "string",
+              "text?": "string",
+              "marks?": [
+               {
+                "type": "string",
+                "attrs?": {
+                 "*": "string"
+                }
+               }
+              ],
+              "attrs?": {
+               "*": "string"
+              }
+             }
+            ]
+           }
+          ]
+         },
+         "publication_id": "null|number",
+         "post_id": "null",
+         "user_id": "number",
+         "type": "string",
+         "date": "string",
+         "edited_at": "null|string",
+         "ancestor_path": "string",
+         "reply_minimum_role": "null|string",
+         "user": {
+          "id": "number",
+          "name": "string",
+          "handle": "string",
+          "bio": "string",
+          "status": {
+           "leaderboard": "null"
+          },
+          "primary_publication": {
+           "id": "number",
+           "subdomain": "string",
+           "name": "string",
+           "user_id": "number",
+           "payments_state": "string"
+          }
+         },
+         "reaction_count": "number",
+         "reactions": {
+          "*": "number"
+         },
+         "restacks": "number",
+         "restacked": "boolean",
+         "children_count": "number",
+         "descendants_count": "number",
+         "language": "string",
+         "is_ai_generated_text": "boolean",
+         "attachments": []
+        }
+       }
+      ],
+      "language": "null|string",
+      "is_ai_generated_text": "boolean"
+     },
+     "parentComments": [],
+     "canReply": "boolean"
+    }
+   ]
+  },
+  "body": {
+   "nextCursor": null,
+   "items": [
+    {
+     "entity_key": "text 1",
+     "type": "comment",
+     "context": {
+      "users": [],
+      "timestamp": "2001-02-03T04:05:06.000Z",
+      "type": "comment",
+      "source": "text 3"
+     },
+     "publication": null,
+     "post": null,
+     "comment": {
+      "id": 4,
+      "body": "text 5",
+      "body_json": {
+       "type": "doc",
+       "content": [
+        {
+         "type": "paragraph",
+         "content": [
+          {
+           "type": "text",
+           "text": "text 6"
+          }
+         ]
+        }
+       ]
+      },
+      "publication_id": null,
+      "post_id": null,
+      "user_id": 7,
+      "type": "feed",
+      "date": "2001-02-03T04:05:06.000Z",
+      "edited_at": null,
+      "ancestor_path": "",
+      "reply_minimum_role": null,
+      "name": "text 8",
+      "bio": "text 9",
+      "reaction_count": 10,
+      "reactions": {},
+      "restacks": 0,
+      "restacked": false,
+      "children_count": 0,
+      "descendants_count": 0,
+      "attachments": [
+       {
+        "id": "00000000-0000-4000-8000-000000000011",
+        "type": "comment",
+        "publication": null,
+        "post": null,
+        "comment": {
+         "id": 12,
+         "body": "text 13",
+         "body_json": {
+          "type": "doc",
+          "content": [
+           {
+            "type": "paragraph",
+            "content": [
+             {
+              "type": "text",
+              "text": "text 6"
+             }
+            ]
+           }
+          ]
+         },
+         "publication_id": null,
+         "post_id": null,
+         "user_id": 14,
+         "type": "feed",
+         "date": "2001-02-03T04:05:06.000Z",
+         "edited_at": null,
+         "ancestor_path": "",
+         "reply_minimum_role": null,
+         "user": {
+          "id": 14,
+          "name": "text 16",
+          "handle": "text 17",
+          "bio": "text 18",
+          "status": {
+           "leaderboard": null
+          },
+          "primary_publication": {
+           "id": 19,
+           "subdomain": "text 20",
+           "name": "text 21",
+           "user_id": 14,
+           "payments_state": "text 22"
+          }
+         },
+         "reaction_count": 23,
+         "reactions": {},
+         "restacks": 24,
+         "restacked": false,
+         "children_count": 25,
+         "descendants_count": 26,
+         "language": "text 27",
+         "is_ai_generated_text": false,
+         "attachments": []
+        }
+       }
+      ],
+      "language": null,
+      "is_ai_generated_text": false
+     },
+     "parentComments": [],
+     "canReply": true
+    },
+    {
+     "entity_key": "text 28",
+     "type": "comment",
+     "context": {
+      "users": [],
+      "timestamp": "2001-02-03T04:05:06.000Z",
+      "type": "comment",
+      "source": "text 3"
+     },
+     "publication": null,
+     "post": null,
+     "comment": {
+      "id": 30,
+      "body": "text 31",
+      "body_json": {
+       "type": "doc",
+       "content": [
+        {
+         "type": "paragraph",
+         "content": [
+          {
+           "type": "text",
+           "text": "text 6"
+          }
+         ]
+        }
+       ]
+      },
+      "publication_id": null,
+      "post_id": null,
+      "user_id": 32,
+      "type": "feed",
+      "date": "2001-02-03T04:05:06.000Z",
+      "edited_at": null,
+      "ancestor_path": "",
+      "reply_minimum_role": "everyone",
+      "name": "text 34",
+      "bio": "text 35",
+      "reaction_count": 10,
+      "reactions": {},
+      "restacks": 0,
+      "restacked": false,
+      "children_count": 36,
+      "descendants_count": 37,
+      "attachments": [
+       {
+        "id": "00000000-0000-4000-8000-000000000038",
+        "type": "comment",
+        "publication": null,
+        "post": null,
+        "comment": {
+         "id": 12,
+         "body": "text 13",
+         "body_json": {
+          "type": "doc",
+          "content": [
+           {
+            "type": "paragraph",
+            "content": [
+             {
+              "type": "text",
+              "text": "text 6"
+             }
+            ]
+           }
+          ]
+         },
+         "publication_id": null,
+         "post_id": null,
+         "user_id": 14,
+         "type": "feed",
+         "date": "2001-02-03T04:05:06.000Z",
+         "edited_at": null,
+         "ancestor_path": "",
+         "reply_minimum_role": null,
+         "user": {
+          "id": 14,
+          "name": "text 16",
+          "handle": "text 17",
+          "bio": "text 18",
+          "status": {
+           "leaderboard": null
+          },
+          "primary_publication": {
+           "id": 19,
+           "subdomain": "text 20",
+           "name": "text 21",
+           "user_id": 14,
+           "payments_state": "text 22"
+          }
+         },
+         "reaction_count": 23,
+         "reactions": {},
+         "restacks": 24,
+         "restacked": false,
+         "children_count": 25,
+         "descendants_count": 26,
+         "language": "text 27",
+         "is_ai_generated_text": false,
+         "attachments": []
+        }
+       }
+      ],
+      "language": "text 27",
+      "is_ai_generated_text": false
+     },
+     "parentComments": [],
+     "canReply": true
+    }
+   ]
+  }
+ }
+}

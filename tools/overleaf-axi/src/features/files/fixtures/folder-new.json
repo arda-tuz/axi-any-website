@@ -1,0 +1,45 @@
+{
+ "fixture_version": 1,
+ "id": "folder-new",
+ "feature": "make a folder",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.overleaf.com",
+  "path": "/project/{project}/folder",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "name": "string",
+    "parent_folder_id": "string"
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "name": "string",
+   "_id": "string",
+   "docs": [],
+   "fileRefs": [],
+   "folders": []
+  },
+  "body": {
+   "name": "text 1",
+   "_id": "aaaaaaaaaaaaaaaaaaaaaaa2",
+   "docs": [],
+   "fileRefs": [],
+   "folders": []
+  }
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "fixture_version": 1,
+ "id": "my-address",
+ "feature": "the settings page, which holds the account's address for e-mails",
+ "captured_at": "2026-12-23T06:38:05.265Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://substack.com",
+  "path": "/settings",
+  "query": {},
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "text/html; charset=utf-8"
+  },
+  "body_kind": "text",
+  "shape": null,
+  "body": "<!DOCTYPE html><html><head><title>Settings</title></head><body><script type=\"application/json\" id=\"preloads-json\">{\"language\":\"en\",\"user\":{\"id\":1001,\"email\":\"sample.reader@example.com\"}}</script></body></html>",
+  "page": {
+   "data": [
+    {
+     "from": {
+      "script": "preloads-json"
+     },
+     "at": "user",
+     "shape": {
+      "id": "number",
+      "email": "string"
+     }
+    }
+   ]
+  }
+ }
+}

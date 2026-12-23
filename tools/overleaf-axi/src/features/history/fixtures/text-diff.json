@@ -1,0 +1,54 @@
+{
+ "fixture_version": 1,
+ "id": "text-diff",
+ "feature": "what differs in one file between two versions",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://www.overleaf.com",
+  "path": "/project/{project}/diff",
+  "query": {
+   "from": "string",
+   "to": "string",
+   "pathname": "string"
+  },
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "diff": "array|object"
+  },
+  "body": {
+   "diff": [
+    {
+     "i": "text 1",
+     "meta": {
+      "users": [
+       {
+        "first_name": "text 2",
+        "last_name": "text 3",
+        "email": "user4@example.test",
+        "id": "aaaaaaaaaaaaaaaaaaaaaaa5"
+       }
+      ],
+      "end_ts": 981173106006
+     }
+    },
+    {
+     "u": "text 7"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,28 @@
+{
+  "fixture_version": 1,
+  "id": "feed-topic",
+  "feature": "The feed of a topic",
+  "captured_at": "2026-12-23T09:00:00Z",
+  "request": {
+    "method": "GET",
+    "origin": "https://medium.com",
+    "path": "/feed/tag/{tag}",
+    "query": {},
+    "discriminator": null,
+    "headers": [],
+    "effect": "read",
+    "body": {
+      "kind": "none",
+      "shape": null
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "text/xml; charset=UTF-8"
+    },
+    "body_kind": "text",
+    "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss xmlns:dc=\"http://purl.org/dc/elements/1.1/\" xmlns:content=\"http://purl.org/rss/1.0/modules/content/\" xmlns:atom=\"http://www.w3.org/2005/Atom\" version=\"2.0\"><channel><title><![CDATA[Herbs on Medium]]></title><description><![CDATA[Invented]]></description><link>https://medium.com</link><item><title><![CDATA[Topic start]]></title><description><![CDATA[<div class=\"medium-feed-item\"><p class=\"medium-feed-snippet\">A start only.</p><p class=\"medium-feed-link\"><a href=\"https://medium.com/@ed_lane/topic-start-5f6071829304\">Continue reading on Medium »</a></p></div>]]></description><link>https://medium.com/@ed_lane/topic-start-5f6071829304?source=rss</link><guid isPermaLink=\"false\">https://medium.com/p/5f6071829304</guid><category><![CDATA[herbs]]></category><dc:creator><![CDATA[Ed Lane]]></dc:creator><pubDate>Wed, 23 Dec 2026 06:00:00 GMT</pubDate><atom:updated>2026-12-20T10:00:00.000Z</atom:updated></item></channel></rss>",
+    "shape": null
+  }
+}

@@ -1,0 +1,33 @@
+{
+ "fixture_version": 1,
+ "id": "chat-mute",
+ "feature": "the notifications of a channel off or on",
+ "captured_at": "2026-12-23T06:33:51.705Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://substack.com",
+  "path": "/api/v1/chat/channels/{id}/mute",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "is_muted": "boolean",
+    "type": "string"
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {},
+  "body": {}
+ }
+}

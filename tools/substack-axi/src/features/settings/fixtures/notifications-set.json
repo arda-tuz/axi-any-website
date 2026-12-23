@@ -1,0 +1,31 @@
+{
+ "fixture_version": 1,
+ "id": "notifications-set",
+ "feature": "one notification on or off",
+ "captured_at": "2026-12-23T06:31:26.322Z",
+ "request": {
+  "method": "PUT",
+  "origin": "https://substack.com",
+  "path": "/api/v1/notification_settings",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "topic": "string",
+    "medium": "string",
+    "enabled": "boolean"
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {},
+  "body_kind": "none",
+  "shape": null
+ }
+}

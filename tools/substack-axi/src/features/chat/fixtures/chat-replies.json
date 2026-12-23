@@ -1,0 +1,61 @@
+{
+ "fixture_version": 1,
+ "id": "chat-replies",
+ "feature": "written by hand from the client code: no live instance was at hand",
+ "captured_at": "2026-12-23T08:00:00.000Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://substack.com",
+  "path": "/api/v1/community/posts/{id}/comments",
+  "query": {
+   "order": "string",
+   "initial": "string"
+  },
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "body": {
+   "replies": [],
+   "more": false
+  },
+  "shape": {
+   "replies": [
+    {
+     "comment": {
+      "id": "string",
+      "user_id": "number",
+      "body": "string",
+      "created_at": "string",
+      "status": "string",
+      "quote_id?": "null|string",
+      "reactions": {
+       "*": "number"
+      },
+      "media_assets": [
+       {
+        "url": "string"
+       }
+      ]
+     },
+     "user": {
+      "id": "number",
+      "name": "string",
+      "handle": "null|string"
+     }
+    }
+   ],
+   "more": "boolean"
+  }
+ }
+}

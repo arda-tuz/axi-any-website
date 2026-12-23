@@ -1,0 +1,42 @@
+{
+ "fixture_version": 1,
+ "id": "note-image",
+ "feature": "upload a picture",
+ "captured_at": "2026-12-23T06:31:02.261Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://substack.com",
+  "path": "/api/v1/image",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "image": "string"
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "id": "number",
+   "url": "string",
+   "imageWidth": "number",
+   "imageHeight": "number"
+  },
+  "body": {
+   "id": 1,
+   "url": "https://example.test/synthesized/2",
+   "imageWidth": 3,
+   "imageHeight": 4
+  }
+ }
+}

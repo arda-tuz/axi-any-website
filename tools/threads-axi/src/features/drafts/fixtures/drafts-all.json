@@ -1,0 +1,131 @@
+{
+ "fixture_version": 1,
+ "id": "drafts-all",
+ "feature": "drafts and scheduled posts",
+ "captured_at": "2026-12-23T09:46:31.995Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.threads.com",
+  "path": "/api/graphql",
+  "query": {},
+  "discriminator": {
+   "in": "body",
+   "key": "fb_api_req_friendly_name",
+   "value": "BarcelonaComposerDraftsDialogDraftsQuery"
+  },
+  "headers": [
+   "accept",
+   "x-ig-app-id",
+   "content-type",
+   "x-csrftoken",
+   "cookie"
+  ],
+  "body": {
+   "kind": "form",
+   "shape": {
+    "fb_api_req_friendly_name": "string",
+    "doc_id": "string",
+    "variables": "string",
+    "fb_dtsg": "string"
+   }
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "xth_threads_viewer": {
+     "drafts": {
+      "nodes": [
+       {
+        "crossreshare_to_ig_config": "null",
+        "id": "string",
+        "is_meta_only": "boolean",
+        "is_threads_buddies_post": "boolean",
+        "reply_control": "string",
+        "is_reply_approval_enabled": "boolean",
+        "update_time": "number",
+        "limit_by_region": [],
+        "schedule_publish_status": "string",
+        "schedule_publish_time": "number",
+        "draft_thread_items": {
+         "nodes": [
+          {
+           "all_media_usertags": "null",
+           "custom_accessibility_caption": "null",
+           "gen_ai_detection_method": "null",
+           "id": "string",
+           "is_ghost_post": "boolean",
+           "text": "string",
+           "inline_stickers": [],
+           "is_paid_partnership": "boolean",
+           "is_spoiler_media": "boolean",
+           "tag_header": "null",
+           "tag_info": "null",
+           "poll_attachment": "null",
+           "quoted_post": "null",
+           "animated_image_attachment": "null",
+           "best_of_threads_attachment": "null",
+           "media_attachments": [],
+           "snippet_attachment": "null"
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "xth_threads_viewer": {
+     "drafts": {
+      "nodes": [
+       {
+        "crossreshare_to_ig_config": null,
+        "id": "1000000000000001",
+        "is_meta_only": false,
+        "is_threads_buddies_post": false,
+        "reply_control": "text 2",
+        "is_reply_approval_enabled": false,
+        "update_time": 981173109,
+        "limit_by_region": [],
+        "schedule_publish_status": "text 4",
+        "schedule_publish_time": 981173111,
+        "draft_thread_items": {
+         "nodes": [
+          {
+           "all_media_usertags": null,
+           "custom_accessibility_caption": null,
+           "gen_ai_detection_method": null,
+           "id": "1000000000000006",
+           "is_ghost_post": false,
+           "text": "text 7",
+           "inline_stickers": [],
+           "is_paid_partnership": false,
+           "is_spoiler_media": false,
+           "tag_header": null,
+           "tag_info": null,
+           "poll_attachment": null,
+           "quoted_post": null,
+           "animated_image_attachment": null,
+           "best_of_threads_attachment": null,
+           "media_attachments": [],
+           "snippet_attachment": null
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "fixture_version": 1,
+ "id": "link-switch",
+ "feature": "turn the links of a project on or off",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.overleaf.com",
+  "path": "/project/{project}/settings/admin",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "publicAccessLevel": "string"
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 204,
+  "headers": {},
+  "body_kind": "none",
+  "shape": null
+ }
+}

@@ -1,0 +1,92 @@
+{
+ "fixture_version": 1,
+ "id": "people-about",
+ "feature": "when somebody joined, and where they are",
+ "captured_at": "2026-12-23T09:46:29.323Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.threads.com",
+  "path": "/api/graphql",
+  "query": {},
+  "discriminator": {
+   "in": "body",
+   "key": "fb_api_req_friendly_name",
+   "value": "BarcelonaAboutThisProfileDialogQuery"
+  },
+  "headers": [
+   "accept",
+   "x-ig-app-id",
+   "content-type",
+   "x-csrftoken",
+   "cookie"
+  ],
+  "body": {
+   "kind": "form",
+   "shape": {
+    "fb_api_req_friendly_name": "string",
+    "doc_id": "string",
+    "variables": "string",
+    "fb_dtsg": "string"
+   }
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "xth_about_this_profile": {
+     "title": "string",
+     "name": {
+      "label": "string",
+      "is_verified": "boolean"
+     },
+     "date_joined": {
+      "label": "string",
+      "value_text": "string"
+     },
+     "former_usernames": {
+      "label": "string",
+      "value_text": "string"
+     },
+     "location": {
+      "label": "string",
+      "value_text": "string"
+     },
+     "meta_verified": {
+      "label": "string",
+      "value_text": "null|string"
+     }
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "xth_about_this_profile": {
+     "title": "text 1",
+     "name": {
+      "label": "text 2",
+      "is_verified": false
+     },
+     "date_joined": {
+      "label": "text 3",
+      "value_text": "text 4"
+     },
+     "former_usernames": {
+      "label": "text 5",
+      "value_text": "text 6"
+     },
+     "location": {
+      "label": "text 7",
+      "value_text": "text 8"
+     },
+     "meta_verified": null
+    }
+   }
+  }
+ }
+}

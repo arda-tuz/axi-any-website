@@ -1,0 +1,148 @@
+{
+ "fixture_version": 1,
+ "id": "people-suggested",
+ "feature": "people Substack suggests to follow",
+ "captured_at": "2026-12-23T06:33:08.577Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://substack.com",
+  "path": "/api/v1/reader/feed/user-suggestions",
+  "query": {
+   "cursor?": "string"
+  },
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "suggestions": [
+    {
+     "user": {
+      "id": "number",
+      "name": "string",
+      "handle": "null|string",
+      "bio": "null|string",
+      "status": {
+       "leaderboard": {
+        "ranking": "string",
+        "rank": "number",
+        "publicationName": "string",
+        "label": "string"
+       }
+      }
+     },
+     "publication?": {
+      "id": "number",
+      "subdomain": "string",
+      "name": "string",
+      "user_id": "number",
+      "payments_state": "string",
+      "language?": "string",
+      "custom_domain?": "string"
+     },
+     "source": "string",
+     "mutualsContext?": {
+      "type": "string",
+      "users": [
+       {
+        "id": "number",
+        "name": "string",
+        "handle": "string",
+        "bio": "string"
+       }
+      ]
+     }
+    }
+   ],
+   "nextCursor": "null|string"
+  },
+  "body": {
+   "suggestions": [
+    {
+     "user": {
+      "id": 1,
+      "name": "text 2",
+      "handle": "text 3",
+      "bio": "text 4",
+      "status": {
+       "leaderboard": null
+      }
+     },
+     "publication": {
+      "id": 5,
+      "subdomain": "text 3",
+      "name": "text 6",
+      "user_id": 1,
+      "payments_state": "text 7"
+     },
+     "source": "text 8",
+     "mutualsContext": {
+      "type": "followers",
+      "users": [
+       {
+        "id": 9,
+        "name": "text 10",
+        "handle": "text 11",
+        "bio": "text 12"
+       },
+       {
+        "id": 13,
+        "name": "text 14",
+        "handle": "text 15",
+        "bio": "text 16"
+       }
+      ]
+     }
+    },
+    {
+     "user": {
+      "id": 17,
+      "name": "text 18",
+      "handle": "text 19",
+      "bio": "text 20",
+      "status": {
+       "leaderboard": null
+      }
+     },
+     "publication": {
+      "id": 21,
+      "subdomain": "text 19",
+      "name": "text 18",
+      "user_id": 17,
+      "language": "text 22",
+      "payments_state": "text 7"
+     },
+     "source": "text 8",
+     "mutualsContext": {
+      "type": "subscribers",
+      "users": [
+       {
+        "id": 23,
+        "name": "text 24",
+        "handle": "text 25",
+        "bio": "text 26"
+       },
+       {
+        "id": 27,
+        "name": "text 28",
+        "handle": "text 29",
+        "bio": "text 30"
+       }
+      ]
+     }
+    }
+   ],
+   "nextCursor": "text 31"
+  }
+ }
+}

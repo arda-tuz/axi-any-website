@@ -253,7 +253,7 @@ first (`--diff`, or a command with a no-op test), or `sent` when nothing was rea
 | `no-op` | it was already so; nothing was sent | goes on |
 | `unknown` | the answer was lost, or the item reads as before or differently from what was sent | looks with the command in `help` before repeating the write |
 | `partial` | on an error: some requests of the change were done and others not | reads `done`, `not_done` and `now`, and does only the rest |
-| `needs-browser` | on an error: nothing was sent; the page alone can do it | does the `steps` in a browser, then runs `read_back` |
+| `needs-browser` | on an error: the page alone can do it; nothing was sent, or only what `prepared` names | does the `steps` in a browser, then runs `read_back` |
 
 A write that declares what it asks for (`sets` in its plan) is `applied` only when every one of those fields reads
 back as asked. One that does not makes the outcome `unknown`, and `note` names the field, what it reads now and
@@ -275,7 +275,8 @@ as_of: "2026-01-05 10:12 UTC, from the site's answer to the request"
 help[1]: Run `bookshop-axi books view b-102` to see the book
 ```
 
-With `--diff` (one more request, the read before):
+With `--diff` (one more request, the read before). A change whose item cannot be read back has no `--diff`; its `--help`
+says why, and so does the answer to the flag:
 
 ```
 changed[1]{what,before,after}:
@@ -320,7 +321,8 @@ now:
 ## Handing over to a browser
 
 A command made with `defineHandOver` does the part a tool can do: it checks the input, finds the item, and
-prints where the page is, the steps, and the command that shows whether it worked. It sends no change.
+prints where the page is, the steps, and the command that shows whether it worked. It sends no change, unless it is
+declared with `prepares` (below).
 
 ```
 error: "not posted: the shop takes a review from its own page only"
@@ -343,17 +345,44 @@ says what stood on the page instead.
 | Act | Does |
 |---|---|
 | `{ open, deep? }` | goes to an address; `deep` for a page that keeps its controls in shadow roots |
-| `{ press, within?, has?, key?, why }` | waits for the control and clicks it. With `key: "Return"` it gets a real key press, for a page that ignores a scripted click: a call of its own, and the page has to be on screen |
-| `{ there, within?, has? }` | waits for a control and touches nothing: a label that says a choice was taken |
-| `{ fill, text, within?, last? }` | puts the text into the text box, in one piece |
+| `{ press, within?, has?, near?, key?, mouse?, unless?, why }` | waits for the control and clicks it. With `key: "Return"` it gets a real key press, for a page that ignores a scripted click: a call of its own, and the page has to be on screen |
+| `press` with `mouse: n` | the mouse goes down and up n times, for a button that listens to the mouse and not to a click (Medium's clap) |
+| `press` with `unless: <name>` | the name the control has when the thing is done already ("Following"). Then nothing is pressed, and the call ends there with `already so: <name>`. After a press it waits for that name |
+| `press` or `there` with `only: <selector>` | the control itself has to match, for a page where something else has the same name: the link "Following" of a menu beside the button "Follow" of the page. An element that only wraps controls (`role=group`, `none`, `presentation`, `menu`, `dialog`, `list`) is never taken for one |
+| `{ tick, on, within? }` | makes a checkbox checked or not; one that is so already is left alone |
+| `{ there, within?, has?, near?, still? }` | waits for a control and touches nothing: a label that says a choice was taken. `still: <ms>`: the same element has to stand there that long without a break, for a panel that draws its list twice |
+| `{ fill, text, within?, near?, last? }` | puts the text into the text box, in one piece, in place of what it held; also into an editor made with Slate (`data-slate-editor`), which takes `beforeinput` only, or with Lexical (`data-lexical-editor`), which gets it as a paste after 0.4 s and keeps its line breaks |
+| `{ paste, into }` | pastes HTML into the editor this selector finds, in place of what it held: for formatted text in an editor with a model of its own. Afterwards the whole editor has to hold the letters, digits and number of pictures that were pasted, else the step stops with `the editor holds another text` |
+| `{ type, into, within? }` | types with real keys, for a page that looks at the keys (suggestions): a call of its own, and the page has to be on screen |
 | `{ upload, within? }` | names the files; the recipe is split there, into `then_upload` and `batch_2` |
 | `{ emptied, within? }` | waits until the text box is empty: a message that was sent has left it |
 | `{ gone }`, `{ shows, within? }`, `{ ends, within? }` | waits until a window is closed, a text is there, a text such as "Sending" is gone |
 | `{ link, within, has, after? }` | says the address of what was just made, as `made: <address>`: the proof that it is done, so nothing is read back. Only a new address counts: one that was not there before the last press, or, with `after`, one whose number is higher (for a site whose numbers grow with time) |
+| `{ address, loads? }` | the last step: waits until the address of the page contains this text and says it, as `made: <address>`, for a page that goes to what it has made; when it does not come, the error says the address and what the page shows. `loads: true` when the site loads that page anew: a pause of 4 s comes first |
+| `{ rows, limit, id?, around?, more?, icons?, nested?, rest?, marks?, settle?, drawn? }` | the last step of a read: one line for each element of a list, `<id> \| <its lines>`. `id` takes the id out of a link of the row; `around`: `rows` finds links, and a row is all that belongs to one of them, for a page whose class names say nothing (a selector in place of `true`: something no row holds, such as the headings between the rows, for a list that may have one row only); `more` is the button that loads the next ones; `icons` adds the numbers beside icons, each said once. `nested`: a row further to the right belongs to the one above and gets `>` for each step. `marks: { <words>: <selector> }`: what an icon without a name says. `settle: <ms>`: marks come late, so wait until nothing has changed and nothing was loaded for so long (12 s at most). `rest`: buttons that hide more of the list, named in the last line. The last line is `-- <n> rows, no more came` or `-- <n> rows, there may be more`. For a `limit` above `drawn` (10, or how many rows stand there without a scroll) the call has real scrolls between the reads |
+| `{ text: n, from? }` | the last step of a read: the text of the page's main part, at most n characters, once it has stood still for 1.2 s and is not nearly empty (12 s at most). `from`: another part than the main one, when the page has it. For `rows` and `text` an address that leads nowhere is an error: `404: no such page` |
 
+- `has` and `near` are two things. `has` asks whether the box holds a text: is this the right window? It does not choose: of several
+  controls with the same name the first one in the box is taken. `near` chooses: the control in the row that holds these words. A
+  row inside another row counts for itself. When two rows hold the words, the step stops with `2 rows with <text>: which one is not sure` and presses
+  nothing. The control has to stand in that row itself.
+- `within` is always the LAST element its selector finds, so `within: "li"` with `has` does not look for the row that holds the text: use `near`.
 - `recipeLeaves` names what is left by hand when a recipe cannot reach the last button; the output then says that it
   is NOT done after the batch.
 - `--script` prints the recipe as a script for `chrome-devtools-axi`, for a harness that has only a shell.
+- With `kind: "read"` in its spec the command shows something and changes nothing: the last answer of the batch is the
+  content, `rows` or `text` is its last act, and nothing is read back.
+- With `prepares` the command does something over HTTP first (it keeps a draft, say) and hands over the rest. Help and
+  skill say what, `--dry-run` prints those requests and sends nothing, and the output names what was done:
+
+```
+error: "not posted: the site takes the last step from its own page only"
+code: NEEDS_BROWSER
+outcome: needs-browser
+target: a note
+prepared: keeps the note as a draft
+page: "https://bookshop.example/drafts/7"
+```
 
 ## help
 
@@ -396,12 +425,12 @@ help[3]: Run `bookshop-axi doctor` for a full diagnosis,Load the `bookshop-axi-m
 | `VALIDATION_ERROR` | 2 | the command was written wrongly | no: correct the command |
 | `AUTH_REQUIRED` | 1 | no session, or the site no longer accepts it | after a session is stored again |
 | `FORBIDDEN` | 1 | this account may not do it | no |
-| `NOT_FOUND` | 1 | no such item | no: check the id or name |
+| `NOT_FOUND` | 1 | no such item; `help` says where to look when the site definition knows (`hooks.notFoundHelp`) | no: check the id or name |
 | `<SITE>_ERROR` | 1 | the site refused the request, with its reason | no: read the message (yes, later, for a server error) |
 | `<SITE>_CHANGED` | 1 | the site's answer no longer has what the tool reads; a drift report was written | no: the tool needs the maintain flow |
 | `NETWORK_ERROR` | 1 | the site could not be reached | yes: later, as it is |
 | `RATE_LIMITED` | 1 | the site asked for a pause that is too long to wait out | yes: after the pause it names |
-| `NEEDS_BROWSER` | 1 | the site takes this from its own page only; the input was checked and the steps are printed | no: do the steps in a browser |
+| `NEEDS_BROWSER` | 1 | the site takes this from its own page only; the input was checked and the steps are printed; at most what `prepared` names was done | no: do the steps in a browser |
 | `IO_ERROR` | 1 | a local file or folder could not be read or written | after the path is fixed |
 | `INTERNAL_ERROR` | 1 | a bug in the tool; the details are on stderr, stdout stays structured | no |
 

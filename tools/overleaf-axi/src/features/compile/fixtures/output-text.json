@@ -1,0 +1,31 @@
+{
+ "fixture_version": 1,
+ "id": "output-text",
+ "feature": "one text file that a compile made: the log",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://compiles.overleafusercontent.com",
+  "path": "/zone/{zone}/project/{project}/user/{user}/build/{build}/output/{file}",
+  "query": {
+   "clsiserverid": "string",
+   "compileGroup": "string"
+  },
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "text/plain"
+  },
+  "body_kind": "text",
+  "shape": null,
+  "body": "This is pdfTeX\n"
+ }
+}

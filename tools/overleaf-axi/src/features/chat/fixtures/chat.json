@@ -1,0 +1,58 @@
+{
+ "fixture_version": 1,
+ "id": "chat",
+ "feature": "the messages of the chat, newest first",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://www.overleaf.com",
+  "path": "/project/{project}/messages",
+  "query": {
+   "limit": "string",
+   "before?": "string"
+  },
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": [
+   {
+    "id": "string",
+    "content": "string",
+    "timestamp": "number",
+    "user_id": "string",
+    "user": {
+     "id": "string",
+     "first_name": "string",
+     "last_name": "string",
+     "email": "string"
+    },
+    "edited_at?": "number"
+   }
+  ],
+  "body": [
+   {
+    "id": "aaaaaaaaaaaaaaaaaaaaaaa1",
+    "content": "text 2",
+    "timestamp": 981173106003,
+    "user_id": "aaaaaaaaaaaaaaaaaaaaaaa4",
+    "user": {
+     "id": "aaaaaaaaaaaaaaaaaaaaaaa4",
+     "first_name": "text 5",
+     "last_name": "text 6",
+     "email": "user7@example.test"
+    }
+   }
+  ]
+ }
+}

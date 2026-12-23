@@ -1,0 +1,855 @@
+{
+  "coverage_version": 1,
+  "site": "Substack",
+  "bin": "substack-axi",
+  "counts": {
+    "covered": 81,
+    "built": 2,
+    "needs-role": 6,
+    "needs-browser": 12,
+    "open": 0
+  },
+  "rows": [
+    {
+      "id": "own-posts",
+      "feature": "Write, schedule, publish, edit and delete posts of an own publication",
+      "status": "needs-role",
+      "command": "",
+      "reason": "no own publication: Settings offers \"Create a publication\", and the account has none"
+    },
+    {
+      "id": "own-readers",
+      "feature": "Subscribers of an own publication: list, add, remove, export, statistics",
+      "status": "needs-role",
+      "command": "",
+      "reason": "no own publication: Settings offers \"Create a publication\", and the account has none"
+    },
+    {
+      "id": "own-chat",
+      "feature": "Open threads in the chat of an own publication",
+      "status": "needs-role",
+      "command": "",
+      "reason": "no own publication: Settings offers \"Create a publication\", and the account has none"
+    },
+    {
+      "id": "own-lists",
+      "feature": "Keep the recommendations and lists of an own publication",
+      "status": "needs-role",
+      "command": "",
+      "reason": "no own publication: Settings offers \"Create a publication\", and the account has none"
+    },
+    {
+      "id": "own-settings",
+      "feature": "Look, sections, domain, team, payments of an own publication",
+      "status": "needs-role",
+      "command": "",
+      "reason": "no own publication: Settings offers \"Create a publication\", and the account has none"
+    },
+    {
+      "id": "own-moderation",
+      "feature": "Moderate comments and block readers of an own publication",
+      "status": "needs-role",
+      "command": "",
+      "reason": "no own publication: Settings offers \"Create a publication\", and the account has none"
+    },
+    {
+      "id": "activity-read",
+      "feature": "See who answered, liked, restacked or followed",
+      "status": "covered",
+      "command": "substack-axi activity list"
+    },
+    {
+      "id": "activity-count",
+      "feature": "See how much is new",
+      "status": "covered",
+      "command": "substack-axi activity unread"
+    },
+    {
+      "id": "activity-clear",
+      "feature": "Mark all activity as seen",
+      "status": "built",
+      "command": "substack-axi activity seen",
+      "reason": "no-live-instance: nothing was new on the days of the build; the command answered \"already seen\" live"
+    },
+    {
+      "id": "chat-threads",
+      "feature": "Read the chat of a publication: its threads, newest first",
+      "status": "covered",
+      "command": "substack-axi chat list <channel>"
+    },
+    {
+      "id": "chat-thread",
+      "feature": "Read a thread with its replies",
+      "status": "covered",
+      "command": "substack-axi chat view <thread>"
+    },
+    {
+      "id": "chat-who-reacted",
+      "feature": "See who reacted to a thread, and the names of the reactions",
+      "status": "covered",
+      "command": "substack-axi chat reactors <thread>, substack-axi chat reactions"
+    },
+    {
+      "id": "chat-find",
+      "feature": "Search in a chat",
+      "status": "covered",
+      "command": "substack-axi chat search <channel> <words>"
+    },
+    {
+      "id": "chat-answer",
+      "feature": "Answer a thread, quote a reply, delete an own reply",
+      "status": "built",
+      "command": "substack-axi chat reply <thread> --text <text>, substack-axi chat delete <thread> <reply>",
+      "reason": "no-live-instance: in every chat this account can open, only paying readers may answer"
+    },
+    {
+      "id": "chat-reaction",
+      "feature": "React to a thread and take it back",
+      "status": "covered",
+      "command": "substack-axi chat react <thread>, substack-axi chat unreact <thread>"
+    },
+    {
+      "id": "chat-quiet",
+      "feature": "Mute and unmute a chat",
+      "status": "covered",
+      "command": "substack-axi chat mute <channel>, substack-axi chat unmute <channel>"
+    },
+    {
+      "id": "chat-top",
+      "feature": "Pin and unpin a chat",
+      "status": "covered",
+      "command": "substack-axi chat pin <channel>, substack-axi chat unpin <channel>"
+    },
+    {
+      "id": "drafts-read",
+      "feature": "List and read the drafts, the scheduled ones with their time",
+      "status": "covered",
+      "command": "substack-axi drafts list, substack-axi drafts view <draft>"
+    },
+    {
+      "id": "drafts-save",
+      "feature": "Keep a note as a draft: text, links, marks, who may answer",
+      "status": "covered",
+      "command": "substack-axi drafts save --text <text>"
+    },
+    {
+      "id": "drafts-attach",
+      "feature": "A picture, a link or a poll in a draft",
+      "status": "covered",
+      "command": "substack-axi drafts save --image <file>, substack-axi drafts save --poll <answers>, substack-axi drafts save --link <address>"
+    },
+    {
+      "id": "drafts-change",
+      "feature": "Change the text of a draft",
+      "status": "covered",
+      "command": "substack-axi drafts edit <draft> --text <text>"
+    },
+    {
+      "id": "drafts-time",
+      "feature": "Schedule a draft and take the time away",
+      "status": "covered",
+      "command": "substack-axi drafts schedule <draft> --at <time>, substack-axi drafts unschedule <draft>"
+    },
+    {
+      "id": "drafts-delete",
+      "feature": "Delete a draft",
+      "status": "covered",
+      "command": "substack-axi drafts delete <draft>"
+    },
+    {
+      "id": "drafts-publish",
+      "feature": "Publish a draft now",
+      "status": "needs-browser",
+      "command": "substack-axi drafts publish <draft>"
+    },
+    {
+      "id": "explore-leaders",
+      "feature": "The leaderboard of a topic: paying, rising, all",
+      "status": "covered",
+      "command": "substack-axi explore leaders --topic <topic> --ranking <which>"
+    },
+    {
+      "id": "explore-topics",
+      "feature": "The topics that have a leaderboard",
+      "status": "covered",
+      "command": "substack-axi explore topics"
+    },
+    {
+      "id": "explore-recommended",
+      "feature": "Publications Substack recommends",
+      "status": "covered",
+      "command": "substack-axi explore recommended"
+    },
+    {
+      "id": "explore-listen",
+      "feature": "Episodes, films and shows put forward",
+      "status": "covered",
+      "command": "substack-axi explore listen"
+    },
+    {
+      "id": "feed-home",
+      "feature": "Read the home feed, and every tab of it",
+      "status": "covered",
+      "command": "substack-axi feed list, substack-axi feed list --tab <tab>"
+    },
+    {
+      "id": "feed-tabs",
+      "feature": "See which tabs there are",
+      "status": "covered",
+      "command": "substack-axi feed tabs"
+    },
+    {
+      "id": "feed-hide",
+      "feature": "Hide a note from the feed and take that back",
+      "status": "covered",
+      "command": "substack-axi feed hide <note>, substack-axi feed unhide <note>"
+    },
+    {
+      "id": "inbox-read",
+      "feature": "The posts that arrived, by priority or by time; also the history, the archived and the paid ones",
+      "status": "covered",
+      "command": "substack-axi inbox list, substack-axi inbox list --sort recent, substack-axi inbox list --tab <tab>"
+    },
+    {
+      "id": "inbox-saved",
+      "feature": "Everything saved: posts, notes, links, lists",
+      "status": "covered",
+      "command": "substack-axi inbox saved"
+    },
+    {
+      "id": "inbox-put-away",
+      "feature": "Archive a post and put it back",
+      "status": "covered",
+      "command": "substack-axi inbox archive <post>, substack-axi inbox unarchive <post>"
+    },
+    {
+      "id": "messages-list",
+      "feature": "The conversations and chats: all, unread, by name",
+      "status": "covered",
+      "command": "substack-axi messages list"
+    },
+    {
+      "id": "messages-read",
+      "feature": "Read a conversation to its beginning",
+      "status": "covered",
+      "command": "substack-axi messages view <conversation>"
+    },
+    {
+      "id": "messages-requests",
+      "feature": "See the message requests",
+      "status": "covered",
+      "command": "substack-axi messages requests"
+    },
+    {
+      "id": "messages-send",
+      "feature": "Write a message",
+      "status": "needs-browser",
+      "command": "substack-axi messages send <to> --text <text>"
+    },
+    {
+      "id": "messages-edit",
+      "feature": "Change an own message",
+      "status": "needs-browser",
+      "command": "substack-axi messages edit <conversation> <message> --text <text>"
+    },
+    {
+      "id": "messages-react",
+      "feature": "React to a message",
+      "status": "needs-browser",
+      "command": "substack-axi messages react <conversation> <message>"
+    },
+    {
+      "id": "messages-unreact",
+      "feature": "Take a reaction back",
+      "status": "covered",
+      "command": "substack-axi messages unreact <conversation> <message>"
+    },
+    {
+      "id": "messages-delete",
+      "feature": "Delete an own message for both sides",
+      "status": "covered",
+      "command": "substack-axi messages delete <conversation> <message>"
+    },
+    {
+      "id": "messages-pin",
+      "feature": "Keep a conversation on top",
+      "status": "needs-browser",
+      "command": "substack-axi messages pin <conversation>"
+    },
+    {
+      "id": "messages-unpin",
+      "feature": "Take a conversation from the top",
+      "status": "covered",
+      "command": "substack-axi messages unpin <conversation>"
+    },
+    {
+      "id": "messages-mute",
+      "feature": "No notifications of a conversation",
+      "status": "needs-browser",
+      "command": "substack-axi messages mute <conversation>"
+    },
+    {
+      "id": "messages-unmute",
+      "feature": "Notifications of a conversation again",
+      "status": "covered",
+      "command": "substack-axi messages unmute <conversation>"
+    },
+    {
+      "id": "messages-seen",
+      "feature": "Mark a conversation as read or unread",
+      "status": "needs-browser",
+      "command": "substack-axi messages seen <conversation>, substack-axi messages unseen <conversation>"
+    },
+    {
+      "id": "messages-answer-request",
+      "feature": "Accept or refuse a message request",
+      "status": "needs-browser",
+      "command": "substack-axi messages accept <conversation>, substack-axi messages refuse <conversation>"
+    },
+    {
+      "id": "messages-leave",
+      "feature": "Leave a conversation",
+      "status": "covered",
+      "command": "substack-axi messages leave <conversation>"
+    },
+    {
+      "id": "note-read",
+      "feature": "Read a note or comment whole, with what it answers",
+      "status": "covered",
+      "command": "substack-axi note view <note>"
+    },
+    {
+      "id": "note-translate",
+      "feature": "Read a note in the own language",
+      "status": "covered",
+      "command": "substack-axi note view <note> --translate"
+    },
+    {
+      "id": "note-around",
+      "feature": "The replies to the end, who liked it, who restacked it",
+      "status": "covered",
+      "command": "substack-axi note replies <note>, substack-axi note likers <note>, substack-axi note restacks <note>"
+    },
+    {
+      "id": "note-numbers",
+      "feature": "The numbers of an own note",
+      "status": "covered",
+      "command": "substack-axi note stats <note>"
+    },
+    {
+      "id": "note-like",
+      "feature": "Like and unlike",
+      "status": "covered",
+      "command": "substack-axi note like <note>, substack-axi note unlike <note>"
+    },
+    {
+      "id": "note-restack",
+      "feature": "Restack and undo it",
+      "status": "covered",
+      "command": "substack-axi note restack <note>, substack-axi note unrestack <note>"
+    },
+    {
+      "id": "note-save",
+      "feature": "Save and unsave",
+      "status": "covered",
+      "command": "substack-axi note save <note>, substack-axi note unsave <note>"
+    },
+    {
+      "id": "note-quiet",
+      "feature": "Mute the notifications of a note",
+      "status": "covered",
+      "command": "substack-axi note mute <note>, substack-axi note unmute <note>"
+    },
+    {
+      "id": "note-vote",
+      "feature": "Vote in a poll",
+      "status": "covered",
+      "command": "substack-axi note vote <note> <answer>"
+    },
+    {
+      "id": "note-edit",
+      "feature": "Change an own note or comment",
+      "status": "covered",
+      "command": "substack-axi note edit <note> --text <text>"
+    },
+    {
+      "id": "note-delete",
+      "feature": "Delete an own note or comment",
+      "status": "covered",
+      "command": "substack-axi note delete <note>"
+    },
+    {
+      "id": "note-post",
+      "feature": "Publish a note: text, pictures, a link, a poll",
+      "status": "needs-browser",
+      "command": "substack-axi note post --text <text>"
+    },
+    {
+      "id": "note-video",
+      "feature": "Publish a note with a video",
+      "status": "needs-browser",
+      "command": ""
+    },
+    {
+      "id": "note-reply",
+      "feature": "Answer a note",
+      "status": "needs-browser",
+      "command": "substack-axi note reply <note> --text <text>"
+    },
+    {
+      "id": "people-profile",
+      "feature": "See a profile, the own one too",
+      "status": "covered",
+      "command": "substack-axi people view <person>"
+    },
+    {
+      "id": "people-tabs",
+      "feature": "What somebody wrote, answered and liked",
+      "status": "covered",
+      "command": "substack-axi people notes <person>, substack-axi people posts <person>, substack-axi people replies <person>, substack-axi people likes <person>"
+    },
+    {
+      "id": "people-podcasts",
+      "feature": "The podcasts of somebody's publication",
+      "status": "covered",
+      "command": "substack-axi people podcasts <person>"
+    },
+    {
+      "id": "people-chat",
+      "feature": "The chat of somebody's publication",
+      "status": "covered",
+      "command": "substack-axi chat list <publication>"
+    },
+    {
+      "id": "people-search",
+      "feature": "Search in what somebody wrote",
+      "status": "covered",
+      "command": "substack-axi people search <person> <words>"
+    },
+    {
+      "id": "people-reads",
+      "feature": "What somebody reads",
+      "status": "covered",
+      "command": "substack-axi people reads <person>"
+    },
+    {
+      "id": "people-suggested",
+      "feature": "Whom Substack suggests to follow",
+      "status": "covered",
+      "command": "substack-axi people suggested"
+    },
+    {
+      "id": "people-blocked",
+      "feature": "Whom the account blocks and mutes",
+      "status": "covered",
+      "command": "substack-axi people blocked"
+    },
+    {
+      "id": "people-followers",
+      "feature": "Who follows somebody, and whom they follow",
+      "status": "needs-browser",
+      "command": "substack-axi people followers <person>, substack-axi people followers <person> --following"
+    },
+    {
+      "id": "people-follow",
+      "feature": "Follow and unfollow",
+      "status": "covered",
+      "command": "substack-axi people follow <person>, substack-axi people unfollow <person>"
+    },
+    {
+      "id": "people-mute",
+      "feature": "Mute and unmute",
+      "status": "covered",
+      "command": "substack-axi people mute <person>, substack-axi people unmute <person>"
+    },
+    {
+      "id": "people-block",
+      "feature": "Block and unblock",
+      "status": "covered",
+      "command": "substack-axi people block <person>, substack-axi people unblock <person>"
+    },
+    {
+      "id": "post-read",
+      "feature": "Read a post whole, by id or address, with its neighbours",
+      "status": "covered",
+      "command": "substack-axi post view <post>, substack-axi post view <post> --full"
+    },
+    {
+      "id": "post-paid",
+      "feature": "See what is free of a post for paying readers",
+      "status": "covered",
+      "command": "substack-axi post view <post>"
+    },
+    {
+      "id": "post-translate",
+      "feature": "Read a post in the own language",
+      "status": "covered",
+      "command": "substack-axi post view <post> --translate"
+    },
+    {
+      "id": "post-comments",
+      "feature": "Read the comments as a tree, in each order",
+      "status": "covered",
+      "command": "substack-axi post comments <post>, substack-axi post comments <post> --sort newest"
+    },
+    {
+      "id": "post-who",
+      "feature": "Who liked and who restacked a post",
+      "status": "covered",
+      "command": "substack-axi post likers <post>, substack-axi post restackers <post>"
+    },
+    {
+      "id": "post-comment",
+      "feature": "Comment on a post, answer a comment",
+      "status": "covered",
+      "command": "substack-axi post comment <post> --text <text>, substack-axi post comment <post> --to <comment> --text <text>"
+    },
+    {
+      "id": "post-like",
+      "feature": "Like and unlike a post",
+      "status": "covered",
+      "command": "substack-axi post like <post>, substack-axi post unlike <post>"
+    },
+    {
+      "id": "post-save",
+      "feature": "Save and unsave a post",
+      "status": "covered",
+      "command": "substack-axi post save <post>, substack-axi post unsave <post>"
+    },
+    {
+      "id": "post-restack",
+      "feature": "Restack a post and undo it",
+      "status": "covered",
+      "command": "substack-axi post restack <post>, substack-axi post unrestack <post>"
+    },
+    {
+      "id": "pub-about",
+      "feature": "See a publication and the own subscription to it",
+      "status": "covered",
+      "command": "substack-axi pub view <publication>"
+    },
+    {
+      "id": "pub-archive",
+      "feature": "Its posts: newest, most liked, most discussed, by words",
+      "status": "covered",
+      "command": "substack-axi pub posts <publication>, substack-axi pub posts <publication> --sort top, substack-axi pub posts <publication> --search <words>"
+    },
+    {
+      "id": "pub-writers",
+      "feature": "Who writes it",
+      "status": "covered",
+      "command": "substack-axi pub people <publication>"
+    },
+    {
+      "id": "pub-recommends",
+      "feature": "What it recommends",
+      "status": "covered",
+      "command": "substack-axi pub recommends <publication>"
+    },
+    {
+      "id": "pub-lists",
+      "feature": "The lists it keeps, what is in one, and the newest posts of one",
+      "status": "covered",
+      "command": "substack-axi pub lists <publication>, substack-axi pub one-list <publication> <list>, substack-axi pub list-feed <publication> <list>"
+    },
+    {
+      "id": "pub-mine",
+      "feature": "The own subscriptions",
+      "status": "covered",
+      "command": "substack-axi pub list"
+    },
+    {
+      "id": "pub-subscribe",
+      "feature": "Subscribe for free, and end it",
+      "status": "covered",
+      "command": "substack-axi pub subscribe <publication>, substack-axi pub unsubscribe <publication>"
+    },
+    {
+      "id": "pub-emails",
+      "feature": "E-mails of a subscription off and on",
+      "status": "covered",
+      "command": "substack-axi pub emails-off <publication>, substack-axi pub emails-on <publication>"
+    },
+    {
+      "id": "pub-visible",
+      "feature": "Hide and show a subscription on the profile",
+      "status": "covered",
+      "command": "substack-axi pub hide <publication>, substack-axi pub show <publication>"
+    },
+    {
+      "id": "search-top",
+      "feature": "The best hits of every kind",
+      "status": "covered",
+      "command": "substack-axi search top <words>"
+    },
+    {
+      "id": "search-tabs",
+      "feature": "The tabs Recent, People, Publications, Podcasts",
+      "status": "covered",
+      "command": "substack-axi search recent <words>, substack-axi search people <words>, substack-axi search pubs <words>, substack-axi search podcasts <words>"
+    },
+    {
+      "id": "search-posts",
+      "feature": "Posts by words, days, language, own publications",
+      "status": "covered",
+      "command": "substack-axi search posts <words> --since <when> --language <language> --in <where>"
+    },
+    {
+      "id": "search-trending",
+      "feature": "What people look for now",
+      "status": "covered",
+      "command": "substack-axi search trending"
+    },
+    {
+      "id": "settings-switches",
+      "feature": "See and turn the switches of the page",
+      "status": "covered",
+      "command": "substack-axi settings list, substack-axi settings set <switch> <on|off>"
+    },
+    {
+      "id": "settings-notifications",
+      "feature": "See and turn the notifications",
+      "status": "covered",
+      "command": "substack-axi settings notifications, substack-axi settings notify <notification> <on|off>"
+    },
+    {
+      "id": "settings-feed",
+      "feature": "More and less of something, of a topic, of a word in the feed",
+      "status": "covered",
+      "command": "substack-axi settings feed, substack-axi settings feed-set <what> <how>, substack-axi settings topics, substack-axi settings topic <topic> <how>, substack-axi settings phrase <words> <on|off>"
+    },
+    {
+      "id": "settings-profile",
+      "feature": "Change name and bio",
+      "status": "covered",
+      "command": "substack-axi settings profile --bio <text>"
+    }
+  ],
+  "needs_role": [
+    {
+      "id": "own-posts",
+      "feature": "Write, schedule, publish, edit and delete posts of an own publication",
+      "reason": "no own publication: Settings offers \"Create a publication\", and the account has none"
+    },
+    {
+      "id": "own-readers",
+      "feature": "Subscribers of an own publication: list, add, remove, export, statistics",
+      "reason": "no own publication: Settings offers \"Create a publication\", and the account has none"
+    },
+    {
+      "id": "own-chat",
+      "feature": "Open threads in the chat of an own publication",
+      "reason": "no own publication: Settings offers \"Create a publication\", and the account has none"
+    },
+    {
+      "id": "own-lists",
+      "feature": "Keep the recommendations and lists of an own publication",
+      "reason": "no own publication: Settings offers \"Create a publication\", and the account has none"
+    },
+    {
+      "id": "own-settings",
+      "feature": "Look, sections, domain, team, payments of an own publication",
+      "reason": "no own publication: Settings offers \"Create a publication\", and the account has none"
+    },
+    {
+      "id": "own-moderation",
+      "feature": "Moderate comments and block readers of an own publication",
+      "reason": "no own publication: Settings offers \"Create a publication\", and the account has none"
+    }
+  ],
+  "needs_browser": [
+    {
+      "id": "drafts-publish",
+      "feature": "Publish a draft now",
+      "steps_followed": "2026-12-23",
+      "command": "substack-axi drafts publish <draft>",
+      "where": "`/home?action=compose&draftId=<id>`, Post",
+      "why": "Substack answers this request with 403 when it does not come from its own page; the tool does not imitate the page.",
+      "steps": [
+        "Run `substack-axi drafts publish <draft>`. It checks everything, sends nothing of this step and exits with 1 and `code: NEEDS_BROWSER`. It prints `batch`: the steps below as ONE browser_batch call. Send that first, word for word; the steps are for where it stops.",
+        "Open the printed `page` in a browser that is signed in to Substack. The window 'New note' opens with the draft in it.",
+        "Compare the text with the printed `draft`, then press 'Post' in the window once. 'Note sent' appears."
+      ],
+      "inputs": "The id of the draft (`substack-axi drafts list`).",
+      "verify": "`batch` ends with `done`. The note keeps the draft's id: `substack-axi note view c-<id>` shows it.",
+      "axi_help": "`substack-axi note delete c-<id>` takes it back; `drafts schedule` publishes later without a browser."
+    },
+    {
+      "id": "messages-send",
+      "feature": "Write a message",
+      "steps_followed": "2026-12-23",
+      "command": "substack-axi messages send <to> --text <text>",
+      "where": "`/chat/<id>`, the text box; a profile, Message",
+      "why": "Substack answers this request with 403 when it does not come from its own page; the tool does not imitate the page.",
+      "steps": [
+        "Run `substack-axi messages send <to> --text '<text>'`. It checks everything, sends nothing of this step and exits with 1 and `code: NEEDS_BROWSER`. It prints `batch`: the steps below as ONE browser_batch call. Send that first, word for word; the steps are for where it stops.",
+        "Open the printed `page`. For a person without a conversation it is their profile: press 'Message' beside the name.",
+        "Put the printed `text` into the box 'Write a message...', unchanged.",
+        "Press the arrow beside it once: the box is empty again and the message stands above it."
+      ],
+      "inputs": "The person or the conversation, and the text.",
+      "verify": "`batch` ends with `done`; otherwise `substack-axi messages view <conversation>` shows the message on top.",
+      "axi_help": "`substack-axi messages delete <conversation> <message>` deletes it for both sides."
+    },
+    {
+      "id": "messages-edit",
+      "feature": "Change an own message",
+      "command": "substack-axi messages edit <conversation> <message> --text <text>",
+      "where": "a message, the three dots, Edit",
+      "why": "Substack answers this request with 403 when it does not come from its own page; the tool does not imitate the page.",
+      "steps": [
+        "Run `substack-axi messages edit <conversation> <message> --text '<text>'`. It checks everything, sends nothing of this step and exits with 1 and `code: NEEDS_BROWSER`. It prints `batch`: the steps below as ONE browser_batch call. Send that first, word for word; the steps are for where it stops.",
+        "Open the printed `page`, point at the message, press the three dots beside it, then 'Edit'. The window 'Edit message' opens.",
+        "Replace its text with the printed `text`, then press 'Save changes'."
+      ],
+      "inputs": "The conversation, the message and the new text.",
+      "verify": "`substack-axi messages view <conversation>` shows the new text.",
+      "axi_help": "Without an entry 'Edit' the other side has not accepted the conversation yet: delete the message and send a new one."
+    },
+    {
+      "id": "messages-react",
+      "feature": "React to a message",
+      "steps_followed": "2026-12-23",
+      "command": "substack-axi messages react <conversation> <message>",
+      "where": "a message, Add reaction",
+      "why": "Substack answers this request with 403 when it does not come from its own page; the tool does not imitate the page.",
+      "steps": [
+        "Run `substack-axi messages react <conversation> <message> --with <name>`. It checks everything, sends nothing of this step and exits with 1 and `code: NEEDS_BROWSER`. It prints `batch`: the steps below as ONE browser_batch call. Send that first, word for word; the steps are for where it stops.",
+        "Open the printed `page`, point at the message and press 'Add reaction' beside it.",
+        "Press the printed `sign` in the window; when it is not among the first, search for its name."
+      ],
+      "inputs": "The conversation, the message and the name of the reaction (`substack-axi chat reactions --search <word>`).",
+      "verify": "`substack-axi messages view <conversation>` shows the reaction at the message.",
+      "axi_help": "`substack-axi messages unreact` takes it back without a browser."
+    },
+    {
+      "id": "messages-pin",
+      "feature": "Keep a conversation on top",
+      "steps_followed": "2026-12-23",
+      "command": "substack-axi messages pin <conversation>",
+      "where": "a conversation, the three dots, Pin",
+      "why": "Substack answers this request with 403 when it does not come from its own page; the tool does not imitate the page.",
+      "steps": [
+        "Run `substack-axi messages pin <conversation>`. It checks everything, sends nothing of this step and exits with 1 and `code: NEEDS_BROWSER`. It prints `batch`: the steps below as ONE browser_batch call. Send that first, word for word; the steps are for where it stops.",
+        "Open the printed `page` and press the three dots above the conversation, then 'Pin'."
+      ],
+      "inputs": "The conversation.",
+      "verify": "`substack-axi messages` says `pinned` in its row.",
+      "axi_help": "`substack-axi messages unpin` takes it back without a browser."
+    },
+    {
+      "id": "messages-mute",
+      "feature": "No notifications of a conversation",
+      "steps_followed": "2026-12-23",
+      "command": "substack-axi messages mute <conversation>",
+      "where": "a conversation, the three dots, Mute",
+      "why": "Substack answers this request with 403 when it does not come from its own page; the tool does not imitate the page.",
+      "steps": [
+        "Run `substack-axi messages mute <conversation>`. It checks everything, sends nothing of this step and exits with 1 and `code: NEEDS_BROWSER`. It prints `batch`: the steps below as ONE browser_batch call. Send that first, word for word; the steps are for where it stops.",
+        "Open the printed `page` and press the three dots above the conversation, then 'Mute' and, in the menu beside it, the printed time: 'For 1 hour', 'For 8 hours', 'For 24 hours' or 'Until I change it'."
+      ],
+      "inputs": "The conversation; `--for 1h`, `8h` or `24h`.",
+      "verify": "`substack-axi messages` says `muted` in its row.",
+      "axi_help": "`substack-axi messages unmute` takes it back without a browser."
+    },
+    {
+      "id": "messages-seen",
+      "feature": "Mark a conversation as read or unread",
+      "steps_followed": "2026-12-23",
+      "command": "substack-axi messages seen <conversation>, substack-axi messages unseen <conversation>",
+      "where": "opening it; the three dots, Mark as unread",
+      "why": "Substack answers this request with 403 when it does not come from its own page; the tool does not imitate the page.",
+      "steps": [
+        "Run `substack-axi messages seen <conversation>` or `substack-axi messages unseen <conversation>`. It checks everything, sends nothing of this step and exits with 1 and `code: NEEDS_BROWSER`. It prints `batch`: the steps below as ONE browser_batch call. Send that first, word for word; the steps are for where it stops.",
+        "To mark it as read, open the printed `page`: that is all.",
+        "To mark it as unread, open the printed `page` and press the three dots above the conversation, then 'Mark as unread'."
+      ],
+      "inputs": "The conversation.",
+      "verify": "`substack-axi messages --tab unread` lists it, or no longer.",
+      "axi_help": "Reading with `substack-axi messages view` never marks anything."
+    },
+    {
+      "id": "messages-answer-request",
+      "feature": "Accept or refuse a message request",
+      "command": "substack-axi messages accept <conversation>, substack-axi messages refuse <conversation>",
+      "where": "`/chat`, Requests, a conversation",
+      "why": "Substack answers this request with 403 when it does not come from its own page; the tool does not imitate the page.",
+      "steps": [
+        "Run `substack-axi messages accept <conversation>` or `substack-axi messages refuse <conversation>`. It checks everything, sends nothing of this step and exits with 1 and `code: NEEDS_BROWSER`. It prints `batch`: the steps below as ONE browser_batch call. Send that first, word for word; the steps are for where it stops.",
+        "Open the printed `page` and press 'Accept' or 'Delete' below the messages. A window asks once more.",
+        "Press 'Accept' or 'Delete' in the window."
+      ],
+      "inputs": "The conversation (`substack-axi messages requests`).",
+      "verify": "`substack-axi messages requests` no longer lists it.",
+      "axi_help": "`substack-axi messages view <conversation>` reads the request without answering it."
+    },
+    {
+      "id": "note-post",
+      "feature": "Publish a note: text, pictures, a link, a poll",
+      "steps_followed": "2026-12-23",
+      "command": "substack-axi note post --text <text>",
+      "where": "`/home`, the composer",
+      "why": "Substack answers this request with 403 when it does not come from its own page; the tool does not imitate the page.",
+      "steps": [
+        "Run `substack-axi note post --text '<text>'` (with `--image`, `--link` or `--poll`). It keeps the note as a draft over HTTP, publishes nothing and exits with 1 and `code: NEEDS_BROWSER`. It prints `batch`: the steps below as ONE browser_batch call. Send that first, word for word; the steps are for where it stops.",
+        "Open the printed `page` in a browser that is signed in to Substack. The window 'New note' opens with the draft in it.",
+        "Compare the text with the printed `draft`, then press 'Post' in the window once. 'Note sent' appears."
+      ],
+      "inputs": "The text; the files of the pictures; a link; the answers of a poll. A poll stands alone: the page drops it when a picture or a link hangs on the same note.",
+      "verify": "`batch` ends with `done`. The note keeps the draft's id: `substack-axi note view c-<id>` shows it.",
+      "axi_help": "`substack-axi note delete c-<id>` takes the note back, `substack-axi drafts delete <id>` the draft."
+    },
+    {
+      "id": "note-video",
+      "feature": "Publish a note with a video",
+      "where": "`/home`, the composer, Video",
+      "why": "The page cuts the video into parts, uploads them to a video service and publishes the note itself, which it may do and a program may not.",
+      "steps": [
+        "Open `https://substack.com/home?action=compose` in a browser that is signed in to Substack.",
+        "Press the video button below the text box and choose the file. An automated browser gives the path to the file input of the window instead.",
+        "Type the text and wait until the preview plays.",
+        "Press 'Post' once. 'Note sent' appears."
+      ],
+      "inputs": "The file and the text.",
+      "verify": "`substack-axi people notes me --limit 1` shows the note.",
+      "axi_help": "`substack-axi note delete c-<id>` takes it back."
+    },
+    {
+      "id": "note-reply",
+      "feature": "Answer a note",
+      "steps_followed": "2026-12-23",
+      "command": "substack-axi note reply <note> --text <text>",
+      "where": "a note, Leave a reply",
+      "why": "Substack answers this request with 403 when it does not come from its own page; the tool does not imitate the page.",
+      "steps": [
+        "Run `substack-axi note reply <note> --text '<text>'`. It checks everything, sends nothing of this step and exits with 1 and `code: NEEDS_BROWSER`. It prints `batch`: the steps below as ONE browser_batch call. Send that first, word for word; the steps are for where it stops.",
+        "Open the printed `page` and press 'Leave a reply...' below the note. A window opens.",
+        "Put the printed `text` into it, unchanged.",
+        "Press 'Post' once. 'Reply sent' appears."
+      ],
+      "inputs": "The note and the text.",
+      "verify": "`batch` ends with `done`; otherwise `substack-axi note replies <note>` lists the answer.",
+      "axi_help": "A comment under a post needs no browser: `substack-axi post comment`. `substack-axi note delete c-<id>` takes the answer back."
+    },
+    {
+      "id": "people-followers",
+      "feature": "Who follows somebody, and whom they follow",
+      "steps_followed": "2026-12-23",
+      "command": "substack-axi people followers <person>, substack-axi people followers <person> --following",
+      "where": "`/@<handle>/followers`, `/@<handle>/following`",
+      "why": "Substack puts a check for a browser in front of this one list; the tool does not get around it.",
+      "steps": [
+        "Run `substack-axi people followers <person>` (with `--following` for the other list). It checks the person, prints the address of the list as `page` and exits with 1 and `code: NEEDS_BROWSER`.",
+        "Open the printed `page` in a browser that is signed in to Substack. A window opens with the tabs Subscribers, Followers and Following: read its text, and scroll inside it for more."
+      ],
+      "inputs": "The person.",
+      "verify": "The number above the list is the one that `substack-axi people view <person>` prints as `followers`.",
+      "axi_help": "`substack-axi people view` gives the number, and those of the followers you know, without a browser."
+    }
+  ],
+  "built_reasons": {
+    "no-live-instance": "the site has no instance of it that this account can reach (nothing to compare with)",
+    "account-change": "it would change the account itself: name, email address, password, membership",
+    "reaches-people": "it would notify or affect real people outside the test area"
+  }
+}

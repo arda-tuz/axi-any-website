@@ -1,0 +1,248 @@
+{
+ "fixture_version": 1,
+ "id": "publication-newest",
+ "feature": "a publication's newest post, which carries the publication's id",
+ "captured_at": "2026-12-23T06:33:33.282Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://substack.com",
+  "path": "/api/v1/archive",
+  "query": {
+   "sort": "string",
+   "limit": "string"
+  },
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "posts": [
+    {
+     "id": "number",
+     "publication_id": "number",
+     "title": "string",
+     "social_title": "null|string",
+     "type": "string",
+     "slug": "string",
+     "post_date": "string",
+     "audience": "string",
+     "podcast_duration": "null|number",
+     "write_comment_permissions": "string",
+     "canonical_url": "string",
+     "reactions": {
+      "*": "number"
+     },
+     "restacks": "number",
+     "subtitle": "string",
+     "cover_image": "string",
+     "podcast_url": "null|string",
+     "podcastUpload": "null",
+     "description": "string",
+     "body_json": "null",
+     "body_html": "null|string",
+     "truncated_body_text": "string",
+     "wordcount": "number",
+     "language": "string",
+     "postTags": [],
+     "publishedBylines": [
+      {
+       "id": "number",
+       "name": "string",
+       "handle": "string",
+       "bio": "string",
+       "publicationUsers": [
+        {
+         "id": "number",
+         "user_id": "number",
+         "publication_id": "number",
+         "role": "string",
+         "public": "boolean",
+         "publication": {
+          "id": "number",
+          "name": "string",
+          "subdomain": "string",
+          "custom_domain": "null|string",
+          "hero_text": "string",
+          "created_at": "string",
+          "copyright": "string",
+          "payments_state": "string",
+          "language": "null|string"
+         }
+        }
+       ],
+       "status": {
+        "leaderboard": "null"
+       }
+      }
+     ],
+     "reaction": "boolean",
+     "reaction_count": "number",
+     "comment_count": "number",
+     "is_saved": "boolean",
+     "saved_at": "null|string",
+     "max_read_progress": "number",
+     "max_audio_progress": "number",
+     "max_video_progress": "number",
+     "restacked": "boolean",
+     "is_ai_generated_text?": "boolean"
+    }
+   ],
+   "nextCursor": "string"
+  },
+  "body": {
+   "posts": [
+    {
+     "id": 1,
+     "publication_id": 2,
+     "title": "text 3",
+     "social_title": "text 3",
+     "type": "newsletter",
+     "slug": "text 4",
+     "post_date": "2001-02-03T04:05:06.000Z",
+     "audience": "everyone",
+     "podcast_duration": null,
+     "write_comment_permissions": "text 6",
+     "canonical_url": "https://example.test/synthesized/7",
+     "reactions": {},
+     "restacks": 8,
+     "subtitle": "text 9",
+     "cover_image": "https://example.test/synthesized/10",
+     "podcast_url": null,
+     "podcastUpload": null,
+     "description": "text 9",
+     "body_json": null,
+     "body_html": null,
+     "truncated_body_text": "text 11",
+     "wordcount": 12,
+     "language": "text 13",
+     "postTags": [],
+     "publishedBylines": [
+      {
+       "id": 14,
+       "name": "text 15",
+       "handle": "text 16",
+       "bio": "text 17",
+       "publicationUsers": [
+        {
+         "id": 18,
+         "user_id": 14,
+         "publication_id": 2,
+         "role": "text 19",
+         "public": true,
+         "publication": {
+          "id": 2,
+          "name": "text 20",
+          "subdomain": "text 16",
+          "custom_domain": null,
+          "hero_text": "text 21",
+          "created_at": "2001-02-03T04:05:06.000Z",
+          "copyright": "text 15",
+          "payments_state": "text 23",
+          "language": null
+         }
+        }
+       ],
+       "status": {
+        "leaderboard": null
+       }
+      }
+     ],
+     "reaction": false,
+     "reaction_count": 24,
+     "comment_count": 25,
+     "is_saved": false,
+     "saved_at": null,
+     "max_read_progress": 0,
+     "max_audio_progress": 0,
+     "max_video_progress": 0,
+     "restacked": false,
+     "is_ai_generated_text": false
+    },
+    {
+     "id": 26,
+     "publication_id": 2,
+     "title": "text 27",
+     "social_title": "text 27",
+     "type": "newsletter",
+     "slug": "text 28",
+     "post_date": "2001-02-03T04:05:06.000Z",
+     "audience": "everyone",
+     "podcast_duration": null,
+     "write_comment_permissions": "text 6",
+     "canonical_url": "https://example.test/synthesized/30",
+     "reactions": {},
+     "restacks": 31,
+     "subtitle": "text 32",
+     "cover_image": "https://example.test/synthesized/10",
+     "podcast_url": null,
+     "podcastUpload": null,
+     "description": "text 32",
+     "body_json": null,
+     "body_html": null,
+     "truncated_body_text": "text 11",
+     "wordcount": 33,
+     "language": "text 13",
+     "postTags": [],
+     "publishedBylines": [
+      {
+       "id": 14,
+       "name": "text 15",
+       "handle": "text 16",
+       "bio": "text 17",
+       "publicationUsers": [
+        {
+         "id": 18,
+         "user_id": 14,
+         "publication_id": 2,
+         "role": "text 19",
+         "public": true,
+         "publication": {
+          "id": 2,
+          "name": "text 20",
+          "subdomain": "text 16",
+          "custom_domain": null,
+          "hero_text": "text 21",
+          "created_at": "2001-02-03T04:05:06.000Z",
+          "copyright": "text 15",
+          "payments_state": "text 23",
+          "language": null
+         }
+        }
+       ],
+       "status": {
+        "leaderboard": null
+       }
+      }
+     ],
+     "reaction": false,
+     "reaction_count": 34,
+     "comment_count": 35,
+     "is_saved": false,
+     "saved_at": null,
+     "max_read_progress": 0,
+     "max_audio_progress": 0,
+     "max_video_progress": 0,
+     "restacked": false,
+     "is_ai_generated_text": false
+    }
+   ],
+   "nextCursor": "text 36"
+  }
+ },
+ "x_recon": {
+  "maps": [
+   "$.posts[].coverImagePalette",
+   "$.posts[].inboxItem.coverImagePalette"
+  ]
+ }
+}

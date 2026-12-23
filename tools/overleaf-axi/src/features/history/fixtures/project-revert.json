@@ -1,0 +1,44 @@
+{
+ "fixture_version": 1,
+ "id": "project-revert",
+ "feature": "set the whole project back to a version",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.overleaf.com",
+  "path": "/project/{project}/revert-project",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "version": "number"
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": [
+   {
+    "id": "string",
+    "type": "string",
+    "path": "string"
+   }
+  ],
+  "body": [
+   {
+    "id": "aaaaaaaaaaaaaaaaaaaaaa01",
+    "type": "doc",
+    "path": "main.tex"
+   }
+  ]
+ }
+}

@@ -1,0 +1,125 @@
+{
+ "fixture_version": 1,
+ "id": "people-following",
+ "feature": "whom a person follows",
+ "captured_at": "2026-12-23T09:46:59.561Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.threads.com",
+  "path": "/api/graphql",
+  "query": {},
+  "discriminator": {
+   "in": "body",
+   "key": "fb_api_req_friendly_name",
+   "value": "BarcelonaFriendshipsFollowingTabRefetchableQuery"
+  },
+  "headers": [
+   "accept",
+   "x-ig-app-id",
+   "content-type",
+   "x-csrftoken",
+   "cookie"
+  ],
+  "body": {
+   "kind": "form",
+   "shape": {
+    "fb_api_req_friendly_name": "string",
+    "doc_id": "string",
+    "variables": "string",
+    "fb_dtsg": "string"
+   }
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "fetch__XDTUserDict": {
+     "following": {
+      "edges": [
+       {
+        "node": {
+         "username": "string",
+         "full_name": "string",
+         "friendship_status": {
+          "followed_by": "boolean",
+          "following": "boolean",
+          "outgoing_request": "boolean"
+         },
+         "pk": "string",
+         "text_post_app_is_private": "boolean",
+         "follower_count": "number",
+         "is_verified": "boolean",
+         "id": "string",
+         "__typename": "string"
+        },
+        "cursor": "null"
+       }
+      ],
+      "page_info": {
+       "end_cursor": "null|string",
+       "has_next_page": "boolean"
+      }
+     },
+     "id": "string"
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "fetch__XDTUserDict": {
+     "following": {
+      "edges": [
+       {
+        "node": {
+         "username": "text 1",
+         "full_name": "text 2",
+         "friendship_status": {
+          "followed_by": false,
+          "following": true,
+          "outgoing_request": false
+         },
+         "pk": "10000000003",
+         "text_post_app_is_private": false,
+         "follower_count": 4,
+         "is_verified": true,
+         "id": "10000000003",
+         "__typename": "XDTUserDict"
+        },
+        "cursor": null
+       },
+       {
+        "node": {
+         "username": "text 5",
+         "full_name": "text 6",
+         "friendship_status": {
+          "followed_by": false,
+          "following": true,
+          "outgoing_request": false
+         },
+         "pk": "10000000007",
+         "text_post_app_is_private": false,
+         "follower_count": 8,
+         "is_verified": false,
+         "id": "10000000007",
+         "__typename": "XDTUserDict"
+        },
+        "cursor": null
+       }
+      ],
+      "page_info": {
+       "end_cursor": "19",
+       "has_next_page": true
+      }
+     },
+     "id": "10000000010"
+    }
+   }
+  }
+ }
+}

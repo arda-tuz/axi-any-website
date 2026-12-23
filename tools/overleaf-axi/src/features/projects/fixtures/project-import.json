@@ -1,0 +1,40 @@
+{
+ "fixture_version": 1,
+ "id": "project-import",
+ "feature": "make a project from a Word or Markdown file",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.overleaf.com",
+  "path": "/project/new/import-document",
+  "query": {
+   "type": "string"
+  },
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "multipart",
+   "shape": {
+    "name": "string",
+    "type": "string",
+    "qqfile": "file"
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "project_id": "string"
+  },
+  "body": {
+   "project_id": "aaaaaaaaaaaaaaaaaaaaaaa1"
+  }
+ }
+}

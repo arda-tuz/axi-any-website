@@ -1,0 +1,37 @@
+{
+ "fixture_version": 1,
+ "id": "feed-unhide",
+ "feature": "take the hiding back",
+ "captured_at": "2026-12-23T06:35:21.580Z",
+ "request": {
+  "method": "DELETE",
+  "origin": "https://substack.com",
+  "path": "/api/v1/note/c-{id}/hide",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "tabId": "string",
+    "surface": "string"
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "deleted": "boolean"
+  },
+  "body": {
+   "deleted": true
+  }
+ }
+}

@@ -1,0 +1,49 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { openProjectWorld, type ProjectWorld } from "axi-site-kit/testing";
+import { site } from "../../src/site.ts";
+import { installShared } from "./overleaf.ts";
+
+/**
+ * The test world of this project: a fake of Overleaf made of the fixtures (the site's own in `fixtures/`, and each feature
+ * group's), a temp state folder, a temp HOME, and `run`, which starts the CLI as a subprocess. Tests assert on stdout, on
+ * what the site was sent, on the files that were saved and on what the invented Overleaf holds afterwards.
+ *
+ * This file holds what is true of the site as a whole: its origins, the test account's session and who is signed in. The
+ * invented projects are in `overleaf.ts`; what a feature does with them is in its `fake.ts`.
+ *
+ * `npm test` runs every test file against the BUILT CLI (`dist/`). `npm run test:group -- <group>` runs one group's tests
+ * against the source, with that group's fixtures and fake alone and a log of its own.
+ */
+export const ROOT = join(import.meta.dirname, "..", "..");
+/** Every host of `src/site.ts`: a test that could reach a real server would do so the day a command changes. */
+const ORIGINS = { main: site.origin, ...Object.fromEntries(Object.entries(site.hosts ?? {}).map(([name, { origin }]) => [name, origin])) };
+/** The session of the test account. This value exists only inside the tests. */
+export const SESSION = "test-session-7f3a";
+/** The addresses of the recorded surface, as the program of the page names them; a test puts into `gone` what a new version drops. */
+const known = Object.keys(JSON.parse(readFileSync(join(ROOT, "contract", "baseline.json"), "utf8")).surface?.endpoints ?? {});
+export const gone = new Set<string>();
+
+/** The cookies of the test account; their names are read from `session` in src/site.ts. */
+export const sessionCookies = (): Record<string, string> => Object.fromEntries(site.session.requiredCookies.map((name) => [name, SESSION]));
+
+export type TestWorld = ProjectWorld;
+
+/** One world per test file. `signIn()` stores the test account's session the way a user does: `auth import`, read from stdin. */
+export function openWorld(options: { log?: boolean } = {}): Promise<TestWorld> {
+  return openProjectWorld({
+    root: ROOT,
+    bin: site.bin,
+    origins: ORIGINS,
+    session: sessionCookies,
+    ...(options.log === false ? { log: false } : {}),
+    setup: (fake) => {
+      installShared(fake);
+      // The program of the page: its list of projects names a runtime file, that file the parts, and a part the addresses.
+      fake.handle("asset-part", ({ path }) => ({ body: path.includes("/runtime-") ? 'r.u=e=>"js/"+({7:"editor"}[e]||e)+"-"+{7:"aaaaaaaaaaaaaaaaaaaa",12:"bbbbbbbbbbbbbbbbbbbb"}[e]+".js"' : path.includes("/editor-") ? known.filter((one) => !gone.has(one)).map((one) => `f(\`${one.replaceAll("{}", "${e}")}\`)`).join(",") : "f()" }));
+      fake.handle("asset-page", () => ({ body: "f()" }));
+      // Signed in means: the request carries the test account's cookie. Program files, the help and what a compile made are public.
+      fake.requireSession((request) => Object.entries(sessionCookies()).every(([name, value]) => request.cookies[name] === value), { except: ["asset-part", "asset-page", "search", "output-text", "docs-page", "docs-page-2", "docs-page-3", "docs-page-4", "docs-page-5"], response: { status: 401, body: { message: "not logged in" } } });
+    },
+  });
+}

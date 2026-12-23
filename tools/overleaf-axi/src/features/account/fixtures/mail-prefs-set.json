@@ -1,0 +1,41 @@
+{
+ "fixture_version": 1,
+ "id": "mail-prefs-set",
+ "feature": "choose which e-mails a project sends",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.overleaf.com",
+  "path": "/notifications/preferences/project/{project}",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "commentOnOwnProject": "boolean",
+    "commentOnInvitedProject": "boolean",
+    "repliesOnAuthoredThread": "boolean",
+    "repliesOnParticipatingThread": "boolean",
+    "mentionsInThread": "boolean",
+    "commentResolvedOnAuthoredThread": "boolean",
+    "commentResolvedOnParticipatingThread": "boolean",
+    "commentReopenedOnAuthoredThread": "boolean",
+    "commentReopenedOnParticipatingThread": "boolean",
+    "trackedChangesOnOwnProject": "boolean",
+    "trackedChangesOnInvitedProject": "boolean",
+    "trackChangesAcceptedOnAuthoredChange": "boolean",
+    "trackChangesRejectedOnAuthoredChange": "boolean"
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 204,
+  "headers": {},
+  "body_kind": "none",
+  "shape": null
+ }
+}

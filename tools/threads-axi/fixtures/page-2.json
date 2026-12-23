@@ -1,0 +1,30 @@
+{
+ "fixture_version": 1,
+ "id": "page-2",
+ "feature": "a page below another",
+ "captured_at": "2026-12-23T12:00:00.000Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://www.threads.com",
+  "path": "/{p1}/{p2}",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "cookie"
+  ],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "text/html; charset=\"utf-8\""
+  },
+  "body_kind": "text",
+  "shape": null,
+  "body": "<!DOCTYPE html><html></html>"
+ }
+}

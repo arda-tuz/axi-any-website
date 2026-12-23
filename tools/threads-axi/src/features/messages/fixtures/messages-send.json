@@ -1,0 +1,147 @@
+{
+ "fixture_version": 1,
+ "id": "messages-send",
+ "feature": "send a message",
+ "captured_at": "2026-12-23T09:48:11.427Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.threads.com",
+  "path": "/api/graphql",
+  "query": {},
+  "discriminator": {
+   "in": "body",
+   "key": "fb_api_req_friendly_name",
+   "value": "WmiSlideTextMessageMutation"
+  },
+  "headers": [
+   "accept",
+   "x-ig-app-id",
+   "content-type",
+   "x-csrftoken",
+   "cookie"
+  ],
+  "body": {
+   "kind": "form",
+   "shape": {
+    "fb_api_req_friendly_name": "string",
+    "doc_id": "string",
+    "variables": "string",
+    "fb_dtsg": "string"
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "send_slide_text_message": {
+     "message_id": "string",
+     "timestamp_ms": "string",
+     "id": "string",
+     "__typename": "string",
+     "as_micg_interface": {
+      "__typename": "string",
+      "id": "string",
+      "message_id": "string",
+      "thread_fbid": "string",
+      "sender_fbid": "string",
+      "sender": {
+       "__typename": "string",
+       "blocking": "boolean",
+       "id": "string",
+       "is_verified": "boolean",
+       "name": "string",
+       "username": "string"
+      },
+      "timestamp_ms": "string",
+      "offline_threading_id": "string",
+      "is_forwarded": "boolean",
+      "msg_edit_history": [],
+      "replied_to_message": {
+       "__typename": "string",
+       "id": "string",
+       "sender_fbid": "string",
+       "sender": {
+        "__typename": "string",
+        "blocking": "boolean",
+        "id": "string",
+        "is_verified": "boolean",
+        "name": "string",
+        "username": "string"
+       },
+       "message_id": "string",
+       "content": {
+        "__typename": "string",
+        "text_body": "string"
+       }
+      },
+      "reactions": [],
+      "content": {
+       "__typename": "string",
+       "placeholder": "null",
+       "text_body": "string"
+      }
+     }
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "send_slide_text_message": {
+     "message_id": "text 1",
+     "timestamp_ms": "1000000000002",
+     "id": "text 1",
+     "__typename": "SlideMessage",
+     "as_micg_interface": {
+      "__typename": "text 3",
+      "id": "text 1",
+      "message_id": "text 1",
+      "thread_fbid": "1000000000000004",
+      "sender_fbid": "10000000000000005",
+      "sender": {
+       "__typename": "THMessagingUser",
+       "blocking": false,
+       "id": "10000000000000005",
+       "is_verified": false,
+       "name": "text 6",
+       "username": "text 7"
+      },
+      "timestamp_ms": "1000000000002",
+      "offline_threading_id": "1000000000000000008",
+      "is_forwarded": false,
+      "msg_edit_history": [],
+      "replied_to_message": {
+       "__typename": "text 3",
+       "id": "text 9",
+       "sender_fbid": "10000000000000005",
+       "sender": {
+        "__typename": "THMessagingUser",
+        "blocking": false,
+        "id": "10000000000000005",
+        "is_verified": false,
+        "name": "text 6",
+        "username": "text 7"
+       },
+       "message_id": "text 9",
+       "content": {
+        "__typename": "THMessageTextContent",
+        "text_body": "text 10"
+       }
+      },
+      "reactions": [],
+      "content": {
+       "__typename": "THMessageTextContent",
+       "placeholder": null,
+       "text_body": "text 11"
+      }
+     }
+    }
+   }
+  }
+ }
+}

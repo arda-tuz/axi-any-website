@@ -1,0 +1,37 @@
+{
+  "live_check_version": 1,
+  "row": "project-words",
+  "command": [
+    "overleaf-axi",
+    "projects",
+    "words",
+    "<project>"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://www.overleaf.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 211,
+    "lines": 11,
+    "sha256": "7ce7f2a73aba77ca2c240c1a169e67ea625a31d549494de9e8c9f2c4d311ec09",
+    "shape": {
+      "project": "string",
+      "counted": "string",
+      "words": "number",
+      "in_text": "number",
+      "in_headings": "number",
+      "in_captions": "number",
+      "headings": "number",
+      "floats": "number",
+      "formulas_in_text": "number",
+      "formulas_alone": "number",
+      "errors": "number"
+    }
+  }
+}

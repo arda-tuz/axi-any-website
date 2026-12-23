@@ -1,0 +1,95 @@
+{
+ "fixture_version": 1,
+ "id": "people-following-find",
+ "feature": "search among those a person follows",
+ "captured_at": "2026-12-23T09:47:01.269Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.threads.com",
+  "path": "/api/graphql",
+  "query": {},
+  "discriminator": {
+   "in": "body",
+   "key": "fb_api_req_friendly_name",
+   "value": "BarcelonaFriendshipsSearchResultsFollowingQuery"
+  },
+  "headers": [
+   "accept",
+   "x-ig-app-id",
+   "content-type",
+   "x-csrftoken",
+   "cookie"
+  ],
+  "body": {
+   "kind": "form",
+   "shape": {
+    "fb_api_req_friendly_name": "string",
+    "doc_id": "string",
+    "variables": "string",
+    "fb_dtsg": "string"
+   }
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "user": {
+     "text_app_following": {
+      "edges": [
+       {
+        "node": {
+         "pk": "string",
+         "friendship_status": {
+          "followed_by": "boolean",
+          "following": "boolean",
+          "outgoing_request": "boolean"
+         },
+         "text_post_app_is_private": "boolean",
+         "username": "string",
+         "follower_count": "number",
+         "is_verified": "boolean",
+         "full_name": "string",
+         "id": "string"
+        }
+       }
+      ]
+     },
+     "id": "string"
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "user": {
+     "text_app_following": {
+      "edges": [
+       {
+        "node": {
+         "pk": "10000000001",
+         "friendship_status": {
+          "followed_by": false,
+          "following": true,
+          "outgoing_request": false
+         },
+         "text_post_app_is_private": false,
+         "username": "text 2",
+         "follower_count": 3,
+         "is_verified": true,
+         "full_name": "text 4",
+         "id": "10000000001"
+        }
+       }
+      ]
+     },
+     "id": "10000000005"
+    }
+   }
+  }
+ }
+}

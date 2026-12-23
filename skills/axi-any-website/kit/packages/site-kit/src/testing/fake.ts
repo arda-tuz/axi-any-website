@@ -20,7 +20,8 @@ import { locatorText, readSpot } from "../page-data.ts";
 export interface FakeRequest extends IncomingRequest {
   /** Id of the fixture that matched, or undefined. */
   fixture: string | undefined;
-  bodyKind: "none" | "json" | "form" | "multipart" | "text";
+  /** `binary`: the bytes of a file; `body` is then `{ bytes: <how many> }`, and `raw` has them. */
+  bodyKind: "none" | "json" | "form" | "multipart" | "text" | "binary";
   raw: Buffer;
   /** Cookies of the request, parsed. */
   cookies: Record<string, string>;
@@ -126,12 +127,13 @@ async function parseBody(raw: Buffer, contentType: string): Promise<{ kind: Fake
     }
     return { kind: "multipart", body: fields };
   }
+  if (contentType && !/^text\/|xml|javascript|graphql/.test(contentType)) return { kind: "binary", body: { bytes: raw.length } };
   return { kind: "text", body: raw.toString("utf8") };
 }
 
 /** The shape of a request body as `verify-params` compares it: a multipart file part is "file". */
 function bodyShape(kind: FakeRequest["bodyKind"], body: unknown): Shape | null {
-  if (kind === "none" || kind === "text") return null;
+  if (kind === "none" || kind === "text" || kind === "binary") return null;
   if (kind === "multipart" && isDict(body)) return Object.fromEntries(Object.entries(body).map(([name, value]) => [name, typeof value === "string" ? "string" : "file"]));
   return shapeOf(body);
 }

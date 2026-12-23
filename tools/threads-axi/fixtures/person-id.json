@@ -1,0 +1,140 @@
+{
+ "fixture_version": 1,
+ "id": "person-id",
+ "feature": "the profile of a person",
+ "captured_at": "2026-12-23T09:46:29.132Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.threads.com",
+  "path": "/api/graphql",
+  "query": {},
+  "discriminator": {
+   "in": "body",
+   "key": "fb_api_req_friendly_name",
+   "value": "BarcelonaProfilePageDirectQuery"
+  },
+  "headers": [
+   "accept",
+   "x-ig-app-id",
+   "content-type",
+   "x-csrftoken",
+   "cookie"
+  ],
+  "body": {
+   "kind": "form",
+   "shape": {
+    "fb_api_req_friendly_name": "string",
+    "doc_id": "string",
+    "variables": "string",
+    "fb_dtsg": "string"
+   }
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "user": {
+     "friendship_status": {
+      "followed_by": "boolean",
+      "following": "boolean",
+      "outgoing_request": "boolean",
+      "blocking": "boolean",
+      "incoming_request": "boolean"
+     },
+     "pk": "string",
+     "text_post_app_is_private": "boolean",
+     "username": "string",
+     "interop_messaging_user_fbid": "string",
+     "follower_count": "number",
+     "text_post_app_public_views": {
+      "text_post_app_public_view_count": "string",
+      "text_post_app_public_view_count_start_date_str": "string",
+      "text_post_app_public_view_count_end_date_str": "string"
+     },
+     "is_verified": "boolean",
+     "biography": "string",
+     "full_name": "string",
+     "bio_links": [
+      {
+       "url": "string",
+       "title": "string",
+       "is_verified": "boolean"
+      }
+     ],
+     "profile_tags": {
+      "edges": [
+       {
+        "node": {
+         "display_name": "string",
+         "name": "string",
+         "id": "string",
+         "is_community": "boolean",
+         "tag_cluster_name": "string"
+        }
+       }
+      ]
+     },
+     "text_app_favorite_user_notification_setting": "null",
+     "id": "string"
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "user": {
+     "friendship_status": {
+      "followed_by": false,
+      "following": false,
+      "outgoing_request": false,
+      "blocking": false,
+      "incoming_request": false
+     },
+     "pk": "10000000001",
+     "text_post_app_is_private": false,
+     "username": "text 2",
+     "interop_messaging_user_fbid": "10000000000000003",
+     "follower_count": 4,
+     "text_post_app_public_views": {
+      "text_post_app_public_view_count": "10000005",
+      "text_post_app_public_view_count_start_date_str": "2001-02-03",
+      "text_post_app_public_view_count_end_date_str": "2001-02-03"
+     },
+     "is_verified": true,
+     "biography": "text 8",
+     "full_name": "text 9",
+     "bio_links": [],
+     "profile_tags": {
+      "edges": [
+       {
+        "node": {
+         "display_name": "text 10",
+         "name": "text 10",
+         "id": "10000000000000011",
+         "is_community": true,
+         "tag_cluster_name": "text 12"
+        }
+       },
+       {
+        "node": {
+         "display_name": "text 13",
+         "name": "text 14",
+         "id": "10000000000000015",
+         "is_community": true,
+         "tag_cluster_name": "text 16"
+        }
+       }
+      ]
+     },
+     "text_app_favorite_user_notification_setting": null,
+     "id": "10000000001"
+    }
+   }
+  }
+ }
+}

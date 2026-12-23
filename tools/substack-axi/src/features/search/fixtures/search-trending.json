@@ -1,0 +1,66 @@
+{
+ "fixture_version": 1,
+ "id": "search-trending",
+ "feature": "what is being looked for, with a line about each",
+ "captured_at": "2026-12-23T06:34:48.509Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://substack.com",
+  "path": "/api/v1/search/suggestions_v2",
+  "query": {
+   "query": "string"
+  },
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "suggestedSearches": [
+    {
+     "query": "string",
+     "title": "string",
+     "source": "string",
+     "description": "string",
+     "long_description": "string",
+     "category": "string",
+     "id": "string",
+     "firstTrendingAt": "string"
+    }
+   ]
+  },
+  "body": {
+   "suggestedSearches": [
+    {
+     "query": "text 1",
+     "title": "text 2",
+     "source": "text 3",
+     "description": "text 2",
+     "long_description": "text 4",
+     "category": "text 5",
+     "id": "00000000-0000-4000-8000-000000000006",
+     "firstTrendingAt": "2001-02-03T04:05:06.000Z"
+    },
+    {
+     "query": "text 8",
+     "title": "text 9",
+     "source": "text 10",
+     "description": "text 9",
+     "long_description": "text 11",
+     "category": "text 12",
+     "id": "00000000-0000-4000-8000-000000000013",
+     "firstTrendingAt": "2001-02-03T04:05:06.000Z"
+    }
+   ]
+  }
+ }
+}

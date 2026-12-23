@@ -152,6 +152,7 @@ export const teammateAdd = defineWrite(api, {
       "Everyone in the class who opens the post sees the request, and responders are told to expect email",
     ],
   },
+  noDiff: `a new request has no state before it: \`${BIN} class-extra teammates\` shows it`,
   plan: async (parsed) => {
     const nid = classOf(parsed).value;
     const about = flagString(parsed, "about")?.trim() ?? "";

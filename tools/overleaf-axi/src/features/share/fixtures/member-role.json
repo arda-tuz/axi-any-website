@@ -1,0 +1,29 @@
+{
+ "fixture_version": 1,
+ "id": "member-role",
+ "feature": "change what a person may do (from the page's program: this account has no instance)",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "PUT",
+  "origin": "https://www.overleaf.com",
+  "path": "/project/{project}/users/{user}",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "privilegeLevel": "string"
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 204,
+  "headers": {},
+  "body_kind": "none",
+  "shape": null
+ }
+}

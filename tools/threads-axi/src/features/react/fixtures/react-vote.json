@@ -1,0 +1,67 @@
+{
+ "fixture_version": 1,
+ "id": "react-vote",
+ "feature": "vote in a poll",
+ "captured_at": "2026-12-23T12:00:00.000Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.threads.com",
+  "path": "/api/graphql",
+  "query": {},
+  "discriminator": {
+   "in": "body",
+   "key": "fb_api_req_friendly_name",
+   "value": "useTHPollVoteMutation"
+  },
+  "headers": [
+   "accept",
+   "x-ig-app-id",
+   "content-type",
+   "x-csrftoken",
+   "cookie"
+  ],
+  "body": {
+   "kind": "form",
+   "shape": {
+    "fb_api_req_friendly_name": "string",
+    "doc_id": "string",
+    "variables": "string",
+    "fb_dtsg": "string"
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "xdt_text_app_poll_vote": {
+     "viewer_vote": "number",
+     "tallies": [
+      {
+       "count": "number",
+       "text": "string"
+      }
+     ]
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "xdt_text_app_poll_vote": {
+     "viewer_vote": 1,
+     "tallies": [
+      {
+       "count": 1,
+       "text": "text 1"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

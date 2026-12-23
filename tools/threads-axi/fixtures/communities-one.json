@@ -1,0 +1,113 @@
+{
+ "fixture_version": 1,
+ "id": "communities-one",
+ "feature": "one community",
+ "captured_at": "2026-12-23T09:46:48.595Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.threads.com",
+  "path": "/api/graphql",
+  "query": {},
+  "discriminator": {
+   "in": "body",
+   "key": "fb_api_req_friendly_name",
+   "value": "BarcelonaCommunityHovercardImplQuery"
+  },
+  "headers": [
+   "accept",
+   "x-ig-app-id",
+   "content-type",
+   "x-csrftoken",
+   "cookie"
+  ],
+  "body": {
+   "kind": "form",
+   "shape": {
+    "fb_api_req_friendly_name": "string",
+    "doc_id": "string",
+    "variables": "string",
+    "fb_dtsg": "string"
+   }
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "community": {
+     "id": "string",
+     "is_community": "boolean",
+     "name": "string",
+     "display_name": "string",
+     "tag_cluster_name": "string",
+     "users_with_tag_count": "null|number",
+     "community_notable_users": [
+      {
+       "username": "string",
+       "id": "string"
+      }
+     ]
+    },
+    "viewer": {
+     "user": {
+      "profile_tags": {
+       "edges": [
+        {
+         "node": {
+          "display_name": "string",
+          "id": "string"
+         }
+        }
+       ]
+      },
+      "id": "string"
+     }
+    },
+    "schedule": {
+     "nodes": []
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "community": {
+     "id": "10000000000000001",
+     "is_community": true,
+     "name": "text 2",
+     "display_name": "text 3",
+     "tag_cluster_name": "text 4",
+     "users_with_tag_count": 5,
+     "community_notable_users": [
+      {
+       "username": "text 6",
+       "id": "10000000007"
+      }
+     ]
+    },
+    "viewer": {
+     "user": {
+      "profile_tags": {
+       "edges": [
+        {
+         "node": {
+          "display_name": "text 4",
+          "id": "10000000000000001"
+         }
+        }
+       ]
+      },
+      "id": "10000000008"
+     }
+    },
+    "schedule": {
+     "nodes": []
+    }
+   }
+  }
+ }
+}

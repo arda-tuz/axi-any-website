@@ -1,0 +1,39 @@
+{
+  "live_check_version": 1,
+  "row": "compile-pdf",
+  "command": [
+    "overleaf-axi",
+    "compile",
+    "pdf",
+    "<project>",
+    "--last",
+    "--out",
+    "<file>"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://www.overleaf.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 0,
+  "hosts": [
+    "compiles"
+  ],
+  "downloads": 1,
+  "output": {
+    "bytes": 425,
+    "lines": 8,
+    "sha256": "48af3aac739ef064df088f19c685ff9acbb68c310192ed05f34c804e908a9833",
+    "shape": {
+      "result": "string",
+      "compiled": "string",
+      "file": "string",
+      "size": "string",
+      "pages": "number",
+      "errors": "string",
+      "warnings": "number",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

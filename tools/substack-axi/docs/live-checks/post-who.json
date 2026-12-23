@@ -1,0 +1,41 @@
+{
+  "live_check_version": 1,
+  "row": "post-who",
+  "command": [
+    "substack-axi",
+    "post",
+    "likers",
+    "<post>"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://substack.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 3265,
+    "lines": 51,
+    "sha256": "6e9f22270947751520a6b03a1c76112d89368d0ca0db9742262560b791bb015a",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "tabs": "string",
+      "as_of": "string",
+      "count": "string",
+      "showing": "string",
+      "open": "string",
+      "people": [
+        {
+          "id": "string",
+          "name": "string",
+          "writes": "string",
+          "you": "string"
+        }
+      ]
+    }
+  }
+}

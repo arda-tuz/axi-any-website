@@ -303,6 +303,7 @@ const createWrite = defineWrite(api, {
       `${BIN} instr-posting create --announcement --email-now --summary "deneme duyuru" --body "deneme" --folders other --dry-run`,
     ],
   },
+  noDiff: `a new post has no state before it: \`${BIN} post-read view <number>\` shows it, \`${BIN} instr-posting scheduled\` one for later`,
   plan: async (parsed) => {
     savedDraft = undefined;
     const nid = classOf(parsed).value;

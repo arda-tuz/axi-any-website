@@ -1,0 +1,465 @@
+{
+ "fixture_version": 1,
+ "id": "post-comments",
+ "feature": "all comments of a post, nested",
+ "captured_at": "2026-12-23T06:32:27.413Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://substack.com",
+  "path": "/api/v1/post/{id}/comments",
+  "query": {
+   "all_comments": "string",
+   "sort": "string"
+  },
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "comments": [
+    {
+     "id": "number",
+     "body": "null|string",
+     "body_json": {
+      "type": "string",
+      "content": [
+       {
+        "type": "string",
+        "content?": [
+         {
+          "type": "string",
+          "text?": "string",
+          "marks?": [
+           {
+            "type": "string",
+            "attrs?": {
+             "*": "string"
+            }
+           }
+          ],
+          "attrs?": {
+           "*": "string"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "publication_id": "number",
+     "post_id": "number",
+     "user_id": "null|number",
+     "ancestor_path": "string",
+     "type": "string",
+     "deleted": "boolean",
+     "date": "string",
+     "edited_at": "null|string",
+     "status": "string",
+     "restacks": "number",
+     "name": "null|string",
+     "handle": "null|string",
+     "reaction": "null|string",
+     "reactions": {
+      "*": "number"
+     },
+     "reaction_count": "number",
+     "children": [
+      {
+       "id": "number",
+       "body": "string",
+       "body_json": {
+        "type": "string",
+        "content": [
+         {
+          "type": "string",
+          "content?": [
+           {
+            "type": "string",
+            "text?": "string",
+            "marks?": [
+             {
+              "type": "string",
+              "attrs?": {
+               "*": "string"
+              }
+             }
+            ],
+            "attrs?": {
+             "*": "string"
+            }
+           }
+          ]
+         }
+        ]
+       },
+       "publication_id": "number",
+       "post_id": "number",
+       "user_id": "number",
+       "ancestor_path": "string",
+       "type": "string",
+       "deleted": "boolean",
+       "date": "string",
+       "edited_at": "null|string",
+       "status": "string",
+       "restacks": "number",
+       "name": "string",
+       "handle": "string",
+       "reaction": "null|string",
+       "reactions": {
+        "*": "number"
+       },
+       "reaction_count": "number",
+       "children": [
+        "object"
+       ],
+       "can_dm": "boolean",
+       "children_count": "number",
+       "restacked": "boolean",
+       "language": "string"
+      }
+     ],
+     "can_dm?": "boolean",
+     "children_count": "number",
+     "restacked": "boolean",
+     "language?": "string"
+    }
+   ],
+   "automod_hidden_comments": [
+    {
+     "id": "number",
+     "body": "string",
+     "body_json": {
+      "type": "string",
+      "content": [
+       {
+        "type": "string",
+        "content?": [
+         {
+          "type": "string",
+          "text?": "string",
+          "marks?": [
+           {
+            "type": "string",
+            "attrs?": {
+             "*": "string"
+            }
+           }
+          ],
+          "attrs?": {
+           "*": "string"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "publication_id": "number",
+     "post_id": "number",
+     "user_id": "number",
+     "ancestor_path": "string",
+     "type": "string",
+     "deleted": "boolean",
+     "date": "string",
+     "edited_at": "null|string",
+     "status": "string",
+     "restacks": "number",
+     "name": "string",
+     "handle": "string",
+     "reaction": "null",
+     "reactions": {
+      "*": "number"
+     },
+     "reaction_count": "number",
+     "children": [],
+     "can_dm": "boolean",
+     "children_count": "number",
+     "restacked": "boolean",
+     "language": "string"
+    }
+   ]
+  },
+  "body": {
+   "comments": [
+    {
+     "id": 1,
+     "body": "text 2",
+     "body_json": {
+      "type": "doc",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "text 3"
+         }
+        ]
+       }
+      ]
+     },
+     "publication_id": 4,
+     "post_id": 5,
+     "user_id": 6,
+     "ancestor_path": "",
+     "type": "comment",
+     "deleted": false,
+     "date": "2001-02-03T04:05:06.000Z",
+     "edited_at": null,
+     "status": "published",
+     "restacks": 0,
+     "name": "text 9",
+     "handle": "text 10",
+     "reaction": null,
+     "reactions": {},
+     "reaction_count": 11,
+     "children": [
+      {
+       "id": 12,
+       "body": "text 13",
+       "body_json": {
+        "type": "doc",
+        "content": [
+         {
+          "type": "paragraph",
+          "content": [
+           {
+            "type": "text",
+            "text": "text 3"
+           }
+          ]
+         }
+        ]
+       },
+       "publication_id": 4,
+       "post_id": 5,
+       "user_id": 14,
+       "ancestor_path": "100000015",
+       "type": "comment",
+       "deleted": false,
+       "date": "2001-02-03T04:05:06.000Z",
+       "edited_at": null,
+       "status": "published",
+       "restacks": 0,
+       "name": "text 17",
+       "handle": "text 18",
+       "reaction": null,
+       "reactions": {},
+       "reaction_count": 0,
+       "children": [],
+       "can_dm": true,
+       "children_count": 0,
+       "restacked": false,
+       "language": "text 19"
+      },
+      {
+       "id": 20,
+       "body": "text 21",
+       "body_json": {
+        "type": "doc",
+        "content": [
+         {
+          "type": "paragraph",
+          "content": [
+           {
+            "type": "text",
+            "text": "text 3"
+           }
+          ]
+         }
+        ]
+       },
+       "publication_id": 4,
+       "post_id": 5,
+       "user_id": 14,
+       "ancestor_path": "100000015",
+       "type": "comment",
+       "deleted": false,
+       "date": "2001-02-03T04:05:06.000Z",
+       "edited_at": null,
+       "status": "published",
+       "restacks": 0,
+       "name": "text 17",
+       "handle": "text 18",
+       "reaction": null,
+       "reactions": {},
+       "reaction_count": 0,
+       "children": [],
+       "can_dm": true,
+       "children_count": 0,
+       "restacked": false,
+       "language": "text 19"
+      }
+     ],
+     "can_dm": true,
+     "children_count": 23,
+     "restacked": false,
+     "language": "text 19"
+    },
+    {
+     "id": 24,
+     "body": "text 25",
+     "body_json": {
+      "type": "doc",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "text 3"
+         }
+        ]
+       }
+      ]
+     },
+     "publication_id": 4,
+     "post_id": 5,
+     "user_id": 26,
+     "ancestor_path": "",
+     "type": "comment",
+     "deleted": false,
+     "date": "2001-02-03T04:05:06.000Z",
+     "edited_at": null,
+     "status": "published",
+     "restacks": 0,
+     "name": "text 28",
+     "handle": "text 29",
+     "reaction": null,
+     "reactions": {},
+     "reaction_count": 30,
+     "children": [
+      {
+       "id": 31,
+       "body": "text 32",
+       "body_json": {
+        "type": "doc",
+        "content": [
+         {
+          "type": "paragraph",
+          "content": [
+           {
+            "type": "text",
+            "text": "text 3"
+           }
+          ]
+         }
+        ]
+       },
+       "publication_id": 4,
+       "post_id": 5,
+       "user_id": 14,
+       "ancestor_path": "100000033",
+       "type": "comment",
+       "deleted": false,
+       "date": "2001-02-03T04:05:06.000Z",
+       "edited_at": null,
+       "status": "published",
+       "restacks": 0,
+       "name": "text 17",
+       "handle": "text 18",
+       "reaction": null,
+       "reactions": {},
+       "reaction_count": 0,
+       "children": [],
+       "can_dm": true,
+       "children_count": 0,
+       "restacked": false,
+       "language": "text 19"
+      },
+      {
+       "id": 35,
+       "body": "text 36",
+       "body_json": {
+        "type": "doc",
+        "content": [
+         {
+          "type": "paragraph",
+          "content": [
+           {
+            "type": "text",
+            "text": "text 3"
+           }
+          ]
+         }
+        ]
+       },
+       "publication_id": 4,
+       "post_id": 5,
+       "user_id": 14,
+       "ancestor_path": "100000033",
+       "type": "comment",
+       "deleted": false,
+       "date": "2001-02-03T04:05:06.000Z",
+       "edited_at": null,
+       "status": "published",
+       "restacks": 0,
+       "name": "text 17",
+       "handle": "text 18",
+       "reaction": null,
+       "reactions": {},
+       "reaction_count": 0,
+       "children": [],
+       "can_dm": true,
+       "children_count": 0,
+       "restacked": false,
+       "language": "text 19"
+      }
+     ],
+     "can_dm": true,
+     "children_count": 11,
+     "restacked": false,
+     "language": "text 19"
+    }
+   ],
+   "automod_hidden_comments": [
+    {
+     "id": 38,
+     "body": "text 39",
+     "body_json": {
+      "type": "doc",
+      "content": [
+       {
+        "type": "paragraph",
+        "content": [
+         {
+          "type": "text",
+          "text": "text 3"
+         }
+        ]
+       }
+      ]
+     },
+     "publication_id": 4,
+     "post_id": 5,
+     "user_id": 14,
+     "ancestor_path": "100000040",
+     "type": "comment",
+     "deleted": false,
+     "date": "2001-02-03T04:05:06.000Z",
+     "edited_at": null,
+     "status": "automod_hidden",
+     "restacks": 0,
+     "name": "text 17",
+     "handle": "text 18",
+     "reaction": null,
+     "reactions": {},
+     "reaction_count": 0,
+     "children": [],
+     "can_dm": true,
+     "children_count": 0,
+     "restacked": false,
+     "language": "text 19"
+    }
+   ]
+  }
+ }
+}

@@ -107,6 +107,38 @@ const post = defineHandOver({
   },
 });
 
+const wall = defineHandOver({
+  spec: { path: "books wall", kind: "read", summary: "The wall of readers, which the shop shows to a browser only", flags: [{ name: "limit", type: "int", desc: "So many rows" }, { name: "text", type: "boolean", desc: "The text of the page instead" }], examples: [\`\${BIN} books wall\`], screen: "list" },
+  plan: async (parsed) => ({
+    because: "not read here: the shop shows its wall to a browser only",
+    about: { rows: "<id> | name | words | likes" },
+    page: \`\${api.site.origin}/wall\`,
+    steps: ["Open the page", "Read the rows"],
+    recipe: [{ open: \`\${api.site.origin}/wall\` }, parsed.flags.text ? { text: 900 } : { rows: "li", id: /-([0-9a-f]{4,})$/, limit: (parsed.flags.limit as number | undefined) ?? 5, more: /^Show more/, icons: true }],
+  }),
+});
+
+const feature = defineHandOver({
+  spec: { path: "books feature", summary: "Put a book on the start page", positionals: [{ name: "id", desc: "Book id", required: true }], flags: [{ name: "title", type: "string", value: "<text>", desc: "The title there", required: true }], examples: [\`\${BIN} books feature b-101 --title "New"\`] },
+  prepares: {
+    says: "gives the book the new title and tells the newsletter",
+    api,
+    plan: async (parsed) => {
+      const id = parsed.positionals[0] as string;
+      const title = flagString(parsed, "title") as string;
+      if (!title) usage("--title cannot be empty");
+      return {
+        target: \`book \${id}\`,
+        steps: [
+          { says: "change the title", operation: "book-rename", input: { path: { id }, body: { title } } },
+          { says: "tell the newsletter", operation: "newsletter-set", input: { body: { subscribed: "(the id the first step gives)" } }, from: (answers) => ({ body: { subscribed: str(dict(answers[0]).id) } }) },
+        ],
+      };
+    },
+  },
+  plan: async (parsed, [renamed]) => ({ because: "not on the start page yet: the shop takes that from its own page only", target: \`book \${str(dict(renamed).id)}\`, about: { title: str(dict(renamed).title) }, page: \`\${api.site.origin}/books/\${parsed.positionals[0]}\`, steps: ["Press 'Feature'"], recipe: [{ open: \`\${api.site.origin}/books/\${parsed.positionals[0]}\` }, { press: "Feature", unless: "Featured", why: "Features it" }] }),
+});
+
 const relaunch = defineWrite(api, {
   spec: { path: "books relaunch", summary: "Give a book a new title and tell the newsletter", positionals: [{ name: "id", desc: "Book id", required: true }], flags: [{ name: "title", type: "string", value: "<text>", desc: "The new title", required: true }], examples: [\`\${BIN} books relaunch b-101 --title "New"\`] },
   plan: async (parsed) => {
@@ -155,6 +187,7 @@ const FIXTURE = {
 };
 const ROWS = `| books-reviews | Read the reviews | Start page, "Readers" | \`bookshop-axi books reviews\` | built: no-live-instance | fixtures: reviews-page; test: "books reviews reads" |
 | books-review | Write a review | Book page, "Write a review" | \`bookshop-axi books review <id> --text <text> --stars <n>\` | needs-browser | steps followed: 2026-01-05 |
+| books-wall | The wall of readers | "Wall" | \`bookshop-axi books wall\`, \`bookshop-axi books feature <id> --title <text>\` | needs-browser | steps followed: 2026-01-05 |
 | books-relaunch | Relaunch a book | Book page | \`bookshop-axi books relaunch <id> --title <text>\`, \`bookshop-axi books retitle <id>\`, \`bookshop-axi books plain <what>\` | built: no-live-instance | never live: it would reach every reader; fixtures: book-rename; test: "books reviews reads" |
 `;
 const SECTION = `
@@ -168,6 +201,17 @@ steps:
 inputs: The book, the stars, the text.
 verify: \`bookshop-axi books reviews\` shows it.
 axi_help: \`bookshop-axi books review\` checks the input and prints the steps with it.
+
+## books-wall: The wall of readers
+
+where: "Wall"
+why: The shop answers a program with 403.
+steps:
+1. Open the page.
+2. Read the rows.
+inputs: none
+verify: the rows are the content.
+axi_help: \`bookshop-axi books wall\` prints the steps.
 `;
 
 before(async () => {
@@ -175,7 +219,7 @@ before(async () => {
   edit(file(BOOKS, "commands.ts"), (text) =>
     text
       .replace("const books: Group = {", PLANTED)
-      .replace("subcommands: { list, view: show, rename, sample },", "subcommands: { list, view: show, rename, sample, reviews, review: post, relaunch, retitle, plain },")
+      .replace("subcommands: { list, view: show, rename, sample },", "subcommands: { list, view: show, rename, sample, reviews, review: post, wall, feature, relaunch, retitle, plain },")
       .replace("  safeFilename,\n", "  safeFilename,\n  cursorView,\n  defineHandOver,\n  htmlText,\n  pageFlags,\n  pagePaging,\n  walkNotes,\n  walkPages,\n"),
   );
   edit(file(BOOKS, "api.ts"), (text) =>
@@ -206,14 +250,18 @@ before(async () => {
   world = await openWorld(copy.root);
   csrf = (await sessionOf(copy.root)).csrf;
   world.fake.handle("reviews-page", (request) => {
-    const at = Number(String(request.query.cursor ?? "c0").slice(1));
-    const next = at + 4 < reviews.length ? `c${at + 4}` : null;
+    const at = Number.parseInt(String(request.query.cursor ?? "c0").slice(1), 10);
+    const next = at + 4 < reviews.length ? `c${at + 4}${cursorTail}` : null;
     return { body: { reviews: reviews.slice(at, at + 4), next } };
   });
   await world.signIn();
 });
 
+/** What the shop's cursors end in: some sites pack 600 characters of their own state into one. */
+let cursorTail = "";
+
 afterEach(() => {
+  cursorTail = "";
   world.fake.restore();
   reviews = Array.from({ length: 10 }, (_, i) => review(10 - i));
   world.fake.clear();
@@ -260,6 +308,18 @@ test("a list over the site's pages: one page, an exact limit, and a cursor that 
   const all = await json("books", "reviews", "--all");
   assert.equal(all.reviews.length, 12);
   assert.equal(all.showing, "all 12 rows: this is the whole list");
+});
+
+test("a long cursor of the site is kept on disk: `--after` is a short name for it, and the site gets its own cursor back", async () => {
+  cursorTail = `-${"state".repeat(100)}`;
+  const page = await json("books", "reviews");
+  assert.match(page.help[0], /--after [0-9a-f]{8}\.k[0-9a-f]{12}-0` for the rows below$/);
+  const below = await json("books", "reviews", "--after", cursorIn(page));
+  assert.deepEqual(below.reviews.map((one: { id: string }) => one.id), ["r-6", "r-5", "r-4", "r-3"]);
+  assert.equal(pages().at(-1)?.query.cursor, `c4${cursorTail}`);
+  // Nothing of the page below was read before, so there is no age to tell.
+  assert.equal(below.first_rows, undefined);
+  assert.equal((await run("books", "reviews", "--after", cursorIn(page).replace(/k\w{12}/, "k000000000000"))).code, 2);
 });
 
 test("a cursor that was not printed for this list is refused before anything is sent", async () => {
@@ -339,8 +399,9 @@ test("a command that hands over checks the input, names the page and the steps, 
   assert.equal(batch[0]?.input.url, "https://bookshop.example/books/b-102");
   const AsyncFunction = Object.getPrototypeOf(async () => {}).constructor as new (body: string) => unknown;
   for (const call of batch.filter((one) => one.name === "javascript_tool")) assert.doesNotThrow(() => new AsyncFunction(call.input.text as string), call.input.text);
-  // The agent has to write every character of it again: that is what a hand-over costs.
-  assert.ok((batch[1]?.input.text ?? "").length < 1800, `${batch[1]?.input.text?.length} characters`);
+  // The agent has to write every character of it again: that is what a hand-over costs. (400 of them are for
+  // editors like Slate and Lexical, 70 keep a wrapper with a role from being taken for a control.)
+  assert.ok((batch[1]?.input.text ?? "").length < 2250, `${batch[1]?.input.text?.length} characters`);
   assert.match((parsed.help as string[])[0] ?? "", /ONE browser_batch call/);
   assert.doesNotMatch(String(parsed.help), /NOT done after/);
 
@@ -414,17 +475,56 @@ test("the batch of a hand-over does its steps in a real browser, and stops befor
   }
 });
 
+test("a hand-over that reads: the last answer of the batch is the content, scrolled and clicked together from a real page", { skip: CHROME ? false : "no Chrome on this machine", timeout: 120_000 }, async () => {
+  const out = await json("books", "wall", "--limit", "5");
+  assert.equal(out.code, "NEEDS_BROWSER");
+  assert.match(out.help[0], /Its last answer IS the content/);
+  assert.deepEqual(out.batch.map((call: { name: string }) => call.name), ["navigate", "javascript_tool"]);
+  const script = out.batch[1].input.text as string;
+  // 120 of them tell a page that does not exist from a list, 50 say in the last line how much was read.
+  assert.ok(script.length < 1100, `${script.length} characters`);
+  const text = await json("books", "wall", "--text");
+  assert.deepEqual(text.batch.map((call: { name: string }) => call.name), ["navigate", "javascript_tool"]);
+  assert.match(text.batch[1].input.text, /return t\.slice\(0,900\)/);
+  assert.match(readFileSync(/< (.+)$/.exec((await json("books", "wall", "--text", "--script")).script)?.[1] as string, "utf8"), /return t\.slice\(0,900\)/);
+  // The help and the skills tell a list that is read from a change that is made.
+  assert.match((await run("books", "wall", "--help")).stdout, /the last answer of the batch is the content/);
+  assert.match(readFileSync(file("skills", "bookshop-axi", "SKILL.md"), "utf8"), /the last answer of the batch IS the content/);
+
+  // Two rows at a time: the next ones come by the button; a row without an address is an advertisement; one number has a name of its own.
+  const page = (rows: number, wanted: string): string => `<!doctype html><meta charset="utf-8"><body><ul></ul><button>Show more</button><pre id="out"></pre><script>
+const list = document.querySelector("ul"); let n = 0;
+const add = () => { for (let i = 0; i < 2 && n < ${rows}; i++) { n++; list.insertAdjacentHTML("beforeend", "<li><a href='/wall/reader-abc" + n + "?from=list'>Reader " + n + "</a><p>·</p><p>Words  " + n + "</p><span><svg><desc>likes</desc></svg><b style='display:none'>" + n + "0</b></span></li>" + (n === 1 ? "<li>Advertisement</li>" : "")); } };
+setTimeout(add, 300); document.querySelector("button").onclick = () => setTimeout(add, 100);
+(async () => { try { return ${wanted.replace(/<\//g, "<\\/")} } catch (error) { return "stopped: " + error.message } })().then((said) => { document.getElementById("out").textContent = said; });
+</script>`;
+  const dir = mkdtempSync(join(tmpdir(), "site-kit-e2e-wall-"));
+  const read = (rows: number): string => {
+    writeFileSync(join(dir, "wall.html"), page(rows, script));
+    const dom = execFileSync(CHROME as string, ["--headless=new", "--disable-gpu", `--user-data-dir=${join(dir, "profile")}`, "--virtual-time-budget=40000", "--dump-dom", `file://${join(dir, "wall.html")}`], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+    return /<pre id="out">([^<]*)<\/pre>/.exec(dom)?.[1] ?? "nothing";
+  };
+  try {
+    const row = (n: number): string => `abc${n} | Reader ${n} | Words ${n} | likes ${n}0`;
+    assert.equal(read(20), `${[1, 2, 3, 4, 5].map(row).join("\n")}\n-- 5 rows, there may be more`, "no more than asked, in the order of the page");
+    assert.equal(read(3), `${[1, 2, 3].map(row).join("\n")}\n-- 3 rows, no more came`, "the end of a short list");
+    assert.match(read(0), /^0 rows \| Show more/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test("a needs-browser row may name a command that hands over; coverage counts followed steps apart; the skill lists such commands apart", async () => {
   const parity = await siteKit(copy, ["verify-parity"]);
   assert.equal(parity.code, 0, parity.stdout);
-  assert.match(parity.stdout, /2 needs-browser with the steps of 1 followed live/);
+  assert.match(parity.stdout, /3 needs-browser with the steps of 2 followed live/);
   assert.equal((await siteKit(copy, ["verify-skill"])).code, 0);
 
   const coverage = (await run("coverage", "--json")).json();
   const row = coverage.needs_browser.find((one: { id: string }) => one.id === "books-review");
   assert.equal(row.steps_followed, "2026-01-05");
   assert.equal(row.command, "bookshop-axi books review <id> --text <text> --stars <n>");
-  assert.match(coverage.counts.find((one: { status: string }) => one.status === "needs-browser").means, /those of 1 were followed on the live site, 1 are written only/);
+  assert.match(coverage.counts.find((one: { status: string }) => one.status === "needs-browser").means, /those of 2 were followed on the live site, 1 are written only/);
 
   const skill = readFileSync(file("skills", "bookshop-axi", "SKILL.md"), "utf8");
   const section = (heading: string): string => skill.split(`\n## ${heading}\n`)[1]?.split("\n## ")[0] ?? "";
@@ -472,6 +572,7 @@ test("a change of two requests: the dry run shows both, and a failure in between
   world.fake.override("book-rename", { status: 403, body: { error: { code: "not_allowed", message: "no" } } }, 1);
   const refused = await run("books", "relaunch", "b-112", "--title", "Dusk");
   assert.match(refused.stdout, /code: FORBIDDEN/);
+  assert.match(refused.stdout, /failed_step: "1 of 2: change the title"/);
   assert.doesNotMatch(refused.stdout, /partial/);
 
   // The answer to the first of two is lost: it may be done, the second is not.
@@ -480,6 +581,38 @@ test("a change of two requests: the dry run shows both, and a failure in between
   assert.equal(lost.outcome, "unknown");
   assert.match(String((lost.not_done as string[])[0]), /its answer was lost: it may be done/);
   assert.deepEqual(lost.now, { title: "Noon" });
+});
+
+test("a hand-over that does something itself first: a dry run shows those requests, a run sends them and gives their answers to the plan, and the skill says so", async () => {
+  const dry = await json("books", "feature", "b-116", "--title", "Front", "--dry-run");
+  assert.equal(dry.dry_run, "nothing was sent");
+  assert.equal(dry.target, "book b-116");
+  assert.equal(dry.effect, "it gives the book the new title and tells the newsletter, then prints the steps for a browser");
+  assert.deepEqual(dry.would_send.map((one: { step: string; request: string }) => [one.step, one.request]), [["1. change the title", "PATCH /api/books/b-116"], ["2. tell the newsletter", "POST /account/newsletter"]]);
+  assert.equal((await run("books", "feature", "b-116", "--title", "")).code, 2, "the input is checked first");
+  assert.equal(world.fake.requests.length, 0);
+
+  const out = await json("books", "feature", "b-116", "--title", "Front");
+  assert.equal(out.code, "NEEDS_BROWSER");
+  assert.deepEqual([out.prepared, out.target, out.title], ["gives the book the new title and tells the newsletter", "book b-116", "Front"]);
+  assert.equal(title("b-116"), "Front");
+  assert.equal((world.fake.sent("newsletter-set")[0]?.body as { subscribed: string }).subscribed, "b-116");
+  assert.equal(out.batch.length, 2);
+
+  world.fake.override("newsletter-set", { status: 422, body: { error: { code: "closed", message: "the newsletter is closed today" } } }, 1);
+  const half = await json("books", "feature", "b-117", "--title", "Half");
+  assert.equal(half.outcome, "partial");
+  assert.deepEqual([half.done, half.not_done, half.batch], [["change the title"], ["tell the newsletter"], undefined]);
+
+  const help = (await run("books", "feature", "--help")).stdout;
+  assert.match(help, /--dry-run/);
+  assert.match(help, /Changes state: it gives the book the new title/);
+  assert.doesNotMatch(help, /Changes nothing/);
+  assert.match((await run("books", "review", "--help")).stdout, /Changes nothing: it checks the input/);
+  const skill = readFileSync(file("skills", "bookshop-axi", "SKILL.md"), "utf8");
+  assert.match(skill, /They change nothing, except: `bookshop-axi books feature` gives the book the new title and tells the newsletter\. Those change state before they hand over, .*`--dry-run` prints that request/);
+  assert.doesNotMatch(skill, /checks the input, changes nothing/);
+  assert.match(skill, /`NEEDS_BROWSER` \| .*at most what `prepared` names was done/);
 });
 
 test("a site that shows a change late is read again after a pause, a few times at most", async () => {
@@ -579,7 +712,7 @@ test("verify-skill fails when a fact of the maintain skill relies on an operatio
   assert.match(wrong, /relies on `src\/gone\.ts`, which does not exist/);
 });
 
-test("one allowlist entry of the site excuses a header the page adds to every request; a group's file cannot", { timeout: 60_000 }, async () => {
+test("one allowlist entry of the site excuses a header the page adds to every request; a group's file cannot", { timeout: 240_000 }, async () => {
   const other = copyOf(theProject());
   const at = (...parts: string[]): string => join(other.root, ...parts);
   try {

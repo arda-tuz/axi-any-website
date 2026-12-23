@@ -1,0 +1,38 @@
+{
+ "fixture_version": 1,
+ "id": "template-use",
+ "feature": "make a project from a template; answered with a redirect to its editor",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.overleaf.com",
+  "path": "/project/new/template",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "templateId": "string",
+    "templateVersionId": "string",
+    "templateName": "string",
+    "compiler?": "string",
+    "imageName?": "string",
+    "mainFile?": "string",
+    "brandVariationId?": "string"
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "text/html; charset=utf-8"
+  },
+  "body_kind": "text",
+  "body": "<!DOCTYPE html>",
+  "shape": null
+ }
+}

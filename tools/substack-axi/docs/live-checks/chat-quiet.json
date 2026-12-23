@@ -1,0 +1,38 @@
+{
+  "live_check_version": 1,
+  "row": "chat-quiet",
+  "command": [
+    "substack-axi",
+    "chat",
+    "mute",
+    "<channel>"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://substack.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 243,
+    "lines": 6,
+    "sha256": "a135c981ad0962813a0c0272fbadc67406fd65943b028e4272bfbe382a305f8f",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "sent": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

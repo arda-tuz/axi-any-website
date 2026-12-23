@@ -1,0 +1,57 @@
+{
+  "live_check_version": 1,
+  "row": "review-view",
+  "command": [
+    "overleaf-axi",
+    "review",
+    "view",
+    "<project>",
+    "<comment>"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://www.overleaf.com",
+  "exit_code": 0,
+  "requests": 6,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 1,
+  "output": {
+    "bytes": 1116,
+    "lines": 22,
+    "sha256": "63bcf70025d0c62dceb0049748862d7f508440827ccfe79b812b1af78cb1c6ab",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "tabs": "string",
+      "as_of": "string",
+      "comment": {
+        "id": "string",
+        "place": "string",
+        "on": "string",
+        "state": "string"
+      },
+      "messages": [
+        {
+          "id": "string",
+          "by": "string",
+          "at": "string",
+          "said": "string"
+        }
+      ],
+      "lines_around": [
+        {
+          "line": "number",
+          "text": "string"
+        }
+      ],
+      "actions": [
+        {
+          "action": "string",
+          "command": "string"
+        }
+      ]
+    }
+  }
+}

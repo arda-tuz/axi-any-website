@@ -1,0 +1,48 @@
+{
+  "live_check_version": 1,
+  "row": "pub-posts",
+  "command": [
+    "medium-axi",
+    "pub",
+    "posts",
+    "<publication>",
+    "--tag",
+    "<topic>"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://medium.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 2674,
+    "lines": 19,
+    "sha256": "a0966d6f46e98a8bb21bb00dc74a844c198d6239ec6c5b0b79dae23bb2aabd0f",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "tabs": "string",
+      "as_of": "string",
+      "count": "string",
+      "showing": "string",
+      "open": "string",
+      "stories": [
+        {
+          "id": "string",
+          "title": "string",
+          "author": "string",
+          "published": "string",
+          "text": "string",
+          "topics": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

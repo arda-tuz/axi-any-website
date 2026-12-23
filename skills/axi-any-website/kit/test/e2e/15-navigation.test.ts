@@ -78,10 +78,45 @@ test("verify-nav fails for a command that does not say what it is, a list withou
   assert.match(wrong, /offers `bookshop-axi books sampel b-10\d/);
 });
 
+test("verify-nav names a change that offers --diff although no run of it could read its item, and one that hides a --diff it could keep", async () => {
+  const tests = join(copy.root, BOOKS, "books.test.ts");
+  const good = readFileSync(tests, "utf8");
+  writeFileSync(tests, `${good}\ntest("leaving", async () => { assert.equal((await world.run(["books", "leave", "--dry-run"])).code, 0); });\n`);
+  const leave = (more: string, inPlan = "") => (text: string) =>
+    text
+      .replace("const books: Group = {", `const leave = defineWrite(api, { spec: { path: "books leave", summary: "Leave the newsletter", examples: [\`\${BIN} books leave\`] },${more} plan: async () => ({ target: "the newsletter", effect: "left", operation: "newsletter-set", input: { body: { subscribed: "false" } }, done: "left",${inPlan} }) });\n\nconst books: Group = {`)
+      .replace("rename, sample },", "rename, sample, leave },");
+  try {
+    assert.match(await verdict(leave("")), /`books leave` offers --diff, but its plan has no `read`: say why in `noDiff`/);
+    assert.match(await verdict(leave(' noDiff: "nowhere shown",', " read: async () => ({})")), /`books leave` has a `read` in its plan and no --diff: take `noDiff` out/);
+    assert.doesNotMatch(await verdict(leave(' noDiff: "nowhere shown",')), /`books leave` (offers|has)/);
+  } finally {
+    writeFileSync(tests, good);
+  }
+});
+
 test("verify-nav on the whole project needs a recorded run of the present build", async () => {
   const ok = await siteKit(copy, ["verify-nav"]);
   assert.equal(ok.code, 0, ok.stdout);
   assert.match(ok.stdout, /3 read commands, \d+ recorded views/);
   edit(join(copy.root, "fixtures", "me.json"), (text) => `${text}\n`);
   assert.match(problemsOf(await siteKit(copy, ["verify-nav"])), /older than the build or the fixtures/);
+});
+
+// The last test of this file: it takes the place of the shop's own list.
+test("lists read at the same time are all remembered: every row still has its place", async () => {
+  const COUNT = 12;
+  let asked = 0;
+  let open = (): void => {};
+  const allHere = new Promise<void>((resolve) => (open = resolve));
+  // No list is answered before all have asked, so that all commands end at the same moment.
+  world.fake.handle("books-list", async (request) => {
+    if (++asked === COUNT) open();
+    await allHere;
+    const { id, title, author, year, price_cents, in_stock } = world.site.books[Number(request.query.offset)]!;
+    return { body: { total: 45, items: [{ id, title, author, year, price_cents, in_stock }] } };
+  });
+  const lists = await Promise.all(Array.from({ length: COUNT }, async (_, offset) => (await world.run(["books", "--limit", "1", "--offset", String(offset), "--json"])).json()));
+  const views = await Promise.all(lists.map(async (list) => (await world.run(["books", "view", list.books[0].id, "--json"])).json()));
+  assert.deepEqual(views.filter((view) => !view.place).map((view) => view.page), []);
 });

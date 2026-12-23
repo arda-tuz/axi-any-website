@@ -1,0 +1,71 @@
+{
+ "fixture_version": 1,
+ "id": "ranges",
+ "feature": "where comments and tracked changes stand in the text",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://www.overleaf.com",
+  "path": "/project/{project}/ranges",
+  "query": {},
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": [
+   {
+    "id": "string",
+    "ranges": {
+     "comments?": [
+      {
+       "id": "string",
+       "op": {
+        "c": "string",
+        "p": "number",
+        "t": "string"
+       },
+       "metadata": {
+        "user_id": "string",
+        "ts": "string"
+       }
+      }
+     ],
+     "changes?": [
+      {
+       "id": "string",
+       "op": {
+        "p": "number",
+        "i?": "string",
+        "d?": "string"
+       },
+       "metadata": {
+        "user_id": "string",
+        "ts": "string"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "body": [
+   {
+    "id": "aaaaaaaaaaaaaaaaaaaaaaa1",
+    "ranges": {}
+   },
+   {
+    "id": "aaaaaaaaaaaaaaaaaaaaaaa2",
+    "ranges": {}
+   }
+  ]
+ }
+}

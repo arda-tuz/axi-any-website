@@ -1,0 +1,105 @@
+{
+ "fixture_version": 1,
+ "id": "search-people",
+ "feature": "people by name",
+ "captured_at": "2026-12-23T09:46:35.701Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.threads.com",
+  "path": "/api/graphql",
+  "query": {},
+  "discriminator": {
+   "in": "body",
+   "key": "fb_api_req_friendly_name",
+   "value": "useBarcelonaAccountSearchGraphQLDataSourceQuery"
+  },
+  "headers": [
+   "accept",
+   "x-ig-app-id",
+   "content-type",
+   "x-csrftoken",
+   "cookie"
+  ],
+  "body": {
+   "kind": "form",
+   "shape": {
+    "fb_api_req_friendly_name": "string",
+    "doc_id": "string",
+    "variables": "string",
+    "fb_dtsg": "string"
+   }
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "xdt_api__v1__users__search_connection": {
+     "edges": [
+      {
+       "node": {
+        "friendship_status": {
+         "following": "boolean",
+         "followed_by": "boolean",
+         "outgoing_request": "boolean"
+        },
+        "username": "string",
+        "pk": "string",
+        "full_name": "string",
+        "is_verified": "boolean",
+        "text_post_app_is_private": "boolean",
+        "follower_count": "number",
+        "id": "string"
+       }
+      }
+     ]
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "xdt_api__v1__users__search_connection": {
+     "edges": [
+      {
+       "node": {
+        "friendship_status": {
+         "following": true,
+         "followed_by": false,
+         "outgoing_request": false
+        },
+        "username": "text 1",
+        "pk": "10000000002",
+        "full_name": "text 3",
+        "is_verified": true,
+        "text_post_app_is_private": false,
+        "follower_count": 4,
+        "id": "10000000002"
+       }
+      },
+      {
+       "node": {
+        "friendship_status": {
+         "following": false,
+         "followed_by": false,
+         "outgoing_request": false
+        },
+        "username": "text 5",
+        "pk": "10000000006",
+        "full_name": "",
+        "is_verified": false,
+        "text_post_app_is_private": false,
+        "follower_count": 7,
+        "id": "10000000006"
+       }
+      }
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,50 @@
+{
+  "live_check_version": 1,
+  "row": "person-files",
+  "command": [
+    "threads-axi",
+    "people",
+    "download",
+    "<person>",
+    "--last",
+    "<n>",
+    "--out",
+    "<folder>"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://www.threads.com",
+  "exit_code": 0,
+  "requests": 31,
+  "writes": 0,
+  "hosts": [
+    "instagram.fteq3-1.fna.fbcdn.net",
+    "instagram.fteq3-2.fna.fbcdn.net",
+    "instagram.fteq3-3.fna.fbcdn.net",
+    "instagram.fteq3-4.fna.fbcdn.net",
+    "instagram.fteq3-5.fna.fbcdn.net",
+    "main"
+  ],
+  "downloads": 28,
+  "output": {
+    "bytes": 2156,
+    "lines": 33,
+    "sha256": "0ca7c03ff0daa4122686897812ea06756c49ec0f791c17269da854630fb592e1",
+    "shape": {
+      "from": "string",
+      "folder": "string",
+      "count": "string",
+      "files": [
+        {
+          "file": "string",
+          "post": "string",
+          "by": "string",
+          "kind": "string",
+          "size": "string",
+          "shows": "string",
+          "state": "string"
+        }
+      ],
+      "manifest": "string"
+    }
+  }
+}

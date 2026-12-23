@@ -1,0 +1,46 @@
+{
+ "fixture_version": 1,
+ "id": "upload",
+ "feature": "put a file into a project, over the one that is there",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.overleaf.com",
+  "path": "/project/{project}/upload",
+  "query": {
+   "folder_id": "string"
+  },
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "multipart",
+   "shape": {
+    "relativePath?": "string",
+    "name": "string",
+    "type": "string",
+    "qqfile": "file"
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "success": "boolean",
+   "entity_id": "string",
+   "entity_type": "string",
+   "hash?": "string"
+  },
+  "body": {
+   "success": true,
+   "entity_id": "aaaaaaaaaaaaaaaaaaaaaa01",
+   "entity_type": "doc"
+  }
+ }
+}

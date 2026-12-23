@@ -29,6 +29,7 @@ optimistic.
 6. **Check the checks**: plant one wrong answer in a fixture and one wrong field in a command and see whether
    `npm run check` notices; undo both.
 
+Before you follow, mute, block or save anything, read its state: take only a target the account has no relation with yet.
 Run every write with `--dry-run` first, and never expect a command to ask before it acts: it does what it is told.
 Change nothing outside the test area and nothing in the project except the two planted defects, which you
 undo. Other people's content is read only.

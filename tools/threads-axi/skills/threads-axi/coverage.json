@@ -1,0 +1,510 @@
+{
+  "coverage_version": 1,
+  "site": "Threads",
+  "bin": "threads-axi",
+  "counts": {
+    "covered": 67,
+    "built": 9,
+    "needs-role": 0,
+    "needs-browser": 1,
+    "open": 0
+  },
+  "rows": [
+    {
+      "id": "comments-read",
+      "feature": "Read all replies, by Top or Recent",
+      "status": "covered",
+      "command": "threads-axi comments list <post>"
+    },
+    {
+      "id": "communities-lists",
+      "feature": "See your communities and find others",
+      "status": "covered",
+      "command": "threads-axi communities mine, threads-axi communities explore, threads-axi communities find <words>"
+    },
+    {
+      "id": "communities-read",
+      "feature": "Read a community: what it is, its posts, its members",
+      "status": "covered",
+      "command": "threads-axi communities view <community>, threads-axi communities read <community>, threads-axi communities members <community>"
+    },
+    {
+      "id": "communities-join",
+      "feature": "Join and leave",
+      "status": "covered",
+      "command": "threads-axi communities join <community>, threads-axi communities leave <community>"
+    },
+    {
+      "id": "drafts-read",
+      "feature": "See the drafts and the scheduled posts",
+      "status": "covered",
+      "command": "threads-axi drafts list, threads-axi drafts scheduled"
+    },
+    {
+      "id": "drafts-keep",
+      "feature": "Keep a draft, change it, delete it",
+      "status": "covered",
+      "command": "threads-axi drafts save --text <text>, threads-axi drafts edit <draft> --text <text>, threads-axi drafts delete <draft>"
+    },
+    {
+      "id": "drafts-time",
+      "feature": "Schedule a post, change the time, take it away",
+      "status": "covered",
+      "command": "threads-axi drafts schedule --text <text> --at <time>, threads-axi drafts reschedule <draft> --at <time>, threads-axi drafts unschedule <draft>"
+    },
+    {
+      "id": "explore-trends",
+      "feature": "See what many talk about",
+      "status": "covered",
+      "command": "threads-axi explore trends"
+    },
+    {
+      "id": "explore-people",
+      "feature": "See whom Threads suggests to follow",
+      "status": "covered",
+      "command": "threads-axi explore people"
+    },
+    {
+      "id": "feed-read",
+      "feature": "Read For you and Following",
+      "status": "covered",
+      "command": "threads-axi feed list, threads-axi feed list <tab>"
+    },
+    {
+      "id": "feed-tabs",
+      "feature": "See the tabs of Home",
+      "status": "covered",
+      "command": "threads-axi feed tabs"
+    },
+    {
+      "id": "feed-order",
+      "feature": "Choose the tab that Home opens with, and the order of the others",
+      "status": "covered",
+      "command": "threads-axi feed arrange <tab>"
+    },
+    {
+      "id": "feed-less",
+      "feature": "Not interested, with a reason, and back",
+      "status": "covered",
+      "command": "threads-axi feed not-interested <post>, threads-axi feed show-again <post>"
+    },
+    {
+      "id": "feeds-read",
+      "feature": "See the own feeds, what is in one, and its posts",
+      "status": "covered",
+      "command": "threads-axi feeds mine, threads-axi feeds view <feed>, threads-axi feeds read <feed>"
+    },
+    {
+      "id": "feeds-make",
+      "feature": "Make, change and delete a feed",
+      "status": "covered",
+      "command": "threads-axi feeds create <name>, threads-axi feeds edit <feed>, threads-axi feeds delete <feed>"
+    },
+    {
+      "id": "feeds-fill",
+      "feature": "Add people and topics, and take them out",
+      "status": "covered",
+      "command": "threads-axi feeds add <feed>, threads-axi feeds take-out <feed>"
+    },
+    {
+      "id": "feeds-follow",
+      "feature": "Follow and leave a feed of somebody",
+      "status": "built",
+      "command": "threads-axi feeds follow <feed>, threads-axi feeds unfollow <feed>",
+      "reason": "no-live-instance: no public feed of somebody else was found from this account"
+    },
+    {
+      "id": "post-pin",
+      "feature": "Pin a post to the profile, unpin it",
+      "status": "covered",
+      "command": "threads-axi manage pin <post>, threads-axi manage unpin <post>"
+    },
+    {
+      "id": "post-counts",
+      "feature": "Hide the like and share counts, show them",
+      "status": "covered",
+      "command": "threads-axi manage hide-likes <post>, threads-axi manage show-likes <post>"
+    },
+    {
+      "id": "post-archive",
+      "feature": "Archive a post, see the archive, bring it back",
+      "status": "covered",
+      "command": "threads-axi manage archive <post>, threads-axi manage unarchive <post>, threads-axi manage archived"
+    },
+    {
+      "id": "post-options",
+      "feature": "Choose after publishing who can reply and quote, and whether replies wait for a yes",
+      "status": "covered",
+      "command": "threads-axi manage options <post> --who <who>, threads-axi manage options <post> --approval <on>"
+    },
+    {
+      "id": "post-pending",
+      "feature": "See the replies that wait for a yes, let one be seen, leave one unseen",
+      "status": "built",
+      "command": "threads-axi manage pending <post>, threads-axi manage approve <post> <reply>, threads-axi manage ignore <post> <reply>",
+      "reason": "no-live-instance: nobody replies to a post of this account, so nothing ever waits; the empty list was read live"
+    },
+    {
+      "id": "reply-pin",
+      "feature": "Pin a reply below an own post",
+      "status": "covered",
+      "command": "threads-axi manage pin-reply <reply>, threads-axi manage unpin-reply <reply>"
+    },
+    {
+      "id": "reply-hide",
+      "feature": "Hide a reply below an own post, show it",
+      "status": "built",
+      "command": "threads-axi manage hide-reply <reply>, threads-axi manage show-reply <reply>",
+      "reason": "no-live-instance: Threads lets one hide the replies of others only, and nobody replied to a post of this account"
+    },
+    {
+      "id": "messages-lists",
+      "feature": "See the conversations and the requests, find one",
+      "status": "covered",
+      "command": "threads-axi messages list, threads-axi messages requests, threads-axi messages search <words>, threads-axi messages count"
+    },
+    {
+      "id": "messages-read",
+      "feature": "Read a conversation",
+      "status": "covered",
+      "command": "threads-axi messages read <conversation>"
+    },
+    {
+      "id": "messages-send",
+      "feature": "Write a message, answer one, take one back",
+      "status": "covered",
+      "command": "threads-axi messages send <to> --text <text>, threads-axi messages unsend <conversation> <message>"
+    },
+    {
+      "id": "messages-react",
+      "feature": "React to a message and take it back",
+      "status": "covered",
+      "command": "threads-axi messages react <conversation> <message>, threads-axi messages unreact <conversation> <message>"
+    },
+    {
+      "id": "messages-mute",
+      "feature": "Mute and unmute a conversation",
+      "status": "covered",
+      "command": "threads-axi messages mute <conversation>, threads-axi messages unmute <conversation>"
+    },
+    {
+      "id": "messages-delete",
+      "feature": "Delete a conversation",
+      "status": "covered",
+      "command": "threads-axi messages delete <conversation>"
+    },
+    {
+      "id": "messages-seen",
+      "feature": "Mark a conversation as read",
+      "status": "built",
+      "command": "threads-axi messages mark-read <conversation>",
+      "reason": "no-live-instance: no conversation of this account is unread"
+    },
+    {
+      "id": "messages-accept",
+      "feature": "Accept a message request",
+      "status": "built",
+      "command": "threads-axi messages accept <conversation>",
+      "reason": "no-live-instance: this account has no message request"
+    },
+    {
+      "id": "notifications-read",
+      "feature": "See what happened, all or one kind",
+      "status": "covered",
+      "command": "threads-axi notifications list"
+    },
+    {
+      "id": "notifications-count",
+      "feature": "See how much is new",
+      "status": "covered",
+      "command": "threads-axi notifications count"
+    },
+    {
+      "id": "notifications-seen",
+      "feature": "Mark everything as seen",
+      "status": "built",
+      "command": "threads-axi notifications seen",
+      "reason": "no-live-instance: nothing was new on the day of the build"
+    },
+    {
+      "id": "person-view",
+      "feature": "Open a profile",
+      "status": "covered",
+      "command": "threads-axi people view <person>"
+    },
+    {
+      "id": "person-posts",
+      "feature": "Go through the threads of a person",
+      "status": "covered",
+      "command": "threads-axi people posts <person>"
+    },
+    {
+      "id": "person-replies",
+      "feature": "Go through the replies of a person",
+      "status": "covered",
+      "command": "threads-axi people replies <person>"
+    },
+    {
+      "id": "person-media",
+      "feature": "Go through the pictures and videos of a person",
+      "status": "covered",
+      "command": "threads-axi people media <person>"
+    },
+    {
+      "id": "person-reposts",
+      "feature": "Go through the reposts of a person",
+      "status": "covered",
+      "command": "threads-axi people reposts <person>"
+    },
+    {
+      "id": "person-files",
+      "feature": "Save the pictures and videos of a person",
+      "status": "covered",
+      "command": "threads-axi people download <person>"
+    },
+    {
+      "id": "person-followers",
+      "feature": "See who follows a person, and search there",
+      "status": "covered",
+      "command": "threads-axi people followers <person>"
+    },
+    {
+      "id": "person-following",
+      "feature": "See whom a person follows, and search there",
+      "status": "covered",
+      "command": "threads-axi people following <person>"
+    },
+    {
+      "id": "person-follow",
+      "feature": "Follow and unfollow",
+      "status": "covered",
+      "command": "threads-axi people follow <person>, threads-axi people unfollow <person>"
+    },
+    {
+      "id": "person-bell",
+      "feature": "Choose which posts make a notification",
+      "status": "covered",
+      "command": "threads-axi people bell <person> --posts <which>"
+    },
+    {
+      "id": "person-mute",
+      "feature": "Mute and unmute",
+      "status": "covered",
+      "command": "threads-axi people mute <person>, threads-axi people unmute <person>"
+    },
+    {
+      "id": "person-block",
+      "feature": "Block and unblock",
+      "status": "covered",
+      "command": "threads-axi people block <person>, threads-axi people unblock <person>"
+    },
+    {
+      "id": "person-restrict",
+      "feature": "Restrict and lift it",
+      "status": "covered",
+      "command": "threads-axi people restrict <person>, threads-axi people unrestrict <person>"
+    },
+    {
+      "id": "person-lists",
+      "feature": "See whom you blocked and restricted",
+      "status": "covered",
+      "command": "threads-axi people blocked, threads-axi people restricted"
+    },
+    {
+      "id": "person-requests",
+      "feature": "See who asks to follow you",
+      "status": "covered",
+      "command": "threads-axi people requests"
+    },
+    {
+      "id": "person-answer",
+      "feature": "Accept or refuse a request to follow",
+      "status": "built",
+      "command": "threads-axi people accept <person>, threads-axi people refuse <person>",
+      "reason": "no-live-instance: nobody asks to follow this account"
+    },
+    {
+      "id": "person-remove",
+      "feature": "Remove a follower",
+      "status": "built",
+      "command": "threads-axi people remove-follower <person>",
+      "reason": "no-live-instance: nobody follows this account"
+    },
+    {
+      "id": "post-read",
+      "feature": "Read a post with what stands around it",
+      "status": "covered",
+      "command": "threads-axi post view <post>"
+    },
+    {
+      "id": "post-thread",
+      "feature": "Read the whole thread of an author",
+      "status": "covered",
+      "command": "threads-axi post thread <post>"
+    },
+    {
+      "id": "post-activity",
+      "feature": "See who liked, reposted and quoted a post",
+      "status": "covered",
+      "command": "threads-axi post likers <post>, threads-axi post reposters <post>, threads-axi post quotes <post>"
+    },
+    {
+      "id": "post-files",
+      "feature": "Save the pictures and videos of a post",
+      "status": "covered",
+      "command": "threads-axi post download <post>"
+    },
+    {
+      "id": "post-look",
+      "feature": "See the pictures and hear the videos of a post",
+      "status": "covered",
+      "command": "threads-axi post look <post>"
+    },
+    {
+      "id": "react-likes",
+      "feature": "See the posts you liked",
+      "status": "covered",
+      "command": "threads-axi react likes"
+    },
+    {
+      "id": "react-like",
+      "feature": "Like and unlike",
+      "status": "covered",
+      "command": "threads-axi react like <post>, threads-axi react unlike <post>"
+    },
+    {
+      "id": "react-repost",
+      "feature": "Repost and undo it",
+      "status": "covered",
+      "command": "threads-axi react repost <post>, threads-axi react unrepost <post>"
+    },
+    {
+      "id": "react-vote",
+      "feature": "Vote in a poll",
+      "status": "built",
+      "command": "threads-axi react vote <post> --option <answer>",
+      "reason": "reaches-people: a vote counts for everybody and cannot be taken back; the request itself was sent once while the tool was built"
+    },
+    {
+      "id": "saved-read",
+      "feature": "Read the saved posts, all or of one folder, and search in them",
+      "status": "covered",
+      "command": "threads-axi saved list, threads-axi saved search <words>"
+    },
+    {
+      "id": "saved-folders",
+      "feature": "See the folders",
+      "status": "covered",
+      "command": "threads-axi saved folders"
+    },
+    {
+      "id": "saved-save",
+      "feature": "Save a post and take it out",
+      "status": "covered",
+      "command": "threads-axi saved add <post>, threads-axi saved remove <post>"
+    },
+    {
+      "id": "saved-move",
+      "feature": "Move a post to another folder",
+      "status": "covered",
+      "command": "threads-axi saved move <post> --from <folder> --to <folder>"
+    },
+    {
+      "id": "saved-make",
+      "feature": "Make, rename and delete a folder",
+      "status": "covered",
+      "command": "threads-axi saved create-folder <name> --post <post>, threads-axi saved edit-folder <folder> --name <name>, threads-axi saved delete-folder <folder>"
+    },
+    {
+      "id": "search-posts",
+      "feature": "Find posts by words, by both tabs",
+      "status": "covered",
+      "command": "threads-axi search posts <words>"
+    },
+    {
+      "id": "search-people",
+      "feature": "Find people by name",
+      "status": "covered",
+      "command": "threads-axi search people <words>"
+    },
+    {
+      "id": "search-suggest",
+      "feature": "See what the search box suggests",
+      "status": "covered",
+      "command": "threads-axi search suggest <words>"
+    },
+    {
+      "id": "write-post",
+      "feature": "Publish a post, under a topic, with who can reply",
+      "status": "covered",
+      "command": "threads-axi write post --text <text>"
+    },
+    {
+      "id": "write-files",
+      "feature": "Publish pictures and videos",
+      "status": "covered",
+      "command": "threads-axi write post --file <path>"
+    },
+    {
+      "id": "write-poll",
+      "feature": "Publish a poll",
+      "status": "covered",
+      "command": "threads-axi write post --text <text> --poll <answer>"
+    },
+    {
+      "id": "write-thread",
+      "feature": "Publish a thread",
+      "status": "covered",
+      "command": "threads-axi write thread --post <text>"
+    },
+    {
+      "id": "write-quote",
+      "feature": "Quote a post",
+      "status": "covered",
+      "command": "threads-axi write quote <post> --text <text>"
+    },
+    {
+      "id": "write-comment",
+      "feature": "Reply to a post",
+      "status": "covered",
+      "command": "threads-axi write comment <post> --text <text>"
+    },
+    {
+      "id": "write-delete",
+      "feature": "Delete an own post",
+      "status": "covered",
+      "command": "threads-axi write delete <post>"
+    },
+    {
+      "id": "write-edit",
+      "feature": "Change the text of an own post in its first 15 minutes",
+      "status": "needs-browser",
+      "command": "threads-axi write edit <post> --text <text>"
+    }
+  ],
+  "needs_role": [],
+  "needs_browser": [
+    {
+      "id": "write-edit",
+      "feature": "Change the text of an own post in its first 15 minutes",
+      "steps_followed": "2026-12-23",
+      "command": "threads-axi write edit <post> --text <text>",
+      "where": "the post, More, Edit",
+      "why": "Threads answers this request to a program with success and changes nothing. The tool does not imitate the page.",
+      "steps": [
+        "Run `threads-axi write edit <post> --text '<text>'`. It checks the owner, the 15 minutes and the length, sends nothing and exits with 1 and `code: NEEDS_BROWSER`. It prints `batch`: the steps below as ONE browser_batch call. Send that first, word for word; the steps are for where it stops.",
+        "Open the printed `page` in a browser that is signed in to Threads.",
+        "Press the three dots of the post, then 'Edit'. The time that is left stands behind the word.",
+        "Replace the text in the window with the printed `text`, unchanged, and press 'Done' once. The post behind the window shows the new text at once."
+      ],
+      "inputs": "The post and the whole new text.",
+      "verify": "`batch` ends when the post shows the new text; `threads-axi post view <post> --fresh` reads it back, with `edited` in the note.",
+      "axi_help": "After 15 minutes nobody can edit: `threads-axi write delete <post>`, then write it anew."
+    }
+  ],
+  "built_reasons": {
+    "no-live-instance": "the site has no instance of it that this account can reach (nothing to compare with)",
+    "account-change": "it would change the account itself: name, email address, password, membership",
+    "reaches-people": "it would notify or affect real people outside the test area"
+  }
+}

@@ -1,0 +1,46 @@
+{
+ "fixture_version": 1,
+ "id": "labels",
+ "feature": "the versions that have a name",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://www.overleaf.com",
+  "path": "/project/{project}/labels",
+  "query": {},
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": [
+   {
+    "id": "string",
+    "comment": "string",
+    "version": "number",
+    "user_id": "string",
+    "created_at": "string",
+    "user_display_name": "string"
+   }
+  ],
+  "body": [
+   {
+    "id": "aaaaaaaaaaaaaaaaaaaaaaa1",
+    "comment": "text 2",
+    "version": 3,
+    "user_id": "aaaaaaaaaaaaaaaaaaaaaaa4",
+    "created_at": "2001-02-03T04:05:06.000Z",
+    "user_display_name": "text 6"
+   }
+  ]
+ }
+}

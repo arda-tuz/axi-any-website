@@ -1,0 +1,42 @@
+{
+ "fixture_version": 1,
+ "id": "invite-send",
+ "feature": "invite somebody by e-mail; the answers that refuse were seen, the one that sends is from the page's program",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.overleaf.com",
+  "path": "/project/{project}/invite",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "email": "string",
+    "privileges": "string"
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "body": {
+   "invite": {
+    "_id": "aaaaaaaaaaaaaaaaaaaaaa01",
+    "email": "ada@example.org",
+    "privileges": "readOnly"
+   }
+  },
+  "shape": {
+   "invite": "object|null",
+   "error?": "string"
+  }
+ }
+}

@@ -1,0 +1,44 @@
+{
+  "live_check_version": 1,
+  "row": "write-poll",
+  "command": [
+    "threads-axi",
+    "write",
+    "post",
+    "--text",
+    "<text>",
+    "--poll",
+    "<answer>",
+    "--poll",
+    "<answer>"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://www.threads.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 449,
+    "lines": 10,
+    "sha256": "1408ce0caa40ba257f8c9a4c33a4a203f5f7dc6ac2b98dac91b5f9257313a827",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

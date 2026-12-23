@@ -1,0 +1,58 @@
+{
+  "live_check_version": 1,
+  "row": "person-view",
+  "command": [
+    "threads-axi",
+    "people",
+    "view",
+    "<person>"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://www.threads.com",
+  "exit_code": 0,
+  "requests": 4,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 1252,
+    "lines": 26,
+    "sha256": "f7eb6a056248b4f30cbbfe5a020d71e20207bf507d998be9808833d5ce996262",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "tabs": "string",
+      "as_of": "string",
+      "person": {
+        "id": "string",
+        "name": "string",
+        "bio": "string",
+        "links": [
+          "string"
+        ],
+        "followers": "number",
+        "verified": "string",
+        "private": "string",
+        "views": "string",
+        "about": [
+          "string"
+        ],
+        "you": "string"
+      },
+      "place": {
+        "in": "string",
+        "row": "string",
+        "above": "string",
+        "below": "string"
+      },
+      "actions": [
+        {
+          "action": "string",
+          "command": "string"
+        }
+      ]
+    }
+  }
+}

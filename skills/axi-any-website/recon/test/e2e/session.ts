@@ -66,7 +66,7 @@ export const PART_TWO: Step[] = [
   { label: "save the account settings", feature: "settings", js: 'app.saveSettings("Marguerite O.")', expect: [`POST ${A}/account/settings`] },
   { label: "upload a receipt", feature: "attachments", js: 'app.upload("receipt.txt", "paid in full, thank you", 101)', expect: [`POST ${A}/api/upload`, `POST ${A}/api/attachments`] },
   { label: "watch live prices", feature: "live-prices", js: "app.live()", expect: [`GET ${A}/live?channel`] },
-  { label: "use the legacy widget", feature: "legacy-widget", js: "app.legacy()", expect: [] },
+  { label: "use the legacy widget", feature: "legacy-widget", js: "(async () => { const out = await app.legacy(); await new Promise((r) => setTimeout(r, 900)); return out; })()", expect: [] }, // long enough for the page's own poll to fall into it
   { label: "refresh the session", feature: "session", js: "app.refresh()", expect: [`POST ${A}/api/session/refresh`] },
   { label: "view open orders", feature: "orders", js: "app.orders()", expect: [`GET ${A}/api/orders?status`] },
   { label: "send a transfer of 25", feature: "transfer", write: true, js: "app.transfer(25)", expect: [`POST ${A}/api/signed/transfer`] },

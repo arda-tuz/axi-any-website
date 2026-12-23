@@ -1,0 +1,62 @@
+{
+ "fixture_version": 1,
+ "id": "features",
+ "feature": "what the plan allows",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://www.overleaf.com",
+  "path": "/user/features",
+  "query": {},
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "collaborators": "number",
+   "versioning": "boolean",
+   "dropbox": "boolean",
+   "github": "boolean",
+   "gitBridge": "boolean",
+   "compileTimeout": "number",
+   "compileGroup": "string",
+   "references": "boolean",
+   "trackChanges": "boolean",
+   "mendeley": "boolean",
+   "zotero": "boolean",
+   "referencesSearch": "boolean",
+   "symbolPalette": "boolean",
+   "papers": "boolean",
+   "aiUsageQuota": "string",
+   "offlineMode": "boolean"
+  },
+  "body": {
+   "collaborators": 1,
+   "versioning": false,
+   "dropbox": false,
+   "github": false,
+   "gitBridge": false,
+   "compileTimeout": 2,
+   "compileGroup": "text 3",
+   "references": false,
+   "trackChanges": false,
+   "mendeley": false,
+   "zotero": false,
+   "referencesSearch": false,
+   "symbolPalette": false,
+   "papers": false,
+   "aiUsageQuota": "text 4",
+   "offlineMode": false
+  }
+ }
+}

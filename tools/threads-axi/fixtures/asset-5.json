@@ -1,0 +1,28 @@
+{
+ "fixture_version": 1,
+ "id": "asset-5",
+ "feature": "a program file in one language",
+ "captured_at": "2026-12-23T12:00:00.000Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://static.cdninstagram.com",
+  "path": "/rsrc.php/{p1}/{p2}/{p3}/{p4}/{p5}",
+  "query": {},
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/x-javascript; charset=utf-8"
+  },
+  "body_kind": "text",
+  "shape": null,
+  "body": ";"
+ }
+}

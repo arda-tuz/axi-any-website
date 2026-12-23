@@ -1,0 +1,48 @@
+{
+ "fixture_version": 1,
+ "id": "members",
+ "feature": "the people a project is shared with",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://www.overleaf.com",
+  "path": "/project/{project}/members",
+  "query": {},
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "body": {
+   "members": [
+    {
+     "_id": "aaaaaaaaaaaaaaaaaaaaaa01",
+     "email": "ada@example.org",
+     "first_name": "Ada",
+     "last_name": "Example",
+     "privileges": "readAndWrite"
+    }
+   ]
+  },
+  "shape": {
+   "members": [
+    {
+     "_id": "string",
+     "email?": "string",
+     "first_name?": "string",
+     "last_name?": "string",
+     "privileges?": "string"
+    }
+   ]
+  }
+ }
+}

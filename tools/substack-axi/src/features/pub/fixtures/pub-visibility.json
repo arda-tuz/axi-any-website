@@ -1,0 +1,32 @@
+{
+ "fixture_version": 1,
+ "id": "pub-visibility",
+ "feature": "show or hide a subscription on the profile",
+ "captured_at": "2026-12-23T06:38:07.878Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://substack.com",
+  "path": "/api/v1/subscription/{id}/visibility",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "visibility": "string"
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {},
+  "body": {}
+ }
+}

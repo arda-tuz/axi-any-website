@@ -1,0 +1,55 @@
+{
+ "fixture_version": 1,
+ "id": "project-words",
+ "feature": "count the words of a project",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://www.overleaf.com",
+  "path": "/project/{project}/wordcount",
+  "query": {
+   "file?": "string",
+   "clsiserverid?": "string"
+  },
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "texcount": {
+    "textWords": "number",
+    "headWords": "number",
+    "outside": "number",
+    "headers": "number",
+    "elements": "number",
+    "mathInline": "number",
+    "mathDisplay": "number",
+    "errors": "number",
+    "messages": "string"
+   }
+  },
+  "body": {
+   "texcount": {
+    "textWords": 1,
+    "headWords": 2,
+    "outside": 3,
+    "headers": 4,
+    "elements": 5,
+    "mathInline": 6,
+    "mathDisplay": 7,
+    "errors": 0,
+    "messages": ""
+   }
+  }
+ }
+}

@@ -1,0 +1,137 @@
+{
+ "fixture_version": 1,
+ "id": "post-activity",
+ "feature": "who liked, reposted or quoted a post",
+ "captured_at": "2026-12-23T09:46:43.188Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.threads.com",
+  "path": "/api/graphql",
+  "query": {},
+  "discriminator": {
+   "in": "body",
+   "key": "fb_api_req_friendly_name",
+   "value": "BarcelonaFeedbackHubTabQuery"
+  },
+  "headers": [
+   "accept",
+   "x-ig-app-id",
+   "content-type",
+   "x-csrftoken",
+   "cookie"
+  ],
+  "body": {
+   "kind": "form",
+   "shape": {
+    "fb_api_req_friendly_name": "string",
+    "doc_id": "string",
+    "variables": "string",
+    "fb_dtsg": "string"
+   }
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "feedback_hub_tab_items": {
+     "edges": [
+      {
+       "node": {
+        "actor": {
+         "username": "string",
+         "id": "string",
+         "friendship_status": {
+          "followed_by": "boolean",
+          "following": "boolean",
+          "outgoing_request": "boolean"
+         },
+         "pk": "string",
+         "text_post_app_is_private": "boolean"
+        },
+        "extra": {
+         "content": "string",
+         "context": "string",
+         "title": "string"
+        },
+        "timestamp": "number",
+        "pk": "string",
+        "__typename": "string"
+       },
+       "cursor": "string"
+      }
+     ],
+     "page_info": {
+      "end_cursor": "null",
+      "has_next_page": "boolean"
+     }
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "feedback_hub_tab_items": {
+     "edges": [
+      {
+       "node": {
+        "actor": {
+         "username": "text 1",
+         "id": "10000000002",
+         "friendship_status": {
+          "followed_by": false,
+          "following": false,
+          "outgoing_request": false
+         },
+         "pk": "10000000002",
+         "text_post_app_is_private": false
+        },
+        "extra": {
+         "content": "",
+         "context": "text 3",
+         "title": "text 4"
+        },
+        "timestamp": 981173111,
+        "pk": "10000000002",
+        "__typename": "XDTFeedbackHubItem"
+       },
+       "cursor": ""
+      },
+      {
+       "node": {
+        "actor": {
+         "username": "text 6",
+         "id": "10000000007",
+         "friendship_status": {
+          "followed_by": false,
+          "following": false,
+          "outgoing_request": false
+         },
+         "pk": "10000000007",
+         "text_post_app_is_private": false
+        },
+        "extra": {
+         "content": "",
+         "context": "text 8",
+         "title": "text 9"
+        },
+        "timestamp": 981173116,
+        "pk": "10000000007",
+        "__typename": "XDTFeedbackHubItem"
+       },
+       "cursor": ""
+      }
+     ],
+     "page_info": {
+      "end_cursor": null,
+      "has_next_page": false
+     }
+    }
+   }
+  }
+ }
+}

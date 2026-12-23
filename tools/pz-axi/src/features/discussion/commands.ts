@@ -332,6 +332,7 @@ const answerEdit = withEditorView(
       ],
       examples: [`${BIN} discussion answer-edit 31 --class <id>`, `${BIN} discussion answer-edit 31 --cancel --class <id>`, `${BIN} discussion answer-edit @31 --instructors --dry-run`],
     },
+    noDiff: "it opens or closes an editor and leaves the text as it is; Piazza's answer says which",
     plan: async (parsed) => {
       const nid = classOf(parsed).value;
       const wanted = targetOf(parsed, "never");
@@ -401,6 +402,7 @@ const followup = defineWrite(api, {
     ],
     examples: [`${BIN} discussion followup 31 --body "deneme takip" --class <id>`, `${BIN} discussion followup @31 --body "deneme" --attach ./deneme.txt --dry-run`, `${BIN} discussion followup 22 --instructors-only --body "deneme" --class <id>`],
   },
+  noDiff: `a new followup has no state before it: \`${BIN} post-read view <post>\` shows it`,
   plan: async (parsed) => {
     const nid = classOf(parsed).value;
     const wanted = targetOf(parsed, "never");
@@ -458,6 +460,7 @@ const reply = defineWrite(api, {
     ],
     examples: [`${BIN} discussion reply @31_f1 --body "deneme yanıt" --class <id>`, `${BIN} discussion reply 31_f2 --body "deneme" --dry-run`],
   },
+  noDiff: `a new reply has no state before it: \`${BIN} post-read view <post>\` shows it`,
   plan: async (parsed) => {
     const nid = classOf(parsed).value;
     const wanted = targetOf(parsed, "always");

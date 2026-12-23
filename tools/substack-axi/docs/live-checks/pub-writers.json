@@ -1,0 +1,41 @@
+{
+  "live_check_version": 1,
+  "row": "pub-writers",
+  "command": [
+    "substack-axi",
+    "pub",
+    "people",
+    "<publication>"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://substack.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "publication"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 611,
+    "lines": 9,
+    "sha256": "ee9e42d579e2fa051aa82e3033d761b0d6335fcaa34323245a763e537d57d32a",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "tabs": "string",
+      "as_of": "string",
+      "count": "string",
+      "showing": "string",
+      "open": "string",
+      "people": [
+        {
+          "id": "string",
+          "name": "string",
+          "role": "string",
+          "bio": "string"
+        }
+      ]
+    }
+  }
+}

@@ -16,7 +16,8 @@ import { fingerprint } from "./verify-params.ts";
  *   - `list`: `page` (the address of the same view) and, when there are rows, `open` (the command that opens one);
  *   - `item`: `page` and `actions` (what can be done with it now);
  *   - `{ none: <why> }`: neither, with the reason.
- * A command shown in `open`, `tabs` or `actions` exists, with the flags it is shown with.
+ * A command shown in `open`, `tabs` or `actions` exists, with the flags it is shown with. And a change offers `--diff` only
+ * when it can read its item: the runs of the tests say whether its plan had a `read`.
  */
 export interface Recorded {
   args: string[];
@@ -57,6 +58,22 @@ export function wrongMoves(out: Record<string, unknown>, bin: string, index: Com
   return offers(out).flatMap((text) => extractInvocations(text, bin).flatMap(({ tokens, text: shown }) => checkInvocation(index, tokens).problems.map((problem) => `offers \`${shown}\`, which ${problem}`)));
 }
 
+/** The changes whose `--diff` is not true: offered although no recorded run had a `read`, or left out although one had. */
+function wrongDiffs(dir: string, index: CommandIndex): string[] {
+  const reads = new Map<string, boolean>();
+  for (const name of readdirSync(dir).filter((file) => file.endsWith(".plans"))) {
+    for (const line of readFileSync(join(dir, name), "utf8").split("\n").filter(Boolean)) {
+      const plan = JSON.parse(line) as { path: string; reads: boolean };
+      reads.set(plan.path, plan.reads || (reads.get(plan.path) ?? false));
+    }
+  }
+  return index.leaves.flatMap(({ path, spec }) => {
+    const offered = spec.flags?.some((flag) => flag.name === "diff") ?? false;
+    if (!reads.has(path) || reads.get(path) === offered) return [];
+    return [offered ? `\`${path}\` offers --diff, but its plan has no \`read\`: say why in \`noDiff\` of its \`defineWrite\`` : `\`${path}\` has a \`read\` in its plan and no --diff: take \`noDiff\` out`];
+  });
+}
+
 export async function verifyNav(root: string, project: SkillProject, group?: string): Promise<void> {
   const bin = project.api.site.bin;
   const check = group ? `verify-nav (${group})` : "verify-nav";
@@ -73,6 +90,7 @@ export async function verifyNav(root: string, project: SkillProject, group?: str
   if (!run) return report(check, [...problems, "no end-to-end run was recorded: run `npm test` first"], "", help);
   if (run.fingerprint !== fingerprint(root, group)) return report(check, [...problems, "the recorded end-to-end run is older than the build or the fixtures: run `npm test` again"], "", help);
 
+  problems.push(...wrongDiffs(dir, index));
   const seen = new Set<string>();
   const said = new Set<string>();
   let views = 0;

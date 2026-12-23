@@ -1,0 +1,18 @@
+node_modules/
+dist/
+.site-kit/
+*.tsbuildinfo
+
+# Captures and sessions are the user's data and never belong in a commit: the capture ledger,
+# browser exports, cookie files, anything a session was imported from.
+.recon/
+*.har
+*.har.json
+/session*.json
+/settings.json
+cookies.txt
+/cookies*.json
+*.cookies
+/storage-state*.json
+.env
+.env.*

@@ -119,7 +119,7 @@ checks the whole project, in this order, and stops at the first failure:
 | `site-kit verify-parity` | Every feature row has one of the five statuses and the evidence that status needs; every `needs-browser` row has a complete section |
 | `npm test` | Build, then every end-to-end test (the site's and each group's) against the fake site |
 | `site-kit verify-params` | The requests the fake received in those tests have the identity, the keys and the page-set headers of the page's requests |
-| `site-kit verify-nav` | Every view of those tests says where it is (`page`), what opens a row (`open`), or what can be done with the item (`actions`) |
+| `site-kit verify-nav` | Every view of those tests says where it is (`page`), what opens a row (`open`), or what can be done with the item (`actions`); a write that cannot read its item back says why (`noDiff`) |
 
 `npm run build:skills` regenerates the skills, `npm run baseline` the contracts.
 `npm run check:final` is the stop rule of the build: `npm run check`, then

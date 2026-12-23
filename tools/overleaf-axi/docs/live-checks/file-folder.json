@@ -1,0 +1,38 @@
+{
+  "live_check_version": 1,
+  "row": "file-folder",
+  "command": [
+    "overleaf-axi",
+    "files",
+    "mkdir",
+    "<project>",
+    "<folder>"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://www.overleaf.com",
+  "exit_code": 0,
+  "requests": 7,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 257,
+    "lines": 6,
+    "sha256": "d85b9fedb7a59d726a7c31a3490278ded4638de72f4c6a15bcc80517142a179f",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "before": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string"
+    }
+  }
+}

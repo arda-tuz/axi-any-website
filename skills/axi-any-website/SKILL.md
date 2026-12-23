@@ -2,7 +2,7 @@
 name: axi-any-website
 description: Build an agent-facing CLI (an AXI) for any website by working through the whole site in a real browser, capturing the page's own API calls, and re-creating every feature over plain HTTP, with sub-agents building in parallel, a blind adversarial review, drift checks and one generated usage skill that also drives the browser for what HTTP cannot do. Use whenever the user wants a website turned into a CLI or tool for agents, wants "the AXI version" of a site, wants to automate a site that has no official API, or wants to extend or repair a CLI made this way, even if they only say "bu siteyi axi yap", "bu site için CLI çıkar" or "make a tool for this site".
 metadata:
-  version: "0.6.0"
+  version: "0.7.0"
 ---
 
 # axi-any-website
@@ -172,6 +172,8 @@ For each feature, in the page:
    cannot (merge, mark all read, delete, send to people, pay, change the account's own role, close a space)
    is tried only on content made for that one test, or not live at all: learn its request from the client
    code and write `never live: <why>` into the row's evidence, which `live-check` obeys.
+   A pair on somebody else (follow, mute, block) is tried on a target the account has NO relation with, and the state is read
+   first: undoing a follow that was there before loses its date, and a block can take a follow away for good.
    When a feature exists in no place the account can reach, look in the client
    code and record that it has no live instance.
    Read every write back twice, a few seconds apart: a site can answer 200 and keep nothing. Test content others can
@@ -233,6 +235,10 @@ any other harness follows `steps`, or runs `--script` in a shell (no uploads the
 - the agent writes the whole `batch` again, and that takes longer than the page does: fewer acts, no wait that the next act
   makes anyway, the text in the address where the page takes it there, a short `has`. `key` only for a page that ignores a
   scripted click: a key press is a call of its own and needs the pane on screen;
+- say what the control is, not only what it is called: a page has several "Follow" and "Mute", and a window can draw its list
+  twice (`within`, `near`, `only`, `still`). A press that opens a second menu has done nothing yet;
+- a site that shows nothing to a program (Medium) still makes a useful tool: what is open (feeds) as commands, all else as
+  recipes that also read the page and answer with its rows;
 - a failed step has to stop before the button that sends. Try that too, by a label that is not there.
 
 **What every command must give an agent**
@@ -296,7 +302,8 @@ parity check with no row `open`, no example left, evidence that exists. Walk the
 tasks and fix every moment where you needed a second call to learn what the page shows at a glance. Then test the
 output against something the builders did not write: a small separate script that takes the raw answers of many real
 items and reports each word that the output lacks, and each time, count and name that differs. A fake made by the
-builder of a command confirms the builder's assumption.
+builder of a command confirms the builder's assumption. Keep one end-to-end test for this too: it answers with the captured fixtures
+as they are, no handler in between, and compares what the commands print with values written down by hand from those files.
 
 ### 5. Blind adversarial review, once
 Always, and exactly once per build. Start one fresh agent with `references/reviewer-brief.md` and nothing

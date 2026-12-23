@@ -1,0 +1,43 @@
+{
+  "live_check_version": 1,
+  "row": "explore-listen",
+  "command": [
+    "substack-axi",
+    "explore",
+    "listen"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://substack.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 1102,
+    "lines": 10,
+    "sha256": "dee42313792dda503bfe21763ca41b7907bee2ada1b4a78a2a75ca580dcb5911",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "as_of": "string",
+      "count": "string",
+      "showing": "string",
+      "open": "string",
+      "episodes": [
+        {
+          "id": "string",
+          "shelf": "string",
+          "in": "string",
+          "by": "string",
+          "at": "string",
+          "title": "string",
+          "kind": "string",
+          "for": "string"
+        }
+      ]
+    }
+  }
+}

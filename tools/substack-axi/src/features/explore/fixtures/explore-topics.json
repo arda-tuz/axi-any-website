@@ -1,0 +1,66 @@
+{
+ "fixture_version": 1,
+ "id": "explore-topics",
+ "feature": "the topics of the leaderboards",
+ "captured_at": "2026-12-23T06:34:49.957Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://substack.com",
+  "path": "/api/v1/categories",
+  "query": {
+   "purpose": "string"
+  },
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": [
+   {
+    "id": "number|string",
+    "name": "string",
+    "slug": "string",
+    "active": "boolean",
+    "rank": "number",
+    "created_at?": "string",
+    "updated_at?": "string",
+    "type?": "string"
+   }
+  ],
+  "body": [
+   {
+    "id": "text 1",
+    "name": "text 2",
+    "slug": "text 1",
+    "active": true,
+    "rank": 0
+   },
+   {
+    "id": "text 3",
+    "name": "text 4",
+    "slug": "text 3",
+    "active": true,
+    "rank": 0
+   },
+   {
+    "id": 5,
+    "created_at": "2001-02-03T04:05:06.000Z",
+    "updated_at": "2001-02-03T04:05:06.000Z",
+    "name": "text 7",
+    "active": true,
+    "rank": 0,
+    "slug": "text 8",
+    "type": "category"
+   }
+  ]
+ }
+}

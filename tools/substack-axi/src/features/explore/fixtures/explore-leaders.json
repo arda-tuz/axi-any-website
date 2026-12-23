@@ -1,0 +1,292 @@
+{
+ "fixture_version": 1,
+ "id": "explore-leaders",
+ "feature": "one leaderboard",
+ "captured_at": "2026-12-23T06:34:51.765Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://substack.com",
+  "path": "/api/v1/category/leaderboard/{id}/{ranking}",
+  "query": {
+   "page": "string"
+  },
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "items": [
+    {
+     "publication": {
+      "copyright": "string",
+      "created_at": "string",
+      "custom_domain": "null|string",
+      "hero_text": "string",
+      "id": "number",
+      "language": "string",
+      "name": "string",
+      "payments_state": "string",
+      "subdomain": "string",
+      "type": "string",
+      "plans": [
+       {
+        "id": "string",
+        "object?": "string",
+        "active": "boolean",
+        "amount": "number",
+        "currency": "string",
+        "interval": "string",
+        "name?": "string"
+       }
+      ],
+      "author_name": "string",
+      "rankingDetail": "null|string",
+      "rankingDetailFreeIncluded": "null|string",
+      "sections": [
+       {
+        "id": "number",
+        "created_at": "string",
+        "updated_at": "string",
+        "publication_id": "number",
+        "name": "string",
+        "description": "string",
+        "slug": "string"
+       }
+      ],
+      "contributors": [
+       {
+        "name": "string",
+        "handle": "string",
+        "role": "string",
+        "owner": "boolean",
+        "user_id": "number",
+        "bio": "null|string",
+        "status": {
+         "leaderboard": "null"
+        }
+       }
+      ],
+      "bundles": [],
+      "hostname": "string"
+     },
+     "user": {
+      "id": "number",
+      "name": "string",
+      "handle": "string",
+      "bio": "string",
+      "status": {
+       "leaderboard": {
+        "ranking": "string",
+        "rank": "number",
+        "publicationName": "string",
+        "label": "string"
+       }
+      },
+      "primary_publication": {
+       "id": "number",
+       "subdomain": "string",
+       "custom_domain?": "string",
+       "name": "string",
+       "user_id": "number",
+       "payments_state": "string"
+      }
+     }
+    }
+   ],
+   "more": "boolean",
+   "title": "string"
+  },
+  "body": {
+   "items": [
+    {
+     "publication": {
+      "copyright": "text 1",
+      "created_at": "2001-02-03T04:05:06.000Z",
+      "custom_domain": "text 3",
+      "hero_text": "text 4",
+      "id": 5,
+      "language": "text 6",
+      "name": "text 7",
+      "payments_state": "text 8",
+      "subdomain": "text 9",
+      "type": "newsletter",
+      "plans": [
+       {
+        "id": "text 10",
+        "object": "text 11",
+        "active": true,
+        "amount": 12,
+        "currency": "text 13",
+        "interval": "text 14"
+       },
+       {
+        "id": "text 15",
+        "object": "text 11",
+        "active": true,
+        "amount": 16,
+        "currency": "text 13",
+        "interval": "text 17"
+       }
+      ],
+      "author_name": "text 1",
+      "rankingDetail": "text 18",
+      "rankingDetailFreeIncluded": "text 19",
+      "sections": [],
+      "contributors": [
+       {
+        "name": "text 1",
+        "handle": "text 9",
+        "role": "text 20",
+        "owner": true,
+        "user_id": 21,
+        "bio": "text 22",
+        "status": {
+         "leaderboard": null
+        }
+       },
+       {
+        "name": "text 23",
+        "handle": "text 24",
+        "role": "text 25",
+        "owner": false,
+        "user_id": 26,
+        "bio": "text 27",
+        "status": {
+         "leaderboard": null
+        }
+       }
+      ],
+      "bundles": [],
+      "hostname": "text 3"
+     },
+     "user": {
+      "id": 21,
+      "name": "text 1",
+      "handle": "text 9",
+      "bio": "text 22",
+      "status": {
+       "leaderboard": {
+        "ranking": "text 28",
+        "rank": 29,
+        "publicationName": "text 7",
+        "label": "text 30"
+       }
+      },
+      "primary_publication": {
+       "id": 5,
+       "subdomain": "text 9",
+       "custom_domain": "text 3",
+       "name": "text 7",
+       "user_id": 21,
+       "payments_state": "text 8"
+      }
+     }
+    },
+    {
+     "publication": {
+      "copyright": "text 31",
+      "created_at": "2001-02-03T04:05:06.000Z",
+      "custom_domain": null,
+      "hero_text": "text 33",
+      "id": 34,
+      "language": "text 6",
+      "name": "text 35",
+      "payments_state": "text 8",
+      "subdomain": "text 36",
+      "type": "newsletter",
+      "plans": [
+       {
+        "id": "text 37",
+        "object": "text 11",
+        "active": true,
+        "amount": 38,
+        "currency": "text 13",
+        "interval": "text 14"
+       },
+       {
+        "id": "text 39",
+        "object": "text 11",
+        "active": true,
+        "amount": 40,
+        "currency": "text 13",
+        "interval": "text 17"
+       }
+      ],
+      "author_name": "text 31",
+      "rankingDetail": "text 18",
+      "rankingDetailFreeIncluded": "text 19",
+      "sections": [],
+      "contributors": [
+       {
+        "name": "text 31",
+        "handle": "text 36",
+        "role": "text 20",
+        "owner": true,
+        "user_id": 41,
+        "bio": "text 42",
+        "status": {
+         "leaderboard": null
+        }
+       }
+      ],
+      "bundles": [],
+      "hostname": "text 43"
+     },
+     "user": {
+      "id": 41,
+      "name": "text 31",
+      "handle": "text 36",
+      "bio": "text 42",
+      "status": {
+       "leaderboard": {
+        "ranking": "text 28",
+        "rank": 44,
+        "publicationName": "text 35",
+        "label": "text 30"
+       }
+      },
+      "primary_publication": {
+       "id": 34,
+       "subdomain": "text 36",
+       "name": "text 35",
+       "user_id": 41,
+       "payments_state": "text 8"
+      }
+     }
+    }
+   ],
+   "more": true,
+   "title": "text 45"
+  }
+ },
+ "x_recon": {
+  "maps": [
+   "$.items[].publication.plans[].currency_options",
+   "$.items[].publication.theme.social_media_links",
+   "$.items[].publication.theme.font_options",
+   "$.items[].publication.podcastSponsorshipCampaigns",
+   "$.items[].publication.sections[].podcastPalette",
+   "$.items[].publication.android_external_link_plans[].currency_options",
+   "$.items[].publication.podcastPalette",
+   "$.items[].publication.appTheme.colors.accent.dark",
+   "$.items[].publication.appTheme.colors.fg.dark",
+   "$.items[].publication.appTheme.colors.bg.dark",
+   "$.items[].publication.portalAppTheme.colors.accent.dark",
+   "$.items[].publication.portalAppTheme.colors.fg.dark",
+   "$.items[].publication.portalAppTheme.colors.bg.dark",
+   "$.items[].publication.portalAppTheme.fonts",
+   "$.items[].publication.logoPalette",
+   "$.items[].publication.iap_founding_plan.alternate_currencies"
+  ]
+ }
+}

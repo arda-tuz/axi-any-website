@@ -1,0 +1,39 @@
+{
+  "live_check_version": 1,
+  "row": "feed-tabs",
+  "command": [
+    "threads-axi",
+    "feed",
+    "tabs"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://www.threads.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 354,
+    "lines": 9,
+    "sha256": "bab3e0750410eef8b1b359b6bbc08e2d4a359e95715c056a0a69059682762962",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "tabs": [
+        {
+          "id": "string",
+          "name": "string",
+          "kind": "string",
+          "open": "string"
+        }
+      ],
+      "as_of": "string",
+      "count": "string",
+      "showing": "string",
+      "open": "string"
+    }
+  }
+}

@@ -619,6 +619,7 @@ const importSettings = defineWrite(api, {
     examples: [`${IC} import-settings <class> --qa --folders --dry-run`, `${IC} import-settings <class> --resources --info`],
     notes: ["Two requests: the class (the classes the page offers), the import (network.import_settings); the page then reloads", "It adds to this class what the other one has; there is no undo"],
   },
+  noDiff: `settings, folders, resources and course information stand on several pages: look at \`${BIN} instr-class settings\` before and after`,
   plan: async (parsed) => {
     const nid = classOf(parsed).value;
     const from = classId(positional(parsed, 0) ?? "");
@@ -1127,6 +1128,7 @@ const createClass = defineWrite(api, {
       "It adds a class to the account: try it with --dry-run first",
     ],
   },
+  noDiff: `a new class has no state before it: \`${BIN} instr-class menu\` lists it once you joined it`,
   plan: async (parsed) => {
     const nid = classOf(parsed).value;
     const number = flagString(parsed, "number");
@@ -1176,6 +1178,7 @@ const cloneClass = defineWrite(api, {
       "It adds a class to the account: try it with --dry-run first",
     ],
   },
+  noDiff: `a new class has no state before it: \`${BIN} instr-class menu\` lists it`,
   plan: async (parsed) => {
     const nid = classOf(parsed).value;
     const term = flagString(parsed, "term");

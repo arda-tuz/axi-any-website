@@ -1,0 +1,63 @@
+{
+ "fixture_version": 1,
+ "id": "post-views",
+ "feature": "how often a post was seen",
+ "captured_at": "2026-12-23T09:46:38.013Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.threads.com",
+  "path": "/api/graphql",
+  "query": {},
+  "discriminator": {
+   "in": "body",
+   "key": "fb_api_req_friendly_name",
+   "value": "BarcelonaPostViewCountQuery"
+  },
+  "headers": [
+   "accept",
+   "x-ig-app-id",
+   "content-type",
+   "x-csrftoken",
+   "cookie"
+  ],
+  "body": {
+   "kind": "form",
+   "shape": {
+    "fb_api_req_friendly_name": "string",
+    "doc_id": "string",
+    "variables": "string",
+    "fb_dtsg": "string"
+   }
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "media": {
+     "text_post_app_info": {
+      "impression_count": "null|number",
+      "id": "string"
+     },
+     "id": "string"
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "media": {
+     "text_post_app_info": {
+      "impression_count": 1,
+      "id": "text 2"
+     },
+     "id": "text 3"
+    }
+   }
+  }
+ }
+}

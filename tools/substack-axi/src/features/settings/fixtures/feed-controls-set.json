@@ -1,0 +1,36 @@
+{
+ "fixture_version": 1,
+ "id": "feed-controls-set",
+ "feature": "more or less of something in the feed",
+ "captured_at": "2026-12-23T06:31:08.901Z",
+ "request": {
+  "method": "PUT",
+  "origin": "https://substack.com",
+  "path": "/api/v1/reader/feed/controls/{name}",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "preference": "number|array|boolean"
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 201,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "status": "string"
+  },
+  "body": {
+   "status": "ok"
+  }
+ }
+}

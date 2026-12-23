@@ -1,0 +1,36 @@
+{
+ "fixture_version": 1,
+ "id": "file-refresh",
+ "feature": "fetch a linked file again",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.overleaf.com",
+  "path": "/project/{project}/linked_file/{entity}/refresh",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "shouldReindexReferences": "boolean"
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "new_file_id": "string"
+  },
+  "body": {
+   "new_file_id": "aaaaaaaaaaaaaaaaaaaaaaa1"
+  }
+ }
+}

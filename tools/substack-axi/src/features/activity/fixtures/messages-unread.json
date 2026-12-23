@@ -1,0 +1,36 @@
+{
+ "fixture_version": 1,
+ "id": "messages-unread",
+ "feature": "unread messages, chats and requests",
+ "captured_at": "2026-12-23T06:34:08.537Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://substack.com",
+  "path": "/api/v1/messages/unread-count",
+  "query": {},
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "unreadCount": "number",
+   "pendingInviteCount": "number",
+   "pubChatUnreadCount": "number"
+  },
+  "body": {
+   "unreadCount": 0,
+   "pendingInviteCount": 0,
+   "pubChatUnreadCount": 0
+  }
+ }
+}

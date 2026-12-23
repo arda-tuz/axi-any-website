@@ -1,0 +1,160 @@
+{
+ "fixture_version": 1,
+ "id": "me",
+ "feature": "who is signed in",
+ "captured_at": "2026-12-23T06:37:58.314Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://substack.com",
+  "path": "/api/v1/user/profile/self",
+  "query": {},
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "id": "number",
+   "name": "string",
+   "handle": "string",
+   "bio": "string",
+   "userLinks": [],
+   "publicationUsers": [],
+   "subscriptions": [
+    {
+     "user_id": "number",
+     "id": "number",
+     "visibility": "string",
+     "membership_state": "string",
+     "type": "null|string",
+     "publication": {
+      "id": "number",
+      "name": "string",
+      "subdomain": "string",
+      "custom_domain": "null|string",
+      "hero_text": "string",
+      "created_at": "string",
+      "copyright": "string",
+      "payments_state": "string",
+      "language": "null|string",
+      "primaryUser": {
+       "id": "number",
+       "name": "string",
+       "handle": "string",
+       "bio": "string"
+      },
+      "author": {
+       "id": "number",
+       "name": "string",
+       "handle": "string",
+       "bio": "string"
+      }
+     }
+    }
+   ],
+   "subscriptionsTruncated": "boolean",
+   "subscriberCountString": "string",
+   "subscriberCount": "null|string",
+   "followerCount": "number",
+   "slug": "string",
+   "isSubscribed": "boolean",
+   "isFollowing": "boolean",
+   "followsViewer": "boolean",
+   "can_dm": "boolean",
+   "status": {
+    "leaderboard": "null"
+   }
+  },
+  "body": {
+   "id": 1,
+   "name": "text 2",
+   "handle": "text 3",
+   "bio": "",
+   "userLinks": [],
+   "publicationUsers": [],
+   "subscriptions": [
+    {
+     "user_id": 1,
+     "id": 981173110,
+     "visibility": "public",
+     "membership_state": "free_signup",
+     "type": null,
+     "publication": {
+      "id": 7,
+      "name": "text 8",
+      "subdomain": "text 9",
+      "custom_domain": "text 10",
+      "hero_text": "text 11",
+      "created_at": "2001-02-03T04:05:06.000Z",
+      "copyright": "text 13",
+      "payments_state": "text 14",
+      "language": null,
+      "primaryUser": {
+       "id": 15,
+       "name": "text 16",
+       "handle": "text 17",
+       "bio": "text 18"
+      },
+      "author": {
+       "id": 15,
+       "name": "text 16",
+       "handle": "text 17",
+       "bio": "text 18"
+      }
+     }
+    },
+    {
+     "user_id": 1,
+     "id": 981173125,
+     "visibility": "public",
+     "membership_state": "free_signup",
+     "type": null,
+     "publication": {
+      "id": 20,
+      "name": "text 21",
+      "subdomain": "text 22",
+      "custom_domain": null,
+      "hero_text": "text 23",
+      "created_at": "2001-02-03T04:05:06.000Z",
+      "copyright": "text 25",
+      "payments_state": "text 14",
+      "language": null,
+      "primaryUser": {
+       "id": 26,
+       "name": "text 25",
+       "handle": "text 22",
+       "bio": "text 27"
+      },
+      "author": {
+       "id": 26,
+       "name": "text 25",
+       "handle": "text 22",
+       "bio": "text 27"
+      }
+     }
+    }
+   ],
+   "subscriptionsTruncated": false,
+   "subscriberCountString": "text 28",
+   "subscriberCount": null,
+   "followerCount": 0,
+   "slug": "text 29",
+   "isSubscribed": true,
+   "isFollowing": true,
+   "followsViewer": true,
+   "can_dm": false,
+   "status": {
+    "leaderboard": null
+   }
+  }
+ }
+}

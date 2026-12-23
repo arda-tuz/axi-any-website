@@ -1,0 +1,160 @@
+{
+ "fixture_version": 1,
+ "id": "note-stats",
+ "feature": "the numbers of an own note",
+ "captured_at": "2026-12-23T06:33:10.481Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://substack.com",
+  "path": "/api/v1/note_stats/c-{id}",
+  "query": {},
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "cards": [
+    {
+     "type": "string",
+     "cardId": "string",
+     "note": {
+      "type": "string",
+      "note": {
+       "id": "string",
+       "timestamp": "string",
+       "author": {
+        "id": "number",
+        "name": "string",
+        "bio": "string",
+        "link": "string",
+        "status": {
+         "leaderboard": "null"
+        },
+        "is_subscribed": "boolean",
+        "is_following": "boolean",
+        "handle": "string",
+        "can_dm": "boolean"
+       },
+       "text": "string",
+       "json": {
+        "type": "string",
+        "content": [
+         {
+          "type": "string",
+          "content": [
+           {
+            "type": "string",
+            "text": "string"
+           }
+          ]
+         }
+        ]
+       },
+       "attachments": [
+        {
+         "id": "string",
+         "type": "string",
+         "items?": [
+          {
+           "type": "string",
+           "url": "string"
+          }
+         ],
+         "link?": "string",
+         "host?": "string",
+         "title?": "string",
+         "description?": "string"
+        }
+       ],
+       "is_saved": "boolean",
+       "is_muted": "boolean",
+       "reply_minimum_role": "string",
+       "language": "string",
+       "is_ai_generated_text": "boolean"
+      }
+     }
+    }
+   ],
+   "lastUpdatedAt": "null"
+  },
+  "body": {
+   "cards": [
+    {
+     "type": "note",
+     "cardId": "text 1",
+     "note": {
+      "type": "note",
+      "note": {
+       "id": "text 2",
+       "timestamp": "2001-02-03T04:05:06.000Z",
+       "author": {
+        "id": 4,
+        "name": "text 5",
+        "bio": "",
+        "link": "https://example.test/synthesized/6",
+        "status": {
+         "leaderboard": null
+        },
+        "is_subscribed": false,
+        "is_following": true,
+        "handle": "text 7",
+        "can_dm": false
+       },
+       "text": "text 8",
+       "json": {
+        "type": "doc",
+        "content": [
+         {
+          "type": "paragraph",
+          "content": [
+           {
+            "type": "text",
+            "text": "text 9"
+           }
+          ]
+         }
+        ]
+       },
+       "attachments": [
+        {
+         "id": "00000000-0000-4000-8000-000000000010",
+         "type": "media",
+         "items": [
+          {
+           "type": "image",
+           "url": "https://example.test/synthesized/11"
+          }
+         ]
+        },
+        {
+         "id": "00000000-0000-4000-8000-000000000012",
+         "type": "link",
+         "link": "https://example.test/synthesized/13",
+         "host": "text 14",
+         "title": "text 15",
+         "description": ""
+        }
+       ],
+       "is_saved": false,
+       "is_muted": false,
+       "reply_minimum_role": "everyone",
+       "language": "text 17",
+       "is_ai_generated_text": false
+      }
+     }
+    }
+   ],
+   "lastUpdatedAt": null
+  }
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "fixture_version": 1,
+ "id": "drafts-schedule",
+ "feature": "set or take away the time of a draft",
+ "captured_at": "2026-12-23T09:47:58.374Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.threads.com",
+  "path": "/api/graphql",
+  "query": {},
+  "discriminator": {
+   "in": "body",
+   "key": "fb_api_req_friendly_name",
+   "value": "useTHSchedulePostMutationMutation"
+  },
+  "headers": [
+   "accept",
+   "x-ig-app-id",
+   "content-type",
+   "x-csrftoken",
+   "cookie"
+  ],
+  "body": {
+   "kind": "form",
+   "shape": {
+    "fb_api_req_friendly_name": "string",
+    "doc_id": "string",
+    "variables": "string",
+    "fb_dtsg": "string"
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "xdt_text_app_schedule_draft": {
+     "success": "boolean",
+     "schedule_publish_status": "string",
+     "schedule_publish_time": "number"
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "xdt_text_app_schedule_draft": {
+     "success": true,
+     "schedule_publish_status": "text 1",
+     "schedule_publish_time": 981173108
+    }
+   }
+  }
+ }
+}

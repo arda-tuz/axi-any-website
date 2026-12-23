@@ -1,0 +1,38 @@
+{
+ "fixture_version": 1,
+ "id": "me",
+ "feature": "who is signed in",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://www.overleaf.com",
+  "path": "/user/personal_info",
+  "query": {},
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "id": "string",
+   "first_name": "string",
+   "last_name": "string",
+   "email": "string"
+  },
+  "body": {
+   "id": "aaaaaaaaaaaaaaaaaaaaaaa1",
+   "first_name": "text 2",
+   "last_name": "text 3",
+   "email": "user4@example.test"
+  }
+ }
+}

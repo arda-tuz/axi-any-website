@@ -1,8 +1,10 @@
-import { flagBool, type CommandSpec, type FlagSpec, type Parsed } from "./args.ts";
+import { DRY_RUN_FLAG, flagBool, type CommandSpec, type FlagSpec, type Parsed } from "./args.ts";
 import type { Command, Output } from "./command.ts";
-import { fail } from "./errors.ts";
+import { fail, isAxiError, KitError } from "./errors.ts";
+import type { SiteClient } from "./http.ts";
 import { getSite } from "./invocation.ts";
 import { provenBy, recipeFields, recipeHelp, writeScript, type Act } from "./recipe.ts";
+import { halfway, readsLine, wouldSend, type WriteStep } from "./write.ts";
 
 /**
  * A command for a feature the site takes from its own page only. It checks everything that can be
@@ -52,31 +54,71 @@ export function handOver({ because, target, about, page, steps, recipe, recipeLe
   });
 }
 
+/** What a hand-over does over HTTP itself before the page takes over. */
+export interface Preparation {
+  /** In words, as the help and the skill say it: `keeps the note as a draft`. */
+  says: string;
+  /** The api the requests belong to. */
+  api: { client: () => SiteClient };
+  /** Check the input and build the requests, like the `steps` of a write. It runs for a dry run too, so it sends no change itself. */
+  plan: (parsed: Parsed) => Promise<{ target: string; steps: WriteStep[] }>;
+}
+
 export interface HandOverDefinition {
   spec: CommandSpec;
+  /**
+   * The command does something itself before it hands over. The kit sends the steps, gives their answers to `plan`, adds `--dry-run`,
+   * and says so in help and skill. Without it a hand-over changes nothing.
+   */
+  prepares?: Preparation;
   /**
    * Check the input and read what the steps have to name. `already` is a sentence for "it is so
    * already": then there is nothing to hand over, and the command ends with `outcome: no-op`.
    */
-  plan: (parsed: Parsed) => Promise<HandOver | { already: string; target: string; help?: string[] }>;
+  plan: (parsed: Parsed, prepared: unknown[]) => Promise<HandOver | { already: string; target: string; help?: string[] }>;
 }
 
 const SCRIPT: FlagSpec = { name: "script", type: "boolean", desc: "Print the steps as one shell command (chrome-devtools-axi) instead of a call for a browser tool" };
 
+/** Send what a hand-over prepares, once and in order. A failure in between says what is done, as that of a write does. */
+async function prepare({ api, plan }: Preparation, parsed: Parsed): Promise<unknown[]> {
+  const { target, steps } = await plan(parsed);
+  const answers: unknown[] = [];
+  for (const step of steps) {
+    try {
+      answers.push(await api.client().call(step.operation, step.from ? step.from(answers) : step.input));
+    } catch (error) {
+      const mayBeSent = error instanceof KitError && error.code === "NETWORK_ERROR" && error.meta?.sent === "maybe";
+      if (isAxiError(error) && (answers.length || mayBeSent)) throw halfway({ target }, steps, answers.length, error, mayBeSent, undefined, []);
+      throw error;
+    }
+  }
+  return answers;
+}
+
 /** The command of a `needs-browser` row: it always hands over, so the skills list it apart and its row may name it. */
 export function defineHandOver(definition: HandOverDefinition): Command {
+  const { prepares } = definition;
   return {
     spec: {
       ...definition.spec,
       kind: definition.spec.kind ?? "write",
-      flags: [...(definition.spec.flags ?? []), SCRIPT],
+      flags: [...(definition.spec.flags ?? []), ...(prepares ? [DRY_RUN_FLAG] : []), SCRIPT],
       handsOver: true,
-      notes: [...(definition.spec.notes ?? []), "Changes nothing: it checks the input and prints the page and the steps. Exit code 1 with `code: NEEDS_BROWSER`: nothing is done until the steps are done in a browser"],
+      ...(prepares ? { prepares: prepares.says } : {}),
+      notes: [...(definition.spec.notes ?? []), `${prepares ? `Changes state: it ${prepares.says} (--dry-run prints that request and does not send it)` : "Changes nothing: it checks the input"}, and prints the page and the steps. ${definition.spec.kind === "read" ? "Exit code 1 with `code: NEEDS_BROWSER`: the last answer of the batch is the content" : `Exit code 1 with \`code: NEEDS_BROWSER\`: nothing ${prepares ? "more " : ""}is done until the steps are done in a browser`}`],
     },
     run: async (parsed): Promise<Output> => {
-      const plan = await definition.plan(parsed);
+      if (prepares && flagBool(parsed, "dry-run")) {
+        const { target, steps } = await prepares.plan(parsed);
+        const client = prepares.api.client();
+        const { reads } = client.sent;
+        return { dry_run: "nothing was sent", ...(reads ? { read_first: readsLine(reads) } : {}), target, effect: `it ${prepares.says}, then prints the steps for a browser`, would_send: await wouldSend(client, steps, steps.length > 1) };
+      }
+      const prepared = prepares ? await prepare(prepares, parsed) : [];
+      const plan = await definition.plan(parsed, prepared);
       if ("already" in plan) return { result: `${plan.already} (no-op)`, target: plan.target, outcome: "no-op", ...(plan.help?.length ? { help: plan.help } : {}) };
-      return handOver({ ...plan, asScript: flagBool(parsed, "script") });
+      return handOver({ ...plan, ...(prepares ? { about: { prepared: prepares.says, ...plan.about } } : {}), asScript: flagBool(parsed, "script") });
     },
   };
 }

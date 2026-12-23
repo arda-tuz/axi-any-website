@@ -339,6 +339,7 @@ const addDropCheck = defineWrite(api, {
       `"${r.ADD_DROP_HELPER}" The page then opens the confirmation: "${r.ADD_DROP_TITLE}"`,
     ],
   },
+  noDiff: "it only compares and changes no student: its answer is the difference",
   plan: async (parsed) => {
     const nid = classOf(parsed).value;
     const here = inClass(parsed);
@@ -489,6 +490,7 @@ const resend = defineWrite(api, {
       "The page shows the link only while a student has not activated; here that is refused the same way",
     ],
   },
+  noDiff: `it sends emails and changes nobody's entry: \`${BIN} instr-roster students\` shows who has activated since`,
   plan: async (parsed) => {
     const nid = classOf(parsed).value;
     const here = inClass(parsed);

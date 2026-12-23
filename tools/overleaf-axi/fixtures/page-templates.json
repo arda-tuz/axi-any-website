@@ -1,0 +1,28 @@
+{
+ "fixture_version": 1,
+ "id": "page-templates",
+ "feature": "the front page of the template gallery",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://www.overleaf.com",
+  "path": "/latex/templates",
+  "query": {},
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "text/html; charset=utf-8"
+  },
+  "body_kind": "text",
+  "body": "<!DOCTYPE html><h1>Templates</h1>",
+  "shape": null
+ }
+}

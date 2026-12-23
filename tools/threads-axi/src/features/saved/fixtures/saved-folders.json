@@ -1,0 +1,74 @@
+{
+ "fixture_version": 1,
+ "id": "saved-folders",
+ "feature": "the folders of saved posts",
+ "captured_at": "2026-12-23T09:46:42.473Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.threads.com",
+  "path": "/api/graphql",
+  "query": {},
+  "discriminator": {
+   "in": "body",
+   "key": "fb_api_req_friendly_name",
+   "value": "BarcelonaSaveFolderRowsQuery"
+  },
+  "headers": [
+   "accept",
+   "x-ig-app-id",
+   "content-type",
+   "x-csrftoken",
+   "cookie"
+  ],
+  "body": {
+   "kind": "form",
+   "shape": {
+    "fb_api_req_friendly_name": "string",
+    "doc_id": "string",
+    "variables": "string",
+    "fb_dtsg": "string"
+   }
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "xth_save_folders": [
+     {
+      "id": "string",
+      "name": "string",
+      "media_count": "number",
+      "icon": "string",
+      "color": "string"
+     }
+    ]
+   }
+  },
+  "body": {
+   "data": {
+    "xth_save_folders": [
+     {
+      "id": "1000000000000001",
+      "name": "text 2",
+      "media_count": 3,
+      "icon": "text 4",
+      "color": "text 5"
+     },
+     {
+      "id": "1000000000000006",
+      "name": "text 7",
+      "media_count": 3,
+      "icon": "text 4",
+      "color": "text 8"
+     }
+    ]
+   }
+  }
+ }
+}

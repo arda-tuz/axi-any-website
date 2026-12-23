@@ -1,0 +1,28 @@
+{
+ "fixture_version": 1,
+ "id": "project-trash",
+ "feature": "put a project into the trash",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.overleaf.com",
+  "path": "/project/{project}/trash",
+  "query": {},
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "text/plain; charset=utf-8"
+  },
+  "body_kind": "text",
+  "shape": null,
+  "body": "OK"
+ }
+}

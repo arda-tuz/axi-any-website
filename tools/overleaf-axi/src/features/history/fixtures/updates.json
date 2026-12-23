@@ -1,0 +1,129 @@
+{
+ "fixture_version": 1,
+ "id": "updates",
+ "feature": "the versions of a project",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://www.overleaf.com",
+  "path": "/project/{project}/updates",
+  "query": {
+   "min_count": "string",
+   "before?": "string"
+  },
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "updates": [
+    {
+     "fromV": "number",
+     "toV": "number",
+     "meta": {
+      "users": [
+       {
+        "first_name": "string",
+        "last_name": "string",
+        "email": "string",
+        "id": "string"
+       }
+      ],
+      "end_ts": "number",
+      "origin?": {
+       "kind": "string",
+       "version?": "number",
+       "timestamp?": "string",
+       "path?": "string"
+      }
+     },
+     "labels": [
+      {
+       "id": "string",
+       "comment": "string",
+       "version": "number",
+       "user_id": "string",
+       "created_at": "string",
+       "user_display_name": "string"
+      }
+     ],
+     "pathnames": [
+      "string"
+     ],
+     "project_ops": [
+      {
+       "remove?": {
+        "pathname": "string"
+       },
+       "add?": {
+        "pathname": "string"
+       },
+       "rename?": {
+        "pathname": "string",
+        "newPathname": "string"
+       }
+      }
+     ]
+    }
+   ],
+   "nextBeforeTimestamp?": "number"
+  },
+  "body": {
+   "updates": [
+    {
+     "fromV": 1,
+     "toV": 2,
+     "meta": {
+      "users": [
+       {
+        "first_name": "text 3",
+        "last_name": "text 4",
+        "email": "user5@example.test",
+        "id": "aaaaaaaaaaaaaaaaaaaaaaa6"
+       }
+      ],
+      "end_ts": 981173106007
+     },
+     "labels": [],
+     "pathnames": [
+      "text 8"
+     ],
+     "project_ops": []
+    },
+    {
+     "fromV": 9,
+     "toV": 1,
+     "meta": {
+      "users": [
+       {
+        "first_name": "text 3",
+        "last_name": "text 4",
+        "email": "user5@example.test",
+        "id": "aaaaaaaaaaaaaaaaaaaaaaa6"
+       }
+      ],
+      "end_ts": 981173106010,
+      "origin": {
+       "kind": "upload"
+      }
+     },
+     "labels": [],
+     "pathnames": [
+      "text 8"
+     ],
+     "project_ops": []
+    }
+   ]
+  }
+ }
+}

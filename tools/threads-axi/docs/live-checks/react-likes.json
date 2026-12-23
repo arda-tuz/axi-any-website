@@ -1,0 +1,47 @@
+{
+  "live_check_version": 1,
+  "row": "react-likes",
+  "command": [
+    "threads-axi",
+    "react",
+    "likes"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://www.threads.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 1281,
+    "lines": 10,
+    "sha256": "e257d25866fb9352186eb443977918cb415b25a7672e7db6f81bef0b759d7a1d",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "tabs": "string",
+      "as_of": "string",
+      "count": "string",
+      "showing": "string",
+      "open": "string",
+      "posts": [
+        {
+          "id": "string",
+          "by": "string",
+          "at": "string",
+          "text": "string",
+          "has": "string",
+          "replies": "number",
+          "reposts": "number",
+          "quotes": "number",
+          "likes": "number",
+          "you": "string",
+          "note": "string"
+        }
+      ]
+    }
+  }
+}

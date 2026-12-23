@@ -1,0 +1,30 @@
+{
+  "live_check_version": 1,
+  "row": "post-files",
+  "command": [
+    "threads-axi",
+    "post",
+    "download",
+    "<post>",
+    "--out",
+    "<folder>"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://www.threads.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 120,
+    "lines": 2,
+    "sha256": "df6b379639e554aefcc723840597c6af5f8275ebdfbefe62c5a2faa46f616e9a",
+    "shape": {
+      "files": "string",
+      "folder": "string"
+    }
+  }
+}

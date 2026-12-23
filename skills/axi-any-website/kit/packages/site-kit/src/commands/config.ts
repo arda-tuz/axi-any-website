@@ -23,7 +23,7 @@ export function configGroup<Id extends string>(api: Api<Id>): Group {
       );
       return {
         settings: { ...defaults, concurrency: concurrency(site) },
-        session: session ? `stored for ${session.user?.name ?? "unknown"} (${session.via})` : "not signed in",
+        session: site.sessionless ? "none needed: this tool reads what is public" : session ? `stored for ${session.user?.name ?? "unknown"} (${session.via})` : "not signed in",
         files: tilde(stateDir(site)),
         drift_reports: listDriftReports(site).length,
       };

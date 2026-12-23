@@ -1,0 +1,27 @@
+{
+  "live_check_version": 1,
+  "row": "post-look",
+  "command": [
+    "threads-axi",
+    "post",
+    "look",
+    "<post>"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://www.threads.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 45,
+    "lines": 1,
+    "sha256": "b5f5276ac586d50d34c5a3f002486d743407b8b491f3deabd4ba7eac5ff69b1f",
+    "shape": {
+      "sheets": "string"
+    }
+  }
+}

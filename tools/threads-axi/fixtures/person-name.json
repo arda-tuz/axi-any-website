@@ -1,0 +1,81 @@
+{
+ "fixture_version": 1,
+ "id": "person-name",
+ "feature": "a person by name",
+ "captured_at": "2026-12-23T09:46:29.238Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.threads.com",
+  "path": "/api/graphql",
+  "query": {},
+  "discriminator": {
+   "in": "body",
+   "key": "fb_api_req_friendly_name",
+   "value": "BarcelonaUsernameHovercardImplDirectQuery"
+  },
+  "headers": [
+   "accept",
+   "x-ig-app-id",
+   "content-type",
+   "x-csrftoken",
+   "cookie"
+  ],
+  "body": {
+   "kind": "form",
+   "shape": {
+    "fb_api_req_friendly_name": "string",
+    "doc_id": "string",
+    "variables": "string",
+    "fb_dtsg": "string"
+   }
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "user": {
+     "friendship_status": {
+      "followed_by": "boolean",
+      "following": "boolean",
+      "outgoing_request": "boolean"
+     },
+     "pk": "string",
+     "text_post_app_is_private": "boolean",
+     "username": "string",
+     "biography": "string",
+     "follower_count": "number",
+     "full_name": "string",
+     "interop_messaging_user_fbid": "string",
+     "is_verified": "boolean",
+     "id": "string"
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "user": {
+     "friendship_status": {
+      "followed_by": false,
+      "following": true,
+      "outgoing_request": false
+     },
+     "pk": "10000000001",
+     "text_post_app_is_private": false,
+     "username": "text 2",
+     "biography": "text 3",
+     "follower_count": 4,
+     "full_name": "text 5",
+     "interop_messaging_user_fbid": "10000000000000006",
+     "is_verified": true,
+     "id": "10000000001"
+    }
+   }
+  }
+ }
+}

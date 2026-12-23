@@ -231,9 +231,14 @@ test("a tool with more than 80 commands names them in its skill, and has flags a
     mkdirSync(join(large.root, group), { recursive: true });
     writeFileSync(
       join(large.root, group, "commands.ts"),
-      `import type { Command, Group } from "axi-site-kit";
+      `import { defineHandOver, defineWrite, type Command, type Group } from "axi-site-kit";
+import { api } from "../books/api.ts";
+const spec = (name: string) => ({ path: \`shelves \${name}\`, summary: name, examples: [\`bookshop-axi shelves \${name}\`] });
+const steps = [{ says: "clear it", operation: "newsletter-set", input: {} }];
+const clear = defineWrite(api, { spec: spec("clear"), noDiff: "a cleared shelf has no state", plan: async () => ({ target: "a shelf", effect: "empty", operation: "newsletter-set", input: {}, done: "cleared" }) });
+const paint = defineHandOver({ spec: spec("paint"), prepares: { says: "clears the shelf", api, plan: async () => ({ target: "a shelf", steps }) }, plan: async () => ({ because: "not painted", page: "https://bookshop.example", steps: ["Paint"] }) });
 const command = (n: number): Command => ({ spec: { path: \`shelves s\${n}\`, summary: \`Shelf number \${n}\`, flags: [{ name: "wide", type: "boolean", desc: "Wide" }], examples: [\`bookshop-axi shelves s\${n}\`] }, run: async () => ({}) });
-const group: Group = { name: "shelves", summary: "The shop's shelves", subcommands: Object.fromEntries(Array.from({ length: 81 }, (_, i) => [\`s\${i + 1}\`, command(i + 1)])) };
+const group: Group = { name: "shelves", summary: "The shop's shelves", subcommands: { clear, paint, ...Object.fromEntries(Array.from({ length: 81 }, (_, i) => [\`s\${i + 1}\`, command(i + 1)])) } };
 export default group;
 `,
     );
@@ -245,6 +250,9 @@ export default group;
     assert.match(skill, /in `commands\.md`, next to this file/);
     assert.match(skill, /\| `bookshop-axi shelves` \| `s1`, `s2`, .*`s81` \| The shop's shelves \|/);
     assert.doesNotMatch(skill, /Shelf number 7/);
+    // What lacks a flag that both files promise for every change is named in both; what a hand-over does first too.
+    for (const text of [skill, commands]) assert.match(text, /`--diff` \(read the item before and after\); `bookshop-axi shelves clear`, `bookshop-axi api` have no `--diff`\./);
+    assert.match(commands, /\| `bookshop-axi shelves paint` \| yes: it clears the shelf, then prints the steps for a browser \|/);
     // What a feature group says of itself moves along, to the group's part of the file.
     const heading = /heading: "([^"]+)"/.exec(readFileSync(join(large.root, BOOKS, "skill.ts"), "utf8"))?.[1] ?? "";
     assert.ok(heading && commands.includes(`### ${heading}\n`) && !skill.includes(heading), heading);

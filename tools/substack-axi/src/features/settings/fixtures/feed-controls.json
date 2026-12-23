@@ -1,0 +1,59 @@
+{
+ "fixture_version": 1,
+ "id": "feed-controls",
+ "feature": "what the feed shows more and less of",
+ "captured_at": "2026-12-23T06:31:08.630Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://substack.com",
+  "path": "/api/v1/reader/feed/controls",
+  "query": {},
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "video_preference": "number",
+   "auto_play_video": "boolean",
+   "hidden_phrases": [
+    "string"
+   ],
+   "interests": [
+    {
+     "tagId": "number",
+     "name": "string",
+     "sentiment": "null|string"
+    }
+   ]
+  },
+  "body": {
+   "video_preference": 1,
+   "auto_play_video": true,
+   "hidden_phrases": [
+    "text 2"
+   ],
+   "interests": [
+    {
+     "tagId": 3,
+     "name": "text 4",
+     "sentiment": null
+    },
+    {
+     "tagId": 5,
+     "name": "text 6",
+     "sentiment": null
+    }
+   ]
+  }
+ }
+}

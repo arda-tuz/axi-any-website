@@ -1,0 +1,30 @@
+{
+  "live_check_version": 1,
+  "row": "inbox-saved",
+  "command": [
+    "substack-axi",
+    "inbox",
+    "saved"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://substack.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 385,
+    "lines": 5,
+    "sha256": "a9e2849e507be174b46335160c1929379ece0f6542332fa7d09b30f2a98b2635",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "tabs": "string",
+      "as_of": "string",
+      "items": "string"
+    }
+  }
+}

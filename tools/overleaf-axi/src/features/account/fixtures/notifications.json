@@ -1,0 +1,51 @@
+{
+ "fixture_version": 1,
+ "id": "notifications",
+ "feature": "the notices above the list of projects",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://www.overleaf.com",
+  "path": "/notifications",
+  "query": {},
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": [
+   {
+    "_id": "string",
+    "templateKey?": "string",
+    "html?": "string",
+    "messageOpts?": {
+     "userName": "string",
+     "projectName": "string",
+     "projectId": "string",
+     "token": "string"
+    }
+   }
+  ],
+  "body": [
+   {
+    "_id": "aaaaaaaaaaaaaaaaaaaaaa01",
+    "templateKey": "notification_project_invite",
+    "messageOpts": {
+     "userName": "Ada",
+     "projectName": "P",
+     "projectId": "aaaaaaaaaaaaaaaaaaaaaa01",
+     "token": "t"
+    }
+   }
+  ]
+ }
+}

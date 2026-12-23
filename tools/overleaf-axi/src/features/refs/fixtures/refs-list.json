@@ -1,0 +1,97 @@
+{
+ "fixture_version": 1,
+ "id": "refs-list",
+ "feature": "the entries of the .bib files",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://www.overleaf.com",
+  "path": "/project/{project}/references",
+  "query": {
+   "limit?": "string",
+   "search?": "string",
+   "cursor?": "string"
+  },
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "items": [
+    {
+     "id": "string",
+     "key": "string",
+     "type": "string",
+     "fields": [
+      {
+       "name": "string",
+       "value": "string"
+      }
+     ],
+     "pathname": "string"
+    }
+   ],
+   "count": "number",
+   "nextCursor?": "string"
+  },
+  "body": {
+   "items": [
+    {
+     "id": "aaaaaaaaaaaaaaaaaaaaaaa1",
+     "key": "text 2",
+     "type": "article",
+     "fields": [
+      {
+       "name": "text 3",
+       "value": "text 4"
+      },
+      {
+       "name": "text 5",
+       "value": "text 6"
+      }
+     ],
+     "pathname": "text 7"
+    },
+    {
+     "id": "aaaaaaaaaaaaaaaaaaaaaaa8",
+     "key": "text 9",
+     "type": "book",
+     "fields": [
+      {
+       "name": "text 5",
+       "value": "text 10"
+      }
+     ],
+     "pathname": "text 7"
+    },
+    {
+     "id": "aaaaaaaaaaaaaaaaaaaaaa11",
+     "key": "text 12",
+     "type": "article",
+     "fields": [
+      {
+       "name": "text 3",
+       "value": "text 13"
+      },
+      {
+       "name": "text 5",
+       "value": "text 14"
+      }
+     ],
+     "pathname": "text 7"
+    }
+   ],
+   "count": 15
+  }
+ }
+}

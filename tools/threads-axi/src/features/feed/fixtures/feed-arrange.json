@@ -1,0 +1,69 @@
+{
+ "fixture_version": 1,
+ "id": "feed-arrange",
+ "feature": "the order of the tabs of Home",
+ "captured_at": "2026-12-23T11:35:00.000Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.threads.com",
+  "path": "/api/graphql",
+  "query": {},
+  "discriminator": {
+   "in": "body",
+   "key": "fb_api_req_friendly_name",
+   "value": "BarcelonaEditFeedsDialogMutation"
+  },
+  "headers": [
+   "accept",
+   "x-ig-app-id",
+   "content-type",
+   "x-csrftoken",
+   "cookie"
+  ],
+  "body": {
+   "kind": "form",
+   "shape": {
+    "fb_api_req_friendly_name": "string",
+    "doc_id": "string",
+    "variables": "string",
+    "fb_dtsg": "string"
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "xdt_text_app_update_interest_feeds_positions": {
+     "interest_feeds": [
+      {
+       "feed_name": "string",
+       "id": "string"
+      }
+     ]
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "xdt_text_app_update_interest_feeds_positions": {
+     "interest_feeds": [
+      {
+       "feed_name": "text 1",
+       "id": "10000000000000002"
+      },
+      {
+       "feed_name": "text 3",
+       "id": "10000000000000004"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

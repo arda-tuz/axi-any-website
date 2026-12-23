@@ -21,7 +21,8 @@ import { report, type SkillProject } from "./project.ts";
  *   - a request no fixture matched is a failure (the CLI sends something the page was never seen sending);
  *   - an operation no fixture backs is a failure (nothing shows the page sends it);
  *   - for EVERY matched pair, query keys, body keys (deep) and their kinds must be equal, and every
- *     header the fixture names must be sent, except the ones the HTTP runtime sets (RUNTIME_HEADERS);
+ *     header the fixture names must be sent, except the ones the HTTP runtime sets (RUNTIME_HEADERS); for the
+ *     upload of a file's bytes no other header may be sent either;
  *   - where a fixture's `request.effect` and the operation's declaration disagree, that is printed
  *     as information; it fails in one case only: the capture says "write" and the operation is
  *     declared as a read (a read is retried, and a write must be sent once).
@@ -173,6 +174,8 @@ function differences(fixture: Fixture, received: Received): Difference[] {
   else diffShapes(fixture.request.body.shape, received.body, "body", out);
   const cliHeaders = new Set(received.headers);
   for (const name of fixture.request.headers.filter(pageHeader)) if (!cliHeaders.has(name)) out.push({ key: `header.${name}`, kind: "missing", detail: "the page sends this header, the CLI does not" });
+  // An upload says in headers what other requests say in the body, call by call: there one too many counts as well.
+  if (pageKind === "binary") for (const name of received.headers.filter(pageHeader)) if (!fixture.request.headers.includes(name)) out.push({ key: `header.${name}`, kind: "extra", detail: "the CLI sends this header, the page did not" });
   return out;
 }
 

@@ -1,0 +1,41 @@
+{
+  "live_check_version": 1,
+  "row": "sync-push",
+  "command": [
+    "overleaf-axi",
+    "sync",
+    "push",
+    "<folder>"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://www.overleaf.com",
+  "exit_code": 0,
+  "requests": 8,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 1,
+  "output": {
+    "bytes": 310,
+    "lines": 8,
+    "sha256": "09425d581b7787e15f6184b4eb7aae1129d684b14bb300eff9789ffcb1670058",
+    "shape": {
+      "result": "string",
+      "project": "string",
+      "folder": "string",
+      "outcome": "string",
+      "files": [
+        {
+          "path": "string",
+          "what": "string",
+          "size": "string"
+        }
+      ],
+      "as_of": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

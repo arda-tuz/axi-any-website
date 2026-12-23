@@ -1,0 +1,25 @@
+{
+ "fixture_version": 1,
+ "id": "label-delete",
+ "feature": "take a name off a version",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "DELETE",
+  "origin": "https://www.overleaf.com",
+  "path": "/project/{project}/labels/{label}",
+  "query": {},
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 204,
+  "headers": {},
+  "body_kind": "none",
+  "shape": null
+ }
+}

@@ -1,0 +1,34 @@
+{
+  "live_check_version": 1,
+  "row": "history-restore",
+  "command": [
+    "overleaf-axi",
+    "history",
+    "restore-project",
+    "<project>",
+    "<version>"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://www.overleaf.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 299,
+    "lines": 5,
+    "sha256": "d4ce1ad6e21fc81050c0cc7def9a33932c865dcd30853d87276b0a1d4bc7654a",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

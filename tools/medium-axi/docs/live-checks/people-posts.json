@@ -1,0 +1,46 @@
+{
+  "live_check_version": 1,
+  "row": "people-posts",
+  "command": [
+    "medium-axi",
+    "people",
+    "posts",
+    "<@name>"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://medium.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 1765,
+    "lines": 19,
+    "sha256": "531181cad480573d7bb01829311f991260a0ea082efb717dee242f9468208829",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "tabs": "string",
+      "as_of": "string",
+      "count": "string",
+      "showing": "string",
+      "open": "string",
+      "stories": [
+        {
+          "id": "string",
+          "title": "string",
+          "author": "string",
+          "published": "string",
+          "text": "string",
+          "topics": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

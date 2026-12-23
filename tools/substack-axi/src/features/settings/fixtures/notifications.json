@@ -1,0 +1,51 @@
+{
+ "fixture_version": 1,
+ "id": "notifications",
+ "feature": "which notifications come by e-mail and on the phone",
+ "captured_at": "2026-12-23T06:31:24.497Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://substack.com",
+  "path": "/api/v1/notification_settings",
+  "query": {},
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "*": {
+    "email": "boolean",
+    "push": "boolean"
+   }
+  },
+  "body": {
+   "key-1": {
+    "email": true,
+    "push": true
+   },
+   "key-2": {
+    "email": true,
+    "push": true
+   },
+   "key-3": {
+    "email": true,
+    "push": true
+   }
+  }
+ },
+ "x_recon": {
+  "maps": [
+   "$"
+  ]
+ }
+}

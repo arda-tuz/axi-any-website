@@ -1,0 +1,74 @@
+{
+ "fixture_version": 1,
+ "id": "reaction-names",
+ "feature": "the names of the reactions",
+ "captured_at": "2026-12-23T06:37:59.781Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://substack.com",
+  "path": "/api/v1/threads/reactions",
+  "query": {},
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "suggestedReactionTypes": [
+    "string"
+   ],
+   "categories": [
+    {
+     "title": "string",
+     "reactionTypes": [
+      "string"
+     ]
+    }
+   ],
+   "reactionTypes": {
+    "*": "string"
+   }
+  },
+  "body": {
+   "suggestedReactionTypes": [
+    "text 1",
+    "text 2"
+   ],
+   "categories": [
+    {
+     "title": "text 3",
+     "reactionTypes": [
+      "text 4",
+      "text 5"
+     ]
+    },
+    {
+     "title": "text 6",
+     "reactionTypes": [
+      "text 7",
+      "text 8"
+     ]
+    }
+   ],
+   "reactionTypes": {
+    "key-9": "text 10",
+    "key-11": "text 12",
+    "key-13": "text 14"
+   }
+  }
+ },
+ "x_recon": {
+  "maps": [
+   "$.reactionTypes"
+  ]
+ }
+}

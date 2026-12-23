@@ -73,6 +73,7 @@ export const notInterested: Command = defineChange(api, {
     notes: ["It changes what X picks for you. Nobody is told", "X says nothing that could be read back: `outcome: accepted` means that it took the request", `Undo: ${BACK(`${BIN} feed not-interested <post> --undo`)}`],
     examples: [`${BIN} feed not-interested 1000000000000000001`, `${BIN} feed not-interested 1000000000000000001 --undo`],
   },
+  noDiff: "X shows nowhere which posts you turned down",
   plan: async (parsed) => {
     const id = postId(parsed.positionals[0] ?? "");
     const undo = flagBool(parsed, "undo");

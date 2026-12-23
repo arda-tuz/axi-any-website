@@ -1,0 +1,30 @@
+{
+ "fixture_version": 1,
+ "id": "projects-zips",
+ "feature": "several projects as one zip",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://www.overleaf.com",
+  "path": "/project/download/zip",
+  "query": {
+   "project_ids": "string"
+  },
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/zip"
+  },
+  "body_kind": "text",
+  "body": "PK",
+  "shape": null
+ }
+}

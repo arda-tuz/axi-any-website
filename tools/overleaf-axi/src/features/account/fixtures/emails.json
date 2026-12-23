@@ -1,0 +1,44 @@
+{
+ "fixture_version": 1,
+ "id": "emails",
+ "feature": "the addresses of the account",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://www.overleaf.com",
+  "path": "/user/emails",
+  "query": {},
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": [
+   {
+    "email": "string",
+    "createdAt": "string",
+    "_id": "string",
+    "confirmedAt": "string",
+    "default": "boolean"
+   }
+  ],
+  "body": [
+   {
+    "email": "user1@example.test",
+    "createdAt": "2001-02-03T04:05:06.000Z",
+    "_id": "aaaaaaaaaaaaaaaaaaaaaaa3",
+    "confirmedAt": "2001-02-03T04:05:06.000Z",
+    "default": true
+   }
+  ]
+ }
+}

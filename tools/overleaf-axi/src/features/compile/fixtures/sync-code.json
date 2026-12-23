@@ -1,0 +1,62 @@
+{
+ "fixture_version": 1,
+ "id": "sync-code",
+ "feature": "the place on the page of a line of the source",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://www.overleaf.com",
+  "path": "/project/{project}/sync/code",
+  "query": {
+   "file": "string",
+   "line": "string",
+   "column": "string",
+   "clsiserverid": "string",
+   "editorId": "string",
+   "buildId": "string"
+  },
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "pdf": [
+    {
+     "page": "number",
+     "h": "number",
+     "v": "number",
+     "width": "number",
+     "height": "number"
+    }
+   ]
+  },
+  "body": {
+   "pdf": [
+    {
+     "page": 1,
+     "h": 2.5,
+     "v": 3.5,
+     "width": 4.5,
+     "height": 5.5
+    },
+    {
+     "page": 1,
+     "h": 6.5,
+     "v": 7.5,
+     "width": 8.5,
+     "height": 9.5
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,109 @@
+{
+ "fixture_version": 1,
+ "id": "projects",
+ "feature": "every project of the account",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.overleaf.com",
+  "path": "/api/project",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "sort": {
+     "by": "string",
+     "order": "string"
+    }
+   }
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "totalSize": "number",
+   "projects": [
+    {
+     "id": "string",
+     "name": "string",
+     "archived": "boolean",
+     "trashed": "boolean",
+     "accessLevel": "string",
+     "source": "string",
+     "joined": "boolean",
+     "lastUpdated": "string",
+     "lastUpdatedBy": {
+      "id": "string",
+      "email": "string",
+      "firstName": "string",
+      "lastName": "string"
+     },
+     "owner": {
+      "id": "string",
+      "email": "string",
+      "firstName": "string",
+      "lastName": "string"
+     }
+    }
+   ]
+  },
+  "body": {
+   "totalSize": 1,
+   "projects": [
+    {
+     "id": "aaaaaaaaaaaaaaaaaaaaaaa2",
+     "name": "text 3",
+     "archived": false,
+     "trashed": false,
+     "accessLevel": "owner",
+     "source": "text 4",
+     "joined": true,
+     "lastUpdated": "2001-02-03T04:05:06.000Z",
+     "lastUpdatedBy": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaa6",
+      "email": "user7@example.test",
+      "firstName": "text 8",
+      "lastName": "text 9"
+     },
+     "owner": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaa6",
+      "email": "user7@example.test",
+      "firstName": "text 8",
+      "lastName": "text 9"
+     }
+    },
+    {
+     "id": "aaaaaaaaaaaaaaaaaaaaaa10",
+     "name": "text 11",
+     "archived": false,
+     "trashed": false,
+     "accessLevel": "owner",
+     "source": "text 4",
+     "joined": true,
+     "lastUpdated": "2001-02-03T04:05:06.000Z",
+     "lastUpdatedBy": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaa6",
+      "email": "user7@example.test",
+      "firstName": "text 8",
+      "lastName": "text 9"
+     },
+     "owner": {
+      "id": "aaaaaaaaaaaaaaaaaaaaaaa6",
+      "email": "user7@example.test",
+      "firstName": "text 8",
+      "lastName": "text 9"
+     }
+    }
+   ]
+  }
+ }
+}

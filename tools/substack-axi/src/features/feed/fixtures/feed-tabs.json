@@ -1,0 +1,59 @@
+{
+ "fixture_version": 1,
+ "id": "feed-tabs",
+ "feature": "the tabs of the home feed",
+ "captured_at": "2026-12-23T06:33:57.980Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://substack.com",
+  "path": "/api/v1/reader/feed/tabs",
+  "query": {
+   "surface": "string"
+  },
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "tabs": [
+    {
+     "id": "string",
+     "name": "string",
+     "type": "string",
+     "slug?": "string"
+    }
+   ]
+  },
+  "body": {
+   "tabs": [
+    {
+     "id": "text 1",
+     "name": "text 2",
+     "type": "base"
+    },
+    {
+     "id": "10003",
+     "name": "text 4",
+     "type": "category",
+     "slug": "text 5"
+    },
+    {
+     "id": "10006",
+     "name": "text 7",
+     "type": "category",
+     "slug": "text 8"
+    }
+   ]
+  }
+ }
+}

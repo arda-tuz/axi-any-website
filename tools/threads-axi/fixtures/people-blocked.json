@@ -1,0 +1,92 @@
+{
+ "fixture_version": 1,
+ "id": "people-blocked",
+ "feature": "whom the account blocked",
+ "captured_at": "2026-12-23T09:47:02.734Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.threads.com",
+  "path": "/api/graphql",
+  "query": {},
+  "discriminator": {
+   "in": "body",
+   "key": "fb_api_req_friendly_name",
+   "value": "BarcelonaBlockedListDialogPaginationFragmentRefetchableQuery"
+  },
+  "headers": [
+   "accept",
+   "x-ig-app-id",
+   "content-type",
+   "x-csrftoken",
+   "cookie"
+  ],
+  "body": {
+   "kind": "form",
+   "shape": {
+    "fb_api_req_friendly_name": "string",
+    "doc_id": "string",
+    "variables": "string",
+    "fb_dtsg": "string"
+   }
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "results": {
+     "edges": [
+      {
+       "node": {
+        "username": "string",
+        "full_name": "string",
+        "pk": "string",
+        "__typename": "string"
+       },
+       "cursor": "string"
+      }
+     ],
+     "page_info": {
+      "end_cursor": "null",
+      "has_next_page": "boolean"
+     }
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "results": {
+     "edges": [
+      {
+       "node": {
+        "username": "text 1",
+        "full_name": "text 2",
+        "pk": "10000000003",
+        "__typename": "XDTBlockedListUserDict"
+       },
+       "cursor": ""
+      },
+      {
+       "node": {
+        "username": "text 4",
+        "full_name": "text 4",
+        "pk": "10000000005",
+        "__typename": "XDTBlockedListUserDict"
+       },
+       "cursor": ""
+      }
+     ],
+     "page_info": {
+      "end_cursor": null,
+      "has_next_page": false
+     }
+    }
+   }
+  }
+ }
+}

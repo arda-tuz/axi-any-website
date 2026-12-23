@@ -1,7 +1,7 @@
 # kit
 
 The reusable foundation of every website AXI: a library, a set of checks, a project template and the
-scaffolder that turns the template into a project. Version 0.6.0.
+scaffolder that turns the template into a project. Version 0.7.0.
 
 A website AXI is an agent-facing command line for one website. It does what the site's own page does, over
 the site's own HTTP API, and prints compact, structured output an agent can act on. Everything such a tool
@@ -60,13 +60,14 @@ export const api = defineApi(site, operations);
 | Errors | A closed list of codes, exit codes 0 / 1 / 2, a `retry` hint and `help` lines on every error | `errors.ts` |
 | State | One folder per tool (`~/.config/<bin>`, 0700): session (0600), settings, kept answers, drift reports | `state.ts`, `cache.ts` |
 | Session | A cookie jar plus named tokens, each with where it is sent and how a fresh one is obtained | `site.ts`, `http.ts` |
-| Operations | `rest`, `rpc`, `graphql`, `persisted`, `form`, `multipart`, `page`, `pageData`: see below | `http.ts`, `page-data.ts` |
+| Operations | `rest`, `rpc`, `graphql`, `persisted`, `form`, `multipart`, `upload`, `page`, `pageData`: see below | `http.ts`, `page-data.ts` |
+| Sending | Over `node:http` with kept connections: only declared headers and those HTTP needs, never `sec-fetch-*` | `sender.ts` |
 | Downloads | Streamed, resumed with `Range`, never overwriting, with SHA-256 and a manifest; each row keeps the host that served the file | `download.ts` |
 | Contracts | `requires` on every answer; a failed one writes a drift report and stops with `<SITE>_CHANGED`. Shapes know maps (`{"*": S}`) | `contract.ts` |
 | Output | The snapshot vocabulary: `view`, `as_of`, `count`, `showing`, empty states, `listView` (offsets), `cursorView` (cursors), `moves`, `changed` | `snapshot.ts` |
 | Lists over pages | `walkPages`: exactly `--limit` rows over the site's own pages, a cursor that goes on with the next row | `pages.ts` |
 | Rich text | `htmlText`, `markdownText`: tables, lists, code, entities, links as the page shows them | `rich-text.ts` |
-| Hand-overs | `defineHandOver`: checks the input, prints the page and the steps, for what only the page can do | `hand-over.ts` |
+| Hand-overs | `defineHandOver`: checks the input, prints the page and the steps, for what only the page can do; `prepares`: what it does over HTTP first | `hand-over.ts` |
 | Guesses | A second request that needs only an id goes out together with the first | `guess.ts` |
 | Recipes | The steps of a hand-over as data, printed as ONE call for a browser tool (`batch`) or as a script for a shell | `recipe.ts` |
 | Going through | `page`, `tabs`, `open`, `actions` on every view; `place`: where an item stood in the list it was opened from | `snapshot.ts`, `trail.ts` |
@@ -84,7 +85,7 @@ export const api = defineApi(site, operations);
 | `rpc(path, name, { write, methodIn })` | One URL, the method name in the body, the query, or `"both"` |
 | `graphql(path, name, document)` | A GraphQL document; a `query` is a read, anything else a write |
 | `persisted(path, name, { write, hash \| id, idKey, method, features, nameInPath })` | A persisted GraphQL operation: an Apollo hash in `extensions`, or a document id as a member, or the id in the path. `features` is sent beside the variables. With `method: "GET"` everything travels as JSON text in the query. A hash the site no longer knows is `<SITE>_CHANGED` |
-| `form`, `multipart` | A URL-encoded form post; an upload |
+| `form`, `multipart`, `upload` | A URL-encoded form post; an upload with fields; an upload whose body is the bytes of one file, with headers per call |
 | `page(path)` | A page as text, for the surface reader or a command that extracts by itself |
 | `pageData(path, { data, requires })` | Data inside the page's HTML: each named spot is `{ variable }`, `{ script }` (the id of a JSON script element) or `{ attribute, element? }`, optionally with `at` (a dot path). The answer is one object keyed by the spot names, with the same `requires`, baseline contract and drift behaviour as a JSON answer. Its fixture is a page fixture (`recon fixture --page`; `docs/fixture-format.md`, "Page fixtures") |
 
@@ -190,7 +191,7 @@ the needs-browser rows (id, feature, where, why, steps, inputs, verify, axi_help
 | `site-kit verify-parity` | Every row has an id, one of the five statuses and the evidence that status needs; every read or write command has a row | That the output was compared with the page and agreed with it |
 | `npm test` | Build, then every end-to-end test against the fake | Anything about the live site |
 | `site-kit verify-params` | What the FAKE received in those tests has the identity, query keys, body keys and page-set headers of the captured requests; every fixture was sent, every operation is backed (a discriminator the request carries in two places may be named in either); every spot of a page-data operation is recorded in a page fixture | That the values are right, and anything on a path no test runs |
-| `site-kit verify-nav` | Every read command says what its output is (`screen`); in the recorded outputs a list has `page` and `open`, an item `page` and `actions`; every command offered in `open`, `tabs` and `actions` exists | That `tabs` names all the page's tabs, that `place` is there and right: `site-kit walk` on the live site, and your own reading, show that |
+| `site-kit verify-nav` | Every read command says what its output is (`screen`); in the recorded outputs a list has `page` and `open`, an item `page` and `actions`; every command offered in `open`, `tabs` and `actions` exists; a write that never had a `read` in those tests does not offer `--diff` | That `tabs` names all the page's tabs, that `place` is there and right: `site-kit walk` on the live site, and your own reading, show that |
 
 `npm run check:final` adds `site-kit verify-parity --final`: it fails while a row is `open`, while the
 example remains, and for an empty inventory.
@@ -240,6 +241,7 @@ group's `fake.ts`, and runs the CLI as a subprocess with a HOME of its own.
 | `<PREFIX>_BASE_URL`, `<PREFIX>_BASE_URL_<HOST>` | Send the requests of the main origin, or of a host alias, to another address (the tests point it at the fake) |
 | `<PREFIX>_ANSWER_LOG` | Append what the site answered, for `site-kit words`. The account's own data: a file for this user alone, deleted by `words` |
 | `<PREFIX>_SEND_LOG` | Append one line per sent request, downloads included (names and shapes, no values) |
+| `<PREFIX>_PLAN_LOG` | Append one line per planned write: the command and whether its plan can read the item (the tests set it, `verify-nav` reads it) |
 
 `SITE_KIT_TEST_FILES=<n>` sets how many test files `npm test` runs at a time (`1`: one after the other).
 
@@ -256,7 +258,9 @@ expects each check to name them. `08` rewrites the session shape. `09` covers fe
 GraphQL, downloads in the send log, planted drift, a discriminator in two places, a failing sign-in, a
 live check against a local site, the site's name), `13` the browser import against fabricated profiles
 with the keyring's tools replaced by scripts. `14` covers lists over pages, changes in steps, hand-overs, rich
-text, `words`, `never live`, `verify-fixtures`. `99` removes the temp project (`KIT_E2E_KEEP=1` keeps it).
+text, `words`, `never live`, `verify-fixtures`. `15` covers going through a site and `verify-nav`, `16` pictures and films on sheets (with the real `ffmpeg`), `17` does every act of a
+recipe in a real Chrome, from the `batch` and from the `--script` (skipped where there is no Chrome), `18` what goes over the wire, seen by a
+plain HTTP server. `99` removes the temp project (`KIT_E2E_KEEP=1` keeps it).
 Never run two checks at once: they share the pointer to that project.
 
 ## Limits

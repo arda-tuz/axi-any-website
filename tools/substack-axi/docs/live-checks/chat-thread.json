@@ -1,0 +1,56 @@
+{
+  "live_check_version": 1,
+  "row": "chat-thread",
+  "command": [
+    "substack-axi",
+    "chat",
+    "view",
+    "<thread>"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://substack.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 2559,
+    "lines": 25,
+    "sha256": "eba64cfebfbf778c3394a80855384fb4874ba7a17dd9ed1052bcbf1a06f4c470",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "as_of": "string",
+      "thread": {
+        "id": "string",
+        "by": "string",
+        "at": "string",
+        "text": "string",
+        "replies": "number",
+        "last_reply": "string",
+        "reactions": "string",
+        "for": "string",
+        "you": "string"
+      },
+      "replies": "string",
+      "place": {
+        "in": "string",
+        "row": "string",
+        "above": "string",
+        "below": "string"
+      },
+      "actions": [
+        {
+          "action": "string",
+          "command": "string"
+        }
+      ],
+      "unavailable": [
+        "string"
+      ]
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+ "fixture_version": 1,
+ "id": "access-decline",
+ "feature": "decline a request for access (from the page's program: this account has no instance)",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "DELETE",
+  "origin": "https://www.overleaf.com",
+  "path": "/project/{project}/access-requests/{user}",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "notify": "boolean",
+    "source": "string"
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 204,
+  "headers": {},
+  "body_kind": "none",
+  "shape": null
+ }
+}

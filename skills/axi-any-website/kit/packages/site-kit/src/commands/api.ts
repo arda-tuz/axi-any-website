@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { basename } from "node:path";
-import { flagBool, flagList } from "../args.ts";
+import { flagBool, flagList, flagString } from "../args.ts";
 import type { Command, Output } from "../command.ts";
 import { fail, usage } from "../errors.ts";
 import type { Api, CallInput, Operation } from "../http.ts";
@@ -36,6 +36,8 @@ export function apiCommand<Id extends string>(api: Api<Id>): Command {
   const site = api.site;
   const bin = site.bin;
   const ids = Object.keys(api.operations);
+  const uploads = Object.values<Operation>(api.operations).some((op) => op.body === "bytes");
+  const spaces = Object.values(site.hosts ?? {}).some((host) => host.spaces);
   return {
     spec: {
       path: "api",
@@ -46,7 +48,9 @@ export function apiCommand<Id extends string>(api: Api<Id>): Command {
         { name: "path", type: "repeat", value: "<key=value>", desc: "Value for a {name} segment of the path; repeat for more" },
         { name: "query", type: "repeat", value: "<key=value>", desc: "Query parameter; repeat for more" },
         { name: "param", short: "p", type: "repeat", value: "<key=value>", desc: "Body value (JSON when it parses as JSON, else text); repeat for more" },
-        { name: "file", type: "repeat", value: "<field=path>", desc: "File part of a multipart operation; repeat for more" },
+        { name: "file", type: "repeat", value: "<field=path>", desc: `File part of a multipart operation; repeat for more${uploads ? ". For an upload: the one file, its type after a semicolon (file=a.png;image/png)" : ""}` },
+        ...(uploads ? [{ name: "header", type: "repeat", value: "<name=value>", desc: "Header of an upload that differs from call to call; repeat for more" } as const] : []),
+        ...(spaces ? [{ name: "space", type: "string", value: "<name>", desc: "For an operation of one space of the site: its name below the host, or its own domain" } as const] : []),
         { name: "dry-run", type: "boolean", desc: "Show the exact request; send nothing" },
       ],
       notes: [
@@ -73,14 +77,26 @@ export function apiCommand<Id extends string>(api: Api<Id>): Command {
       if (Object.keys(path).length) input.path = path;
       if (Object.keys(query).length) input.query = query;
       if (Object.keys(body).length) input.body = body;
+      const space = spaces ? flagString(parsed, "space") : undefined;
+      if (space) {
+        if (!site.hosts?.[op.host ?? ""]?.spaces) usage("--space is for operations of one space of the site only", [`Run \`${bin} api --list\``]);
+        input.space = space;
+      }
       const files = pairs(flagList(parsed, "file"), "file", false) as Record<string, string>;
       if (Object.keys(files).length) {
-        if (op.body !== "multipart") usage("--file is for multipart operations only", [`Run \`${bin} api --list\``]);
+        if (op.body !== "multipart" && op.body !== "bytes") usage("--file is for multipart and upload operations only", [`Run \`${bin} api --list\``]);
         input.files = {};
-        for (const [field, file] of Object.entries(files)) {
+        for (const [field, given] of Object.entries(files)) {
+          const [, file, type] = (op.body === "bytes" && /^(.+);([\w.+-]+\/[\w.+-]+)$/.exec(given)) || [undefined, given, undefined];
           if (!existsSync(file) || !statSync(file).isFile()) fail("IO_ERROR", `no such file for --file ${field}`, ["Give the path of an existing file"]);
-          input.files[field] = { name: basename(file), data: readFileSync(file) };
+          input.files[field] = { name: basename(file), data: readFileSync(file), ...(type ? { type } : {}) };
         }
+      }
+      if (op.body === "bytes" && Object.keys(files).length !== 1) usage("an upload takes exactly one --file file=<path>");
+      const headers = uploads ? (pairs(flagList(parsed, "header"), "header", false) as Record<string, string>) : {};
+      if (Object.keys(headers).length) {
+        if (op.body !== "bytes") usage("--header is for upload operations only", [`Run \`${bin} api --list\``]);
+        input.headers = headers;
       }
       const missing = [...op.path.matchAll(/\{([^}]+)\}/g)].map((m) => m[1] as string).filter((name) => !(name in path));
       if (missing.length) usage(`this operation needs --path ${missing.map((name) => `${name}=<value>`).join(" --path ")}`);

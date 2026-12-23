@@ -1,0 +1,193 @@
+{
+ "fixture_version": 1,
+ "id": "profile-set",
+ "feature": "name and bio",
+ "captured_at": "2026-12-23T06:38:20.483Z",
+ "request": {
+  "method": "PUT",
+  "origin": "https://substack.com",
+  "path": "/api/v1/user/profile",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "bio?": "string",
+    "name?": "string"
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "id": "number",
+   "name": "string",
+   "created_at": "string",
+   "email": "string",
+   "bio": "null|string",
+   "subdomain": "null|string",
+   "status": {
+    "leaderboard": "null"
+   },
+   "handle": "string",
+   "phone": "null",
+   "is_subscribed": "boolean",
+   "profile": {
+    "id": "number",
+    "name": "string",
+    "handle": "string",
+    "bio": "string",
+    "userLinks": [],
+    "publicationUsers": [],
+    "subscriptions": [
+     {
+      "user_id": "number",
+      "id": "number",
+      "visibility": "string",
+      "membership_state": "string",
+      "type": "null|string",
+      "publication": {
+       "id": "number",
+       "name": "string",
+       "subdomain": "string",
+       "custom_domain": "null|string",
+       "hero_text": "string",
+       "created_at": "string",
+       "copyright": "string",
+       "payments_state": "string",
+       "language": "null|string",
+       "author": {
+        "id": "number",
+        "name": "string",
+        "handle": "string",
+        "bio": "string"
+       },
+       "primaryUser": {
+        "id": "number",
+        "name": "string",
+        "handle": "string",
+        "bio": "string"
+       }
+      }
+     }
+    ],
+    "subscriptionsTruncated": "boolean",
+    "subscriberCountString": "string",
+    "subscriberCount": "null|string",
+    "followerCount": "number",
+    "slug": "string",
+    "isSubscribed": "boolean",
+    "isFollowing": "boolean",
+    "followsViewer": "boolean",
+    "can_dm": "boolean",
+    "status": {
+     "leaderboard": "null"
+    }
+   }
+  },
+  "body": {
+   "id": 1,
+   "name": "text 2",
+   "created_at": "2001-02-03T04:05:06.000Z",
+   "email": "user4@example.test",
+   "bio": "text 5",
+   "subdomain": null,
+   "status": {
+    "leaderboard": null
+   },
+   "handle": "text 6",
+   "phone": null,
+   "is_subscribed": false,
+   "profile": {
+    "id": 1,
+    "name": "text 2",
+    "handle": "text 6",
+    "bio": "text 5",
+    "userLinks": [],
+    "publicationUsers": [],
+    "subscriptions": [
+     {
+      "user_id": 1,
+      "id": 981173113,
+      "visibility": "public",
+      "membership_state": "free_signup",
+      "type": null,
+      "publication": {
+       "id": 10,
+       "name": "text 11",
+       "subdomain": "text 12",
+       "custom_domain": "text 13",
+       "hero_text": "text 14",
+       "created_at": "2001-02-03T04:05:06.000Z",
+       "copyright": "text 16",
+       "payments_state": "text 17",
+       "language": null,
+       "author": {
+        "id": 18,
+        "name": "text 19",
+        "handle": "text 20",
+        "bio": "text 21"
+       },
+       "primaryUser": {
+        "id": 18,
+        "name": "text 19",
+        "handle": "text 20",
+        "bio": "text 21"
+       }
+      }
+     },
+     {
+      "user_id": 1,
+      "id": 981173128,
+      "visibility": "public",
+      "membership_state": "free_signup",
+      "type": null,
+      "publication": {
+       "id": 23,
+       "name": "text 24",
+       "subdomain": "text 25",
+       "custom_domain": null,
+       "hero_text": "text 26",
+       "created_at": "2001-02-03T04:05:06.000Z",
+       "copyright": "text 28",
+       "payments_state": "text 17",
+       "language": null,
+       "author": {
+        "id": 29,
+        "name": "text 28",
+        "handle": "text 25",
+        "bio": "text 30"
+       },
+       "primaryUser": {
+        "id": 29,
+        "name": "text 28",
+        "handle": "text 25",
+        "bio": "text 30"
+       }
+      }
+     }
+    ],
+    "subscriptionsTruncated": false,
+    "subscriberCountString": "text 31",
+    "subscriberCount": null,
+    "followerCount": 0,
+    "slug": "text 32",
+    "isSubscribed": true,
+    "isFollowing": true,
+    "followsViewer": true,
+    "can_dm": false,
+    "status": {
+     "leaderboard": null
+    }
+   }
+  }
+ }
+}

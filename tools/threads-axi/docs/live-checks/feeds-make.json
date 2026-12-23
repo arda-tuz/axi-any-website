@@ -1,0 +1,39 @@
+{
+  "live_check_version": 1,
+  "row": "feeds-make",
+  "command": [
+    "threads-axi",
+    "feeds",
+    "edit",
+    "<feed>",
+    "--name",
+    "<name>"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://www.threads.com",
+  "exit_code": 0,
+  "requests": 8,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 224,
+    "lines": 6,
+    "sha256": "b9d1138a15dfda46c09fba3ee0d4e8f6e6a38af94c963c3d8dc28e3248b1eee6",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "before": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string"
+    }
+  }
+}

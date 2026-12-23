@@ -1,0 +1,47 @@
+{
+  "baseline_version": 1,
+  "site": "Medium",
+  "operations": {
+    "feed": {
+      "identity": "GET https://medium.com /feed/{}",
+      "response": null,
+      "fixtures": [
+        "feed"
+      ]
+    },
+    "feed-tagged": {
+      "identity": "GET https://medium.com /feed/{}/tagged/{}",
+      "response": null,
+      "fixtures": [
+        "feed-tagged"
+      ]
+    },
+    "feed-topic": {
+      "identity": "GET https://medium.com /feed/tag/{}",
+      "response": null,
+      "fixtures": [
+        "feed-topic"
+      ]
+    },
+    "feed-own": {
+      "identity": "GET https://medium.com /feed",
+      "response": null,
+      "fixtures": [
+        "feed-own"
+      ]
+    }
+  },
+  "surface": {
+    "bundles": {},
+    "endpoints": {
+      "/feed/{}": [],
+      "/feed/{}/tagged/{}": [],
+      "/feed/tag/{}": [],
+      "/feed": []
+    },
+    "markers": {
+      "an item has title, link, guid, dc:creator, pubDate": true
+    },
+    "captured_at": "2026-12-23T08:28:08.485Z"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "live_check_version": 1,
+  "row": "person-lists",
+  "command": [
+    "threads-axi",
+    "people",
+    "blocked"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://www.threads.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 316,
+    "lines": 9,
+    "sha256": "bd52bb87561ac4cd78c7c4d7e38a9bfde9c444134cb440f21e05951f8b3a5357",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "as_of": "string",
+      "count": "string",
+      "showing": "string",
+      "open": "string",
+      "people": [
+        {
+          "id": "string",
+          "name": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

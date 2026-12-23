@@ -1,0 +1,30 @@
+{
+ "fixture_version": 1,
+ "id": "converted-file",
+ "feature": "the project in another format",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://www.overleaf.com",
+  "path": "/project/{project}/download/conversion/{job}/{format}/build/{build}/output/{file}",
+  "query": {
+   "clsiserverid?": "string"
+  },
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/octet-stream"
+  },
+  "body_kind": "text",
+  "body": "PK",
+  "shape": null
+ }
+}

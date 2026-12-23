@@ -1,0 +1,27 @@
+{
+ "fixture_version": 1,
+ "id": "note-mute",
+ "feature": "no more notifications about a note",
+ "captured_at": "2026-12-23T06:32:36.359Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://substack.com",
+  "path": "/api/v1/notification_settings/comment/{id}/mute",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {"expires_at?": "string"}
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {},
+  "body_kind": "none",
+  "shape": null
+ }
+}

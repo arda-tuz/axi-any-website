@@ -1,0 +1,40 @@
+{
+  "live_check_version": 1,
+  "row": "project-copy",
+  "command": [
+    "overleaf-axi",
+    "projects",
+    "copy",
+    "<project>",
+    "<name>"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://www.overleaf.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 423,
+    "lines": 9,
+    "sha256": "786165e4df747aa4e706513416701f5197c370df5985ecbb64b3771b47560715",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

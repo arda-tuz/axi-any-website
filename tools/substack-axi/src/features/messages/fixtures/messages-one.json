@@ -1,0 +1,201 @@
+{
+ "fixture_version": 1,
+ "id": "messages-one",
+ "feature": "one conversation",
+ "captured_at": "2026-12-23T06:34:09.605Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://substack.com",
+  "path": "/api/v1/messages/dm/{id}",
+  "query": {
+   "cursor?": "string"
+  },
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "thread": {
+    "id": "string",
+    "created_at": "string",
+    "updated_at": "string",
+    "members": [
+     {
+      "user_id": "number",
+      "membership_state": "string",
+      "user": {
+       "id": "number",
+       "name": "string",
+       "bio": "string",
+       "link": "string",
+       "status": {
+        "leaderboard": "null"
+       },
+       "writes?": "string",
+       "is_subscribed": "boolean",
+       "is_following": "boolean",
+       "handle": "string",
+       "can_dm": "boolean"
+      }
+     }
+    ],
+    "is_pinned": "boolean",
+    "name": "null|string"
+   },
+   "replies": [
+    {
+     "comment": {
+      "id": "string",
+      "user_id": "number",
+      "body": "string",
+      "created_at": "string",
+      "status": "string",
+      "reactions": {
+       "*": "number"
+      },
+      "mediaAttachments": [
+       {
+        "url": "string"
+       }
+      ]
+     },
+     "user": {
+      "id": "number",
+      "name": "string",
+      "handle": "null|string"
+     },
+     "is_deleted?": "boolean"
+    }
+   ],
+   "publications": [],
+   "comments": [],
+   "profile": {
+    "id": "number",
+    "handle": "string",
+    "name": "string",
+    "isSubscribed": "boolean",
+    "isFollowing": "boolean",
+    "followsViewer": "boolean",
+    "status": {
+     "leaderboard": "null"
+    },
+    "userLinks": [
+     {
+      "id": "number",
+      "value": "string",
+      "url": "string",
+      "type": "null|string",
+      "label": "string"
+     }
+    ],
+    "bio": "string",
+    "subscriberCount": "string",
+    "subscriberCountString": "string"
+   },
+   "pastCursor?": "null|string"
+  },
+  "body": {
+   "thread": {
+    "id": "00000000-0000-4000-8000-000000000001",
+    "created_at": "2001-02-03T04:05:06.000Z",
+    "updated_at": "2001-02-03T04:05:06.000Z",
+    "members": [
+     {
+      "user_id": 4,
+      "membership_state": "pending",
+      "user": {
+       "id": 4,
+       "name": "text 6",
+       "bio": "text 7",
+       "link": "https://example.test/synthesized/8",
+       "status": {
+        "leaderboard": null
+       },
+       "writes": "text 9",
+       "is_subscribed": false,
+       "is_following": false,
+       "handle": "text 10",
+       "can_dm": true
+      }
+     },
+     {
+      "user_id": 11,
+      "membership_state": "accepted",
+      "user": {
+       "id": 11,
+       "name": "text 13",
+       "bio": "text 14",
+       "link": "https://example.test/synthesized/15",
+       "status": {
+        "leaderboard": null
+       },
+       "is_subscribed": false,
+       "is_following": true,
+       "handle": "text 16",
+       "can_dm": false
+      }
+     }
+    ],
+    "is_pinned": false,
+    "name": null
+   },
+   "replies": [],
+   "publications": [],
+   "comments": [],
+   "profile": {
+    "id": 4,
+    "handle": "text 10",
+    "name": "text 6",
+    "isSubscribed": false,
+    "isFollowing": false,
+    "followsViewer": false,
+    "status": {
+     "leaderboard": null
+    },
+    "userLinks": [
+     {
+      "id": 17,
+      "value": "https://example.test/synthesized/18",
+      "url": "https://example.test/synthesized/18",
+      "type": "linkedin",
+      "label": "text 19"
+     },
+     {
+      "id": 20,
+      "value": "https://example.test/synthesized/21",
+      "url": "https://example.test/synthesized/21",
+      "type": "youtube",
+      "label": "text 22"
+     },
+     {
+      "id": 23,
+      "value": "https://example.test/synthesized/24",
+      "url": "https://example.test/synthesized/24",
+      "type": null,
+      "label": "text 25"
+     }
+    ],
+    "bio": "text 7",
+    "subscriberCount": "text 26",
+    "subscriberCountString": "text 27"
+   }
+  }
+ },
+ "x_recon": {
+  "maps": [
+   "$.profile.theme.colors.accent.dark",
+   "$.profile.theme.colors.fg.dark",
+   "$.profile.theme.colors.bg.dark"
+  ]
+ }
+}

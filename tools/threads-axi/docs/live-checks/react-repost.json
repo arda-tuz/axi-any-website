@@ -1,0 +1,40 @@
+{
+  "live_check_version": 1,
+  "row": "react-repost",
+  "command": [
+    "threads-axi",
+    "react",
+    "repost",
+    "<post>"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://www.threads.com",
+  "exit_code": 0,
+  "requests": 3,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 364,
+    "lines": 7,
+    "sha256": "0a684e3cceeab0f1f0fe7c0e6bed92234eaf0eda33eb3ba61cd55b0ece7d9741",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "before": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

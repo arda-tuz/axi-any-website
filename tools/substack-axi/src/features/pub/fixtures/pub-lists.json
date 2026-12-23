@@ -1,0 +1,73 @@
+{
+ "fixture_version": 1,
+ "id": "pub-lists",
+ "feature": "the lists of publications that a publication keeps",
+ "captured_at": "2026-12-23T06:55:29.918Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://substack.com",
+  "path": "/api/v1/lists/{id}",
+  "query": {},
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "lists": [
+    {
+     "id": "number",
+     "publication_id": "number",
+     "name": "string",
+     "description": "string",
+     "slug": "null|string",
+     "created_at": "null|string",
+     "updated_at": "null|string",
+     "item_count": "number",
+     "link_url": "string",
+     "is_saved": "boolean",
+     "share": {}
+    }
+   ]
+  },
+  "body": {
+   "lists": [
+    {
+     "id": 0,
+     "publication_id": 1,
+     "name": "text 2",
+     "description": "text 3",
+     "slug": null,
+     "created_at": null,
+     "updated_at": null,
+     "item_count": 4,
+     "link_url": "https://example.test/synthesized/5",
+     "is_saved": false,
+     "share": {}
+    },
+    {
+     "id": 6,
+     "publication_id": 1,
+     "name": "text 7",
+     "description": "text 8",
+     "created_at": "2001-02-03T04:05:06.000Z",
+     "updated_at": "2001-02-03T04:05:06.000Z",
+     "slug": "text 10",
+     "item_count": 11,
+     "link_url": "https://example.test/synthesized/12",
+     "is_saved": false,
+     "share": {}
+    }
+   ]
+  }
+ }
+}

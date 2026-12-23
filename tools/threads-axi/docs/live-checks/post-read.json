@@ -1,0 +1,87 @@
+{
+  "live_check_version": 1,
+  "row": "post-read",
+  "command": [
+    "threads-axi",
+    "post",
+    "view",
+    "<post>"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://www.threads.com",
+  "exit_code": 0,
+  "requests": 4,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 6040,
+    "lines": 50,
+    "sha256": "397e582651648aeb9770f8374bfde0bdd2165cf37357fc2c3513d2510b8d7684",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "tabs": "string",
+      "as_of": "string",
+      "post": {
+        "id": "string",
+        "by": "string",
+        "at": "string",
+        "text": "string",
+        "thread": "string",
+        "replies": "number",
+        "reposts": "number",
+        "quotes": "number",
+        "likes": "number",
+        "sent_on": "number",
+        "views": "number",
+        "who_can_reply": "string",
+        "you": "string",
+        "note": "string",
+        "link": "string"
+      },
+      "author_goes_on": [
+        {
+          "id": "string",
+          "by": "string",
+          "at": "string",
+          "text": "string",
+          "has": "string",
+          "replies": "number",
+          "reposts": "number",
+          "quotes": "number",
+          "likes": "number",
+          "you": "string",
+          "note": "string"
+        }
+      ],
+      "replies_shown": "string",
+      "open": "string",
+      "replies": [
+        {
+          "id": "string",
+          "by": "string",
+          "at": "string",
+          "text": "string",
+          "has": "string",
+          "replies": "number",
+          "reposts": "number",
+          "quotes": "number",
+          "likes": "number",
+          "you": "string",
+          "note": "string",
+          "level": "number",
+          "answers": "string"
+        }
+      ],
+      "actions": [
+        {
+          "action": "string",
+          "command": "string"
+        }
+      ]
+    }
+  }
+}

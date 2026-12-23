@@ -1,0 +1,83 @@
+{
+ "fixture_version": 1,
+ "id": "note-restackers",
+ "feature": "everybody who restacked a note, with words or without",
+ "captured_at": "2026-12-23T08:20:00.000Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://substack.com",
+  "path": "/api/v1/comment/{id}/restackers",
+  "query": {},
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": [
+   {
+    "id": "number",
+    "name": "string",
+    "primary_publication?": {
+     "id": "number",
+     "subdomain": "string",
+     "custom_domain?": "string",
+     "name": "string",
+     "user_id": "number",
+     "payments_state": "string"
+    },
+    "status": {
+     "leaderboard": "null"
+    },
+    "is_subscribed": "boolean",
+    "is_following": "boolean",
+    "writes": "string"
+   }
+  ],
+  "body": [
+   {
+    "id": 2101,
+    "name": "text 1",
+    "primary_publication": {
+     "id": 3101,
+     "subdomain": "text-2",
+     "name": "text 1 writes",
+     "user_id": 2101,
+     "payments_state": "disabled"
+    },
+    "status": {
+     "leaderboard": null
+    },
+    "is_subscribed": false,
+    "is_following": false,
+    "writes": "text 1 writes"
+   },
+   {
+    "id": 2102,
+    "name": "text 3",
+    "primary_publication": {
+     "id": 3102,
+     "subdomain": "text-4",
+     "name": "text 3 writes",
+     "user_id": 2102,
+     "payments_state": "disabled",
+     "custom_domain": "www.text-5.example"
+    },
+    "status": {
+     "leaderboard": null
+    },
+    "is_subscribed": false,
+    "is_following": false,
+    "writes": "text 3 writes"
+   }
+  ]
+ }
+}

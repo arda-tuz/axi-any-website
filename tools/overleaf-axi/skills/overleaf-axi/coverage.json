@@ -1,0 +1,686 @@
+{
+  "coverage_version": 1,
+  "site": "Overleaf",
+  "bin": "overleaf-axi",
+  "counts": {
+    "covered": 85,
+    "built": 10,
+    "needs-role": 7,
+    "needs-browser": 0,
+    "open": 0
+  },
+  "rows": [
+    {
+      "id": "track-own",
+      "feature": "Write own changes as tracked changes",
+      "status": "needs-role",
+      "command": "",
+      "reason": "a paid plan of the project's owner (the free plan answers 403 to `track_changes`)"
+    },
+    {
+      "id": "github-sync",
+      "feature": "Keep a project in step with a GitHub repository",
+      "status": "needs-role",
+      "command": "",
+      "reason": "a paid plan of the project's owner (the page shows an offer to buy)"
+    },
+    {
+      "id": "dropbox-sync",
+      "feature": "Keep all projects in step with Dropbox",
+      "status": "needs-role",
+      "command": "",
+      "reason": "a paid plan of the project's owner (the page shows an offer to buy)"
+    },
+    {
+      "id": "git-access",
+      "feature": "Clone a project with git",
+      "status": "needs-role",
+      "command": "",
+      "reason": "a paid plan of the project's owner (the page shows an offer to buy); `sync` does the same work"
+    },
+    {
+      "id": "reference-managers",
+      "feature": "Link Zotero, Mendeley or Papers",
+      "status": "needs-role",
+      "command": "",
+      "reason": "a paid plan of the project's owner (the page shows an offer to buy)"
+    },
+    {
+      "id": "symbol-palette",
+      "feature": "Pick symbols from a palette",
+      "status": "needs-role",
+      "command": "",
+      "reason": "a paid plan of the project's owner; an agent writes the command itself"
+    },
+    {
+      "id": "full-history",
+      "feature": "See the history beyond the last 24 hours",
+      "status": "needs-role",
+      "command": "",
+      "reason": "a paid plan of the project's owner (`account view` prints it)"
+    },
+    {
+      "id": "account-view",
+      "feature": "See name, addresses and what the plan allows",
+      "status": "covered",
+      "command": "overleaf-axi account view"
+    },
+    {
+      "id": "account-contacts",
+      "feature": "See whom one has shared projects with",
+      "status": "covered",
+      "command": "overleaf-axi account contacts"
+    },
+    {
+      "id": "account-settings",
+      "feature": "See and change the settings of the editor",
+      "status": "covered",
+      "command": "overleaf-axi account settings, overleaf-axi account set <setting> <value>"
+    },
+    {
+      "id": "account-words",
+      "feature": "See, add and take out own words of the spelling check",
+      "status": "covered",
+      "command": "overleaf-axi account words, overleaf-axi account learn <word>, overleaf-axi account unlearn <word>"
+    },
+    {
+      "id": "account-notices",
+      "feature": "See the notices",
+      "status": "covered",
+      "command": "overleaf-axi account notifications"
+    },
+    {
+      "id": "account-dismiss",
+      "feature": "Put a notice away",
+      "status": "built",
+      "command": "overleaf-axi account dismiss <id>",
+      "reason": "no-live-instance: the account has no notice"
+    },
+    {
+      "id": "account-emails",
+      "feature": "See and choose which e-mails a project sends",
+      "status": "covered",
+      "command": "overleaf-axi account emails <project>, overleaf-axi account email <project> <level>"
+    },
+    {
+      "id": "chat-read",
+      "feature": "Read the chat of a project",
+      "status": "covered",
+      "command": "overleaf-axi chat list <project>"
+    },
+    {
+      "id": "chat-write",
+      "feature": "Write, change and delete a message",
+      "status": "covered",
+      "command": "overleaf-axi chat send <project> <text>, overleaf-axi chat edit <project> <message> <text>, overleaf-axi chat delete <project> <message>"
+    },
+    {
+      "id": "compile-run",
+      "feature": "Compile and see errors and warnings with their lines",
+      "status": "covered",
+      "command": "overleaf-axi compile run <project>"
+    },
+    {
+      "id": "compile-pdf",
+      "feature": "Save the PDF",
+      "status": "covered",
+      "command": "overleaf-axi compile pdf <project>"
+    },
+    {
+      "id": "compile-look",
+      "feature": "See the pages",
+      "status": "covered",
+      "command": "overleaf-axi compile look <project>"
+    },
+    {
+      "id": "compile-text",
+      "feature": "Read the text of the PDF",
+      "status": "covered",
+      "command": "overleaf-axi compile text <project>"
+    },
+    {
+      "id": "compile-log",
+      "feature": "Read the raw log",
+      "status": "covered",
+      "command": "overleaf-axi compile log <project>"
+    },
+    {
+      "id": "compile-outputs",
+      "feature": "See and save the other files of a compile",
+      "status": "covered",
+      "command": "overleaf-axi compile outputs <project>, overleaf-axi compile output <project> <file>"
+    },
+    {
+      "id": "compile-sync",
+      "feature": "Go from a line to its place in the PDF and back",
+      "status": "covered",
+      "command": "overleaf-axi compile where <project> <path> <line>, overleaf-axi compile source <project> <page>"
+    },
+    {
+      "id": "compile-export",
+      "feature": "Save as Word, Markdown or HTML",
+      "status": "covered",
+      "command": "overleaf-axi compile export <project> <format>"
+    },
+    {
+      "id": "compile-stop",
+      "feature": "Stop a compile",
+      "status": "covered",
+      "command": "overleaf-axi compile stop <project>"
+    },
+    {
+      "id": "compile-clear",
+      "feature": "Throw away what compiles left",
+      "status": "covered",
+      "command": "overleaf-axi compile clear <project>"
+    },
+    {
+      "id": "file-tree",
+      "feature": "See all files and folders, and where linked ones come from",
+      "status": "covered",
+      "command": "overleaf-axi files tree <project>"
+    },
+    {
+      "id": "file-read",
+      "feature": "Read a text",
+      "status": "covered",
+      "command": "overleaf-axi files read <project> <path>"
+    },
+    {
+      "id": "file-find",
+      "feature": "Search all files",
+      "status": "covered",
+      "command": "overleaf-axi files find <project> <words>"
+    },
+    {
+      "id": "file-outline",
+      "feature": "See the outline",
+      "status": "covered",
+      "command": "overleaf-axi files outline <project>"
+    },
+    {
+      "id": "file-edit",
+      "feature": "Change text inside a file",
+      "status": "covered",
+      "command": "overleaf-axi files edit <project> <path>"
+    },
+    {
+      "id": "file-write",
+      "feature": "Make a file or replace its text",
+      "status": "covered",
+      "command": "overleaf-axi files write <project> <path>"
+    },
+    {
+      "id": "file-upload",
+      "feature": "Upload files and folders",
+      "status": "covered",
+      "command": "overleaf-axi files upload <project> <file>"
+    },
+    {
+      "id": "file-folder",
+      "feature": "Make a folder",
+      "status": "covered",
+      "command": "overleaf-axi files mkdir <project> <folder>"
+    },
+    {
+      "id": "file-move",
+      "feature": "Move or rename a file or folder",
+      "status": "covered",
+      "command": "overleaf-axi files move <project> <path> <to>"
+    },
+    {
+      "id": "file-delete",
+      "feature": "Delete files and folders",
+      "status": "covered",
+      "command": "overleaf-axi files delete <project> <path>"
+    },
+    {
+      "id": "file-download",
+      "feature": "Save a file or folder",
+      "status": "covered",
+      "command": "overleaf-axi files download <project> <path>"
+    },
+    {
+      "id": "file-link",
+      "feature": "Take a file from an address, from another project or from its compile",
+      "status": "covered",
+      "command": "overleaf-axi files link <project> <path>"
+    },
+    {
+      "id": "file-refresh",
+      "feature": "Fetch a linked file again",
+      "status": "covered",
+      "command": "overleaf-axi files refresh <project> <path>"
+    },
+    {
+      "id": "history-list",
+      "feature": "See the versions, with who, when and what",
+      "status": "covered",
+      "command": "overleaf-axi history list <project>"
+    },
+    {
+      "id": "history-diff",
+      "feature": "See what a version changed, or what differs between two",
+      "status": "covered",
+      "command": "overleaf-axi history diff <project>"
+    },
+    {
+      "id": "history-read",
+      "feature": "Read a file as it was",
+      "status": "covered",
+      "command": "overleaf-axi history read <project> <path> <version>"
+    },
+    {
+      "id": "history-download",
+      "feature": "Save the project as it was",
+      "status": "covered",
+      "command": "overleaf-axi history download <project> <version>"
+    },
+    {
+      "id": "history-labels",
+      "feature": "See, give and take off names of versions",
+      "status": "covered",
+      "command": "overleaf-axi history labels <project>, overleaf-axi history label <project> <name>, overleaf-axi history unlabel <project> <label>"
+    },
+    {
+      "id": "history-deleted",
+      "feature": "See the deleted files and bring one back",
+      "status": "covered",
+      "command": "overleaf-axi history deleted <project>, overleaf-axi history restore-file <project> <path>"
+    },
+    {
+      "id": "history-restore",
+      "feature": "Set the whole project back",
+      "status": "covered",
+      "command": "overleaf-axi history restore-project <project> <version>"
+    },
+    {
+      "id": "learn-search",
+      "feature": "Search the help",
+      "status": "covered",
+      "command": "overleaf-axi learn search <words>"
+    },
+    {
+      "id": "learn-read",
+      "feature": "Read a page of the help",
+      "status": "covered",
+      "command": "overleaf-axi learn read <page>"
+    },
+    {
+      "id": "library-list",
+      "feature": "Search and read the entries",
+      "status": "covered",
+      "command": "overleaf-axi library list, overleaf-axi library view <key>"
+    },
+    {
+      "id": "library-add",
+      "feature": "Add entries, as BibTeX or a file",
+      "status": "covered",
+      "command": "overleaf-axi library add"
+    },
+    {
+      "id": "library-edit",
+      "feature": "Change an entry",
+      "status": "covered",
+      "command": "overleaf-axi library edit <key>"
+    },
+    {
+      "id": "library-trash",
+      "feature": "Delete entries, bring them back, delete them for good",
+      "status": "covered",
+      "command": "overleaf-axi library delete <key>, overleaf-axi library restore <key>"
+    },
+    {
+      "id": "library-file",
+      "feature": "Save entries as a .bib file",
+      "status": "covered",
+      "command": "overleaf-axi library download"
+    },
+    {
+      "id": "project-list",
+      "feature": "See all projects with their tabs, tags and search",
+      "status": "covered",
+      "command": "overleaf-axi projects list"
+    },
+    {
+      "id": "project-view",
+      "feature": "Open a project: who may do what, its main file, its size, its tags",
+      "status": "covered",
+      "command": "overleaf-axi projects view <project>"
+    },
+    {
+      "id": "project-new",
+      "feature": "Make a blank or an example project",
+      "status": "covered",
+      "command": "overleaf-axi projects create <name>"
+    },
+    {
+      "id": "project-copy",
+      "feature": "Make a copy",
+      "status": "covered",
+      "command": "overleaf-axi projects copy <project> <name>"
+    },
+    {
+      "id": "project-upload",
+      "feature": "Make a project of a zip",
+      "status": "covered",
+      "command": "overleaf-axi projects upload <file.zip>"
+    },
+    {
+      "id": "project-import",
+      "feature": "Make a project of a Word or Markdown file",
+      "status": "covered",
+      "command": "overleaf-axi projects import <file>"
+    },
+    {
+      "id": "project-rename",
+      "feature": "Rename a project",
+      "status": "covered",
+      "command": "overleaf-axi projects rename <project> <name>"
+    },
+    {
+      "id": "project-archive",
+      "feature": "Archive a project and take it out again",
+      "status": "covered",
+      "command": "overleaf-axi projects archive <project>, overleaf-axi projects unarchive <project>"
+    },
+    {
+      "id": "project-trash",
+      "feature": "Put a project into the trash and take it out again",
+      "status": "covered",
+      "command": "overleaf-axi projects trash <project>, overleaf-axi projects untrash <project>"
+    },
+    {
+      "id": "project-delete",
+      "feature": "Delete a project for good",
+      "status": "covered",
+      "command": "overleaf-axi projects delete <project>"
+    },
+    {
+      "id": "project-leave",
+      "feature": "Leave a project of somebody else",
+      "status": "built",
+      "command": "overleaf-axi projects leave <project>",
+      "reason": "reaches-people: only a project of somebody else can be left"
+    },
+    {
+      "id": "project-settings",
+      "feature": "See and change main file, compiler, TeX Live version and spelling language",
+      "status": "covered",
+      "command": "overleaf-axi projects settings <project>, overleaf-axi projects set <project>"
+    },
+    {
+      "id": "project-words",
+      "feature": "Count the words",
+      "status": "covered",
+      "command": "overleaf-axi projects words <project>"
+    },
+    {
+      "id": "project-download",
+      "feature": "Save the sources of one or several projects",
+      "status": "covered",
+      "command": "overleaf-axi projects download <project>"
+    },
+    {
+      "id": "refs-list",
+      "feature": "Search and read the entries of all .bib files",
+      "status": "covered",
+      "command": "overleaf-axi refs list <project>, overleaf-axi refs view <project> <key>"
+    },
+    {
+      "id": "refs-add",
+      "feature": "Add entries, as BibTeX or from the library",
+      "status": "covered",
+      "command": "overleaf-axi refs add <project>"
+    },
+    {
+      "id": "refs-edit",
+      "feature": "Change an entry",
+      "status": "covered",
+      "command": "overleaf-axi refs edit <project> <key>"
+    },
+    {
+      "id": "refs-delete",
+      "feature": "Delete entries",
+      "status": "covered",
+      "command": "overleaf-axi refs delete <project> <key>"
+    },
+    {
+      "id": "refs-has",
+      "feature": "See whether the project has a DOI already",
+      "status": "covered",
+      "command": "overleaf-axi refs has <project> <doi>"
+    },
+    {
+      "id": "review-list",
+      "feature": "See all comments, open and resolved",
+      "status": "covered",
+      "command": "overleaf-axi review list <project>"
+    },
+    {
+      "id": "review-view",
+      "feature": "Read one comment with its answers and the text around it",
+      "status": "covered",
+      "command": "overleaf-axi review view <project> <comment>"
+    },
+    {
+      "id": "review-add",
+      "feature": "Put a comment on words",
+      "status": "covered",
+      "command": "overleaf-axi review add <project> <path>"
+    },
+    {
+      "id": "review-reply",
+      "feature": "Answer, change an answer, delete one",
+      "status": "covered",
+      "command": "overleaf-axi review reply <project> <comment>, overleaf-axi review edit <project> <comment>, overleaf-axi review unsay <project> <comment> <message>"
+    },
+    {
+      "id": "review-resolve",
+      "feature": "Resolve a comment and open it again",
+      "status": "covered",
+      "command": "overleaf-axi review resolve <project> <comment>, overleaf-axi review reopen <project> <comment>"
+    },
+    {
+      "id": "review-delete",
+      "feature": "Delete a comment",
+      "status": "covered",
+      "command": "overleaf-axi review delete <project> <comment>"
+    },
+    {
+      "id": "review-changes",
+      "feature": "See the tracked changes",
+      "status": "covered",
+      "command": "overleaf-axi review changes <project>"
+    },
+    {
+      "id": "review-decide",
+      "feature": "Accept and reject tracked changes",
+      "status": "built",
+      "command": "overleaf-axi review accept <project> <change>, overleaf-axi review reject <project> <change>",
+      "reason": "no-live-instance: tracked changes exist only in projects whose owner has a paid plan"
+    },
+    {
+      "id": "review-track",
+      "feature": "Turn tracking on and off",
+      "status": "built",
+      "command": "overleaf-axi review track <project> <state>",
+      "reason": "no-live-instance: the free plan answers 403"
+    },
+    {
+      "id": "share-list",
+      "feature": "See members, invitations, requests and links",
+      "status": "covered",
+      "command": "overleaf-axi share list <project>"
+    },
+    {
+      "id": "share-link",
+      "feature": "Turn the links on and off",
+      "status": "covered",
+      "command": "overleaf-axi share link <project> <state>"
+    },
+    {
+      "id": "share-invite",
+      "feature": "Invite somebody, send it again, take it back",
+      "status": "built",
+      "command": "overleaf-axi share invite <project> <email>, overleaf-axi share resend <project> <person>, overleaf-axi share uninvite <project> <person>",
+      "reason": "reaches-people: the other person gets a message or loses a right"
+    },
+    {
+      "id": "share-role",
+      "feature": "Change what a member may do, take a member out",
+      "status": "built",
+      "command": "overleaf-axi share role <project> <person>, overleaf-axi share remove <project> <person>",
+      "reason": "reaches-people: the other person gets a message or loses a right"
+    },
+    {
+      "id": "share-request",
+      "feature": "Grant or decline a request for more rights",
+      "status": "built",
+      "command": "overleaf-axi share grant <project> <person>, overleaf-axi share decline <project> <person>",
+      "reason": "reaches-people: the other person gets a message or loses a right"
+    },
+    {
+      "id": "share-ask",
+      "feature": "Ask the owner for more rights",
+      "status": "built",
+      "command": "overleaf-axi share ask <project>",
+      "reason": "reaches-people: the other person gets a message or loses a right"
+    },
+    {
+      "id": "share-accept",
+      "feature": "Accept an invitation",
+      "status": "built",
+      "command": "overleaf-axi share accept <invitation>",
+      "reason": "reaches-people: the other person gets a message or loses a right"
+    },
+    {
+      "id": "share-transfer",
+      "feature": "Make a member the owner",
+      "status": "built",
+      "command": "overleaf-axi share transfer <project> <person>",
+      "reason": "reaches-people: the other person gets a message or loses a right"
+    },
+    {
+      "id": "sync-pull",
+      "feature": "Get a project into a folder, or what is new there",
+      "status": "covered",
+      "command": "overleaf-axi sync pull <project>"
+    },
+    {
+      "id": "sync-both",
+      "feature": "Bring folder and project together",
+      "status": "covered",
+      "command": "overleaf-axi sync both"
+    },
+    {
+      "id": "sync-push",
+      "feature": "Send what was changed in the folder",
+      "status": "covered",
+      "command": "overleaf-axi sync push"
+    },
+    {
+      "id": "sync-status",
+      "feature": "See what differs between folder and project",
+      "status": "covered",
+      "command": "overleaf-axi sync status, overleaf-axi sync diff"
+    },
+    {
+      "id": "sync-link",
+      "feature": "Join a folder that is there to a project",
+      "status": "covered",
+      "command": "overleaf-axi sync link <project>"
+    },
+    {
+      "id": "tag-list",
+      "feature": "See the tags",
+      "status": "covered",
+      "command": "overleaf-axi tags list"
+    },
+    {
+      "id": "tag-change",
+      "feature": "Make, rename, recolour and delete a tag",
+      "status": "covered",
+      "command": "overleaf-axi tags create <tag>, overleaf-axi tags edit <tag>, overleaf-axi tags delete <tag>"
+    },
+    {
+      "id": "tag-put",
+      "feature": "Put a tag on projects and take it off",
+      "status": "covered",
+      "command": "overleaf-axi tags add <tag> <project>, overleaf-axi tags remove <tag> <project>"
+    },
+    {
+      "id": "template-search",
+      "feature": "Search the gallery",
+      "status": "covered",
+      "command": "overleaf-axi templates search <words>"
+    },
+    {
+      "id": "template-list",
+      "feature": "Go through the newest or those of a tag",
+      "status": "covered",
+      "command": "overleaf-axi templates list, overleaf-axi templates tags"
+    },
+    {
+      "id": "template-view",
+      "feature": "See a template with its source",
+      "status": "covered",
+      "command": "overleaf-axi templates view <template>"
+    },
+    {
+      "id": "template-pdf",
+      "feature": "Save its PDF",
+      "status": "covered",
+      "command": "overleaf-axi templates pdf <template>"
+    },
+    {
+      "id": "template-use",
+      "feature": "Make a project of it",
+      "status": "covered",
+      "command": "overleaf-axi templates use <template>"
+    }
+  ],
+  "needs_role": [
+    {
+      "id": "track-own",
+      "feature": "Write own changes as tracked changes",
+      "reason": "a paid plan of the project's owner (the free plan answers 403 to `track_changes`)"
+    },
+    {
+      "id": "github-sync",
+      "feature": "Keep a project in step with a GitHub repository",
+      "reason": "a paid plan of the project's owner (the page shows an offer to buy)"
+    },
+    {
+      "id": "dropbox-sync",
+      "feature": "Keep all projects in step with Dropbox",
+      "reason": "a paid plan of the project's owner (the page shows an offer to buy)"
+    },
+    {
+      "id": "git-access",
+      "feature": "Clone a project with git",
+      "reason": "a paid plan of the project's owner (the page shows an offer to buy); `sync` does the same work"
+    },
+    {
+      "id": "reference-managers",
+      "feature": "Link Zotero, Mendeley or Papers",
+      "reason": "a paid plan of the project's owner (the page shows an offer to buy)"
+    },
+    {
+      "id": "symbol-palette",
+      "feature": "Pick symbols from a palette",
+      "reason": "a paid plan of the project's owner; an agent writes the command itself"
+    },
+    {
+      "id": "full-history",
+      "feature": "See the history beyond the last 24 hours",
+      "reason": "a paid plan of the project's owner (`account view` prints it)"
+    }
+  ],
+  "needs_browser": [],
+  "built_reasons": {
+    "no-live-instance": "the site has no instance of it that this account can reach (nothing to compare with)",
+    "account-change": "it would change the account itself: name, email address, password, membership",
+    "reaches-people": "it would notify or affect real people outside the test area"
+  }
+}

@@ -1,0 +1,31 @@
+{
+ "fixture_version": 1,
+ "id": "room-open",
+ "feature": "open the live channel of a project",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://www.overleaf.com",
+  "path": "/socket.io/1/",
+  "query": {
+   "projectId": "string",
+   "t?": "string"
+  },
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "text/plain; charset=utf-8"
+  },
+  "body_kind": "text",
+  "body": "s1:60:60:websocket,xhr-polling",
+  "shape": null
+ }
+}

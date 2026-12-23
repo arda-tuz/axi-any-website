@@ -1,0 +1,69 @@
+{
+ "fixture_version": 1,
+ "id": "people-restricted",
+ "feature": "whom the account restricted",
+ "captured_at": "2026-12-23T09:47:03.653Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.threads.com",
+  "path": "/api/graphql",
+  "query": {},
+  "discriminator": {
+   "in": "body",
+   "key": "fb_api_req_friendly_name",
+   "value": "BarcelonaRestrictedListDialogQuery"
+  },
+  "headers": [
+   "accept",
+   "x-ig-app-id",
+   "content-type",
+   "x-csrftoken",
+   "cookie"
+  ],
+  "body": {
+   "kind": "form",
+   "shape": {
+    "fb_api_req_friendly_name": "string",
+    "doc_id": "string",
+    "variables": "string",
+    "fb_dtsg": "string"
+   }
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "data": {
+     "users": [
+      {
+       "username": "string",
+       "full_name": "string",
+       "pk": "string",
+       "id": "string"
+      }
+     ]
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "data": {
+     "users": [
+      {
+       "username": "text 1",
+       "full_name": "text 2",
+       "pk": "10000000003",
+       "id": "10000000003"
+      }
+     ]
+    }
+   }
+  }
+ }
+}

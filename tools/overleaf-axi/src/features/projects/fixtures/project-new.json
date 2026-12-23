@@ -1,0 +1,49 @@
+{
+ "fixture_version": 1,
+ "id": "project-new",
+ "feature": "make an empty project or the example",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.overleaf.com",
+  "path": "/project/new",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "projectName": "string",
+    "template": "string"
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "project_id": "string",
+   "owner": {
+    "first_name": "string",
+    "last_name": "string",
+    "email": "string",
+    "_id": "string"
+   }
+  },
+  "body": {
+   "project_id": "aaaaaaaaaaaaaaaaaaaaaaa1",
+   "owner": {
+    "first_name": "text 2",
+    "last_name": "text 3",
+    "email": "user4@example.test",
+    "_id": "aaaaaaaaaaaaaaaaaaaaaaa5"
+   }
+  }
+ }
+}

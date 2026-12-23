@@ -1,0 +1,39 @@
+{
+  "live_check_version": 1,
+  "row": "account-contacts",
+  "command": [
+    "overleaf-axi",
+    "account",
+    "contacts"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://www.overleaf.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 485,
+    "lines": 11,
+    "sha256": "f1f03ee0b85f41496531fb583c48f1e69ab9e3296226b8be5b7fbcb31020b377",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "as_of": "string",
+      "count": "string",
+      "showing": "string",
+      "open": "string",
+      "contacts": [
+        {
+          "person": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

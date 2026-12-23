@@ -261,3 +261,136 @@ test("request styles the example does not use: RPC with the method in the query,
     await w.close();
   }
 });
+
+test("a site whose spaces have hosts of their own: a call names the space, and the session goes to the site's own hosts only", { timeout: 120_000 }, async () => {
+  edit(SITE_TS(), (text) => text.replace('files: { origin: "https://static.bookshop.example" }', 'files: { origin: "https://static.bookshop.example" }, branch: { origin: "https://bookshop.example", spaces: true, cookies: true }'));
+  edit(API_TS(), (text) => text.replace('  "page-home":', '  "branch-hours": rest("GET", "/api/hours", { host: "branch", summary: "when one branch is open" }),\n  "page-home":'));
+  await rebuild();
+  const { world: w } = await world();
+  try {
+    await w.signIn();
+    const plan = async (space: string): Promise<{ request: string; headers: string[] }> => (await w.run(["api", "branch-hours", "--space", space, "--dry-run", "--json"])).json().would_send;
+    const below = await plan("Harbour");
+    assert.equal(below.request, "GET (Harbour) /api/hours");
+    assert.ok(below.headers.includes("cookie"));
+    // A branch with a domain of its own is another site: it never sees the session.
+    assert.ok(!(await plan("www.harbour-books.example")).headers.includes("cookie"));
+    // The test world has no address for this host, so the refusal names the one that would have been asked.
+    assert.match((await w.run(["api", "branch-hours", "--space", "Harbour"])).stdout, /harbour\.bookshop\.example was not asked/);
+    assert.match((await w.run(["api", "branch-hours", "--space", "www.harbour-books.example"])).stdout, /www\.harbour-books\.example was not asked/);
+    for (const wrong of ["a/b", "user@evil.example", "127.0.0.1", "x:80", "-a"]) assert.match((await w.run(["api", "branch-hours", `--space=${wrong}`])).stdout, /is not the address of a space/, wrong);
+    const other = await w.run(["api", "me", "--space", "Harbour"]);
+    assert.equal(other.code, 2, other.stdout);
+    assert.match(other.stdout, /--space is for operations of one space/);
+  } finally {
+    await w.close();
+  }
+});
+
+test("a space that moved to another host: a read goes on there, with the session only where the site definition covers the host; a write does not", { timeout: 120_000 }, async () => {
+  edit(SITE_TS(), (text) =>
+    text
+      .replace('files: { origin: "https://static.bookshop.example" }', 'files: { origin: "https://static.bookshop.example" }, branch: { origin: "https://bookshop.example", spaces: true, cookies: true }')
+      .replace('csrf: { send: { header: "x-csrf-token" }, on: "writes",', 'csrf: { send: { header: "x-csrf-token" }, hosts: ["main", "branch"],'),
+  );
+  edit(API_TS(), (text) => text.replace('  "page-home":', '  "branch-books": rest("GET", "/api/books", { host: "branch", cache: 60 }),\n  "branch-rename": rest("PATCH", "/api/books/{id}", { host: "branch" }),\n  "page-home":'));
+  edit(join(copy.root, BOOKS, "commands.ts"), (text) =>
+    text
+      .replace("const books: Group = {", 'const branch: Command = { spec: { path: "books branch", summary: "Two reads of one branch", examples: ["bookshop-axi books branch"] }, run: async () => ({ totals: [num(dict(await api.call("branch-books" as "books-list", { space: "harbour", query: { limit: 3 } })).total), num(dict(await api.call("branch-books" as "books-list", { space: "harbour", query: { limit: 4 } })).total)] }) };\n\nconst books: Group = {')
+      .replace("rename, sample },", "rename, sample, branch },"),
+  );
+  await rebuild();
+  const { world: w } = await world();
+  w.env.BOOKSHOP_AXI_BASE_URL_BRANCH = w.env.BOOKSHOP_AXI_BASE_URL as string;
+  // The test world stands in for every host, so the answer is what tells them apart: first the old address, then the new one.
+  const movesTo = (...places: string[]): void => w.fake.handle("books-list", () => (places.length ? { status: 301, headers: { location: places.shift() as string }, body: {}, unchecked: true } : undefined));
+  const ask = async (space: string, ...more: string[]) => (await w.run(["api", "branch-books", "--space", space, "--query", "limit=2", "--json", ...more])).json();
+  const got = () => w.fake.sent("books-list").map(({ headers, query }) => [Boolean(headers.cookie), Boolean(headers["x-csrf-token"]), query.limit]);
+  try {
+    await w.signIn();
+    w.fake.requireSession(() => true);
+    movesTo("https://harbour-books.example/api/books?limit=2");
+    assert.equal((await ask("harbour")).status, 200);
+    assert.deepEqual(got(), [[true, true, "2"], [false, false, "2"]], "neither cookie nor token leaves the site");
+
+    w.fake.clear();
+    movesTo("https://quay.bookshop.example/api/books");
+    assert.equal((await ask("harbour")).status, 200);
+    assert.deepEqual(got(), [[true, true, "2"], [true, true, "2"]], "a host below the site's own origin gets the session");
+
+    // The second read of a run goes to the new address at once, and what was kept is found again without asking the old one.
+    w.fake.clear();
+    movesTo("https://harbour-books.example/api/books");
+    assert.deepEqual((await w.run(["books", "branch", "--json"])).json().totals, [45, 45]);
+    assert.deepEqual(got(), [[true, true, "3"], [false, false, "3"], [false, false, "4"]]);
+    assert.deepEqual((await w.run(["books", "branch", "--json"])).json().totals, [45, 45]);
+    assert.equal(got().length, 3, "both answers are kept under the name that was asked for");
+
+    // A redirect to another path, to an address of numbers or to another port is no new home; neither is a temporary one.
+    for (const place of ["https://harbour-books.example/welcome", "https://10.0.0.1/api/books", "https://harbour-books.example:8443/api/books", "http://harbour-books.example/api/books"]) {
+      w.fake.clear();
+      movesTo(place);
+      assert.match((await ask("harbour")).error, /answered with a redirect \(HTTP 301\)/, place);
+      assert.equal(got().length, 1);
+    }
+    // Hosts that send to each other end after three moves.
+    w.fake.clear();
+    movesTo(...Array.from({ length: 9 }, (_, i) => `https://shop${i}.example/api/books`));
+    assert.match((await ask("harbour")).error, /answered with a redirect/);
+    assert.equal(got().length, 4);
+
+    w.fake.clear();
+    w.fake.override("book-rename", { status: 301, headers: { location: "https://harbour-books.example/api/books/b-101" }, body: {}, unchecked: true }, 1);
+    const write = (await w.run(["api", "branch-rename", "--space", "harbour", "--path", "id=b-101", "-p", "title=x", "--json"])).json();
+    assert.match(write.error, /answered with a redirect/);
+    assert.equal(w.fake.sent("book-rename").length, 1);
+  } finally {
+    await w.close();
+  }
+});
+
+test("NOT_FOUND carries the help lines of the site definition, for the site's own words and for a bare 404; a hook that knows nothing adds none", { timeout: 120_000 }, async () => {
+  edit(SITE_TS(), (text) => text.replace("  hooks: {", '  hooks: {\n    notFoundHelp: ({ operation }) => (operation.startsWith("book-") ? ["Find it: `bookshop-axi books --q <words>`"] : undefined),'));
+  await rebuild();
+  const { world: w } = await world();
+  try {
+    await w.signIn();
+    const gone = (await w.run(["api", "book-get", "--path", "id=b-999", "--json"])).json();
+    assert.deepEqual([gone.code, gone.error, gone.help], ["NOT_FOUND", "there is no book with this id", ["Find it: `bookshop-axi books --q <words>`"]]);
+    w.fake.override("book-get", { status: 404, body: "gone" }, 1);
+    const bare = (await w.run(["api", "book-get", "--path", "id=b-101", "--json"])).json();
+    assert.deepEqual([bare.code, bare.help], ["NOT_FOUND", ["Find it: `bookshop-axi books --q <words>`"]]);
+    w.fake.override("shelf-list", { status: 404, body: "gone" }, 1);
+    const other = (await w.run(["api", "shelf-list", "--json"])).json();
+    assert.deepEqual([other.code, other.help], ["NOT_FOUND", undefined]);
+  } finally {
+    await w.close();
+  }
+});
+
+test("a site nobody signs in to: no auth command, no session to store, the commands work at once", { timeout: 120_000 }, async () => {
+  edit(SITE_TS(), (text) =>
+    text
+      .replace('  origin: "https://bookshop.example",', '  sessionless: true,\n  origin: "https://bookshop.example",')
+      .replace(/requiredCookies: \["sid"\],[\s\S]*?\n  \},\n  hooks:/, "requiredCookies: [],\n  },\n  hooks:")
+      .replace(/    whoami: async[\s\S]*?\n    \},\n/, ""),
+  );
+  await rebuild();
+  const w = await openWorld(copy.root);
+  try {
+    const list = await w.run(["books"]);
+    assert.equal(list.code, 0, list.stdout);
+    assert.equal(w.fake.sent("books-list")[0]?.headers.cookie, undefined);
+    assert.equal((await w.run([])).code, 0, "the home view asks for no session");
+    assert.equal((await w.run(["auth", "status"])).code, 2);
+    assert.doesNotMatch((await w.run(["--help"])).stdout, /auth/);
+    assert.match((await w.run(["config"])).stdout, /none needed/);
+    assert.match((await w.run(["doctor", "--json"])).stdout, /"check": "contract/);
+    assert.equal((await runIn(copy, "npm", ["run", "build:skills"])).code, 0);
+    const skill = readFileSync(join(copy.root, "skills", "bookshop-axi", "SKILL.md"), "utf8");
+    assert.doesNotMatch(skill, /AUTH_REQUIRED|auth --help|who is signed in/);
+    assert.match(skill, /is the home view: where to begin and what is there now/);
+  } finally {
+    await w.close();
+  }
+});

@@ -1,0 +1,38 @@
+{
+ "fixture_version": 1,
+ "id": "lib-restore",
+ "feature": "take entries out of the trash",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.overleaf.com",
+  "path": "/library/references/restore",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "ids": [
+     "string"
+    ]
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "restoredCount": "number"
+  },
+  "body": {
+   "restoredCount": 1
+  }
+ }
+}

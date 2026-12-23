@@ -1,0 +1,40 @@
+{
+  "live_check_version": 1,
+  "row": "people-follow",
+  "command": [
+    "substack-axi",
+    "people",
+    "follow",
+    "<person>"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://substack.com",
+  "exit_code": 0,
+  "requests": 3,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 258,
+    "lines": 7,
+    "sha256": "3cc4ac05a80028fa5512342d37adc9165be94646e5ce8fa75491e0acb7cea14b",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "before": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

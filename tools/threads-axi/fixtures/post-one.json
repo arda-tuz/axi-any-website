@@ -1,0 +1,553 @@
+{
+ "fixture_version": 1,
+ "id": "post-one",
+ "feature": "one post",
+ "captured_at": "2026-12-23T09:46:37.650Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.threads.com",
+  "path": "/api/graphql",
+  "query": {},
+  "discriminator": {
+   "in": "body",
+   "key": "fb_api_req_friendly_name",
+   "value": "BarcelonaPostPageTargetQuery"
+  },
+  "headers": [
+   "accept",
+   "x-ig-app-id",
+   "content-type",
+   "x-csrftoken",
+   "cookie"
+  ],
+  "body": {
+   "kind": "form",
+   "shape": {
+    "fb_api_req_friendly_name": "string",
+    "doc_id": "string",
+    "variables": "string",
+    "fb_dtsg": "string"
+   }
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "media": {
+     "pk": "string",
+     "id": "string",
+     "user": {
+      "friendship_status": {
+       "following": "boolean",
+       "followed_by": "boolean",
+       "outgoing_request": "boolean",
+       "muting": "boolean",
+       "blocking": "boolean"
+      },
+      "pk": "string",
+      "username": "string",
+      "text_post_app_is_private": "boolean",
+      "interop_messaging_user_fbid": "string",
+      "id": "string",
+      "biography": "string",
+      "full_name": "string",
+      "is_verified": "boolean"
+     },
+     "text_post_app_info": {
+      "is_reply": "boolean",
+      "id": "string",
+      "is_ghost_post": "boolean",
+      "self_thread_info": {
+       "self_thread_length": "number",
+       "id": "string",
+       "post_position_in_self_thread": "number"
+      },
+      "is_spoiler_media": "boolean",
+      "share_info": {
+       "quoted_attachment_post": "null",
+       "can_repost": "boolean",
+       "is_reposted_by_viewer": "boolean",
+       "can_quote_post": "boolean",
+       "quoted_post": {
+        "text_post_app_info": {
+         "tag_header": "null",
+         "id": "string",
+         "is_post_unavailable": "boolean",
+         "is_ghost_post": "boolean",
+         "self_thread_info": {
+          "self_thread_length": "number",
+          "id": "string",
+          "post_position_in_self_thread": "number"
+         },
+         "is_spoiler_media": "boolean",
+         "share_info": {
+          "quoted_attachment_post": "null",
+          "can_repost": "boolean",
+          "is_reposted_by_viewer": "boolean",
+          "can_quote_post": "boolean",
+          "quoted_post": "null"
+         },
+         "reply_control": "string",
+         "direct_reply_count": "number",
+         "has_viewer_replied": "boolean",
+         "is_reply": "boolean",
+         "can_reply": "boolean",
+         "repost_count": "number",
+         "__typename": "string",
+         "quote_count": "number",
+         "reshare_count": "number",
+         "link_preview_attachment": "null",
+         "snippet_attachment_info": "null",
+         "text_fragments": {
+          "fragments": [
+           {
+            "plaintext": "string"
+           }
+          ]
+         },
+         "reply_to_author": "null"
+        },
+        "id": "string",
+        "caption": {
+         "pk": "string",
+         "text": "string"
+        },
+        "code": "string",
+        "user": {
+         "username": "string",
+         "id": "string",
+         "pk": "string",
+         "friendship_status": {
+          "followed_by": "boolean",
+          "following": "boolean",
+          "outgoing_request": "boolean"
+         },
+         "interop_messaging_user_fbid": "string",
+         "biography": "string",
+         "full_name": "string",
+         "is_verified": "boolean",
+         "text_post_app_is_private": "boolean"
+        },
+        "media_type": "number",
+        "original_height": "number",
+        "original_width": "number",
+        "pk": "string",
+        "image_versions2": {
+         "candidates": []
+        },
+        "video_versions": "null",
+        "is_paid_partnership": "boolean",
+        "caption_is_edited": "boolean",
+        "carousel_media": "null",
+        "accessibility_caption": "null",
+        "permalink": "string",
+        "video_dash_manifest": "null",
+        "caption_add_on": "null",
+        "fbid": "string",
+        "has_liked": "boolean",
+        "like_count": "number",
+        "taken_at": "number",
+        "has_viewer_saved": "null",
+        "giphy_media_info": "null",
+        "gen_ai_detection_method": {},
+        "like_and_view_counts_disabled": "boolean"
+       },
+       "reposted_post": "null"
+      },
+      "tag_header": {
+       "id": "string",
+       "display_name": "string",
+       "is_community": "boolean",
+       "tag_cluster_name": "string",
+       "name": "string",
+       "users_with_tag_count": "null|number"
+      },
+      "reply_control": "string",
+      "direct_reply_count": "number",
+      "has_viewer_replied": "boolean",
+      "can_reply": "boolean",
+      "repost_count": "number",
+      "__typename": "string",
+      "quote_count": "number",
+      "reshare_count": "null|number",
+      "link_preview_attachment": {
+       "title": "string",
+       "url": "string",
+       "display_url": "string",
+       "description": "null",
+       "raw_url": "string"
+      },
+      "snippet_attachment_info": "null",
+      "text_fragments": {
+       "fragments": [
+        {
+         "plaintext": "string"
+        }
+       ]
+      },
+      "reply_to_author": {
+       "username": "string",
+       "id": "string"
+      },
+      "hush_info": "null",
+      "pinned_post_info": {
+       "is_pinned_to_parent_post": "boolean",
+       "is_pinned_to_profile": "boolean"
+      },
+      "is_post_unavailable": "boolean",
+      "is_reply_approval_enabled": "boolean"
+     },
+     "code": "string",
+     "media_type": "number",
+     "original_height": "number",
+     "original_width": "number",
+     "image_versions2": {
+      "candidates": [
+       {
+        "height": "number",
+        "url": "string",
+        "width": "number"
+       }
+      ]
+     },
+     "video_versions": [
+      {
+       "height": "number",
+       "type": "number",
+       "url": "string",
+       "width": "number"
+      }
+     ],
+     "is_paid_partnership": "boolean",
+     "caption": {
+      "text": "string",
+      "pk": "string"
+     },
+     "caption_is_edited": "boolean",
+     "carousel_media": [
+      {
+       "text_post_app_info": {
+        "id": "string",
+        "share_info": {
+         "quoted_post": "null"
+        }
+       },
+       "accessibility_caption": "null|string",
+       "giphy_media_info": "null",
+       "video_dash_manifest": "null|string",
+       "image_versions2": {
+        "candidates": [
+         {
+          "url": "string",
+          "height": "number",
+          "width": "number"
+         }
+        ]
+       },
+       "media_type": "number",
+       "original_height": "number",
+       "original_width": "number",
+       "pk": "string",
+       "video_versions": [
+        {
+         "type": "number",
+         "url": "string",
+         "__typename": "string"
+        }
+       ],
+       "id": "string",
+       "code": "string",
+       "fbid": "string",
+       "user": {
+        "pk": "string",
+        "id": "string"
+       }
+      }
+     ],
+     "accessibility_caption": "null|string",
+     "permalink": "string",
+     "video_dash_manifest": "null|string",
+     "caption_add_on": {
+      "poll": {
+       "__typename": "string",
+       "expires_at": "number",
+       "finished": "boolean",
+       "tallies": [
+        {
+         "count": "number",
+         "text": "string"
+        }
+       ],
+       "viewer_can_vote": "boolean",
+       "viewer_vote": "null",
+       "id": "string"
+      }
+     },
+     "fbid": "string",
+     "has_liked": "boolean",
+     "like_count": "number",
+     "taken_at": "number",
+     "has_viewer_saved": "boolean|null",
+     "giphy_media_info": "null",
+     "gen_ai_detection_method": {},
+     "like_and_view_counts_disabled": "boolean"
+    },
+    "viewer": {
+     "user": {
+      "text_post_app_is_private": "boolean",
+      "id": "string",
+      "pk": "string",
+      "profile_tags": {
+       "edges": [
+        {
+         "node": {
+          "display_name": "string",
+          "id": "string"
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "media": {
+     "pk": "1000000000000000001",
+     "id": "text 2",
+     "user": {
+      "friendship_status": {
+       "following": false,
+       "followed_by": false,
+       "outgoing_request": false,
+       "muting": false,
+       "blocking": false
+      },
+      "pk": "10000000003",
+      "username": "text 4",
+      "text_post_app_is_private": false,
+      "interop_messaging_user_fbid": "10000000000000005",
+      "id": "10000000003",
+      "biography": "",
+      "full_name": "text 6",
+      "is_verified": false
+     },
+     "text_post_app_info": {
+      "is_reply": false,
+      "id": "text 7",
+      "is_ghost_post": false,
+      "self_thread_info": {
+       "self_thread_length": 8,
+       "id": "10000000000000009",
+       "post_position_in_self_thread": 10
+      },
+      "is_spoiler_media": false,
+      "share_info": {
+       "quoted_attachment_post": null,
+       "can_repost": true,
+       "is_reposted_by_viewer": false,
+       "can_quote_post": true,
+       "quoted_post": null,
+       "reposted_post": null
+      },
+      "tag_header": {
+       "id": "10000000000000011",
+       "display_name": "text 12",
+       "is_community": true,
+       "tag_cluster_name": "text 12",
+       "name": "text 13",
+       "users_with_tag_count": 14
+      },
+      "reply_control": "text 15",
+      "direct_reply_count": 8,
+      "has_viewer_replied": false,
+      "can_reply": true,
+      "repost_count": 0,
+      "__typename": "XDTTextPostAppMediaInfo",
+      "quote_count": 0,
+      "reshare_count": 16,
+      "link_preview_attachment": null,
+      "snippet_attachment_info": null,
+      "text_fragments": {
+       "fragments": [
+        {
+         "plaintext": "text 17"
+        }
+       ]
+      },
+      "reply_to_author": null,
+      "hush_info": null,
+      "pinned_post_info": {
+       "is_pinned_to_parent_post": false,
+       "is_pinned_to_profile": false
+      },
+      "is_post_unavailable": false,
+      "is_reply_approval_enabled": false
+     },
+     "code": "text 18",
+     "media_type": 19,
+     "original_height": 20,
+     "original_width": 21,
+     "image_versions2": {
+      "candidates": [
+       {
+        "height": 20,
+        "url": "https://example.test/synthesized/22",
+        "width": 21
+       },
+       {
+        "height": 23,
+        "url": "https://example.test/synthesized/24",
+        "width": 25
+       }
+      ]
+     },
+     "video_versions": null,
+     "is_paid_partnership": false,
+     "caption": {
+      "text": "text 17",
+      "pk": "10000000000000026"
+     },
+     "caption_is_edited": false,
+     "carousel_media": [
+      {
+       "text_post_app_info": {
+        "id": "text 27",
+        "share_info": {
+         "quoted_post": null
+        }
+       },
+       "accessibility_caption": null,
+       "giphy_media_info": null,
+       "video_dash_manifest": "<p>synthesized text 28</p>",
+       "image_versions2": {
+        "candidates": [
+         {
+          "url": "https://example.test/synthesized/22",
+          "height": 20,
+          "width": 21
+         },
+         {
+          "url": "https://example.test/synthesized/24",
+          "height": 23,
+          "width": 25
+         }
+        ]
+       },
+       "media_type": 29,
+       "original_height": 30,
+       "original_width": 31,
+       "pk": "1000000000000000032",
+       "video_versions": [
+        {
+         "type": 33,
+         "url": "https://example.test/synthesized/34",
+         "__typename": "XDTVideoVersion"
+        },
+        {
+         "type": 35,
+         "url": "https://example.test/synthesized/34",
+         "__typename": "XDTVideoVersion"
+        },
+        {
+         "type": 36,
+         "url": "https://example.test/synthesized/34",
+         "__typename": "XDTVideoVersion"
+        }
+       ],
+       "id": "text 37",
+       "code": "text 38",
+       "fbid": "10000000000000039",
+       "user": {
+        "pk": "10000000003",
+        "id": "10000000003"
+       }
+      },
+      {
+       "text_post_app_info": {
+        "id": "text 40",
+        "share_info": {
+         "quoted_post": null
+        }
+       },
+       "accessibility_caption": null,
+       "giphy_media_info": null,
+       "video_dash_manifest": "<p>synthesized text 41</p>",
+       "image_versions2": {
+        "candidates": [
+         {
+          "url": "https://example.test/synthesized/42",
+          "height": 20,
+          "width": 21
+         },
+         {
+          "url": "https://example.test/synthesized/43",
+          "height": 23,
+          "width": 25
+         }
+        ]
+       },
+       "media_type": 29,
+       "original_height": 30,
+       "original_width": 31,
+       "pk": "1000000000000000044",
+       "video_versions": [
+        {
+         "type": 33,
+         "url": "https://example.test/synthesized/45",
+         "__typename": "XDTVideoVersion"
+        },
+        {
+         "type": 35,
+         "url": "https://example.test/synthesized/45",
+         "__typename": "XDTVideoVersion"
+        },
+        {
+         "type": 36,
+         "url": "https://example.test/synthesized/45",
+         "__typename": "XDTVideoVersion"
+        }
+       ],
+       "id": "text 46",
+       "code": "text 47",
+       "fbid": "10000000000000048",
+       "user": {
+        "pk": "10000000003",
+        "id": "10000000003"
+       }
+      }
+     ],
+     "accessibility_caption": "text 49",
+     "permalink": "https://example.test/synthesized/50",
+     "video_dash_manifest": null,
+     "caption_add_on": null,
+     "fbid": "10000000000000051",
+     "has_liked": false,
+     "like_count": 52,
+     "taken_at": 981173159,
+     "has_viewer_saved": null,
+     "giphy_media_info": null,
+     "gen_ai_detection_method": {},
+     "like_and_view_counts_disabled": false
+    },
+    "viewer": {
+     "user": {
+      "text_post_app_is_private": true,
+      "id": "10000000054",
+      "pk": "10000000054",
+      "profile_tags": {
+       "edges": []
+      }
+     }
+    }
+   }
+  }
+ }
+}

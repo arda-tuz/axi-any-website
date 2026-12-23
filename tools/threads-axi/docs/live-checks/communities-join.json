@@ -1,0 +1,40 @@
+{
+  "live_check_version": 1,
+  "row": "communities-join",
+  "command": [
+    "threads-axi",
+    "communities",
+    "join",
+    "<community>"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://www.threads.com",
+  "exit_code": 0,
+  "requests": 3,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 269,
+    "lines": 7,
+    "sha256": "cf1e15c84c3ed9312ab3b68f6a91338218ae80df0ec04e50e336cceff4630752",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "before": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

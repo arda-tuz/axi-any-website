@@ -1,0 +1,69 @@
+{
+ "fixture_version": 1,
+ "id": "messages-count",
+ "feature": "how many conversations are unread",
+ "captured_at": "2026-12-23T09:46:35.190Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.threads.com",
+  "path": "/api/graphql",
+  "query": {},
+  "discriminator": {
+   "in": "body",
+   "key": "fb_api_req_friendly_name",
+   "value": "useBarcelonaMessagesGetBadgeCountQuery"
+  },
+  "headers": [
+   "accept",
+   "x-ig-app-id",
+   "content-type",
+   "x-csrftoken",
+   "cookie"
+  ],
+  "body": {
+   "kind": "form",
+   "shape": {
+    "fb_api_req_friendly_name": "string",
+    "doc_id": "string",
+    "variables": "string",
+    "fb_dtsg": "string"
+   }
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "get_slide_mailbox_for_iris_subscription": {
+     "threads_by_folder": {
+      "edges": [],
+      "page_info": {
+       "end_cursor": "null",
+       "has_next_page": "boolean"
+      }
+     },
+     "id": "string"
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "get_slide_mailbox_for_iris_subscription": {
+     "threads_by_folder": {
+      "edges": [],
+      "page_info": {
+       "end_cursor": null,
+       "has_next_page": false
+      }
+     },
+     "id": "10000000000000001"
+    }
+   }
+  }
+ }
+}

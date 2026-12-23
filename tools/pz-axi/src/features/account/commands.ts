@@ -716,6 +716,7 @@ const addEmail = defineWrite(api, {
     notes: ["Two requests: the account page (its emails, and whether it signs in with a school login, which asks no password), then the request", "The email joins the account only once its confirmation link is opened"],
     examples: [`${BIN} account add-email ada@example.org --dry-run`, `${BIN} account add-email ada@example.org --password-stdin < password.txt`],
   },
+  noDiff: `Piazza's account page lists an email only once its link is opened: \`${BIN} account settings\` shows it then`,
   plan: async (parsed) => {
     const email = positional(parsed, 0);
     if (!validEmail(email)) usage("You must enter a valid email.");
@@ -779,6 +780,7 @@ const password = defineWrite(api, {
     ],
     examples: [`${BIN} account password --dry-run`, `${BIN} account password < passwords.txt`],
   },
+  noDiff: "Piazza never shows a password, so there is nothing to compare",
   plan: async (parsed) => {
     const base = { target: "the password of the signed-in account", effect: "change the password (Save Password)", operation: "account-update", done: "changed the password" };
     if (isDryRun(parsed)) return { ...base, input: { body: { old_pass: "<the old password: line 1 of stdin>", pass: "<the new password: line 2 of stdin>" } } };
@@ -1191,6 +1193,7 @@ const logout = defineWrite(api, {
     notes: ["One request. Signing in again: `pz-axi auth login`, or `pz-axi auth import --browser <browser>` from a signed-in browser"],
     examples: [`${BIN} account logout --dry-run`, `${BIN} account logout`],
   },
+  noDiff: "the session it would read with is the one that ends",
   plan: async () => ({
     target: "the session of the signed-in account",
     effect: "log out: the session ends on the site for everything that shares it",
@@ -1215,6 +1218,7 @@ const bugReport = defineWrite(api, {
     notes: ["One request, two without --email (the account page gives the preferred email)"],
     examples: [`${BIN} account bug-report "deneme: the page does not load" --dry-run`, `${BIN} account bug-report "deneme" --email ada@example.org --class <id>`],
   },
+  noDiff: "a report goes to the Piazza team, and nothing this tool reads shows it afterwards",
   plan: async (parsed) => {
     const details = positional(parsed, 0);
     if (!details) usage("say what went wrong: the details are the report");
@@ -1245,6 +1249,7 @@ const contribute = defineWrite(api, {
     ],
     examples: [`${BIN} account contribute <class> --amount 2 --dry-run`, `${BIN} account contribute <class> --amount 10 --invoice --dry-run`],
   },
+  noDiff: "it starts a payment or asks for an invoice, and nothing this tool reads shows either afterwards",
   plan: async (parsed) => {
     const nid = classId(positional(parsed, 0));
     const amount = flagInt(parsed, "amount");

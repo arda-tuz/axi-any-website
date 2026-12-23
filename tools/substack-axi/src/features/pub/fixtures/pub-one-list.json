@@ -1,0 +1,148 @@
+{
+ "fixture_version": 1,
+ "id": "pub-one-list",
+ "feature": "one of these lists, with what is in it",
+ "captured_at": "2026-12-23T06:56:11.025Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://substack.com",
+  "path": "/api/v1/lists/{id}/{list}",
+  "query": {
+   "sample_recommendation_count": "string"
+  },
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "id": "number",
+   "publication_id": "number",
+   "name": "string",
+   "description": "string",
+   "created_at": "null|string",
+   "updated_at": "null|string",
+   "slug": "null|string",
+   "item_count": "number",
+   "link_url": "string",
+   "sample_recommendations": [
+    {
+     "description": "null|string",
+     "created_at": "string",
+     "updated_at": "string",
+     "id": "number",
+     "recommendedPublication": {
+      "id": "number",
+      "name": "string",
+      "subdomain": "string",
+      "custom_domain": "null|string",
+      "hero_text": "string",
+      "created_at": "string",
+      "copyright": "string",
+      "payments_state": "string",
+      "language": "null",
+      "author": {
+       "id": "number",
+       "name": "string",
+       "handle": "string",
+       "bio": "string"
+      },
+      "primaryUser": {
+       "id": "number",
+       "name": "string",
+       "handle": "string",
+       "bio": "string"
+      },
+      "author_name": "string"
+     }
+    }
+   ],
+   "is_saved": "boolean",
+   "share": {}
+  },
+  "body": {
+   "id": 0,
+   "publication_id": 1,
+   "name": "text 2",
+   "description": "text 3",
+   "slug": null,
+   "created_at": null,
+   "updated_at": null,
+   "item_count": 4,
+   "link_url": "https://example.test/synthesized/5",
+   "sample_recommendations": [
+    {
+     "description": "text 6",
+     "created_at": "2001-02-03T04:05:06.000Z",
+     "updated_at": "2001-02-03T04:05:06.000Z",
+     "id": 8,
+     "recommendedPublication": {
+      "id": 9,
+      "name": "text 10",
+      "subdomain": "text 11",
+      "custom_domain": null,
+      "hero_text": "text 12",
+      "created_at": "2001-02-03T04:05:06.000Z",
+      "copyright": "text 14",
+      "payments_state": "text 15",
+      "language": null,
+      "author": {
+       "id": 16,
+       "name": "text 14",
+       "handle": "text 11",
+       "bio": "text 17"
+      },
+      "primaryUser": {
+       "id": 16,
+       "name": "text 14",
+       "handle": "text 11",
+       "bio": "text 17"
+      },
+      "author_name": "text 14"
+     }
+    },
+    {
+     "description": "text 18",
+     "created_at": "2001-02-03T04:05:06.000Z",
+     "updated_at": "2001-02-03T04:05:06.000Z",
+     "id": 21,
+     "recommendedPublication": {
+      "id": 22,
+      "name": "text 23",
+      "subdomain": "text 24",
+      "custom_domain": "text 25",
+      "hero_text": "text 26",
+      "created_at": "2001-02-03T04:05:06.000Z",
+      "copyright": "text 28",
+      "payments_state": "text 15",
+      "language": null,
+      "author": {
+       "id": 29,
+       "name": "text 28",
+       "handle": "text 30",
+       "bio": "text 31"
+      },
+      "primaryUser": {
+       "id": 29,
+       "name": "text 28",
+       "handle": "text 30",
+       "bio": "text 31"
+      },
+      "author_name": "text 28"
+     }
+    }
+   ],
+   "is_saved": false,
+   "share": {}
+  }
+ }
+}

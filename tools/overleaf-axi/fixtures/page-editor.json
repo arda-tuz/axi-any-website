@@ -1,0 +1,28 @@
+{
+ "fixture_version": 1,
+ "id": "page-editor",
+ "feature": "the editor of a project, as a page",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://www.overleaf.com",
+  "path": "/project/{project}",
+  "query": {},
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "text/html; charset=utf-8"
+  },
+  "body_kind": "text",
+  "body": "<!DOCTYPE html><meta name=\"ol-project_id\" content=\"aaaaaaaaaaaaaaaaaaaaaa01\">",
+  "shape": null
+ }
+}

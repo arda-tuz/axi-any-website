@@ -1,0 +1,29 @@
+{
+  "live_check_version": 1,
+  "row": "person-requests",
+  "command": [
+    "threads-axi",
+    "people",
+    "requests"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://www.threads.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 158,
+    "lines": 4,
+    "sha256": "9d415ba0bdbb909efb528b54c6b46ba9b4e95154747315ab67817d2f0f02d90a",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "as_of": "string",
+      "people": "string"
+    }
+  }
+}

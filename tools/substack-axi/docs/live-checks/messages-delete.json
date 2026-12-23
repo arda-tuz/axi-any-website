@@ -1,0 +1,36 @@
+{
+  "live_check_version": 1,
+  "row": "messages-delete",
+  "command": [
+    "substack-axi",
+    "messages",
+    "delete",
+    "<conversation>",
+    "<message>"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://substack.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 207,
+    "lines": 5,
+    "sha256": "356d897a5be520146af6d3d6ce7bf87261ec1d9929893f905bd68ccdf85bf9c2",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "sent": "string"
+        }
+      ]
+    }
+  }
+}

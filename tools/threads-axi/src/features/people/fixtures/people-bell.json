@@ -1,0 +1,69 @@
+{
+ "fixture_version": 1,
+ "id": "people-bell",
+ "feature": "which posts of a person make a notification",
+ "captured_at": "2026-12-23T09:47:37.002Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.threads.com",
+  "path": "/api/graphql",
+  "query": {},
+  "discriminator": {
+   "in": "body",
+   "key": "fb_api_req_friendly_name",
+   "value": "BarcelonaProfileUserNotificationsDialogQuery"
+  },
+  "headers": [
+   "accept",
+   "x-ig-app-id",
+   "content-type",
+   "x-csrftoken",
+   "cookie"
+  ],
+  "body": {
+   "kind": "form",
+   "shape": {
+    "fb_api_req_friendly_name": "string",
+    "doc_id": "string",
+    "variables": "string",
+    "fb_dtsg": "string"
+   }
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "user": {
+     "text_app_favorite_user_notification_setting": {
+      "enable_replies": "boolean",
+      "enable_top_level_posts": "boolean",
+      "top_level_posts_notification_frequency": "null|string",
+      "replies_notification_frequency": "null"
+     },
+     "id": "string",
+     "username": "string"
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "user": {
+     "text_app_favorite_user_notification_setting": {
+      "enable_replies": false,
+      "enable_top_level_posts": true,
+      "top_level_posts_notification_frequency": "text 1",
+      "replies_notification_frequency": null
+     },
+     "id": "10000000002",
+     "username": "text 3"
+    }
+   }
+  }
+ }
+}

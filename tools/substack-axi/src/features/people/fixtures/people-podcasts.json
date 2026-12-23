@@ -1,0 +1,62 @@
+{
+ "fixture_version": 1,
+ "id": "people-podcasts",
+ "feature": "the tab Podcast of a profile: the shows of the writer's publication",
+ "captured_at": "2026-12-23T08:20:00.000Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://substack.com",
+  "path": "/api/v1/publication/podcasts/{id}",
+  "query": {},
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "podcasts": [
+    {
+     "pubId": "number",
+     "sectionId": "null",
+     "sectionSlug": "null",
+     "publicationName": "string",
+     "publicationSubdomain": "string",
+     "shareUrl": "string",
+     "title": "string",
+     "description": "string",
+     "artUrl": "string",
+     "paidEpisodeArtUrl": "null",
+     "byline": "string"
+    }
+   ],
+   "nextCursor": "null"
+  },
+  "body": {
+   "podcasts": [
+    {
+     "pubId": 3101,
+     "sectionId": null,
+     "sectionSlug": null,
+     "publicationName": "text 1",
+     "publicationSubdomain": "text-2",
+     "shareUrl": "https://text-2.example/podcast",
+     "title": "text 3",
+     "description": "text 4",
+     "artUrl": "https://text-2.example/art.png",
+     "paidEpisodeArtUrl": null,
+     "byline": "text 5"
+    }
+   ],
+   "nextCursor": null
+  }
+ }
+}

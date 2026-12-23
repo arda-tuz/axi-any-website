@@ -1,0 +1,31 @@
+{
+ "fixture_version": 1,
+ "id": "output-zip",
+ "feature": "everything a compile made, as a zip",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://www.overleaf.com",
+  "path": "/project/{project}/user/{user}/build/{build}/output/output.zip",
+  "query": {
+   "clsiserverid?": "string",
+   "compileGroup?": "string"
+  },
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/zip"
+  },
+  "body_kind": "text",
+  "body": "PK",
+  "shape": null
+ }
+}

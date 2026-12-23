@@ -1,0 +1,65 @@
+{
+ "fixture_version": 1,
+ "id": "note-vote",
+ "feature": "vote in a poll",
+ "captured_at": "2026-12-23T06:36:18.579Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://substack.com",
+  "path": "/api/v1/comment/attachment/{id}/poll/vote",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "optionId": "number"
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "id": "string",
+   "type": "string",
+   "options": [
+    {
+     "id": "number",
+     "label": "string",
+     "votes": "number"
+    }
+   ],
+   "totalVotes": "number",
+   "endsAt": "string",
+   "myVoteOptionId": "number",
+   "expiry": "number"
+  },
+  "body": {
+   "id": "00000000-0000-4000-8000-000000000001",
+   "type": "poll",
+   "options": [
+    {
+     "id": 2,
+     "label": "text 3",
+     "votes": 4
+    },
+    {
+     "id": 5,
+     "label": "text 6",
+     "votes": 0
+    }
+   ],
+   "totalVotes": 4,
+   "endsAt": "2001-02-03T04:05:06.000Z",
+   "myVoteOptionId": 2,
+   "expiry": 8
+  }
+ }
+}

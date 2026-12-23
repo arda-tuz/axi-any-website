@@ -1,0 +1,50 @@
+{
+ "fixture_version": 1,
+ "id": "post-translation",
+ "feature": "a post in the account's language",
+ "captured_at": "2026-12-23T06:55:41.410Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://substack.com",
+  "path": "/api/v1/posts/{id}/translate",
+  "query": {
+   "bodyFormat": "string"
+  },
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "translation?": {
+    "en": {
+     "title": "string",
+     "subtitle": "string",
+     "description": "string",
+     "truncated_body_text": "string",
+     "body_html": "string"
+    }
+   }
+  },
+  "body": {
+   "translation": {
+    "en": {
+     "title": "text 1",
+     "subtitle": "text 2",
+     "description": "text 2",
+     "truncated_body_text": "text 3",
+     "body_html": "<p>synthesized text 4</p>"
+    }
+   }
+  }
+ }
+}

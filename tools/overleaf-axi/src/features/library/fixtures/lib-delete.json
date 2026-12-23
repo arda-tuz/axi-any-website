@@ -1,0 +1,39 @@
+{
+ "fixture_version": 1,
+ "id": "lib-delete",
+ "feature": "put entries into the trash, or delete them for good",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.overleaf.com",
+  "path": "/library/references/delete",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "ids": [
+     "string"
+    ],
+    "permanent": "boolean"
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "deletedCount": "number"
+  },
+  "body": {
+   "deletedCount": 1
+  }
+ }
+}

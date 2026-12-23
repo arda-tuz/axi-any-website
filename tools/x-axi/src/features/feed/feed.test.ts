@@ -64,7 +64,7 @@ test("feed --limit N prints N posts, and --after goes on with the next one of th
   rmSync(join(world.state, "cache", "pages"), { recursive: true });
   const gone = await world.run(["feed", "--after", afterOf(first)]);
   assert.equal(gone.code, 1);
-  assert.match(gone.stdout, /a page that was printed in part is kept for a day[\s\S]*without --after/);
+  assert.match(gone.stdout, /that place is not here any more: it is kept for a day[\s\S]*without --after/);
 });
 
 test("feed refuses a cursor that it did not print: a damaged one, an invented one, one of another tab", async () => {

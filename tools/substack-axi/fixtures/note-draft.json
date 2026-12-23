@@ -1,0 +1,211 @@
+{
+ "fixture_version": 1,
+ "id": "note-draft",
+ "feature": "keep a note as a draft",
+ "captured_at": "2026-12-23T06:31:03.757Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://substack.com",
+  "path": "/api/v1/comment/draft",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "tabId": "string",
+    "surface": "string",
+    "bodyJson": {
+     "type": "string",
+     "attrs": {
+      "schemaVersion": "string",
+      "title": "null"
+     },
+     "content": [
+      {
+       "type": "string",
+       "content?": [
+        {
+         "type": "string",
+         "text": "string",
+         "marks?": [
+          {
+           "type": "string",
+           "attrs?": {
+            "*": "string"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "attachmentIds?": [
+     "string"
+    ],
+    "replyMinimumRole": "string"
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "user_id": "number",
+   "body": "string",
+   "body_json": {
+    "type": "string",
+    "content": [
+     {
+      "type": "string",
+      "content?": [
+       {
+        "type": "string",
+        "text?": "string",
+        "marks?": [
+         {
+          "type": "string",
+          "attrs?": {
+           "*": "string"
+          }
+         }
+        ],
+        "attrs?": {
+         "*": "string"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "post_id": "null",
+   "publication_id": "null|number",
+   "type": "string",
+   "status": "string",
+   "reply_minimum_role": "string",
+   "id": "number",
+   "deleted": "boolean",
+   "date": "string",
+   "name": "string",
+   "reactions": {
+    "*": "number"
+   },
+   "children": [],
+   "reaction_count": "number",
+   "restacks": "number",
+   "restacked": "boolean",
+   "children_count": "number",
+   "descendants_count": "number",
+   "attachments": [
+    {
+     "id": "string",
+     "type": "string",
+     "imageUrl?": "string",
+     "imageWidth?": "number",
+     "imageHeight?": "number",
+     "linkMetadata?": {
+      "url": "string",
+      "host": "string",
+      "title": "string"
+     },
+     "is_saved?": "boolean",
+     "options?": [
+      {
+       "id": "number",
+       "label": "string",
+       "votes": "number"
+      }
+     ],
+     "totalVotes?": "number",
+     "endsAt?": "string",
+     "myVoteOptionId?": "null|number",
+     "expiry?": "number"
+    }
+   ],
+   "language": "null|string",
+   "is_ai_generated_text": "boolean"
+  },
+  "body": {
+   "user_id": 1,
+   "body": "text 2",
+   "body_json": {
+    "type": "doc",
+    "content": [
+     {
+      "type": "paragraph",
+      "content": [
+       {
+        "type": "text",
+        "text": "text 3"
+       }
+      ]
+     }
+    ]
+   },
+   "post_id": null,
+   "publication_id": null,
+   "type": "feed",
+   "status": "draft",
+   "reply_minimum_role": "everyone",
+   "id": 6,
+   "deleted": false,
+   "date": "2001-02-03T04:05:06.000Z",
+   "name": "text 8",
+   "reactions": {},
+   "children": [],
+   "reaction_count": 0,
+   "restacks": 0,
+   "restacked": false,
+   "children_count": 0,
+   "descendants_count": 0,
+   "attachments": [
+    {
+     "id": "00000000-0000-4000-8000-000000000009",
+     "type": "image",
+     "imageUrl": "https://example.test/synthesized/10",
+     "imageWidth": 11,
+     "imageHeight": 12
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000013",
+     "type": "link",
+     "linkMetadata": {
+      "url": "https://example.test/synthesized/14",
+      "host": "text 15",
+      "title": "text 16"
+     },
+     "is_saved": false
+    },
+    {
+     "id": "00000000-0000-4000-8000-000000000017",
+     "type": "poll",
+     "options": [
+      {
+       "id": 18,
+       "label": "text 19",
+       "votes": 0
+      },
+      {
+       "id": 20,
+       "label": "text 21",
+       "votes": 0
+      }
+     ],
+     "totalVotes": 0,
+     "endsAt": "2001-02-03T04:05:06.000Z",
+     "myVoteOptionId": null,
+     "expiry": 23
+    }
+   ],
+   "language": null,
+   "is_ai_generated_text": false
+  }
+ }
+}

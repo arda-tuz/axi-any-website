@@ -1,0 +1,67 @@
+{
+ "fixture_version": 1,
+ "id": "pub-subscribe",
+ "feature": "subscribe for free",
+ "captured_at": "2026-12-23T06:38:05.638Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://substack.com",
+  "path": "/api/v1/reader/signup/pub",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "publication_id": "number",
+    "email": "string",
+    "source": "string",
+    "noWelcomeEmail": "boolean"
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "user": {
+    "id": "number",
+    "name": "string",
+    "created_at": "string",
+    "email": "string",
+    "bio": "null|string",
+    "subdomain": "null|string",
+    "status": {
+     "leaderboard": "null"
+    },
+    "handle": "string",
+    "phone": "null",
+    "is_subscribed": "boolean"
+   },
+   "email": "string"
+  },
+  "body": {
+   "user": {
+    "id": 1,
+    "name": "text 2",
+    "created_at": "2001-02-03T04:05:06.000Z",
+    "email": "user4@example.test",
+    "bio": null,
+    "subdomain": null,
+    "status": {
+     "leaderboard": null
+    },
+    "handle": "text 5",
+    "phone": null,
+    "is_subscribed": false
+   },
+   "email": "user4@example.test"
+  }
+ }
+}

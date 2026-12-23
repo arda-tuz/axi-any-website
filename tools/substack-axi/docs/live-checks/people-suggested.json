@@ -1,0 +1,43 @@
+{
+  "live_check_version": 1,
+  "row": "people-suggested",
+  "command": [
+    "substack-axi",
+    "people",
+    "suggested"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://substack.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 3743,
+    "lines": 27,
+    "sha256": "dded7e670a263358b5d20d4aec666651e24c51eaed5f77dbd69792ccd2485e7f",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "as_of": "string",
+      "count": "string",
+      "showing": "string",
+      "open": "string",
+      "people": [
+        {
+          "id": "string",
+          "name": "string",
+          "writes": "string",
+          "bio": "string",
+          "why": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

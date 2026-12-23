@@ -1,0 +1,9 @@
+# sync: A project as a folder (no page of its own; compared with the files the editor shows)
+
+| ID | Feature | Where on the page | Command | Status | Evidence |
+|---|---|---|---|---|---|
+| sync-pull | Get a project into a folder, or what is new there | No page: Download .zip file, unpacked and merged | `overleaf-axi sync pull <project>` | covered | fixtures: project-files; test: "a project becomes a folder, and what is changed on either side comes together"; live: 2026-12-23 |
+| sync-both | Bring folder and project together | No page: both of the above | `overleaf-axi sync both` | covered | fixtures: project-files, upload; test: "a project becomes a folder, and what is changed on either side comes together", "where both sides changed the same lines the chosen side decides these lines alone; all other changes of both stay"; live: 2026-12-23 |
+| sync-push | Send what was changed in the folder | No page: Upload for each changed file | `overleaf-axi sync push` | covered | fixtures: project-files, upload, entity-delete; test: "what was deleted on one side goes on the other only when asked, and leftovers of LaTeX never go up", "what somebody types while a push runs is not lost, and a comment keeps its words"; live: 2026-12-23 |
+| sync-status | See what differs between folder and project | No page: compared with both texts | `overleaf-axi sync status`, `overleaf-axi sync diff` | covered | fixtures: project-files; test: "the same line changed on both sides is left alone and named, until one side is chosen"; live: 2026-12-23 |
+| sync-link | Join a folder that is there to a project | No page of its own | `overleaf-axi sync link <project>` | covered | fixtures: project-files; test: "a folder that was there before is joined to a project without a change on either side"; live: 2026-12-23 |

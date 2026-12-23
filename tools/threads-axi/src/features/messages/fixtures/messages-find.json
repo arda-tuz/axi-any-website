@@ -1,0 +1,99 @@
+{
+ "fixture_version": 1,
+ "id": "messages-find",
+ "feature": "conversations and people by name",
+ "captured_at": "2026-12-23T09:46:38.095Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.threads.com",
+  "path": "/api/graphql",
+  "query": {},
+  "discriminator": {
+   "in": "body",
+   "key": "fb_api_req_friendly_name",
+   "value": "useBarcelonaMessagesSearchTypeaheadDataSourceQuery"
+  },
+  "headers": [
+   "accept",
+   "x-ig-app-id",
+   "content-type",
+   "x-csrftoken",
+   "cookie"
+  ],
+  "body": {
+   "kind": "form",
+   "shape": {
+    "fb_api_req_friendly_name": "string",
+    "doc_id": "string",
+    "variables": "string",
+    "fb_dtsg": "string"
+   }
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "user_results": {
+     "search_results": [
+      {
+       "__typename": "string",
+       "as_micg_interface": {
+        "__typename": "string",
+        "id": "string",
+        "igid": "string",
+        "username": "string",
+        "name": "string",
+        "is_verified": "boolean"
+       },
+       "id": "string"
+      }
+     ]
+    },
+    "existing_chat_results": {
+     "search_results": []
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "user_results": {
+     "search_results": [
+      {
+       "__typename": "SlideUser",
+       "as_micg_interface": {
+        "__typename": "THMessagingUser",
+        "id": "10000000000000001",
+        "igid": "10000000002",
+        "username": "text 3",
+        "name": "text 4",
+        "is_verified": true
+       },
+       "id": "10000000000000001"
+      },
+      {
+       "__typename": "SlideUser",
+       "as_micg_interface": {
+        "__typename": "THMessagingUser",
+        "id": "10000000000000005",
+        "igid": "10000000006",
+        "username": "text 7",
+        "name": "text 8",
+        "is_verified": false
+       },
+       "id": "10000000000000005"
+      }
+     ]
+    },
+    "existing_chat_results": {
+     "search_results": []
+    }
+   }
+  }
+ }
+}

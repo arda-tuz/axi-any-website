@@ -1,0 +1,67 @@
+{
+  "live_check_version": 1,
+  "row": "post-paid",
+  "command": [
+    "substack-axi",
+    "post",
+    "view",
+    "<post>"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://substack.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 8119,
+    "lines": 39,
+    "sha256": "7875065b604cbe5cde50a79c77da9ef1c4b544d2aeca9118a6f185851251df28",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "tabs": "string",
+      "as_of": "string",
+      "post": {
+        "id": "string",
+        "title": "string",
+        "subtitle": "string",
+        "language": "string",
+        "by": "string",
+        "in": "string",
+        "at": "string",
+        "updated": "string",
+        "kind": "string",
+        "for": "string",
+        "words": "number",
+        "likes": "number",
+        "comments": "number",
+        "restacks": "number",
+        "you": "string",
+        "cover": "string",
+        "text": "string",
+        "text_cut": "string"
+      },
+      "post_before": "string",
+      "post_after": "string",
+      "place": {
+        "in": "string",
+        "row": "string",
+        "above": "string",
+        "below": "string"
+      },
+      "actions": [
+        {
+          "action": "string",
+          "command": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

@@ -1,0 +1,141 @@
+{
+ "fixture_version": 1,
+ "id": "comment-edit",
+ "feature": "change an own comment under a post",
+ "captured_at": "2026-12-23T06:38:34.841Z",
+ "request": {
+  "method": "PATCH",
+  "origin": "https://substack.com",
+  "path": "/api/v1/comment/{id}",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "bodyJson": {
+     "type": "string",
+     "attrs": {
+      "schemaVersion": "string",
+      "title": "null"
+     },
+     "content": [
+      {
+       "type": "string",
+       "content?": [
+        {
+         "type": "string",
+         "text": "string",
+         "marks?": [
+          {
+           "type": "string",
+           "attrs?": {
+            "*": "string"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "publication_id": "number"
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "edited": {
+    "user_id": "number",
+    "publication_id": "number",
+    "post_id": "number",
+    "ancestor_path": "string",
+    "body": "string",
+    "date": "string",
+    "deleted": "boolean",
+    "type": "string",
+    "status": "string",
+    "edited_at": "null|string",
+    "updated_at": "string",
+    "body_json": {
+     "type": "string",
+     "content": [
+      {
+       "type": "string",
+       "content?": [
+        {
+         "type": "string",
+         "text?": "string",
+         "marks?": [
+          {
+           "type": "string",
+           "attrs?": {
+            "*": "string"
+           }
+          }
+         ],
+         "attrs?": {
+          "*": "string"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "reply_minimum_role": "null|string",
+    "id": "number",
+    "parent_id": "null",
+    "name": "string",
+    "reactions": {
+     "*": "number"
+    },
+    "reaction": "null",
+    "children": []
+   }
+  },
+  "body": {
+   "edited": {
+    "user_id": 1,
+    "publication_id": 2,
+    "post_id": 3,
+    "ancestor_path": "",
+    "body": "text 4",
+    "date": "2001-02-03T04:05:06.000Z",
+    "deleted": false,
+    "type": "comment",
+    "status": "published",
+    "edited_at": null,
+    "updated_at": "2001-02-03T04:05:06.000Z",
+    "body_json": {
+     "type": "doc",
+     "content": [
+      {
+       "type": "paragraph",
+       "content": [
+        {
+         "type": "text",
+         "text": "text 7"
+        }
+       ]
+      }
+     ]
+    },
+    "reply_minimum_role": null,
+    "id": 8,
+    "parent_id": null,
+    "name": "text 9",
+    "reactions": {},
+    "reaction": null,
+    "children": []
+   }
+  }
+ }
+}

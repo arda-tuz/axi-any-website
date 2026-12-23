@@ -1,0 +1,28 @@
+{
+ "fixture_version": 1,
+ "id": "invite-again",
+ "feature": "send an invitation again (from the page's program: this account has no instance)",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.overleaf.com",
+  "path": "/project/{project}/invite/{invite}/resend",
+  "query": {},
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 201,
+  "headers": {
+   "content-type": "text/plain; charset=utf-8"
+  },
+  "body_kind": "text",
+  "body": "Created",
+  "shape": null
+ }
+}

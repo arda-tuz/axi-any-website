@@ -1,0 +1,210 @@
+{
+ "fixture_version": 1,
+ "id": "inbox-saved",
+ "feature": "everything saved, posts and notes",
+ "captured_at": "2026-12-23T06:32:16.716Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://substack.com",
+  "path": "/api/v1/reader/saved",
+  "query": {
+   "filter": "string",
+   "cursor?": "string"
+  },
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "items": [
+    {
+     "entity_key": "string",
+     "type": "string",
+     "context": {
+      "type": "string",
+      "timestamp": "string",
+      "users": [
+       {
+        "id": "number",
+        "name": "string",
+        "handle": "string",
+        "bio": "null|string",
+        "status": {
+         "leaderboard": "null"
+        }
+       }
+      ],
+      "source": "string",
+      "page": "number"
+     },
+     "publication": "null",
+     "post": "null",
+     "comment": {
+      "name": "string",
+      "handle": "string",
+      "id": "number",
+      "body": "string",
+      "body_json": {
+       "type": "string",
+       "content": [
+        {
+         "type": "string",
+         "content?": [
+          {
+           "type": "string",
+           "text?": "string",
+           "marks?": [
+            {
+             "type": "string",
+             "attrs?": {
+              "*": "string"
+             }
+            }
+           ],
+           "attrs?": {
+            "*": "string"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      "publication_id": "null|number",
+      "post_id": "null",
+      "user_id": "number",
+      "type": "string",
+      "date": "string",
+      "edited_at": "string",
+      "ancestor_path": "string",
+      "reply_minimum_role": "string",
+      "reaction_count": "number",
+      "reactions": {
+       "*": "number"
+      },
+      "restacks": "number",
+      "restacked": "boolean",
+      "children_count": "number",
+      "descendants_count": "number",
+      "attachments": [
+       {
+        "id": "string",
+        "type": "string",
+        "imageUrl?": "string",
+        "imageWidth?": "number",
+        "imageHeight?": "number",
+        "linkMetadata?": {
+         "url": "string",
+         "host": "string",
+         "title": "string"
+        },
+        "is_saved?": "boolean"
+       }
+      ],
+      "language": "string",
+      "is_ai_generated_text": "boolean",
+      "is_saved": "boolean"
+     },
+     "parentComments": [],
+     "canReply": "boolean"
+    }
+   ],
+   "nextCursor": "null|string"
+  },
+  "body": {
+   "items": [
+    {
+     "entity_key": "text 1",
+     "type": "comment",
+     "context": {
+      "type": "note",
+      "timestamp": "2001-02-03T04:05:06.000Z",
+      "users": [
+       {
+        "id": 3,
+        "name": "text 4",
+        "handle": "text 5",
+        "bio": null,
+        "status": {
+         "leaderboard": null
+        }
+       }
+      ],
+      "source": "text 6",
+      "page": 0
+     },
+     "publication": null,
+     "post": null,
+     "comment": {
+      "name": "text 4",
+      "handle": "text 5",
+      "id": 7,
+      "body": "text 8",
+      "body_json": {
+       "type": "doc",
+       "content": [
+        {
+         "type": "paragraph",
+         "content": [
+          {
+           "type": "text",
+           "text": "text 9"
+          }
+         ]
+        }
+       ]
+      },
+      "publication_id": null,
+      "post_id": null,
+      "user_id": 3,
+      "type": "feed",
+      "date": "2001-02-03T04:05:06.000Z",
+      "edited_at": "2001-02-03T04:05:06.000Z",
+      "ancestor_path": "",
+      "reply_minimum_role": "everyone",
+      "reaction_count": 0,
+      "reactions": {},
+      "restacks": 0,
+      "restacked": false,
+      "children_count": 0,
+      "descendants_count": 0,
+      "attachments": [
+       {
+        "id": "00000000-0000-4000-8000-000000000013",
+        "type": "image",
+        "imageUrl": "https://example.test/synthesized/14",
+        "imageWidth": 15,
+        "imageHeight": 16
+       },
+       {
+        "id": "00000000-0000-4000-8000-000000000017",
+        "type": "link",
+        "linkMetadata": {
+         "url": "https://example.test/synthesized/18",
+         "host": "text 19",
+         "title": "text 20"
+        },
+        "is_saved": false
+       }
+      ],
+      "language": "text 21",
+      "is_ai_generated_text": false,
+      "is_saved": true
+     },
+     "parentComments": [],
+     "canReply": true
+    }
+   ],
+   "nextCursor": null
+  }
+ }
+}

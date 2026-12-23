@@ -84,6 +84,15 @@ test("a short rate limit is waited out politely; the command then succeeds", asy
   assert.ok(elapsed >= 900, `the retry came after ${elapsed} ms, before the second the site asked for`);
 });
 
+test("a write that met the rate limit was not done, so it is sent again after the pause", async () => {
+  world.fake.clear();
+  world.fake.override("book-rename", { status: 429, body: { message: "slow down" } }, 2);
+  const result = await run("books", "rename", "b-101", "--title", "The Glass Orchard II");
+  assert.equal(result.code, 0, result.stdout);
+  assert.match(result.stdout, /outcome: applied/);
+  assert.equal(world.fake.sent("book-rename").length, 3);
+});
+
 test("a long rate limit is reported as RATE_LIMITED with when to retry, without hammering", async () => {
   world.fake.clear();
   world.fake.override("books-list", { status: 429, headers: { "retry-after": "120" }, body: { message: "slow down" } });

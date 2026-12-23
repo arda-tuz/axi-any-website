@@ -13,6 +13,7 @@ import { cachePath, readJson, readSession, writeJsonAtomic } from "./state.ts";
  * - `--after` goes on with the very next row. A page that was printed in part is kept on disk for a
  *   day, and the rows below come from that same page: no row is printed twice or lost, also where the
  *   site makes its pages anew on every request or puts new rows on top.
+ * - A cursor of the site that is long is kept on disk too, and `--after` is a short name for it.
  * - The value of `--after` is checked before anything is sent. It carries a check of the account and
  *   the list it was printed for, because many sites answer a cursor they do not know with the top of
  *   the list, which would then be printed as "the rows below".
@@ -60,10 +61,13 @@ interface Kept {
   at: string;
   /** The site's cursor of this page; null for the first one. */
   cursor: string | null;
-  page: unknown;
+  /** Absent: nothing of it was printed yet, and only its long cursor is kept. */
+  page?: unknown;
 }
 const DAY = 86_400_000;
 const MOST = 50;
+/** An agent writes the cursor again for the next page, and some sites have one of 600 characters: a longer one is kept on disk under a short name. */
+const LONG = 90;
 const folderOf = (site: Site): string => cachePath(site, "pages");
 
 /** Keep a page that was printed in part, and give the name it is found under again. */
@@ -80,7 +84,7 @@ function keepPage(site: Site, kept: Kept): string {
 
 function keptPage(site: Site, id: string): Kept {
   const kept = readJson(join(folderOf(site), `${id}.json`)) as Kept | undefined;
-  if (!kept?.at || Date.now() - Date.parse(kept.at) > DAY) fail("NOT_FOUND", "the rest of that page is not here any more: a page that was printed in part is kept for a day", ["Run the command without --after to begin at the top"]);
+  if (!kept?.at || Date.now() - Date.parse(kept.at) > DAY) fail("NOT_FOUND", "that place is not here any more: it is kept for a day", ["Run the command without --after to begin at the top"]);
   return kept;
 }
 
@@ -122,28 +126,31 @@ export interface Walked<Page, Row> {
   keptFrom?: string;
 }
 
+/** The place at the top of a page of the site. */
+const pagePlace = (site: Site, cursor: string | null): string => (cursor !== null && cursor.length > LONG ? `k${keepPage(site, { at: new Date().toISOString(), cursor })}-0` : `p${cursor ?? ""}`);
+
 /** Read a list of the site page by page (see the top of this file). */
 export async function walkPages<Page, Row>(site: Site, walk: PageWalk<Page, Row>): Promise<Walked<Page, Row>> {
   const { list, ask, id, keep } = walk;
   const wanted = walk.all ? Number.POSITIVE_INFINITY : walk.limit;
-  // A place is a page of the site by its cursor (`p<cursor>`), or a kept page and how many of its rows are done (`k<name>-<n>`).
+  // A place is a page of the site by its cursor (`p<cursor>`), or what was kept of it and how many of its rows are done (`k<name>-<n>`).
   const place = walk.after === undefined ? undefined : unsealCursor(site, list, walk.after);
   const begun = place === undefined ? undefined : /^k([0-9a-f]{12})-(\d+)$/.exec(place);
   const kept = begun ? keptPage(site, begun[1] as string) : undefined;
   let done = begun ? Number(begun[2]) : 0;
   let cursor: string | null = kept ? kept.cursor : place === undefined ? null : place.slice(1);
-  const out: Walked<Page, Row> = { rows: [], pages: 0, leftOut: 0, ...(kept ? { keptFrom: kept.at } : {}) };
+  const out: Walked<Page, Row> = { rows: [], pages: 0, leftOut: 0, ...(kept?.page === undefined ? {} : { keptFrom: kept.at }) };
   const seen = new Set<string>();
   for (;;) {
-    const old = out.pages === 0 ? kept : undefined;
+    const old = out.pages === 0 && kept?.page !== undefined ? kept : undefined;
     let page: Page;
     try {
-      if (walk.pauseMs && out.pages > (kept ? 1 : 0)) await new Promise((resume) => setTimeout(resume, walk.pauseMs));
+      if (walk.pauseMs && out.pages > (kept?.page === undefined ? 0 : 1)) await new Promise((resume) => setTimeout(resume, walk.pauseMs));
       page = old ? (old.page as Page) : await ask(cursor, wanted === undefined ? undefined : wanted - out.rows.length);
     } catch (error) {
       // What was read is the answer, and the page that failed is where the next run goes on.
       if (!isAxiError(error) || error.code === "AUTH_REQUIRED" || error.code.endsWith("_CHANGED") || out.rows.length === 0) throw error;
-      return { ...out, next: sealCursor(site, list, `p${cursor ?? ""}`), stopped: [error.message, ...error.suggestions].join(". ") };
+      return { ...out, next: sealCursor(site, list, pagePlace(site, cursor)), stopped: [error.message, ...error.suggestions].join(". ") };
     }
     out.first ??= page;
     out.pages++;
@@ -166,7 +173,7 @@ export async function walkPages<Page, Row>(site: Site, walk: PageWalk<Page, Row>
     const below = walk.next(page);
     // Some sites give a cursor below the last row too: a page that brings nothing new is the end.
     if (below === null || below === undefined || below === "" || below === cursor || seen.size === before) return out;
-    if (wanted === undefined ? out.rows.length > 0 : out.rows.length >= wanted) return { ...out, next: sealCursor(site, list, `p${below}`) };
+    if (wanted === undefined ? out.rows.length > 0 : out.rows.length >= wanted) return { ...out, next: sealCursor(site, list, pagePlace(site, below)) };
     cursor = below;
   }
 }

@@ -1,0 +1,46 @@
+{
+  "live_check_version": 1,
+  "row": "refs-list",
+  "command": [
+    "overleaf-axi",
+    "refs",
+    "list",
+    "<project>"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://www.overleaf.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 669,
+    "lines": 11,
+    "sha256": "ea32be7eb0afc75dd7f7b489234841f7f71edbdcd642643799677f668d434269",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "tabs": "string",
+      "as_of": "string",
+      "count": "string",
+      "showing": "string",
+      "open": "string",
+      "entries": [
+        {
+          "key": "string",
+          "type": "string",
+          "title": "string",
+          "author": "string",
+          "year": "string",
+          "file": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

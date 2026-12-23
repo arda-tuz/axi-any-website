@@ -1,0 +1,44 @@
+{
+ "fixture_version": 1,
+ "id": "chat-reply",
+ "feature": "written by hand from the client code: no live instance was at hand",
+ "captured_at": "2026-12-23T08:00:00.000Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://substack.com",
+  "path": "/api/v1/community/posts/{id}/comments",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "id": "string",
+    "body": "string",
+    "quote_id?": "string"
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "body": {
+   "comment": {
+    "id": "00000000-0000-4000-8000-000000000001",
+    "body": "text 1"
+   }
+  },
+  "shape": {
+   "comment": {
+    "id": "string",
+    "body": "string"
+   }
+  }
+ }
+}

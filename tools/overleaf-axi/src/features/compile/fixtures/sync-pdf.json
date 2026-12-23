@@ -1,0 +1,51 @@
+{
+ "fixture_version": 1,
+ "id": "sync-pdf",
+ "feature": "the line of the source of a place on a page",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://www.overleaf.com",
+  "path": "/project/{project}/sync/pdf",
+  "query": {
+   "page": "string",
+   "h": "string",
+   "v": "string",
+   "clsiserverid": "string",
+   "editorId": "string",
+   "buildId": "string"
+  },
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "code": [
+    {
+     "file": "string",
+     "line": "number",
+     "column": "number"
+    }
+   ]
+  },
+  "body": {
+   "code": [
+    {
+     "file": "text 1",
+     "line": 2,
+     "column": -3
+    }
+   ]
+  }
+ }
+}

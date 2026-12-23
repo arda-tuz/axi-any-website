@@ -1,0 +1,38 @@
+{
+ "fixture_version": 1,
+ "id": "system-messages",
+ "feature": "what Overleaf tells everybody",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://www.overleaf.com",
+  "path": "/system/messages",
+  "query": {},
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": [
+   {
+    "_id": "string",
+    "content": "string"
+   }
+  ],
+  "body": [
+   {
+    "_id": "aaaaaaaaaaaaaaaaaaaaaa01",
+    "content": "Maintenance"
+   }
+  ]
+ }
+}

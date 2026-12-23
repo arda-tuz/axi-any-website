@@ -1,0 +1,34 @@
+{
+  "live_check_version": 1,
+  "row": "review-changes",
+  "command": [
+    "overleaf-axi",
+    "review",
+    "changes",
+    "<project>"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://www.overleaf.com",
+  "exit_code": 0,
+  "requests": 6,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 1,
+  "output": {
+    "bytes": 515,
+    "lines": 6,
+    "sha256": "3ed6c4a35cc0028d6af8895f63b2dcd424ec0c50aaaad524ad47e1e51b9ec8b4",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "tabs": "string",
+      "as_of": "string",
+      "changes": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

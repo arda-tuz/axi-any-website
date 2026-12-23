@@ -330,6 +330,68 @@ test("an RPC that names its method in the query AND the body is backed by a fixt
   }
 });
 
+test("an upload whose body is the bytes of the file: headers of its own per call, a dry run and logs with counts and names only, and verify-params holds the header names both ways", { timeout: 240_000 }, async () => {
+  const site = copyOf(theProject());
+  let w: TestWorld | undefined;
+  try {
+    const said = { offset: "0", "x-entity-length": "68", "x-entity-name": "front.png", "x-upload-params": '{"media_type":1}' };
+    writeFileSync(
+      join(site.root, BOOKS, "fixtures", "image-upload.json"),
+      fixture("image-upload", { method: "POST", path: "/upload/{name}", headers: ["accept", "content-type", "cookie", "x-csrf-token", "origin", ...Object.keys(said)], effect: "write", body: { kind: "binary", shape: null } }, { upload_id: "7" }, { upload_id: "string" }),
+    );
+    edit(join(site.root, BOOKS, "api.ts"), (text) => text.replace("rest, rpc } from", "rest, rpc, upload } from").replace('  "cover-upload":', '  "image-upload": upload("/upload/{name}", { summary: "upload an image as it is" }),\n  "cover-upload":'));
+    const command = (more = "") => `const image: Command = {
+  spec: { path: "books image", summary: "Upload an image", examples: ["bookshop-axi books image"], kind: "write" },
+  run: async () => ({ upload: str(dict(await api.call("image-upload", { path: { name: "front" }, headers: { Offset: 0, "x-entity-length": 68, "x-entity-name": "front.png", "x-upload-params": JSON.stringify({ media_type: 1 })${more} }, files: { file: { name: "front.png", data: new Uint8Array(68).fill(200), type: "image/png" } } })).upload_id) }),
+};
+
+const books: Group = {`;
+    edit(join(site.root, BOOKS, "commands.ts"), (text) => text.replace("const books: Group = {", command()).replace("rename, sample },", "rename, sample, image },"));
+    edit(join(site.root, BOOKS, "books.test.ts"), (text) => `${text}\ntest("an image goes up", async () => { assert.equal((await world.run(["books", "image"])).code, 0); });\n`);
+    const built = await runIn(site, "npm", ["run", "build"]);
+    assert.equal(built.code, 0, built.stdout + built.stderr);
+    w = await openWorld(site.root);
+    await w.signIn();
+
+    // From a command.
+    const log = join(w.work, "sent.jsonl");
+    const out = await w.run(["books", "image", "--json"], { env: { BOOKSHOP_AXI_SEND_LOG: log } });
+    assert.equal(out.code, 0, out.stdout);
+    assert.equal(out.json().upload, "7");
+    const [sent] = w.fake.sent("image-upload");
+    assert.deepEqual([sent?.bodyKind, sent?.body, sent?.raw.equals(Buffer.alloc(68, 200))], ["binary", { bytes: 68 }, true]);
+    assert.deepEqual([sent?.headers["content-type"], sent?.headers["content-length"]], ["image/png", "68"]);
+    for (const [name, value] of Object.entries(said)) assert.equal(sent?.headers[name], value);
+    const line = JSON.parse(readFileSync(log, "utf8").trim().split("\n").at(-1) as string);
+    assert.deepEqual([line.body_kind, line.bytes, line.body, line.write], ["bytes", 68, null, true]);
+    assert.ok(line.headers.includes("x-entity-name") && !JSON.stringify(line).includes("front.png"));
+
+    // By hand, with `api`.
+    const file = join(w.work, "front.png");
+    writeFileSync(file, Buffer.alloc(68, 201));
+    const byHand = ["api", "image-upload", "--path", "name=front", "--file", `file=${file};image/png`, ...Object.entries(said).flatMap(([name, value]) => ["--header", `${name}=${value}`]), "--json"];
+    const plan = (await w.run([...byHand, "--dry-run"])).json().would_send;
+    assert.deepEqual([plan.request, plan.body_kind, plan.files, plan.body], ["POST /upload/front", "bytes", { file: "front.png (68 bytes)" }, undefined]);
+    assert.deepEqual(plan.headers, ["accept", "content-type", "cookie", ...Object.keys(said), "x-csrf-token"].sort());
+    assert.equal(w.fake.sent("image-upload").length, 1, "a dry run sends nothing");
+    assert.equal((await w.run(byHand)).json().answer.upload_id, "7");
+    assert.equal(w.fake.sent("image-upload")[1]?.headers["content-type"], "image/png");
+    assert.match((await w.run(["api", "image-upload", "--path", "name=front"])).stdout, /an upload takes exactly one --file/);
+    assert.match((await w.run(["api", "book-get", "--path", "id=b-101", "--header", "a=b"])).stdout, /--header is for upload operations only/);
+
+    // The names are held to the capture: one too few, one too many.
+    const params = async () => (await siteKit(site, ["group", "books"])).stdout;
+    assert.doesNotMatch(await params(), /fixture image-upload/);
+    edit(join(site.root, BOOKS, "commands.ts"), (text) => text.replace("Offset: 0, ", '"x-guess": 1, '));
+    const wrong = await params();
+    assert.match(wrong, /fixture image-upload: header\.offset \(missing\)/);
+    assert.match(wrong, /fixture image-upload: header\.x-guess \(extra\)/);
+  } finally {
+    await w?.close();
+    dropCopy(site);
+  }
+});
+
 test("a live check reaches the site even for a read the tool keeps, and its record names the hosts and counts the downloads", { timeout: 240_000 }, async () => {
   const live = copyOf(theProject());
   const state = mkdtempSync(join(tmpdir(), "site-kit-e2e-live-"));

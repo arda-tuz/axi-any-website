@@ -1,0 +1,12 @@
+# messages: Direct messages
+
+| ID | Feature | Where on the page | Command | Status | Evidence |
+|---|---|---|---|---|---|
+| messages-lists | See the conversations and the requests, find one | `/messages/` | `threads-axi messages list`, `threads-axi messages requests`, `threads-axi messages search <words>`, `threads-axi messages count` | covered | fixtures: messages-list, messages-more, messages-find, messages-count; test: "the conversations of each folder, the requests, a search and the number of unread ones"; live: 2026-12-23 |
+| messages-read | Read a conversation | `/messages/`, a conversation | `threads-axi messages read <conversation>` | covered | fixtures: messages-one; test: "a conversation is read to its first message, with reactions and answers"; live: 2026-12-23 |
+| messages-send | Write a message, answer one, take one back | a conversation, the text box; a message, More, Unsend | `threads-axi messages send <to> --text <text>`, `threads-axi messages unsend <conversation> <message>` | covered | fixtures: messages-open, messages-send, messages-unsend; test: "a message is sent, to a person or into a conversation, answered and taken back"; live: 2026-12-23 |
+| messages-react | React to a message and take it back | a message, React | `threads-axi messages react <conversation> <message>`, `threads-axi messages unreact <conversation> <message>` | covered | fixtures: messages-react, messages-unreact; test: "react, mute, mark as read, accept, delete"; live: 2026-12-23 |
+| messages-mute | Mute and unmute a conversation | a conversation, More, Mute | `threads-axi messages mute <conversation>`, `threads-axi messages unmute <conversation>` | covered | fixtures: messages-mute; test: "react, mute, mark as read, accept, delete"; live: 2026-12-23 |
+| messages-delete | Delete a conversation | a conversation, More, Delete | `threads-axi messages delete <conversation>` | covered | fixtures: messages-delete; test: "react, mute, mark as read, accept, delete"; live: 2026-12-23 |
+| messages-seen | Mark a conversation as read | opening it | `threads-axi messages mark-read <conversation>` | built: no-live-instance: no conversation of this account is unread | fixtures: messages-read; test: "react, mute, mark as read, accept, delete" |
+| messages-accept | Accept a message request | `/messages/`, Requests, a conversation, Accept | `threads-axi messages accept <conversation>` | built: no-live-instance: this account has no message request | fixtures: messages-accept; test: "react, mute, mark as read, accept, delete" |

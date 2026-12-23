@@ -593,6 +593,7 @@ const ban = defineWrite(api, {
     ],
     examples: [`${BIN} instr-post-actions ban 31 --entry 0 --days 7 --dry-run`, `${BIN} instr-post-actions ban 31 --entry 2 --lift --dry-run`],
   },
+  noDiff: "Piazza's answer says until when a ban holds, and nothing this tool reads shows one",
   plan: async (parsed) => {
     const nid = classOf(parsed).value;
     const ref = refOf(parsed);
@@ -647,6 +648,7 @@ const copy = defineWrite(api, {
     ],
     examples: [`${BIN} instr-post-actions copy 31 --to kpaclass00004 --dry-run`],
   },
+  noDiff: `a new copy has no state before it: \`${BIN} feed list --class <the other class>\` shows it`,
   plan: async (parsed) => {
     const nid = classOf(parsed).value;
     const ref = refOf(parsed);

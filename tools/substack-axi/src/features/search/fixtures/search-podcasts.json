@@ -1,0 +1,495 @@
+{
+ "fixture_version": 1,
+ "id": "search-podcasts",
+ "feature": "tab Podcasts",
+ "captured_at": "2026-12-23T06:34:40.958Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://substack.com",
+  "path": "/api/v1/podcast/search",
+  "query": {
+   "query": "string",
+   "cursor?": "string"
+  },
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "results": [
+    {
+     "type": "string",
+     "podcast": {
+      "pubId": "number",
+      "publicationName": "string",
+      "title": "string",
+      "description": "string",
+      "byline": "string"
+     },
+     "publication": {
+      "id": "number",
+      "name": "string",
+      "subdomain": "string",
+      "custom_domain": "null|string",
+      "hero_text": "string",
+      "created_at": "string",
+      "copyright": "null|string",
+      "payments_state": "string",
+      "language": "string"
+     },
+     "latest_episodes": [
+      {
+       "id": "number",
+       "publication_id": "number",
+       "title": "string",
+       "social_title": "null|string",
+       "type": "string",
+       "slug": "null|string",
+       "post_date": "string",
+       "audience": "string",
+       "podcast_duration": "null|number",
+       "write_comment_permissions": "string",
+       "canonical_url": "string",
+       "reactions": {
+        "*": "number"
+       },
+       "restacks": "number",
+       "subtitle": "null|string",
+       "cover_image": "null|string",
+       "podcast_url": "null|string",
+       "podcastUpload": {
+        "id": "string",
+        "name": "null|string",
+        "created_at": "string",
+        "publication_id": "number",
+        "state": "string",
+        "post_id": "number",
+        "user_id": "number",
+        "duration": "number"
+       },
+       "description": "string",
+       "body_json": "null",
+       "body_html": "null|string",
+       "truncated_body_text": "null|string",
+       "wordcount": "null|number",
+       "language?": "null|string",
+       "postTags": [
+        {
+         "id": "string",
+         "publication_id": "number",
+         "name": "string",
+         "slug": "string",
+         "hidden": "boolean"
+        }
+       ],
+       "publishedBylines": [
+        {
+         "id": "number",
+         "name": "string",
+         "handle": "string",
+         "bio": "null|string",
+         "status": {
+          "leaderboard": "null"
+         },
+         "publicationUsers?": [
+          {
+           "id": "number",
+           "user_id": "number",
+           "publication_id": "number",
+           "role": "string",
+           "public": "boolean",
+           "publication": {
+            "id": "number",
+            "name": "string",
+            "subdomain": "string",
+            "custom_domain": "null|string",
+            "hero_text": "string",
+            "created_at": "string",
+            "copyright": "string",
+            "payments_state": "string",
+            "language": "null|string"
+           }
+          }
+         ]
+        }
+       ],
+       "reaction": "boolean",
+       "reaction_count": "number",
+       "comment_count": "number",
+       "is_saved": "boolean",
+       "saved_at": "null|string",
+       "max_read_progress": "number",
+       "max_audio_progress": "number",
+       "max_video_progress": "number",
+       "restacked": "boolean",
+       "is_ai_generated_text?": "boolean"
+      }
+     ],
+     "is_subscribed": "boolean"
+    }
+   ],
+   "nextCursor": "null|string"
+  },
+  "body": {
+   "results": [
+    {
+     "type": "show",
+     "podcast": {
+      "pubId": 1,
+      "publicationName": "text 2",
+      "title": "text 3",
+      "description": "text 4",
+      "byline": "text 5"
+     },
+     "publication": {
+      "id": 1,
+      "name": "text 2",
+      "subdomain": "text 6",
+      "custom_domain": "text 7",
+      "hero_text": "text 8",
+      "created_at": "2001-02-03T04:05:06.000Z",
+      "copyright": null,
+      "payments_state": "text 10",
+      "language": "text 11"
+     },
+     "latest_episodes": [
+      {
+       "id": 12,
+       "publication_id": 1,
+       "title": "text 13",
+       "social_title": "text 14",
+       "type": "podcast",
+       "slug": "text 15",
+       "post_date": "2001-02-03T04:05:06.000Z",
+       "audience": "everyone",
+       "podcast_duration": 18.5,
+       "write_comment_permissions": "text 19",
+       "canonical_url": "https://example.test/synthesized/20",
+       "reactions": {},
+       "restacks": 0,
+       "subtitle": "text 21",
+       "cover_image": "https://example.test/synthesized/22",
+       "podcast_url": "https://example.test/synthesized/23",
+       "podcastUpload": {
+        "id": "00000000-0000-4000-8000-000000000024",
+        "name": null,
+        "created_at": "2001-02-03T04:05:06.000Z",
+        "publication_id": 1,
+        "state": "text 26",
+        "post_id": 12,
+        "user_id": 27,
+        "duration": 18.5
+       },
+       "description": "text 28",
+       "body_json": null,
+       "body_html": null,
+       "truncated_body_text": null,
+       "wordcount": 29,
+       "language": "text 11",
+       "postTags": [],
+       "publishedBylines": [
+        {
+         "id": 30,
+         "name": "text 5",
+         "handle": "text 31",
+         "bio": "text 32",
+         "status": {
+          "leaderboard": null
+         }
+        }
+       ],
+       "reaction": false,
+       "reaction_count": 33,
+       "comment_count": 0,
+       "is_saved": false,
+       "saved_at": null,
+       "max_read_progress": 0,
+       "max_audio_progress": 0,
+       "max_video_progress": 0,
+       "restacked": false
+      },
+      {
+       "id": 34,
+       "publication_id": 1,
+       "title": "text 35",
+       "social_title": "text 35",
+       "type": "podcast",
+       "slug": "text 36",
+       "post_date": "2001-02-03T04:05:06.000Z",
+       "audience": "everyone",
+       "podcast_duration": 38.5,
+       "write_comment_permissions": "text 19",
+       "canonical_url": "https://example.test/synthesized/39",
+       "reactions": {},
+       "restacks": 0,
+       "subtitle": "text 40",
+       "cover_image": "https://example.test/synthesized/41",
+       "podcast_url": "https://example.test/synthesized/42",
+       "podcastUpload": {
+        "id": "00000000-0000-4000-8000-000000000043",
+        "name": null,
+        "created_at": "2001-02-03T04:05:06.000Z",
+        "publication_id": 1,
+        "state": "text 26",
+        "post_id": 34,
+        "user_id": 27,
+        "duration": 38.5
+       },
+       "description": "text 45",
+       "body_json": null,
+       "body_html": null,
+       "truncated_body_text": null,
+       "wordcount": 46,
+       "language": "text 11",
+       "postTags": [],
+       "publishedBylines": [
+        {
+         "id": 30,
+         "name": "text 5",
+         "handle": "text 31",
+         "bio": "text 32",
+         "status": {
+          "leaderboard": null
+         }
+        }
+       ],
+       "reaction": false,
+       "reaction_count": 47,
+       "comment_count": 0,
+       "is_saved": false,
+       "saved_at": null,
+       "max_read_progress": 0,
+       "max_audio_progress": 0,
+       "max_video_progress": 0,
+       "restacked": false
+      }
+     ],
+     "is_subscribed": false
+    },
+    {
+     "type": "show",
+     "podcast": {
+      "pubId": 48,
+      "publicationName": "text 49",
+      "title": "text 49",
+      "description": "text 50",
+      "byline": "text 51"
+     },
+     "publication": {
+      "id": 48,
+      "name": "text 49",
+      "subdomain": "text 52",
+      "custom_domain": null,
+      "hero_text": "text 53",
+      "created_at": "2001-02-03T04:05:06.000Z",
+      "copyright": "text 49",
+      "payments_state": "text 55",
+      "language": "text 11"
+     },
+     "latest_episodes": [
+      {
+       "id": 56,
+       "publication_id": 48,
+       "title": "text 57",
+       "social_title": null,
+       "type": "podcast",
+       "slug": "text 58",
+       "post_date": "2001-02-03T04:05:06.000Z",
+       "audience": "everyone",
+       "podcast_duration": 60.5,
+       "write_comment_permissions": "text 17",
+       "canonical_url": "https://example.test/synthesized/61",
+       "reactions": {},
+       "restacks": 0,
+       "subtitle": "text 62",
+       "cover_image": "https://example.test/synthesized/63",
+       "podcast_url": "https://example.test/synthesized/64",
+       "podcastUpload": {
+        "id": "00000000-0000-4000-8000-000000000065",
+        "name": "text 66",
+        "created_at": "2001-02-03T04:05:06.000Z",
+        "publication_id": 48,
+        "state": "text 26",
+        "post_id": 56,
+        "user_id": 68,
+        "duration": 60.5
+       },
+       "description": "text 62",
+       "body_json": null,
+       "body_html": null,
+       "truncated_body_text": "text 69",
+       "wordcount": 70,
+       "language": "text 11",
+       "postTags": [
+        {
+         "id": "00000000-0000-4000-8000-000000000071",
+         "publication_id": 48,
+         "name": "text 72",
+         "slug": "text 73",
+         "hidden": false
+        },
+        {
+         "id": "00000000-0000-4000-8000-000000000074",
+         "publication_id": 48,
+         "name": "text 75",
+         "slug": "text 76",
+         "hidden": false
+        }
+       ],
+       "publishedBylines": [
+        {
+         "id": 68,
+         "name": "text 49",
+         "handle": "text 52",
+         "bio": "text 77",
+         "publicationUsers": [
+          {
+           "id": 78,
+           "user_id": 68,
+           "publication_id": 48,
+           "role": "text 79",
+           "public": true,
+           "publication": {
+            "id": 48,
+            "name": "text 49",
+            "subdomain": "text 52",
+            "custom_domain": null,
+            "hero_text": "text 53",
+            "created_at": "2001-02-03T04:05:06.000Z",
+            "copyright": "text 49",
+            "payments_state": "text 55",
+            "language": null
+           }
+          }
+         ],
+         "status": {
+          "leaderboard": null
+         }
+        }
+       ],
+       "reaction": false,
+       "reaction_count": 0,
+       "comment_count": 0,
+       "is_saved": false,
+       "saved_at": null,
+       "max_read_progress": 0,
+       "max_audio_progress": 0,
+       "max_video_progress": 0,
+       "restacked": false
+      },
+      {
+       "id": 80,
+       "publication_id": 48,
+       "title": "text 81",
+       "social_title": null,
+       "type": "podcast",
+       "slug": "text 82",
+       "post_date": "2001-02-03T04:05:06.000Z",
+       "audience": "everyone",
+       "podcast_duration": 84.5,
+       "write_comment_permissions": "text 17",
+       "canonical_url": "https://example.test/synthesized/85",
+       "reactions": {},
+       "restacks": 0,
+       "subtitle": "text 62",
+       "cover_image": "https://example.test/synthesized/63",
+       "podcast_url": "https://example.test/synthesized/86",
+       "podcastUpload": {
+        "id": "00000000-0000-4000-8000-000000000087",
+        "name": "text 88",
+        "created_at": "2001-02-03T04:05:06.000Z",
+        "publication_id": 48,
+        "state": "text 26",
+        "post_id": 80,
+        "user_id": 68,
+        "duration": 84.5
+       },
+       "description": "text 62",
+       "body_json": null,
+       "body_html": null,
+       "truncated_body_text": "text 90",
+       "wordcount": 91,
+       "language": "text 11",
+       "postTags": [
+        {
+         "id": "00000000-0000-4000-8000-000000000071",
+         "publication_id": 48,
+         "name": "text 72",
+         "slug": "text 73",
+         "hidden": false
+        },
+        {
+         "id": "00000000-0000-4000-8000-000000000074",
+         "publication_id": 48,
+         "name": "text 75",
+         "slug": "text 76",
+         "hidden": false
+        }
+       ],
+       "publishedBylines": [
+        {
+         "id": 68,
+         "name": "text 49",
+         "handle": "text 52",
+         "bio": "text 77",
+         "publicationUsers": [
+          {
+           "id": 78,
+           "user_id": 68,
+           "publication_id": 48,
+           "role": "text 79",
+           "public": true,
+           "publication": {
+            "id": 48,
+            "name": "text 49",
+            "subdomain": "text 52",
+            "custom_domain": null,
+            "hero_text": "text 53",
+            "created_at": "2001-02-03T04:05:06.000Z",
+            "copyright": "text 49",
+            "payments_state": "text 55",
+            "language": null
+           }
+          }
+         ],
+         "status": {
+          "leaderboard": null
+         }
+        }
+       ],
+       "reaction": false,
+       "reaction_count": 0,
+       "comment_count": 0,
+       "is_saved": false,
+       "saved_at": null,
+       "max_read_progress": 0,
+       "max_audio_progress": 0,
+       "max_video_progress": 0,
+       "restacked": false
+      }
+     ],
+     "is_subscribed": false
+    }
+   ],
+   "nextCursor": "text 92"
+  }
+ },
+ "x_recon": {
+  "maps": [
+   "$.results[].latest_episodes[].videoUpload.extractedAudio.transcription.captions_map",
+   "$.results[].latest_episodes[].podcastUpload.transcription.speaker_map",
+   "$.results[].latest_episodes[].podcastUpload.transcription.captions_map",
+   "$.results[].latest_episodes[].coverImagePalette"
+  ]
+ }
+}

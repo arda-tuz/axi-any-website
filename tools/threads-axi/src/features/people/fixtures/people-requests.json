@@ -1,0 +1,217 @@
+{
+ "fixture_version": 1,
+ "id": "people-requests",
+ "feature": "who asked to follow the account",
+ "captured_at": "2026-12-23T09:46:40.229Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.threads.com",
+  "path": "/api/graphql",
+  "query": {},
+  "discriminator": {
+   "in": "body",
+   "key": "fb_api_req_friendly_name",
+   "value": "BarcelonaActivityFeedV2ListPaginationQuery"
+  },
+  "headers": [
+   "accept",
+   "x-ig-app-id",
+   "content-type",
+   "x-csrftoken",
+   "cookie"
+  ],
+  "body": {
+   "kind": "form",
+   "shape": {
+    "fb_api_req_friendly_name": "string",
+    "doc_id": "string",
+    "variables": "string",
+    "fb_dtsg": "string"
+   }
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "notifications": {
+     "edges": [
+      {
+       "node": {
+        "__typename": "string",
+        "bucket_type?": "string",
+        "edge_id?": "string",
+        "timestamp?": "number",
+        "icon?": "null|string",
+        "notif_name?": "string",
+        "title?": {
+         "text": "string"
+        },
+        "body?": {
+         "text": "string"
+        },
+        "subtitle?": {
+         "text": "string"
+        },
+        "sender_users?": {
+         "edges": [
+          {
+           "node": {
+            "__typename": "string",
+            "username": "string",
+            "id": "string",
+            "igid": "string"
+           }
+          }
+         ]
+        },
+        "pk?": "string",
+        "ufi_media?": {
+         "pk": "string",
+         "id": "string",
+         "user": {
+          "pk": "string",
+          "id": "string",
+          "username": "string",
+          "friendship_status": {
+           "followed_by": "boolean"
+          },
+          "interop_messaging_user_fbid": "string"
+         },
+         "text_post_app_info": {
+          "is_reply": "boolean",
+          "id": "string",
+          "reply_control": "string",
+          "is_ghost_post": "boolean",
+          "direct_reply_count": "number",
+          "has_viewer_replied": "boolean",
+          "self_thread_info": {
+           "self_thread_length": "number",
+           "id": "string"
+          },
+          "quote_count": "number",
+          "repost_count": "number",
+          "share_info": {
+           "is_reposted_by_viewer": "boolean",
+           "can_quote_post": "boolean",
+           "quoted_post": "null"
+          },
+          "reshare_count": "null|number",
+          "tag_header": {
+           "display_name": "string",
+           "id": "string",
+           "is_community": "boolean"
+          }
+         },
+         "code": "string",
+         "has_liked": "boolean",
+         "taken_at": "number",
+         "like_count": "number"
+        }
+       },
+       "cursor": "null|string"
+      }
+     ],
+     "page_info": {
+      "end_cursor": "null|string",
+      "has_next_page": "boolean"
+     }
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "notifications": {
+     "edges": [
+      {
+       "node": {
+        "__typename": "XTHNotifFeedBucketHeader",
+        "bucket_type": "EARLIER"
+       },
+       "cursor": null
+      },
+      {
+       "node": {
+        "__typename": "XTHNotificationFeedRow",
+        "edge_id": "1000000000000000001",
+        "timestamp": 981173108,
+        "icon": null,
+        "notif_name": "text 3",
+        "title": {
+         "text": "text 4"
+        },
+        "body": {
+         "text": "text 5"
+        },
+        "subtitle": {
+         "text": "text 6"
+        },
+        "sender_users": {
+         "edges": [
+          {
+           "node": {
+            "__typename": "XTHUser",
+            "username": "text 4",
+            "id": "10000000000000007",
+            "igid": "10000000008"
+           }
+          }
+         ]
+        },
+        "pk": "text 9",
+        "ufi_media": {
+         "pk": "1000000000000000010",
+         "id": "text 11",
+         "user": {
+          "pk": "10000000008",
+          "id": "10000000008",
+          "username": "text 4",
+          "friendship_status": {
+           "followed_by": false
+          },
+          "interop_messaging_user_fbid": "10000000000000012"
+         },
+         "text_post_app_info": {
+          "is_reply": false,
+          "id": "text 13",
+          "reply_control": "text 14",
+          "is_ghost_post": false,
+          "direct_reply_count": 15,
+          "has_viewer_replied": false,
+          "self_thread_info": {
+           "self_thread_length": 16,
+           "id": "10000000000000017"
+          },
+          "quote_count": 0,
+          "repost_count": 16,
+          "share_info": {
+           "is_reposted_by_viewer": false,
+           "can_quote_post": true,
+           "quoted_post": null
+          },
+          "reshare_count": 18,
+          "tag_header": null
+         },
+         "code": "text 19",
+         "has_liked": false,
+         "taken_at": 981173126,
+         "like_count": 21
+        }
+       },
+       "cursor": "1000000022"
+      }
+     ],
+     "page_info": {
+      "end_cursor": "text 23",
+      "has_next_page": false
+     }
+    }
+   }
+  }
+ }
+}

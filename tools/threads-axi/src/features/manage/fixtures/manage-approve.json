@@ -1,0 +1,69 @@
+{
+ "fixture_version": 1,
+ "id": "manage-approve",
+ "feature": "approve a waiting reply",
+ "captured_at": "2026-12-23T11:35:00.000Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.threads.com",
+  "path": "/api/graphql",
+  "query": {},
+  "discriminator": {
+   "in": "body",
+   "key": "fb_api_req_friendly_name",
+   "value": "useBarcelonaPendingReplyMutationsApproveMutation"
+  },
+  "headers": [
+   "accept",
+   "x-ig-app-id",
+   "content-type",
+   "x-csrftoken",
+   "cookie"
+  ],
+  "body": {
+   "kind": "form",
+   "shape": {
+    "fb_api_req_friendly_name": "string",
+    "doc_id": "string",
+    "variables": "string",
+    "fb_dtsg": "string"
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json"
+  },
+  "body_kind": "json",
+  "shape": {
+   "data": {
+    "record": {
+     "id": "string",
+     "text_post_app_info": {
+      "id": "string",
+      "reply_to_post_id": "string",
+      "reply_approval_info": {
+       "pending_reply_status": "string"
+      }
+     }
+    }
+   }
+  },
+  "body": {
+   "data": {
+    "record": {
+     "id": "10000000000000001",
+     "text_post_app_info": {
+      "id": "10000000000000002",
+      "reply_to_post_id": "10000000000000003",
+      "reply_approval_info": {
+       "pending_reply_status": "approved"
+      }
+     }
+    }
+   }
+  }
+ }
+}

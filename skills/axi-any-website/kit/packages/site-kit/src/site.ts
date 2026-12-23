@@ -30,6 +30,11 @@ export interface HostSpec {
   origin: string;
   /** Send the session's cookies to this host as well (hosts that share the sign-in). Default false. */
   cookies?: boolean;
+  /**
+   * Every space of the site (a publication, a team) has a host of its own below this origin, or a domain of its own; a call names it
+   * with `input.space`. The session goes to hosts below this origin only (with `cookies`), never to a space's own domain.
+   */
+  spaces?: boolean;
 }
 
 /** One read the `doctor` command repeats against the live site to see that its contract still holds. */
@@ -56,6 +61,11 @@ export interface SiteHooks {
    * A read that is told `rate_limited` waits and asks again, like one that is answered 429.
    */
   errorOf?: (response: ResponseView) => { kind: "forbidden" | "not_found" | "auth" | "rate_limited" | "refused"; message: string } | undefined;
+  /**
+   * The help lines of a NOT_FOUND: the commands that list such things. `response.operation` says what was asked for. It counts for
+   * every answer of the site that means "no such item"; a command that calls `fail("NOT_FOUND", ...)` itself gives its own lines.
+   */
+  notFoundHelp?: (response: ResponseView) => string[] | undefined;
   /** Terminal sign-in, run by the USER. Absent: the site is signed in to with `auth import` only. */
   login?: (io: LoginIO) => Promise<LoginResult>;
   /** End the session on the site's side; best effort, the local session is deleted either way. */
@@ -88,6 +98,11 @@ export interface SiteDefinition {
    * in the browser. They are then in no help, no skill and no error text.
    */
   without?: Array<"auth login" | "auth logout">;
+  /**
+   * Nobody signs in for what this tool asks the site: it reads only what the site gives to everyone (feeds, public files), and
+   * what needs the account goes through a browser. There is then no `auth` command and no session to store or to check.
+   */
+  sessionless?: true;
   /** The origin the session belongs to. Its cookies go here and to the `hosts` that share the sign-in. */
   origin: string;
   /** Other origins the site's own page talks to (an API host, a file host), by alias. */
@@ -118,10 +133,12 @@ export interface SiteDefinition {
    * See `target()`.
    */
   defaults?: Record<string, { what: string; setWith?: string }>;
-  hooks: SiteHooks;
+  /** `whoami` may be left out by a `sessionless` site only. */
+  hooks: Omit<SiteHooks, "whoami"> & Partial<Pick<SiteHooks, "whoami">>;
 }
 
-export interface Site extends SiteDefinition {
+export interface Site extends Omit<SiteDefinition, "hooks"> {
+  hooks: SiteHooks;
   /** `BOOKSHOP_AXI`: prefix of the environment variables (`_HOME`, `_BASE_URL`, `_TIMEOUT_MS`, `_SEND_LOG`). */
   envPrefix: string;
   /** `BOOKSHOP_ERROR` */
@@ -136,6 +153,8 @@ const upper = (text: string): string => text.toUpperCase().replace(/[^A-Z0-9]+/g
 
 export function defineSite(definition: SiteDefinition): Site {
   if (!/^[a-z][a-z0-9-]*$/.test(definition.id)) throw new Error(`defineSite: id must be lower-case letters, digits and dashes`);
+  if (!definition.sessionless && !definition.hooks.whoami) throw new Error("defineSite: hooks.whoami says who is signed in; only a sessionless site has nobody");
+  if (definition.sessionless && (definition.session.requiredCookies.length || Object.keys(definition.session.tokens ?? {}).length)) throw new Error("defineSite: a sessionless site has no cookies and no tokens");
   if (!definition.name.trim()) throw new Error(`defineSite: name is the site's name as people write it, and may not be empty`);
   for (const name of definition.without ?? []) if (name !== "auth login" && name !== "auth logout") throw new Error(`defineSite: \`without\` can leave out "auth login" and "auth logout", not "${String(name)}": the rest of the tool relies on the kit's other commands`);
   if (!/^[a-z][a-z0-9-]*$/.test(definition.bin)) throw new Error(`defineSite: bin must be lower-case letters, digits and dashes`);
@@ -147,6 +166,7 @@ export function defineSite(definition: SiteDefinition): Site {
   }
   return {
     ...definition,
+    hooks: { ...definition.hooks, whoami: definition.hooks.whoami ?? (async () => ({ name: "nobody (no sign-in needed)" })) },
     origin,
     hosts,
     envPrefix: upper(definition.bin),
@@ -159,6 +179,7 @@ export function defineSite(definition: SiteDefinition): Site {
 
 /** Help lines for "there is no usable session": the ways to get one, the one that needs nobody first. */
 export function loginHelp(site: Site): string[] {
+  if (site.sessionless) return [`${site.name} wants a sign-in here, and this tool has none: open the page in the browser that is signed in to ${site.name}`];
   const lines: string[] = [
     `Take the session from a browser on this machine that is signed in to ${site.name}: \`${site.bin} auth import --browser any\` (nobody types a password)`,
     `Or import a session exported from a signed-in browser: \`${site.bin} auth import --file <file>\` (see \`${site.bin} auth import --help\`)`,

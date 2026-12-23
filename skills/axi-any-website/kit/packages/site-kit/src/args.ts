@@ -56,6 +56,8 @@ export interface CommandSpec {
    * `needs-browser` row may name it, and the skills list it apart from the commands that do the thing.
    */
   handsOver?: boolean;
+  /** What a command that hands over does itself first (`prepares` of `defineHandOver` sets it): `keeps the note as a draft`. */
+  prepares?: string;
 }
 
 export type FlagValue = string | number | boolean | string[] | undefined;

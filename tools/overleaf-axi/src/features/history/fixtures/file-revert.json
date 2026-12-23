@@ -1,0 +1,39 @@
+{
+ "fixture_version": 1,
+ "id": "file-revert",
+ "feature": "set a file back to a version",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.overleaf.com",
+  "path": "/project/{project}/revert_file",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "version": "number",
+    "pathname": "string"
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "type": "string",
+   "id": "string"
+  },
+  "body": {
+   "type": "doc",
+   "id": "aaaaaaaaaaaaaaaaaaaaaa01"
+  }
+ }
+}

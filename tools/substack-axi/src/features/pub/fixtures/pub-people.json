@@ -1,0 +1,44 @@
+{
+ "fixture_version": 1,
+ "id": "pub-people",
+ "feature": "who writes a publication",
+ "captured_at": "2026-12-23T06:33:43.887Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://substack.com",
+  "path": "/api/v1/publication/users/ranked",
+  "query": {
+   "public": "string"
+  },
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": [
+   {
+    "id": "number",
+    "name": "string",
+    "bio": "string",
+    "handle": "string"
+   }
+  ],
+  "body": [
+   {
+    "id": 1,
+    "name": "text 2",
+    "bio": "text 3",
+    "handle": "text 4"
+   }
+  ]
+ }
+}

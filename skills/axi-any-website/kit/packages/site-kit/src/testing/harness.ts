@@ -127,7 +127,8 @@ export function createWorld(options: WorldOptions): World {
     cli,
     env,
     run: async (args, run = {}) => {
-      const result = await exec(process.execPath, [cli, ...args], { cwd: run.cwd ?? work, ...(run.stdin !== undefined ? { stdin: run.stdin } : {}), env: { ...env, ...run.env } });
+      const plans = options.screensFile ? { [`${prefix}_PLAN_LOG`]: options.screensFile.replace(/\.screens$/, ".plans") } : {};
+      const result = await exec(process.execPath, [cli, ...args], { cwd: run.cwd ?? work, ...(run.stdin !== undefined ? { stdin: run.stdin } : {}), env: { ...env, ...plans, ...run.env } });
       if (options.screensFile) appendFileSync(options.screensFile, `${JSON.stringify({ args, code: result.code, stdout: result.stdout })}\n`);
       return result;
     },

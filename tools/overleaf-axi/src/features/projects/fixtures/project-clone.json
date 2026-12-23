@@ -1,0 +1,53 @@
+{
+ "fixture_version": 1,
+ "id": "project-clone",
+ "feature": "copy a project",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://www.overleaf.com",
+  "path": "/project/{project}/clone",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "content-type"
+  ],
+  "body": {
+   "kind": "json",
+   "shape": {
+    "projectName": "string",
+    "tags": []
+   }
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "name": "string",
+   "lastUpdated": "string",
+   "project_id": "string",
+   "owner": {
+    "first_name": "string",
+    "last_name": "string",
+    "email": "string",
+    "_id": "string"
+   }
+  },
+  "body": {
+   "name": "text 1",
+   "lastUpdated": "2001-02-03T04:05:06.000Z",
+   "project_id": "aaaaaaaaaaaaaaaaaaaaaaa3",
+   "owner": {
+    "first_name": "text 4",
+    "last_name": "text 5",
+    "email": "user6@example.test",
+    "_id": "aaaaaaaaaaaaaaaaaaaaaaa7"
+   }
+  }
+ }
+}

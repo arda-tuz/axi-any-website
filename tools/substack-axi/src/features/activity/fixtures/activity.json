@@ -1,0 +1,86 @@
+{
+ "fixture_version": 1,
+ "id": "activity",
+ "feature": "the page Activity; the account had no activity, so its items are written by hand from the client code",
+ "captured_at": "2026-12-23T06:34:57.190Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://substack.com",
+  "path": "/api/v1/activity-feed-web",
+  "query": {
+   "filter": "string",
+   "limit": "string",
+   "cursor?": "string"
+  },
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": {
+   "pubs": [],
+   "comments": [
+    {
+     "id": "number",
+     "body": "string"
+    }
+   ],
+   "posts": [
+    {
+     "id": "number",
+     "title": "string"
+    }
+   ],
+   "filter": "string",
+   "feedItemComments": [],
+   "drafts": [],
+   "users": [
+    {
+     "id": "number",
+     "name": "string",
+     "handle": "null|string"
+    }
+   ],
+   "activityItems": [
+    {
+     "item_key": "string",
+     "type": "string",
+     "created_at": "string",
+     "updated_at": "string",
+     "recent_sender_ids": [
+      "number"
+     ],
+     "recent_sender_display_names": [
+      "string"
+     ],
+     "sender_count": "number",
+     "comment_id": "null|number",
+     "target_comment_id": "null|number",
+     "target_post_id": "null|number"
+    }
+   ],
+   "more": "boolean",
+   "nextCursor?": "null|string"
+  },
+  "body": {
+   "pubs": [],
+   "comments": [],
+   "posts": [],
+   "filter": "text 1",
+   "feedItemComments": [],
+   "drafts": [],
+   "users": [],
+   "activityItems": [],
+   "more": false
+  }
+ }
+}

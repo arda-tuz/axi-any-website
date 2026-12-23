@@ -1,0 +1,28 @@
+{
+ "fixture_version": 1,
+ "id": "learn-page",
+ "feature": "one page of the help on LaTeX",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://www.overleaf.com",
+  "path": "/learn/{section}/{page}",
+  "query": {},
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "text/html; charset=utf-8"
+  },
+  "body_kind": "text",
+  "body": "<!DOCTYPE html><main></main>",
+  "shape": null
+ }
+}

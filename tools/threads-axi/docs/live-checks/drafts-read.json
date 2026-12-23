@@ -1,0 +1,30 @@
+{
+  "live_check_version": 1,
+  "row": "drafts-read",
+  "command": [
+    "threads-axi",
+    "drafts",
+    "list"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://www.threads.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 527,
+    "lines": 5,
+    "sha256": "cfba3e9f3af3889c89444797030e7f5e09bbd0fca162438d01338fcfdfc32004",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "tabs": "string",
+      "as_of": "string",
+      "drafts": "string"
+    }
+  }
+}

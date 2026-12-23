@@ -87,10 +87,21 @@ const matches = (feature: Feature, tag: string | undefined, action: string | nul
 
 export function coverage(features: Feature[], records: IndexRecord[], analysis: Analysis, meta: Meta): { rows: CoverageRow[]; unmatched: string[] } {
   const marks = Object.values(meta.captures).flatMap((c) => c.marks ?? []);
+  // Noise that comes under many actions follows the page's own rhythm (a poll, telemetry on a timer). It belongs to none of
+  // them, whichever was marked when it fell due.
+  const under = new Map<string, Set<string | null>>();
+  for (const r of records) {
+    const id = analysis.byN.get(r.n)?.id;
+    if (id !== undefined) under.set(id, (under.get(id) ?? new Set()).add(r.action));
+  }
+  const ownRhythm = (r: IndexRecord): boolean => {
+    const endpoint = analysis.byN.get(r.n);
+    return Boolean(endpoint?.noise) && (under.get(endpoint?.id ?? "")?.size ?? 0) > 3;
+  };
   const rows: CoverageRow[] = [];
   const used = new Set<string>();
   for (const feature of features) {
-    const mine = records.filter((r) => matches(feature, r.feature, r.action));
+    const mine = records.filter((r) => matches(feature, r.feature, r.action) && !ownRhythm(r));
     const real = mine.filter((r) => !analysis.byN.get(r.n)?.noise);
     const marked = marks.filter((m) => matches(feature, m.feature, m.action));
     for (const r of mine) if (r.action !== null) used.add(r.action);

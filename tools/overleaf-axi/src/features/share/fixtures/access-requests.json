@@ -1,0 +1,43 @@
+{
+ "fixture_version": 1,
+ "id": "access-requests",
+ "feature": "who asks to be allowed to edit",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://www.overleaf.com",
+  "path": "/project/{project}/access-requests",
+  "query": {},
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "body": {
+   "editAccessRequests": []
+  },
+  "shape": {
+   "editAccessRequests": [
+    {
+     "user": {
+      "_id": "string",
+      "email": "string",
+      "first_name": "string",
+      "last_name": "string"
+     },
+     "requestedPrivilegeLevel": "string",
+     "requestedAt": "string"
+    }
+   ]
+  }
+ }
+}

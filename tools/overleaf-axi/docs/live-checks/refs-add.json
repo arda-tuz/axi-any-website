@@ -1,0 +1,39 @@
+{
+  "live_check_version": 1,
+  "row": "refs-add",
+  "command": [
+    "overleaf-axi",
+    "refs",
+    "add",
+    "<project>",
+    "--bibtex",
+    "<text>"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://www.overleaf.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 241,
+    "lines": 7,
+    "sha256": "80425852629fc6fc82670dc0db36ab4c395ebe84a263abc0f32af1e0faa90cfe",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "before": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string"
+    }
+  }
+}

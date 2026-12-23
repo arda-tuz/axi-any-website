@@ -1,0 +1,30 @@
+{
+ "fixture_version": 1,
+ "id": "output-clear",
+ "feature": "throw away what earlier compiles left",
+ "captured_at": "2026-12-23T10:00:00Z",
+ "request": {
+  "method": "DELETE",
+  "origin": "https://www.overleaf.com",
+  "path": "/project/{project}/output",
+  "query": {
+   "clsiserverid": "string"
+  },
+  "discriminator": null,
+  "headers": [],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "write"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "text/plain; charset=utf-8"
+  },
+  "body_kind": "text",
+  "shape": null,
+  "body": "OK"
+ }
+}
