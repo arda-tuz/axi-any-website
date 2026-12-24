@@ -1,0 +1,151 @@
+{
+  "fixture_version": 1,
+  "id": "rest-page-create",
+  "feature": "page: page create",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://api.notion.com",
+    "path": "/v1/pages",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type",
+      "notion-version"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "parent": {
+          "type": "string",
+          "page_id": "string"
+        },
+        "properties": {
+          "title": {
+            "title": [
+              {
+                "type": "string",
+                "text": {
+                  "content": "string"
+                }
+              }
+            ]
+          }
+        },
+        "markdown": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "object": "page",
+      "id": "0e0e850e-73f1-4bbd-857b-b19d420d9f00",
+      "created_time": "2026-12-24T20:12:00.000Z",
+      "last_edited_time": "2026-12-24T20:12:00.000Z",
+      "created_by": {
+        "object": "user",
+        "id": "0e0ea59a-70b7-47cf-852d-cc039f361b66"
+      },
+      "last_edited_by": {
+        "object": "user",
+        "id": "0e0ea59a-70b7-47cf-852d-cc039f361b66"
+      },
+      "cover": null,
+      "icon": null,
+      "parent": {
+        "type": "page_id",
+        "page_id": "0e0e7957-3361-4c69-862e-a1b32d56bec7"
+      },
+      "in_trash": false,
+      "is_archived": false,
+      "is_locked": false,
+      "properties": {
+        "title": {
+          "id": "title",
+          "type": "title",
+          "title": [
+            {
+              "type": "text",
+              "text": {
+                "content": "deneme A f1",
+                "link": null
+              },
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              },
+              "plain_text": "deneme A f1",
+              "href": null
+            }
+          ]
+        }
+      },
+      "url": "https://app.notion.xxxxxxxxxxxxxxxxxxxxxxxx",
+      "public_url": null,
+      "request_id": "0e0e7404-496b-4593-8bae-4fc0954a4d5d"
+    },
+    "shape": {
+      "object": "string",
+      "id": "string",
+      "created_time": "string",
+      "last_edited_time": "string",
+      "created_by": {
+        "object": "string",
+        "id": "string"
+      },
+      "last_edited_by": {
+        "object": "string",
+        "id": "string"
+      },
+      "cover": "null",
+      "icon": "null",
+      "parent": {
+        "type": "string",
+        "page_id": "string"
+      },
+      "in_trash": "boolean",
+      "is_archived": "boolean",
+      "is_locked": "boolean",
+      "properties": {
+        "*": {
+          "id": "string",
+          "type": "string",
+          "title": [
+            {
+              "type": "string",
+              "text": {
+                "content": "string",
+                "link": "null"
+              },
+              "annotations": {
+                "bold": "boolean",
+                "italic": "boolean",
+                "strikethrough": "boolean",
+                "underline": "boolean",
+                "code": "boolean",
+                "color": "string"
+              },
+              "plain_text": "string",
+              "href": "null"
+            }
+          ]
+        }
+      },
+      "url": "string",
+      "public_url": "null",
+      "request_id": "string"
+    }
+  }
+}

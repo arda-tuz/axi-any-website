@@ -1,0 +1,66 @@
+{
+  "fixture_version": 1,
+  "id": "comment-upload-send",
+  "feature": "comment: comment add",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://api.notion.com",
+    "path": "/v1/file_uploads/{id}/send",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "authorization",
+      "notion-version"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "multipart",
+      "shape": {
+        "file": "file"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "object": "file_upload",
+      "id": "0e0e4054-838e-4af1-8621-f1dafa0c616f",
+      "created_time": "2026-12-24T20:17:00.000Z",
+      "created_by": {
+        "id": "0e0ea59a-70b7-47cf-852d-cc039f361b66",
+        "type": "bot"
+      },
+      "last_edited_time": "2026-12-24T20:17:00.000Z",
+      "expiry_time": "2026-12-24T21:17:00.000Z",
+      "in_trash": false,
+      "status": "uploaded",
+      "filename": "deneme.csv",
+      "content_type": "text/csv",
+      "content_length": 8,
+      "request_id": "0e0ed10d-fb19-4b5f-88a2-8561fe6ba786"
+    },
+    "shape": {
+      "object": "string",
+      "id": "string",
+      "created_time": "string",
+      "created_by": {
+        "id": "string",
+        "type": "string"
+      },
+      "last_edited_time": "string",
+      "expiry_time": "string",
+      "in_trash": "boolean",
+      "status": "string",
+      "filename": "string",
+      "content_type": "string",
+      "content_length": "number",
+      "request_id": "string"
+    }
+  }
+}

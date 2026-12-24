@@ -1,0 +1,11 @@
+# import: files and web pages become Notion pages
+
+| ID | Feature | Where on the page | Command | Status | Evidence |
+|---|---|---|---|---|---|
+| import-markdown | Import markdown files | sidebar and Settings, Import, Text & Markdown; REST POST /v1/pages (`markdown`); page: enqueueImportTask importFile | `notion-axi import file <files>` | covered | fixtures: rest-import-page, records; test: "markdown is a page at once, with the title of its heading or of the file"; live: 2026-12-24 |
+| import-file | Import html, text, csv, xlsx, docx, pdf, epub | Settings, Import, one tile for each kind; page: getUploadSpaceFileUrl, enqueueImportTask importFile, getActiveImportTasks | `notion-axi import file <files>` | covered | fixtures: import-address, import-bytes, import-start, import-state; test: "other files are uploaded, imported and waited for"; live: 2026-12-24 |
+| import-merge | Add the rows of a csv or xlsx to a database | database, `...`, Merge with CSV | `notion-axi import file <files>` | covered | fixtures: import-start, import-state; test: "other files are uploaded, imported and waited for"; live: 2026-12-24 |
+| import-zip | Import a .zip: an export of Notion, or markdown and html with their pictures | Settings, Import, Notion or Zip; page: enqueueImportTask zipImporterParent | `notion-axi import file <files>` | covered | fixtures: rest-import-page, import-start; test: "a .zip fills a page made for it, a Confluence export has a page for its log"; live: 2026-12-24 |
+| import-confluence | Import a space exported from Confluence | Settings, Import, Confluence, Upload file; page: enqueueImportTask parallelImportConfluenceExport | `notion-axi import file <files>` | built: no-live-instance: no export of Confluence at hand | fixtures: import-start; test: "a .zip fills a page made for it, a Confluence export has a page for its log" |
+| import-web | Clip web pages with their content | the web clipper of the browser; page: addWebClipperURLs | `notion-axi import web <url>` | covered | fixtures: import-clip; test: "clip web pages into a page"; live: 2026-12-24 |
+| import-list | See earlier and running imports | Settings, Import, the list below the tiles; page: getCompletedImports, getActiveImportTasks | `notion-axi import list` | covered | fixtures: import-done, import-state; test: "the imports of the workspace, and none"; live: 2026-12-24 |

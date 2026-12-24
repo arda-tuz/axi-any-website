@@ -1,4 +1,4 @@
-import { chmodSync, closeSync, existsSync, mkdirSync, openSync, readdirSync, readFileSync, realpathSync, renameSync, rmSync, writeSync } from "node:fs";
+import { chmodSync, closeSync, existsSync, mkdirSync, openSync, readdirSync, readFileSync, realpathSync, renameSync, rmSync, statSync, writeFileSync, writeSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { fail } from "./errors.ts";
@@ -199,4 +199,42 @@ export function projectRoot(site: Site): string {
     dir = parent;
   }
   fail("IO_ERROR", `cannot find the ${site.bin} checkout this build belongs to`);
+}
+
+/**
+ * Run `work` while no other run of this tool runs under the same name: for what two commands at the same time would spoil, such as a
+ * grant that changes with each use. A lock whose holder is gone, or that is older than a minute, is taken over.
+ */
+export async function withLock<T>(site: Site, name: string, work: () => Promise<T>): Promise<T> {
+  const dir = stateDir(site);
+  ensureDir(dir);
+  const path = join(dir, `${name}.lock`);
+  for (const end = Date.now() + 60_000; ; ) {
+    try {
+      writeFileSync(path, String(process.pid), { flag: "wx", mode: 0o600 });
+      break;
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== "EEXIST") fail("IO_ERROR", `could not write ${path}`);
+      if (abandoned(path)) rmSync(path, { force: true });
+      else if (Date.now() > end) fail("IO_ERROR", `another run of this tool has held ${tilde(path)} for a minute`, ["Run the command again"]);
+      else await new Promise((resolve) => setTimeout(resolve, 40));
+    }
+  }
+  try {
+    return await work();
+  } finally {
+    rmSync(path, { force: true });
+  }
+}
+
+function abandoned(path: string): boolean {
+  try {
+    if (Date.now() - statSync(path).mtimeMs > 60_000) return true;
+    const holder = Number(readFileSync(path, "utf8"));
+    if (!holder) return false;
+    process.kill(holder, 0);
+    return false;
+  } catch (error) {
+    return (error as NodeJS.ErrnoException).code === "ESRCH";
+  }
 }

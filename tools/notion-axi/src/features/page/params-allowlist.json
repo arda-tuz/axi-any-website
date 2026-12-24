@@ -1,0 +1,306 @@
+{
+  "allow": [
+    {
+      "fixture": "export-start",
+      "key": "body.exportOptions.pdfFormat",
+      "kind": "extra",
+      "reason": "PDF has a paper format and a scale of its own, as in the export window's code; the fixture is of markdown."
+    },
+    {
+      "fixture": "export-start",
+      "key": "body.exportOptions.scale",
+      "kind": "extra",
+      "reason": "PDF has a paper format and a scale of its own, as in the export window's code; the fixture is of markdown."
+    },
+    {
+      "fixture": "mcp-create-pages",
+      "key": "body.params.arguments.pages[].content",
+      "kind": "missing",
+      "reason": "One tool with a form for each parent and each flag; the fixture is one page below a page. The field is in the tool's own schema."
+    },
+    {
+      "fixture": "mcp-create-pages",
+      "key": "body.params.arguments.pages[].full_width",
+      "kind": "missing",
+      "reason": "One tool with a form for each parent and each flag; the fixture is one page below a page. The field is in the tool's own schema."
+    },
+    {
+      "fixture": "mcp-create-pages",
+      "key": "body.params.arguments.parent.type",
+      "kind": "missing",
+      "reason": "One tool with a form for each parent and each flag; the fixture is one page below a page. The field is in the tool's own schema."
+    },
+    {
+      "fixture": "mcp-create-pages",
+      "key": "body.params.arguments.parent.page_id",
+      "kind": "missing",
+      "reason": "One tool with a form for each parent and each flag; the fixture is one page below a page. The field is in the tool's own schema."
+    },
+    {
+      "fixture": "mcp-create-pages",
+      "key": "body.params.arguments.parent.teamspace_id",
+      "kind": "extra",
+      "reason": "One tool with a form for each parent and each flag; the fixture is one page below a page. The field is in the tool's own schema."
+    },
+    {
+      "fixture": "mcp-create-pages",
+      "key": "body.params.arguments.parent",
+      "kind": "type",
+      "reason": "One tool with a form for each parent and each flag; the fixture is one page below a page. The field is in the tool's own schema."
+    },
+    {
+      "fixture": "mcp-create-pages",
+      "key": "body.params.arguments.parent",
+      "kind": "missing",
+      "reason": "One tool with a form for each parent and each flag; the fixture is one page below a page. The field is in the tool's own schema."
+    },
+    {
+      "fixture": "mcp-create-pages",
+      "key": "body.params.arguments.creation_mode",
+      "kind": "extra",
+      "reason": "One tool with a form for each parent and each flag; the fixture is one page below a page. The field is in the tool's own schema."
+    },
+    {
+      "fixture": "mcp-create-pages",
+      "key": "body.params.arguments.pages[].icon",
+      "kind": "extra",
+      "reason": "One tool with a form for each parent and each flag; the fixture is one page below a page. The field is in the tool's own schema."
+    },
+    {
+      "fixture": "mcp-create-pages",
+      "key": "body.params.arguments.pages[].is_skill",
+      "kind": "extra",
+      "reason": "One tool with a form for each parent and each flag; the fixture is one page below a page. The field is in the tool's own schema."
+    },
+    {
+      "fixture": "mcp-create-pages",
+      "key": "body.params.arguments.position",
+      "kind": "extra",
+      "reason": "One tool with a form for each parent and each flag; the fixture is one page below a page. The field is in the tool's own schema."
+    },
+    {
+      "fixture": "mcp-create-pages",
+      "key": "body.params.arguments.pages[].properties.title",
+      "kind": "missing",
+      "reason": "One tool with a form for each parent and each flag; the fixture is one page below a page. The field is in the tool's own schema."
+    },
+    {
+      "fixture": "mcp-create-pages",
+      "key": "body.params.arguments.pages[].properties.Name",
+      "kind": "extra",
+      "reason": "One tool with a form for each parent and each flag; the fixture is one page below a page. The field is in the tool's own schema."
+    },
+    {
+      "fixture": "mcp-create-pages",
+      "key": "body.params.arguments.pages[].properties.Status",
+      "kind": "extra",
+      "reason": "One tool with a form for each parent and each flag; the fixture is one page below a page. The field is in the tool's own schema."
+    },
+    {
+      "fixture": "mcp-create-pages",
+      "key": "body.params.arguments.pages[].as_template",
+      "kind": "extra",
+      "reason": "One tool with a form for each parent and each flag; the fixture is one page below a page. The field is in the tool's own schema."
+    },
+    {
+      "fixture": "mcp-create-pages",
+      "key": "body.params.arguments.parent.data_source_id",
+      "kind": "extra",
+      "reason": "One tool with a form for each parent and each flag; the fixture is one page below a page. The field is in the tool's own schema."
+    },
+    {
+      "fixture": "mcp-create-pages",
+      "key": "body.params.arguments.pages[].properties.Litres",
+      "kind": "extra",
+      "reason": "One tool with a form for each parent and each flag; the fixture is one page below a page. The field is in the tool's own schema."
+    },
+    {
+      "fixture": "mcp-create-pages",
+      "key": "body.params.arguments.allow_async",
+      "kind": "extra",
+      "reason": "One tool with a form for each parent and each flag; the fixture is one page below a page. The field is in the tool's own schema."
+    },
+    {
+      "fixture": "mcp-list-page-backlinks",
+      "key": "body.params.arguments.cursor",
+      "kind": "extra",
+      "reason": "The next part and the choice of kinds: optional fields of the tool's own schema, tried live."
+    },
+    {
+      "fixture": "mcp-list-page-backlinks",
+      "key": "body.params.arguments.types",
+      "kind": "extra",
+      "reason": "The next part and the choice of kinds: optional fields of the tool's own schema, tried live."
+    },
+    {
+      "fixture": "mcp-move-pages",
+      "key": "body.params.arguments.new_parent.page_id",
+      "kind": "missing",
+      "reason": "Another kind of parent, or what to do with missing properties: fields of the tool's own schema."
+    },
+    {
+      "fixture": "mcp-move-pages",
+      "key": "body.params.arguments.new_parent.data_source_id",
+      "kind": "extra",
+      "reason": "Another kind of parent, or what to do with missing properties: fields of the tool's own schema."
+    },
+    {
+      "fixture": "mcp-move-pages",
+      "key": "body.params.arguments.missing_properties",
+      "kind": "extra",
+      "reason": "Another kind of parent, or what to do with missing properties: fields of the tool's own schema."
+    },
+    {
+      "fixture": "mcp-update-page",
+      "key": "body.params.arguments.content",
+      "kind": "missing",
+      "reason": "Each command of the tool has fields of its own; the fixture is of one of them. The field is in the tool's own schema and was tried live."
+    },
+    {
+      "fixture": "mcp-update-page",
+      "key": "body.params.arguments.is_skill",
+      "kind": "extra",
+      "reason": "Each command of the tool has fields of its own; the fixture is of one of them. The field is in the tool's own schema and was tried live."
+    },
+    {
+      "fixture": "mcp-update-page",
+      "key": "body.params.arguments.verification_status",
+      "kind": "extra",
+      "reason": "Each command of the tool has fields of its own; the fixture is of one of them. The field is in the tool's own schema and was tried live."
+    },
+    {
+      "fixture": "mcp-update-page",
+      "key": "body.params.arguments.verification_expiry_days",
+      "kind": "extra",
+      "reason": "Each command of the tool has fields of its own; the fixture is of one of them. The field is in the tool's own schema and was tried live."
+    },
+    {
+      "fixture": "mcp-update-page",
+      "key": "body.params.arguments.content_updates",
+      "kind": "extra",
+      "reason": "Each command of the tool has fields of its own; the fixture is of one of them. The field is in the tool's own schema and was tried live."
+    },
+    {
+      "fixture": "page-analytics",
+      "key": "body.days",
+      "kind": "missing",
+      "reason": "All time is asked for without a number of days, as the page's code does."
+    },
+    {
+      "fixture": "page-restore-record",
+      "key": "body.deletedFromTrashRestorationOption",
+      "kind": "extra",
+      "reason": "A row or database goes back with fields of its own, as in the code of the trash window."
+    },
+    {
+      "fixture": "rest-page-create",
+      "key": "body.icon",
+      "kind": "extra",
+      "reason": "One request with a body for each parent, property and flag, as documented for POST /v1/pages; the fixture is one page below a page. Tried live."
+    },
+    {
+      "fixture": "rest-page-create",
+      "key": "body.cover",
+      "kind": "extra",
+      "reason": "One request with a body for each parent, property and flag, as documented for POST /v1/pages; the fixture is one page below a page. Tried live."
+    },
+    {
+      "fixture": "rest-page-create",
+      "key": "body.position",
+      "kind": "extra",
+      "reason": "One request with a body for each parent, property and flag, as documented for POST /v1/pages; the fixture is one page below a page. Tried live."
+    },
+    {
+      "fixture": "rest-page-create",
+      "key": "body.parent.page_id",
+      "kind": "missing",
+      "reason": "One request with a body for each parent, property and flag, as documented for POST /v1/pages; the fixture is one page below a page. Tried live."
+    },
+    {
+      "fixture": "rest-page-create",
+      "key": "body.parent.data_source_id",
+      "kind": "extra",
+      "reason": "One request with a body for each parent, property and flag, as documented for POST /v1/pages; the fixture is one page below a page. Tried live."
+    },
+    {
+      "fixture": "rest-page-create",
+      "key": "body.properties.Status",
+      "kind": "extra",
+      "reason": "One request with a body for each parent, property and flag, as documented for POST /v1/pages; the fixture is one page below a page. Tried live."
+    },
+    {
+      "fixture": "rest-page-create",
+      "key": "body.properties.Litres",
+      "kind": "extra",
+      "reason": "One request with a body for each parent, property and flag, as documented for POST /v1/pages; the fixture is one page below a page. Tried live."
+    },
+    {
+      "fixture": "rest-page-create",
+      "key": "body.properties.Note",
+      "kind": "extra",
+      "reason": "One request with a body for each parent, property and flag, as documented for POST /v1/pages; the fixture is one page below a page. Tried live."
+    },
+    {
+      "fixture": "rest-page-create",
+      "key": "body.markdown",
+      "kind": "missing",
+      "reason": "One request with a body for each parent, property and flag, as documented for POST /v1/pages; the fixture is one page below a page. Tried live."
+    },
+    {
+      "fixture": "rest-page-create",
+      "key": "body.notifications",
+      "kind": "extra",
+      "reason": "One request with a body for each parent, property and flag, as documented for POST /v1/pages; the fixture is one page below a page. Tried live."
+    },
+    {
+      "fixture": "rest-page-create",
+      "key": "body.parent.workspace",
+      "kind": "extra",
+      "reason": "One request with a body for each parent, property and flag, as documented for POST /v1/pages; the fixture is one page below a page. Tried live."
+    },
+    {
+      "fixture": "rest-page-create",
+      "key": "body.template",
+      "kind": "extra",
+      "reason": "One request with a body for each parent, property and flag, as documented for POST /v1/pages; the fixture is one page below a page. Tried live."
+    },
+    {
+      "fixture": "rest-page-markdown-update",
+      "key": "body.insert_content",
+      "kind": "missing",
+      "reason": "Each kind of change has a body of its own, as documented for PATCH /v1/pages/{id}/markdown; the fixture is an addition. Tried live."
+    },
+    {
+      "fixture": "rest-page-markdown-update",
+      "key": "body.update_content",
+      "kind": "extra",
+      "reason": "Each kind of change has a body of its own, as documented for PATCH /v1/pages/{id}/markdown; the fixture is an addition. Tried live."
+    },
+    {
+      "fixture": "rest-page-markdown-update",
+      "key": "body.insert_content.position.anchor",
+      "kind": "extra",
+      "reason": "Each kind of change has a body of its own, as documented for PATCH /v1/pages/{id}/markdown; the fixture is an addition. Tried live."
+    },
+    {
+      "fixture": "rest-page-markdown-update",
+      "key": "body.replace_content",
+      "kind": "extra",
+      "reason": "Each kind of change has a body of its own, as documented for PATCH /v1/pages/{id}/markdown; the fixture is an addition. Tried live."
+    },
+    {
+      "fixture": "rest-page-markdown-update",
+      "key": "body.allow_async",
+      "kind": "extra",
+      "reason": "Each kind of change has a body of its own, as documented for PATCH /v1/pages/{id}/markdown; the fixture is an addition. Tried live."
+    },
+    {
+      "fixture": "rest-page-property",
+      "key": "query.start_cursor",
+      "kind": "extra",
+      "reason": "The next part of a long property, as documented; tried live."
+    }
+  ],
+  "unused": [],
+  "unbacked": []
+}

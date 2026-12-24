@@ -1,0 +1,43 @@
+{
+  "live_check_version": 1,
+  "row": "db-duplicate",
+  "command": [
+    "notion-axi",
+    "db",
+    "duplicate",
+    "<database>",
+    "--title",
+    "<text>"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 4,
+  "writes": 2,
+  "hosts": [
+    "api",
+    "main",
+    "mcp"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 466,
+    "lines": 9,
+    "sha256": "ad65ddc033394dc313dadb53bb8995f0e0a806f5105fbafa80d72226e5cf7df7",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

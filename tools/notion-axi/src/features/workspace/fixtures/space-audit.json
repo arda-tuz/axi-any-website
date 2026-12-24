@@ -1,0 +1,72 @@
+{
+  "fixture_version": 1,
+  "id": "space-audit",
+  "feature": "workspace: space-audit",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/searchAuditLog",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "spaceId": "string",
+        "limit": "number",
+        "cursor": "string",
+        "filters": {
+          "timeRange": {
+            "starting": "number",
+            "ending": "number"
+          },
+          "actors": [
+            {
+              "type": "string",
+              "id": "string"
+            }
+          ],
+          "actions": [
+            "string"
+          ]
+        },
+        "sort": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "results": [
+        {
+          "actorId": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+          "actionName": "page.viewed",
+          "timestamp": 1767225600000,
+          "ipAddress": "192.0.2.1"
+        }
+      ],
+      "hasMoreResults": false
+    },
+    "shape": {
+      "results": [
+        {
+          "actorId": "string",
+          "actionName": "string",
+          "timestamp": "number",
+          "ipAddress": "string"
+        }
+      ],
+      "hasMoreResults": "boolean"
+    }
+  }
+}

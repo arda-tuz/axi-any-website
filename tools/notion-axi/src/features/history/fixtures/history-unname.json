@@ -1,0 +1,41 @@
+{
+  "fixture_version": 1,
+  "id": "history-unname",
+  "feature": "history: history name",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/deleteRecordHistoryBookmark",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie",
+      "x-notion-space-id"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "groupingKey": "string",
+        "spaceId": "string",
+        "timestampMs": "number"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "success": true
+    },
+    "shape": {
+      "success": "boolean"
+    }
+  }
+}

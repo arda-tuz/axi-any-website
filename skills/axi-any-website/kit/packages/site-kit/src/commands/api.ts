@@ -98,7 +98,7 @@ export function apiCommand<Id extends string>(api: Api<Id>): Command {
         if (op.body !== "bytes") usage("--header is for upload operations only", [`Run \`${bin} api --list\``]);
         input.headers = headers;
       }
-      const missing = [...op.path.matchAll(/\{([^}]+)\}/g)].map((m) => m[1] as string).filter((name) => !(name in path));
+      const missing = [...op.path.matchAll(/\{\+?([^}]+)\}/g)].map((m) => m[1] as string).filter((name) => !(name in path));
       if (missing.length) usage(`this operation needs --path ${missing.map((name) => `${name}=<value>`).join(" --path ")}`);
       if (flagBool(parsed, "dry-run")) return { dry_run: "nothing was sent", would_send: await api.client().plan(id, input) };
       const { data, response } = await api.client().exchange(id, input);

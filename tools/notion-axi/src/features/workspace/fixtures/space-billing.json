@@ -1,0 +1,100 @@
+{
+  "fixture_version": 1,
+  "id": "space-billing",
+  "feature": "workspace: space-billing",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/getBillingData",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "spaceId": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "billingData": {
+        "email": "reader@example.com",
+        "invoices": [
+          {
+            "status": "paid",
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "amountDue": 1200,
+            "amountPaid": 1100,
+            "currency": "USD"
+          }
+        ],
+        "subscription": {
+          "status": "active",
+          "items": [
+            {
+              "id": "example",
+              "price": {
+                "product": "plus",
+                "unitAmount": {
+                  "amount": 1000,
+                  "currencyCode": "USD"
+                },
+                "billingInterval": "month"
+              },
+              "quantity": 3,
+              "currentPeriodEnd": "2026-02-01T00:00:00.000Z"
+            }
+          ],
+          "currentPeriodEnd": "2026-02-01T00:00:00.000Z"
+        },
+        "type": "admin"
+      }
+    },
+    "shape": {
+      "billingData": {
+        "email": "string",
+        "invoices": [
+          {
+            "status": "string",
+            "createdAt": "string",
+            "amountDue": "number",
+            "amountPaid": "number",
+            "currency": "string"
+          }
+        ],
+        "subscription": {
+          "status": "string",
+          "items": [
+            {
+              "id": "string",
+              "price": {
+                "product": "string",
+                "unitAmount": {
+                  "amount": "number",
+                  "currencyCode": "string"
+                },
+                "billingInterval": "string"
+              },
+              "quantity": "number",
+              "currentPeriodEnd": "string"
+            }
+          ],
+          "currentPeriodEnd": "string"
+        },
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "fixture_version": 1,
+  "id": "mcp-delete-databases",
+  "feature": "db: db delete",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://mcp.notion.com",
+    "path": "/mcp",
+    "query": {},
+    "discriminator": {
+      "in": "body",
+      "key": "params.name",
+      "value": "notion-delete-databases"
+    },
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "jsonrpc": "string",
+        "id": "number",
+        "params": {
+          "name": "string",
+          "arguments": {
+            "database_ids": [
+              "string"
+            ],
+            "user_confirmed": "boolean"
+          }
+        },
+        "method": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"results\":[{\"id\":\"0e0eef58-e9ff-48ed-8743-beb6f461bafc\",\"url\":\"https://app.notion.com/p/0e0eef58e9ff48ed8743beb6f461bafc\",\"title\":\"deneme FixSql\"}],\"note\":\"Örnek 1\"}"
+          }
+        ],
+        "structuredContent": {
+          "results": [
+            {
+              "id": "0e0eef58-e9ff-48ed-8743-beb6f461bafc",
+              "url": "https://app.notion.com/p/0e0eef58e9ff48ed8743beb6f461bafc",
+              "title": "deneme FixSql"
+            }
+          ],
+          "note": "Örnek 1"
+        }
+      },
+      "jsonrpc": "2.0",
+      "id": 1
+    },
+    "shape": {
+      "result": {
+        "content": [
+          {
+            "type": "string",
+            "text": "string"
+          }
+        ],
+        "structuredContent": {
+          "results": [
+            {
+              "id": "string",
+              "url": "string",
+              "title": "string"
+            }
+          ],
+          "note": "string"
+        }
+      },
+      "jsonrpc": "string",
+      "id": "number"
+    }
+  }
+}

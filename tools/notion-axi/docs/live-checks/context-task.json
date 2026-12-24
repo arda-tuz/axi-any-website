@@ -1,0 +1,63 @@
+{
+  "live_check_version": 1,
+  "row": "context-task",
+  "command": [
+    "notion-axi",
+    "context",
+    "<intent>"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "mcp"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 1270,
+    "lines": 23,
+    "sha256": "ed9da2c6a4f13628635bee81bc06b4783516644770f2c4982e8421ad3616d500",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "as_of": "string",
+      "instructions": "string",
+      "skills": [
+        {
+          "id": "string",
+          "name": "string",
+          "description": "string"
+        }
+      ],
+      "memory": {
+        "about_page": {
+          "id": "string",
+          "url": "string",
+          "title": "string",
+          "content": "string"
+        },
+        "memories_database_url": "string",
+        "relevant_memories": [
+          {
+            "title": "string",
+            "url": "string",
+            "snippet": "string"
+          }
+        ]
+      },
+      "open": "string",
+      "related_pages": [
+        {
+          "title": "string",
+          "text": "string",
+          "id": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "fixture_version": 1,
+  "id": "mcp-get-async-task",
+  "feature": "page: page task",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://mcp.notion.com",
+    "path": "/mcp",
+    "query": {},
+    "discriminator": {
+      "in": "body",
+      "key": "params.name",
+      "value": "notion-get-async-task"
+    },
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "jsonrpc": "string",
+        "id": "number",
+        "params": {
+          "name": "string",
+          "arguments": {
+            "task_id": "string"
+          }
+        },
+        "method": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"object\":\"async_task\",\"id\":\"task_0e0e7954560540f287a49550020cdfeb\",\"status\":\"succeeded\",\"status_url\":\"https://api.notion.xxxxxxxxxxxxxxxxxxxxxxxx\",\"created_time\":\"2026-12-24T20:13:57.671Z\",\"operation\":{\"surface\":\"mcp\",\"name\":\"create_pages\"},\"result\":{\"pages\":[{\"id\":\"0e0ef627-12e4-45d6-8b8f-4ced627a9968\",\"url\":\"https://app.notion.com/p/0e0ef62712e445d68b8f4ced627a9968?pvs=204\",\"properties\":{\"title\":\"deneme A async 1\"}},{\"id\":\"0e0e625f-9498-4baf-89f6-68877512f89e\",\"url\":\"https://app.notion.com/p/0e0e625f94984baf89f668877512f89e?pvs=204\",\"properties\":{\"title\":\"deneme A async 2\"}}]},\"request_id\":\"0e0e23bc-138f-4f07-82ba-ab80abc49f56\"}"
+          }
+        ],
+        "structuredContent": {
+          "object": "async_task",
+          "id": "task_0e0e7954560540f287a49550020cdfeb",
+          "status": "succeeded",
+          "status_url": "https://api.notion.xxxxxxxxxxxxxxxxxxxxxxxx",
+          "created_time": "2026-12-24T20:13:57.671Z",
+          "operation": {
+            "surface": "mcp",
+            "name": "create_pages"
+          },
+          "result": {
+            "pages": [
+              {
+                "id": "0e0ef627-12e4-45d6-8b8f-4ced627a9968",
+                "url": "https://app.notion.com/p/0e0ef62712e445d68b8f4ced627a9968?pvs=204",
+                "properties": {
+                  "title": "deneme A async 1"
+                }
+              },
+              {
+                "id": "0e0e625f-9498-4baf-89f6-68877512f89e",
+                "url": "https://app.notion.com/p/0e0e625f94984baf89f668877512f89e?pvs=204",
+                "properties": {
+                  "title": "deneme A async 2"
+                }
+              }
+            ]
+          },
+          "request_id": "0e0e23bc-138f-4f07-82ba-ab80abc49f56"
+        }
+      },
+      "jsonrpc": "2.0",
+      "id": 1
+    },
+    "shape": {
+      "result": {
+        "content": [
+          {
+            "type": "string",
+            "text": "string"
+          }
+        ],
+        "structuredContent": {
+          "object": "string",
+          "id": "string",
+          "status": "string",
+          "status_url": "string",
+          "created_time": "string",
+          "operation": {
+            "surface": "string",
+            "name": "string"
+          },
+          "result": {
+            "pages": [
+              {
+                "id": "string",
+                "url": "string",
+                "properties": {
+                  "*": "string"
+                }
+              }
+            ]
+          },
+          "request_id": "string"
+        }
+      },
+      "jsonrpc": "string",
+      "id": "number"
+    }
+  }
+}

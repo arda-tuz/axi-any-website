@@ -1,0 +1,41 @@
+{
+  "live_check_version": 1,
+  "row": "skill-list",
+  "command": [
+    "notion-axi",
+    "skill",
+    "list"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 3,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 669,
+    "lines": 12,
+    "sha256": "0cdcc55efa0fab23e1b907a87cedf4795ecec6628d36fc543358874950cbbe2f",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "as_of": "string",
+      "count": "string",
+      "showing": "string",
+      "open": "string",
+      "skills": [
+        {
+          "id": "string",
+          "name": "string",
+          "description": "string",
+          "auto": "string",
+          "connected": "string",
+          "shows": "string"
+        }
+      ]
+    }
+  }
+}

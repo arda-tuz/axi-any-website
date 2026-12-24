@@ -1,0 +1,30 @@
+{
+  "live_check_version": 1,
+  "row": "search-people",
+  "command": [
+    "notion-axi",
+    "search",
+    "<words>",
+    "--people"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "mcp"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 157,
+    "lines": 4,
+    "sha256": "0c5c12d1b0fd9d58f967ff3888ff35bc2b37013ae850784f20a67ca1f43d01db",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "as_of": "string",
+      "people": "string"
+    }
+  }
+}

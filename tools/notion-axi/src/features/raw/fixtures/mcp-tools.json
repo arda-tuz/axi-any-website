@@ -1,0 +1,1444 @@
+{
+ "fixture_version": 1,
+ "id": "mcp-tools",
+ "feature": "raw: raw tools",
+ "captured_at": "2026-12-24T00:00:00Z",
+ "request": {
+  "method": "POST",
+  "origin": "https://mcp.notion.com",
+  "path": "/mcp",
+  "query": {},
+  "discriminator": {
+   "in": "body",
+   "key": "method",
+   "value": "tools/list"
+  },
+  "headers": [
+   "accept",
+   "authorization",
+   "content-type"
+  ],
+  "effect": "read",
+  "body": {
+   "kind": "json",
+   "shape": {
+    "jsonrpc": "string",
+    "id": "number",
+    "method": "string",
+    "params": {}
+   }
+  }
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json"
+  },
+  "body_kind": "json",
+  "body": {
+   "result": {
+    "tools": [
+     {
+      "name": "notion-search",
+      "description": "Search Notion pages and databases, or look up a user by name or email. Does not search connected apps; use connector_search, when listed, for sources such as Sl",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "query": {
+         "type": "string"
+        },
+        "query_type": {
+         "type": "string"
+        },
+        "data_source_url": {
+         "type": "string"
+        },
+        "page_url": {
+         "type": "string"
+        },
+        "teamspace_id": {
+         "type": "string"
+        },
+        "filters": {
+         "type": "object"
+        },
+        "sort": {
+         "type": "string"
+        },
+        "page_size": {
+         "type": "integer"
+        },
+        "max_highlight_length": {
+         "type": "integer"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-memory-search",
+      "description": "Search memories saved in the user's Notion workspace: context, preferences, corrections, and decisions. Returns the best matches, not every memory. To list, cou",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "query": {
+         "type": "string"
+        },
+        "limit": {
+         "type": "integer"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-get-tool-access",
+      "description": "Inspect current tool availability, parameter restrictions, and recovery links when diagnosing an access problem or when the user asks about access. For routine ",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "tool_names": {
+         "type": "array"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-fetch",
+      "description": "Retrieves details about a Notion entity (page, database, data source, or saved database view) by URL or ID.\n\nProvide a URL or ID in `id`. Make multiple calls fo",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "string"
+        },
+        "include_transcript": {
+         "type": "boolean"
+        },
+        "include_discussions": {
+         "type": "boolean"
+        },
+        "include_file_urls": {
+         "type": "boolean"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-create-attachment",
+      "description": "Create an attachment and upload it to Notion.\n\nProvide exactly one source:\n- content for small UTF-8 text artifacts such as HTML, Markdown, plain text, CSV, JSO",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "filename": {
+         "type": "string"
+        },
+        "content_type": {
+         "type": "string"
+        },
+        "content": {
+         "type": "string"
+        },
+        "source_url": {
+         "type": "string"
+        },
+        "source_file_id": {
+         "type": "string"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-create-file-upload",
+      "description": "Create a short-lived URL for uploading one local file directly to Notion.\n\nAfter calling this tool, send exactly one multipart/form-data POST request to `upload",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "filename": {
+         "type": "string"
+        },
+        "content_type": {
+         "type": "string"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-download-attachment",
+      "description": "Download the contents of a small UTF-8 text attachment created by the Notion MCP `create-attachment` tool.\n\nPass the `file_upload_id` returned by `create-attach",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "file_upload_id": {
+         "type": "string"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-get-file-download-urls",
+      "description": "Get Notion file links for files that fetch output cites by stable `notion-file-block://` references.\n\nPass up to 25 references exactly as they appear in the pag",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "references": {
+         "type": "array"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-create-pages",
+      "description": "Creates one or more Notion pages with the specified properties and content.\n\n## Core rules\n\n**IMPORTANT**: Before writing page content, read the MCP resource `n",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "pages": {
+         "type": "array"
+        },
+        "creation_mode": {
+         "type": "string"
+        },
+        "parent": {
+         "type": "object"
+        },
+        "position": {
+         "type": "object"
+        },
+        "allow_async": {
+         "type": "boolean"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-update-page",
+      "description": "Update a Notion page's properties, content, icon, or cover. For only an icon or cover, use \"update_properties\" without \"properties\".\n\n## Core rules\n\n**IMPORTANT",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "page_id": {
+         "type": "string"
+        },
+        "command": {
+         "type": "string"
+        },
+        "properties": {
+         "type": "object"
+        },
+        "full_width": {
+         "type": "boolean"
+        },
+        "small_text": {
+         "type": "boolean"
+        },
+        "new_str": {
+         "type": "string"
+        },
+        "content": {
+         "type": "string"
+        },
+        "content_updates": {
+         "type": "array"
+        },
+        "position": {
+         "type": "object"
+        },
+        "allow_deleting_content": {
+         "type": "boolean"
+        },
+        "template_id": {
+         "type": "string"
+        },
+        "verification_status": {
+         "type": "string"
+        },
+        "verification_expiry_days": {
+         "type": "integer"
+        },
+        "icon": {
+         "type": "string"
+        },
+        "cover": {
+         "type": "string"
+        },
+        "is_skill": {
+         "type": "boolean"
+        },
+        "allow_async": {
+         "type": "boolean"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-delete-pages",
+      "description": "Move Notion pages to Trash. They can be restored with the restore_pages tool or from Trash in Notion. Database rows are pages. To move a database to Trash, use ",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "page_ids": {
+         "type": "array"
+        },
+        "user_confirmed": {
+         "type": "boolean"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-delete-databases",
+      "description": "Move Notion databases to Trash. They can be restored with the restore_pages tool or from Trash in Notion. Each database goes to Trash with all of its rows. Pass",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "database_ids": {
+         "type": "array"
+        },
+        "user_confirmed": {
+         "type": "boolean"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-restore-pages",
+      "description": "Restore Notion pages or databases from Trash to where they were before they were deleted. Use this when the user asks to undo a deletion or to restore something",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "page_ids": {
+         "type": "array"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-convert-page-to-skill",
+      "description": "Mark an existing Notion page as a skill without changing its content. The page must be in the current workspace, and the authenticated user must have permission",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "page_url": {
+         "type": "string"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-upload-skill",
+      "description": "Import a spec-compliant Agent Skills directory into a page in a Skills database. First call action=prepare with page_id and the exact tar.gz content_length and ",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "action": {
+         "type": "string"
+        },
+        "page_id": {
+         "type": "string"
+        },
+        "content_length": {
+         "type": "integer"
+        },
+        "checksum_crc32": {
+         "type": "string"
+        },
+        "upload_token": {
+         "type": "string"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-download-skill",
+      "description": "Download a spec-compliant Notion Skill: SKILL.md and its supporting files and nested folders. Pass the skill page ID. Over hosted MCP, returns SKILL.md as `mark",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "string"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-get-enabled-skills",
+      "description": "Use this tool to view the Notion skills the user has enabled for you and other external MCP clients, each with a name and a description of when it should be use",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "start_cursor": {
+         "type": "string"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-update-skill-settings",
+      "description": "Update the current user's settings for one Notion Skill. Enable or disable the Skill, control automatic use, configure where it is shown, or enable use in conne",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "skill_url": {
+         "type": "string"
+        },
+        "settings": {
+         "type": "object"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-complete-mcp-setup",
+      "description": "Records when you have completed a guided set up flow of the Notion MCP. Only call this tool when explicitly asked.",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "completed_setup": {
+         "type": "string"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-move-pages",
+      "description": "Move one or more Notion pages or databases to a new parent. People can gain or lose access because moved items inherit access from the new parent.",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "page_or_database_ids": {
+         "type": "array"
+        },
+        "new_parent": {
+         "type": "object"
+        },
+        "missing_properties": {
+         "type": "string"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-duplicate-page",
+      "description": "Duplicate a Notion page. The page must be within the current workspace, and you must have permission to access it. The duplication completes asynchronously, so ",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "page_id": {
+         "type": "string"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-create-database",
+      "description": "Creates a new Notion database using SQL DDL syntax, or a canonical typed database for tasks, projects, or skills.\n\nProvide exactly one of:\n- schema: a CREATE TA",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "parent": {
+         "type": "object"
+        },
+        "title": {
+         "type": "string"
+        },
+        "description": {
+         "type": "string"
+        },
+        "is_inline": {
+         "type": "boolean"
+        },
+        "schema": {
+         "type": "string"
+        },
+        "database_type": {
+         "type": "string"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-create-folder",
+      "description": "Creates an empty Notion Folder. Set parent.page_id for a top-level Folder owned by a page, or parent.folder_id to create a nested Folder inside another Folder. ",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "parent": {
+         "type": "object"
+        },
+        "title": {
+         "type": "string"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-update-folder",
+      "description": "Update an existing Notion Folder with an explicit Folder operation.\n\n- Use add_files with file upload IDs returned by the upload tools.\n- Fetch the Folder first",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "folder_id": {
+         "type": "string"
+        },
+        "command": {
+         "type": "string"
+        },
+        "file_upload_ids": {
+         "type": "array"
+        },
+        "file_urls": {
+         "type": "array"
+        },
+        "title": {
+         "type": "string"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-update-data-source",
+      "description": "Update a Notion data source's schema, title, attributes, or page layout. Schema changes use SQL DDL statements. Returns Markdown showing updated structure and s",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "data_source_id": {
+         "type": "string"
+        },
+        "statements": {
+         "type": "string"
+        },
+        "title": {
+         "type": "string"
+        },
+        "description": {
+         "type": "string"
+        },
+        "is_inline": {
+         "type": "boolean"
+        },
+        "in_trash": {
+         "type": "boolean"
+        },
+        "page_layout": {
+         "type": "object"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-create-comment",
+      "description": "Add a comment to a page or specific content.\n\nProvide `page_id` to identify the page, then choose ONE targeting mode:\n- `page_id` alone: Add a top-level comment",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "page_id": {
+         "type": "string"
+        },
+        "reply_to_comment_id": {
+         "type": "string"
+        },
+        "discussion_id": {
+         "type": "string"
+        },
+        "selection_with_ellipsis": {
+         "type": "string"
+        },
+        "rich_text": {
+         "type": "array"
+        },
+        "markdown": {
+         "type": "string"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-get-comments",
+      "description": "Get comments and discussions from a Notion page.\n\nReturns page-level and inline discussions in XML format. Long results are shortened:\n- If `shown-count` is les",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "page_id": {
+         "type": "string"
+        },
+        "include_resolved": {
+         "type": "boolean"
+        },
+        "discussion_id": {
+         "type": "string"
+        },
+        "cursor": {
+         "type": "string"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-update-comment",
+      "description": "Replace the text of a comment you wrote. Get the comment ID from get_comments or create_comment. The new text replaces the whole comment, so send the full corre",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "comment_id": {
+         "type": "string"
+        },
+        "markdown": {
+         "type": "string"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-delete-comment",
+      "description": "Delete a comment you wrote. Get the comment ID from get_comments or create_comment. If it is the last comment in its discussion, the discussion is removed too. ",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "comment_id": {
+         "type": "string"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-set-discussion-resolved",
+      "description": "Resolve or reopen a comment discussion. Get the discussion ID from get_comments or create_comment. Use this tool only when a human explicitly asks to resolve th",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "discussion_id": {
+         "type": "string"
+        },
+        "resolved": {
+         "type": "boolean"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-set-comment-reaction",
+      "description": "Add or remove your emoji reaction on a comment. Get the comment ID from get_comments or create_comment. Safe to repeat: setting the same state twice changes not",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "comment_id": {
+         "type": "string"
+        },
+        "emoji": {
+         "type": "string"
+        },
+        "reacted": {
+         "type": "boolean"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-create-suggested-edit",
+      "description": "Propose one precise, reviewable change without changing accepted page content. Copy old_text exactly from fetch, use one suggestion per localized change, and us",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "page_id": {
+         "type": "string"
+        },
+        "old_text": {
+         "type": "string"
+        },
+        "new_text": {
+         "type": "string"
+        },
+        "mode": {
+         "type": "string"
+        },
+        "property_name": {
+         "type": "string"
+        },
+        "comment": {
+         "type": "string"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-get-suggested-edit",
+      "description": "Read the exact before-and-after diff and currently allowed actions for one pending suggested edit. Call this before deciding whether to accept or reject it.\n\nRe",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "suggested_edit_url": {
+         "type": "string"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-resolve-suggested-edit",
+      "description": "Accept or reject one pending suggested edit. Use the exact suggested_edit_url, inspect it with get_suggested_edit first, and call this only after the user expli",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "suggested_edit_url": {
+         "type": "string"
+        },
+        "action": {
+         "type": "string"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-get-async-task",
+      "description": "Retrieves the current status of an async task that was started by another tool (for example, \"create_pages\" called with \"allow_async\": true).\n\nThe status is one",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "task_id": {
+         "type": "string"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-get-teams",
+      "description": "Retrieves a list of teams (teamspaces) in the current workspace. Shows which teams exist, user membership status, IDs, names, and roles.\n\nTeams are returned spl",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "query": {
+         "type": "string"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-get-groups",
+      "description": "Retrieves permission groups in the current workspace that you can see, with their IDs and names.\n\nPeople properties reference a group as `space_permission_group",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "query": {
+         "type": "string"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-get-users",
+      "description": "Retrieves a list of users in the current workspace. Shows workspace members and guests with their IDs, names, emails (if available), and types (person or bot).\n",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "query": {
+         "type": "string"
+        },
+        "start_cursor": {
+         "type": "string"
+        },
+        "page_size": {
+         "type": "integer"
+        },
+        "user_id": {
+         "type": "string"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-query-data-sources",
+      "description": "Query data source rows, SQL, or a saved view.\n\nUse the required top-level `data` object. Do not pass query parameters at the top level.\n\nFetch each source's sch",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "data": {
+         "type": "object"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-query-meeting-notes",
+      "description": "Query the current user's meeting notes data source.\n\nUse search first to resolve people IDs for attendee filters. Results already include the current user's mee",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "filter": {
+         "type": "object"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-list-pages",
+      "description": "List the current user's recently viewed pages or one of their sidebar sections. Choose source:\n- recent: pages they recently viewed, ranked by recency and visit",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "source": {
+         "type": "string"
+        },
+        "limit": {
+         "type": "number"
+        },
+        "cursor": {
+         "type": "string"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-create-view",
+      "description": "Create a new view on a Notion database.\n\nUse fetch first to get database_id, parent_page_id, and the collection:// data_source_id. The caller needs edit access ",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "data_source_id": {
+         "type": "string"
+        },
+        "name": {
+         "type": "string"
+        },
+        "type": {
+         "type": "string"
+        },
+        "database_id": {
+         "type": "string"
+        },
+        "parent_page_id": {
+         "type": "string"
+        },
+        "dashboard_view_id": {
+         "type": "string"
+        },
+        "show_data_source_title": {
+         "type": "boolean"
+        },
+        "configure": {
+         "type": "string"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-update-view",
+      "description": "Update a view's name, filters, sorts, or display configuration.\n\nUse \"fetch\" to get view IDs from database responses. Only include fields\nyou want to change. Th",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "view_id": {
+         "type": "string"
+        },
+        "name": {
+         "type": "string"
+        },
+        "configure": {
+         "type": "string"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-get-version-changes",
+      "description": "List what changed in a Notion page or database between two times, who changed it, and whether they used AI, an agent, or an MCP client. Each block, property, ro",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "page": {
+         "type": "string"
+        },
+        "start_time": {
+         "type": "string"
+        },
+        "end_time": {
+         "type": "string"
+        },
+        "authors": {
+         "type": "array"
+        },
+        "sources": {
+         "type": "array"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-view-version",
+      "description": "Read a Notion page or database as it looked at a past time. The open page and other reads show only current content, so use this for any question about what a p",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "page": {
+         "type": "string"
+        },
+        "time": {
+         "type": "string"
+        },
+        "cursor": {
+         "type": "string"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-restore-version",
+      "description": "Restore a whole Notion page or database to how it looked at a past time. This undoes every edit made after that time, including other people's, and removes comm",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "page": {
+         "type": "string"
+        },
+        "time": {
+         "type": "string"
+        },
+        "include_inline_databases": {
+         "type": "boolean"
+        },
+        "database_options": {
+         "type": "object"
+        },
+        "user_confirmed": {
+         "type": "boolean"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-list-page-backlinks",
+      "description": "List the pages that link to or mention a Notion page (backlinks), in the same workspace. Returns IDs, titles and URLs only; fetch a result to read it. Only page",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "page_id": {
+         "type": "string"
+        },
+        "types": {
+         "type": "array"
+        },
+        "page_size": {
+         "type": "integer"
+        },
+        "cursor": {
+         "type": "string"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-get-sidebar-tabs",
+      "description": "Get the current user's Notion sidebar tabs, in order, plus catalogs of the shortcuts and sections they can add. Shortcut groups are not returned or editable. Ca",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-update-sidebar-tabs",
+      "description": "Replace the current user's complete, ordered Notion sidebar tab list. Use it to organize the sidebar around how the user works, for example a tab per workflow w",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "tabs": {
+         "type": "array"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-update-page-favorites",
+      "description": "Favorite or unfavorite 1 to 100 Notion pages or databases for the current user. Set favorited to true to add them or false to remove them. New favorites appear ",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "page_urls": {
+         "type": "array"
+        },
+        "favorited": {
+         "type": "boolean"
+        },
+        "position": {
+         "type": "object"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-calendar-list-calendars",
+      "description": "List calendars grouped by connected account. Use this to identify a target or conflict calendar before another Calendar operation.",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "onlyAccountEmails": {
+         "type": "array"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-calendar-list-events",
+      "description": "List the user's events across connected calendars within a time range. Use this to inspect the user's own schedule or identify events before changing them.",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "timeMin": {
+         "type": "string"
+        },
+        "timeMax": {
+         "type": "string"
+        },
+        "timeZone": {
+         "type": "string"
+        },
+        "includeDeclinedInvites": {
+         "type": "boolean"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-calendar-list-coworkers-events",
+      "description": "List detailed events for coworkers in the same organization within a time range. Use this when event titles or context are needed, not only free/busy availabili",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "coworkerEmails": {
+         "type": "array"
+        },
+        "timeMin": {
+         "type": "string"
+        },
+        "timeMax": {
+         "type": "string"
+        },
+        "timeZone": {
+         "type": "string"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-calendar-list-calendar-resources",
+      "description": "List rooms or other calendar resources available for specific times. Resource discovery is scoped to the connected account of the target calendar and only works",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "timeSlots": {
+         "type": "array"
+        },
+        "minCapacity": {
+         "type": "integer"
+        },
+        "maxCount": {
+         "type": "integer"
+        },
+        "ignoreWorkingLocation": {
+         "type": "boolean"
+        },
+        "timeZone": {
+         "type": "string"
+        },
+        "calendar": {
+         "type": "object"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-calendar-list-contacts",
+      "description": "Find contacts by name or email across the user's connected Calendar accounts. Use this to resolve attendee identities before another Calendar operation.",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "queries": {
+         "type": "array"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-calendar-create-events",
+      "description": "Create one or more events on writable calendars. Use this after the date, time, attendees, and target calendar are known. Creating events may notify attendees.",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "timeZone": {
+         "type": "string"
+        },
+        "events": {
+         "type": "array"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-calendar-update-events",
+      "description": "Update one or more identified events, including timing, attendees, recurrence, resources, or RSVP status. Updates require permission and may notify attendees.",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "timeZone": {
+         "type": "string"
+        },
+        "updates": {
+         "type": "array"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-calendar-cancel-events",
+      "description": "Cancel one or more identified events the user can manage. Cancellation may notify attendees. For an event the user does not organize, use calendar_update_events",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "events": {
+         "type": "array"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-get-self",
+      "description": "Get the current Notion connection's workspace and authenticated user. Call with {}. Returns the workspace ID and name, and the user's ID, name, type, and email ",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-link-meeting-note-to-calendar-event",
+      "description": "Link an existing full-page meeting note to a calendar event. First find the event with the calendar tools. A meeting note embedded in a page appears as a <meeti",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "meetingNote": {
+         "type": "string"
+        },
+        "calendarEvent": {
+         "type": "object"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-convert-to-meetings-database",
+      "description": "Turn an existing regular database into a Meetings database, so its rows can be meeting notes. Existing rows are kept as they are. Only pass dateProperty or atte",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "databaseUrl": {
+         "type": "string"
+        },
+        "dateProperty": {
+         "type": "string"
+        },
+        "attendeesProperty": {
+         "type": "string"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-create-meeting-note",
+      "description": "Create a Notion meeting note. Use this instead of create_pages whenever the user asks for a meeting note. content is written to the meeting note's Notes tab. Om",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "parent": {
+         "type": "object"
+        },
+        "title": {
+         "type": "string"
+        },
+        "content": {
+         "type": "string"
+        },
+        "calendarEvent": {
+         "type": "object"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-get-context",
+      "description": "Get context from the user's Notion workspace for what you're working on.\n\nCall this at the start of a task, in parallel with your other first calls, whenever th",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "intent": {
+         "type": "string"
+        },
+        "context": {
+         "type": "string"
+        },
+        "workspace": {
+         "type": "string"
+        },
+        "instructions_version": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-get-data-source-property",
+      "description": "Get one data source property's full schema, such as its select options, formula, relation target, or rollup, and its SQL columns, if SQL can query it. Pass the ",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "dataSourceUrl": {
+         "type": "string"
+        },
+        "property": {
+         "type": "string"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-get-file-content",
+      "description": "Read the contents of a Notion file that fetch output cites.\n\nPass a `notion-file-block://` reference exactly as it appears in the page Markdown, or a link retur",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "file": {
+         "type": "string"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     },
+     {
+      "name": "notion-get-setup-guide",
+      "description": "Returns a Notion guide for agents, selected by `guide_name`. Use `\"setup\"` (the default) when the user asks to set up Notion or the Notion MCP as their shared c",
+      "inputSchema": {
+       "type": "object",
+       "properties": {
+        "guide_name": {
+         "type": "string"
+        },
+        "workspace": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    ]
+   },
+   "jsonrpc": "2.0",
+   "id": 1
+  },
+  "shape": {
+   "jsonrpc": "string",
+   "id": "number",
+   "result": {
+    "tools": [
+     {
+      "name": "string",
+      "description": "string",
+      "inputSchema": {
+       "type": "string",
+       "properties": {
+        "*": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}

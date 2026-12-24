@@ -1,0 +1,116 @@
+{
+  "fixture_version": 1,
+  "id": "mcp-meetings",
+  "feature": "list: list meetings",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://mcp.notion.com",
+    "path": "/mcp",
+    "query": {},
+    "discriminator": {
+      "in": "body",
+      "key": "params.name",
+      "value": "notion-query-meeting-notes"
+    },
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "jsonrpc": "string",
+        "id": "number",
+        "params": {
+          "name": "string",
+          "arguments": {}
+        },
+        "method": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"results\":[{\"Title\":\"deneme db toplantı\",\"Source\":\"Örnek 1\",\"Örnek 2\":\"user://0e0e70ff-6bc8-48e0-8cd0-6c882077435f\",\"Örnek 3\":\"2026-12-24T19:51:35.398Z\",\"Örnek 4\":\"user://0e0e70ff-6bc8-48e0-8cd0-6c882077435f\",\"Örnek 5\":\"2026-12-24T19:51:35.398Z\",\"Örnek 6\":\"Örnek 1\",\"url\":\"https://app.notion.com/p/0e0e25acd268432a8ee54670c7718084\"},{\"Title\":\"deneme toplantı MCP\",\"Source\":\"Örnek 1\",\"Örnek 2\":\"user://0e0e70ff-6bc8-48e0-8cd0-6c882077435f\",\"Örnek 3\":\"2026-12-24T19:51:24.184Z\",\"Örnek 4\":\"user://0e0e70ff-6bc8-48e0-8cd0-6c882077435f\",\"Örnek 5\":\"2026-12-24T19:51:24.184Z\",\"Örnek 6\":\"Örnek 1\",\"url\":\"https://app.notion.com/p/0e0ecc9202404934852231bfcc4e8b3a\"},{\"Title\":\"deneme toplantı REST\",\"Source\":\"Örnek 1\",\"Örnek 2\":\"user://0e0e70ff-6bc8-48e0-8cd0-6c882077435f\",\"Örnek 3\":\"2026-12-24T19:51:23.468Z\",\"Örnek 4\":\"user://0e0e70ff-6bc8-48e0-8cd0-6c882077435f\",\"Örnek 5\":\"2026-12-24T19:51:23.468Z\",\"Örnek 6\":\"Örnek 1\",\"url\":\"https://app.notion.com/p/0e0e4771cf5b4a0a8742c69f1ead36b0\"}],\"has_more\":false}"
+          }
+        ],
+        "structuredContent": {
+          "results": [
+            {
+              "Title": "deneme db toplantı",
+              "Source": "Örnek 1",
+              "Örnek 2": "user://0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+              "Örnek 3": "2026-12-24T19:51:35.398Z",
+              "Örnek 4": "user://0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+              "Örnek 5": "2026-12-24T19:51:35.398Z",
+              "Örnek 6": "Örnek 1",
+              "url": "https://app.notion.com/p/0e0e25acd268432a8ee54670c7718084"
+            },
+            {
+              "Title": "deneme toplantı MCP",
+              "Source": "Örnek 1",
+              "Örnek 2": "user://0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+              "Örnek 3": "2026-12-24T19:51:24.184Z",
+              "Örnek 4": "user://0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+              "Örnek 5": "2026-12-24T19:51:24.184Z",
+              "Örnek 6": "Örnek 1",
+              "url": "https://app.notion.com/p/0e0ecc9202404934852231bfcc4e8b3a"
+            },
+            {
+              "Title": "deneme toplantı REST",
+              "Source": "Örnek 1",
+              "Örnek 2": "user://0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+              "Örnek 3": "2026-12-24T19:51:23.468Z",
+              "Örnek 4": "user://0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+              "Örnek 5": "2026-12-24T19:51:23.468Z",
+              "Örnek 6": "Örnek 1",
+              "url": "https://app.notion.com/p/0e0e4771cf5b4a0a8742c69f1ead36b0"
+            }
+          ],
+          "has_more": false
+        }
+      },
+      "jsonrpc": "2.0",
+      "id": 1
+    },
+    "shape": {
+      "result": {
+        "content": [
+          {
+            "type": "string",
+            "text": "string"
+          }
+        ],
+        "structuredContent": {
+          "results": [
+            {
+              "Title": "string",
+              "Source": "string",
+              "Örnek 2": "string",
+              "Örnek 3": "string",
+              "Örnek 4": "string",
+              "Örnek 5": "string",
+              "Örnek 6": "string",
+              "url": "string"
+            }
+          ],
+          "has_more": "boolean"
+        }
+      },
+      "jsonrpc": "string",
+      "id": "number"
+    }
+  }
+}

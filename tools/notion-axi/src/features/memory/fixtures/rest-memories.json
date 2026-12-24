@@ -1,0 +1,270 @@
+{
+  "fixture_version": 1,
+  "id": "rest-memories",
+  "feature": "memory: memory list",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://api.notion.com",
+    "path": "/v1/data_sources/{id}/query",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type",
+      "notion-version"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "page_size": "number",
+        "sorts": [
+          {
+            "timestamp": "string",
+            "direction": "string"
+          }
+        ],
+        "filter?": {
+          "property": "string",
+          "select": {
+            "equals": "string"
+          }
+        },
+        "start_cursor?": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "object": "list",
+      "results": [
+        {
+          "object": "page",
+          "id": "0e0e64f3-8248-41ba-87c3-bce75d967fee",
+          "created_time": "2026-12-24T20:17:00.000Z",
+          "last_edited_time": "2026-12-24T20:17:00.000Z",
+          "created_by": {
+            "object": "user",
+            "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+          },
+          "last_edited_by": {
+            "object": "user",
+            "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+          },
+          "cover": null,
+          "icon": null,
+          "parent": {
+            "type": "data_source_id",
+            "data_source_id": "0e0ea7ea-8759-43d2-8aa6-a849a4a89435",
+            "database_id": "0e0e0a85-58ed-44e1-8608-4288aaa3254e"
+          },
+          "in_trash": false,
+          "is_archived": false,
+          "is_locked": false,
+          "properties": {
+            "Title": {
+              "id": "title",
+              "type": "title",
+              "title": [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "deneme second memory",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "deneme second memory",
+                  "href": null
+                }
+              ]
+            }
+          },
+          "url": "https://app.notion.com/p/deneme-0e0e53e571494fff8b5a4a5ec8a792dd",
+          "public_url": null
+        },
+        {
+          "object": "page",
+          "id": "0e0e342b-f725-488b-80d0-eac1e018b9eb",
+          "created_time": "2026-12-24T20:17:00.000Z",
+          "last_edited_time": "2026-12-24T20:17:00.000Z",
+          "created_by": {
+            "object": "user",
+            "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+          },
+          "last_edited_by": {
+            "object": "user",
+            "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+          },
+          "cover": null,
+          "icon": null,
+          "parent": {
+            "type": "data_source_id",
+            "data_source_id": "0e0ea7ea-8759-43d2-8aa6-a849a4a89435",
+            "database_id": "0e0e0a85-58ed-44e1-8608-4288aaa3254e"
+          },
+          "in_trash": false,
+          "is_archived": false,
+          "is_locked": false,
+          "properties": {
+            "Title": {
+              "id": "title",
+              "type": "title",
+              "title": [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "deneme capture memory",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "deneme capture memory",
+                  "href": null
+                }
+              ]
+            }
+          },
+          "url": "https://app.notion.com/p/deneme-0e0e53e571494fff8b5a4a5ec8a792dd",
+          "public_url": null
+        },
+        {
+          "object": "page",
+          "id": "0e0e9e9a-5d6b-4315-816c-4890ead0f5ea",
+          "created_time": "2026-12-24T20:13:00.000Z",
+          "last_edited_time": "2026-12-24T20:13:00.000Z",
+          "created_by": {
+            "object": "user",
+            "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+          },
+          "last_edited_by": {
+            "object": "user",
+            "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+          },
+          "cover": null,
+          "icon": null,
+          "parent": {
+            "type": "data_source_id",
+            "data_source_id": "0e0ea7ea-8759-43d2-8aa6-a849a4a89435",
+            "database_id": "0e0e0a85-58ed-44e1-8608-4288aaa3254e"
+          },
+          "in_trash": false,
+          "is_archived": false,
+          "is_locked": false,
+          "properties": {
+            "Title": {
+              "id": "title",
+              "type": "title",
+              "title": [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "deneme prefers short mails",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "deneme prefers short mails",
+                  "href": null
+                }
+              ]
+            }
+          },
+          "url": "https://app.notion.com/p/deneme-0e0e53e571494fff8b5a4a5ec8a792dd",
+          "public_url": null
+        }
+      ],
+      "next_cursor": null,
+      "has_more": false,
+      "type": "page_or_data_source",
+      "page_or_data_source": {},
+      "request_id": "0e0ea37c-1675-402c-8c28-aa1aa4c94dae"
+    },
+    "shape": {
+      "object": "string",
+      "results": [
+        {
+          "object": "string",
+          "id": "string",
+          "created_time": "string",
+          "last_edited_time": "string",
+          "created_by": {
+            "object": "string",
+            "id": "string"
+          },
+          "last_edited_by": {
+            "object": "string",
+            "id": "string"
+          },
+          "cover": "null",
+          "icon": "null",
+          "parent": {
+            "type": "string",
+            "data_source_id": "string",
+            "database_id": "string"
+          },
+          "in_trash": "boolean",
+          "is_archived": "boolean",
+          "is_locked": "boolean",
+          "properties": {
+            "*": {
+              "id": "string",
+              "type": "string",
+              "title": [
+                {
+                  "type": "string",
+                  "text": {
+                    "content": "string",
+                    "link": "null"
+                  },
+                  "annotations": {
+                    "bold": "boolean",
+                    "italic": "boolean",
+                    "strikethrough": "boolean",
+                    "underline": "boolean",
+                    "code": "boolean",
+                    "color": "string"
+                  },
+                  "plain_text": "string",
+                  "href": "null"
+                }
+              ]
+            }
+          },
+          "url": "string",
+          "public_url": "null"
+        }
+      ],
+      "next_cursor": "null",
+      "has_more": "boolean",
+      "type": "string",
+      "page_or_data_source": {},
+      "request_id": "string"
+    }
+  }
+}

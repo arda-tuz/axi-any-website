@@ -1,0 +1,42 @@
+{
+  "live_check_version": 1,
+  "row": "memory-list",
+  "command": [
+    "notion-axi",
+    "memory",
+    "list"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 4,
+  "writes": 0,
+  "hosts": [
+    "api",
+    "main",
+    "mcp"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 507,
+    "lines": 9,
+    "sha256": "23ffc63d70686baccf6ea0ac486c22d96186d63f20b5d460579530b0bc91286e",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "as_of": "string",
+      "count": "string",
+      "showing": "string",
+      "open": "string",
+      "memories": [
+        {
+          "id": "string",
+          "type": "string",
+          "memory": "string",
+          "text": "string",
+          "changed": "string"
+        }
+      ]
+    }
+  }
+}

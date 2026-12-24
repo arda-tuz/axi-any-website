@@ -1,0 +1,83 @@
+{
+  "fixture_version": 1,
+  "id": "mcp-calendar-cancel-events",
+  "feature": "calendar: calendar-cancel-events (from the published schema or the client's code, not captured)",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://mcp.notion.com",
+    "path": "/mcp",
+    "query": {},
+    "discriminator": {
+      "in": "body",
+      "key": "params.name",
+      "value": "notion-calendar-cancel-events"
+    },
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "jsonrpc": "string",
+        "id": "number",
+        "params": {
+          "name": "string",
+          "arguments": {
+            "events": [
+              {
+                "calendar": {
+                  "accountId": "string",
+                  "calendarId": "string"
+                },
+                "eventId": "string",
+                "eventSummary?": "string"
+              }
+            ]
+          }
+        },
+        "method": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"errors\": []}"
+          }
+        ],
+        "structuredContent": {
+          "errors": []
+        }
+      },
+      "jsonrpc": "2.0",
+      "id": 1
+    },
+    "shape": {
+      "result": {
+        "content": [
+          {
+            "type": "string",
+            "text": "string"
+          }
+        ],
+        "structuredContent": {
+          "errors": []
+        }
+      },
+      "jsonrpc": "string",
+      "id": "number"
+    }
+  }
+}

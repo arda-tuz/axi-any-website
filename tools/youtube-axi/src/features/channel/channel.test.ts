@@ -43,6 +43,12 @@ test("search inside a channel, and among the channels one follows", async () => 
   assert.equal(it.sent("browse").query, "ship");
   assert.deepEqual(cells(await it.rows("subscribed"), "id", "title", "channel", "note"), [[ANN, "Ann Herb", "@herb_ann", "51.2K subscribers, subscribed, bell: personalized"], [CEM, "Çem Quiet", "@çem", "12 subscribers, subscribed, bell: all"]]);
   assert.deepEqual(ids(await it.rows("subscribed", "--search", "GROWS")), [ANN]);
+  // YouTube's page ends at 1000 channels without a word: that is no whole list.
+  assert.match((await it.ok("subscribed", "--all")).showing ?? "whole list", /whole list/);
+  const more = Array.from({ length: 998 }, (_, i) => `UCmany${String(i).padStart(18, "0")}`);
+  for (const id of more) it.tube.channels[id] = { ...it.tube.channels[CEM] };
+  assert.match((await it.ok("subscribed", "--all", "--fresh")).showing, /no more than 1000, so there may be others/);
+  for (const id of more) delete it.tube.channels[id];
 });
 
 test("subscribe, set the bell, leave", async () => {

@@ -1,0 +1,88 @@
+{
+  "fixture_version": 1,
+  "id": "rest-raw-get",
+  "feature": "raw: raw rest",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "GET",
+    "origin": "https://api.notion.com",
+    "path": "/v1/{+path}",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "authorization",
+      "notion-version"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "none",
+      "shape": null
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "object": "user",
+      "id": "0e0ea59a-70b7-47cf-852d-cc039f361b66",
+      "name": "Örnek 1",
+      "avatar_url": null,
+      "type": "bot",
+      "bot": {
+        "owner": {
+          "type": "user",
+          "user": {
+            "object": "user",
+            "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+            "name": "Örnek 2",
+            "avatar_url": null,
+            "type": "person",
+            "person": {
+              "email": "reader@example.com",
+              "email_verified": true
+            }
+          }
+        },
+        "workspace_name": "Örnek 3",
+        "workspace_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+        "workspace_limits": {
+          "max_file_upload_size_in_bytes": 5368709120
+        }
+      },
+      "request_id": "0e0ec73d-f2f5-4356-80e7-7776633b9a11"
+    },
+    "shape": {
+      "object": "string",
+      "id": "string",
+      "name": "string",
+      "avatar_url": "null",
+      "type": "string",
+      "bot": {
+        "owner": {
+          "type": "string",
+          "user": {
+            "object": "string",
+            "id": "string",
+            "name": "string",
+            "avatar_url": "null",
+            "type": "string",
+            "person": {
+              "email": "string",
+              "email_verified": "boolean"
+            }
+          }
+        },
+        "workspace_name": "string",
+        "workspace_id": "string",
+        "workspace_limits": {
+          "max_file_upload_size_in_bytes": "number"
+        }
+      },
+      "request_id": "string"
+    }
+  }
+}

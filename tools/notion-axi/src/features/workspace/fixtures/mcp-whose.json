@@ -1,0 +1,90 @@
+{
+  "fixture_version": 1,
+  "id": "mcp-whose",
+  "feature": "workspace: mcp-whose",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://mcp.notion.com",
+    "path": "/mcp",
+    "query": {},
+    "discriminator": {
+      "in": "body",
+      "key": "params.name",
+      "value": "notion-get-self"
+    },
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "jsonrpc": "string",
+        "id": "number",
+        "params": {
+          "name": "string",
+          "arguments": {}
+        },
+        "method": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"workspace\":{\"id\":\"0e0e18de-293e-4f2a-8292-b63833aea3a4\",\"name\":\"Workshop\"},\"user\":{\"type\":\"person\",\"id\":\"0e0e70ff-6bc8-48e0-8cd0-6c882077435f\",\"name\":\"Sample Reader\",\"email\":\"reader@example.com\"}}"
+          }
+        ],
+        "structuredContent": {
+          "workspace": {
+            "id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "name": "Workshop"
+          },
+          "user": {
+            "type": "person",
+            "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+            "name": "Sample Reader",
+            "email": "reader@example.com"
+          }
+        }
+      }
+    },
+    "shape": {
+      "jsonrpc": "string",
+      "id": "number",
+      "result": {
+        "content": [
+          {
+            "type": "string",
+            "text": "string"
+          }
+        ],
+        "structuredContent": {
+          "workspace": {
+            "id": "string",
+            "name": "string"
+          },
+          "user": {
+            "type": "string",
+            "id": "string",
+            "name": "string",
+            "email": "string"
+          }
+        }
+      }
+    }
+  }
+}

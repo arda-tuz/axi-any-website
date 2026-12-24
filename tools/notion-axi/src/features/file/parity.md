@@ -1,0 +1,11 @@
+# file: Files and pictures
+
+| ID | Feature | Where on the page | Command | Status | Evidence |
+|---|---|---|---|---|---|
+| file-upload | Upload a file and put it on a page, as icon or cover, or into a property | `/image`, `/file`, dropping a file, Add cover; MCP create-attachment, create-file-upload; REST POST /v1/file_uploads; REST POST /v1/file_uploads/{file_upload_id}/send | `notion-axi file upload <file> --to <page>` | covered | fixtures: rest-upload-create, rest-upload-send, file-block-append, file-page-update; test: "upload files, and put them on a page by their type in the same command"; live: 2026-12-24 |
+| file-upload-big | Upload a file over 20 MB | the same; REST POST /v1/file_uploads/{file_upload_id}/complete | `notion-axi file upload <file>` | covered | fixtures: rest-upload-create, rest-upload-send, rest-upload-complete; test: "a file over 20 MB goes in parts"; live: 2026-12-24 |
+| file-list | List the files of a page | the page itself; MCP get-file-download-urls | `notion-axi file list <page>` | covered | fixtures: file-subtree; test: "the files of a page with cover, kinds, names and sizes, in one request"; live: 2026-12-24 |
+| file-uploads | List the uploads and see one | nowhere; REST GET /v1/file_uploads; REST GET /v1/file_uploads/{file_upload_id} | `notion-axi file list`, `notion-axi file show <upload>` | covered | fixtures: rest-uploads, rest-upload; test: "a file over 20 MB goes in parts"; live: 2026-12-24 |
+| file-get | Download the files of pages, or get addresses that open them | the menu of a file, Download; MCP get-file-download-urls | `notion-axi file get <page> --out <folder>`, `notion-axi file get <page> --links` | covered | fixtures: file-subtree, file-addresses, file-bytes, file-block, file-store; test: "download the files of a page, with the store that needs no cookie when the first one refuses"; live: 2026-12-24 |
+| file-text | Read the text of a file | opening a file; MCP get-file-content, download-attachment | `notion-axi file text <block>` | covered | fixtures: mcp-file-content, mcp-attachment-text, file-records; test: "the text of a file, of an upload, and of one that has none"; live: 2026-12-24 |
+| file-storage | See how much room the files take | Settings, workspace | `notion-axi file storage` | covered | fixtures: file-space-storage; test: "the room the files take"; live: 2026-12-24 |

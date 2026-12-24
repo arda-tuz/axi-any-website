@@ -6,7 +6,7 @@ import { expectRequires, reportDrift, shapeOf } from "./contract.ts";
 import { absorbSetCookies, cookieHeader } from "./cookies.ts";
 import { fail, isAxiError, NOTHING_CHANGED } from "./errors.ts";
 import { noteCachedRead, noteFreshRead, wantsFresh } from "./invocation.ts";
-import { at, isDict, mapLimit, oneLine, type Dict } from "./json.ts";
+import { at, dict, isDict, mapLimit, oneLine, type Dict } from "./json.ts";
 import { locatorText, readSpot, type PageSpot } from "./page-data.ts";
 import { send, type Answer, type Send } from "./sender.ts";
 import { loginHelp, type Site, type TokenSpec } from "./site.ts";
@@ -42,7 +42,7 @@ export interface Operation {
   body: BodyKind;
   /** Constant parts of the request: the RPC method name, the GraphQL document, a header that selects an action. */
   fixed?: { query?: Record<string, string>; body?: Dict; headers?: Record<string, string> };
-  /** Body member that holds the caller's values (`params`, `variables`); absent: the values are the body. */
+  /** Body member that holds the caller's values (`params`, `variables`, or below another member: `params.arguments`); absent: the values are the body. */
   paramsAt?: string;
   /** `"query"`: the caller's values travel as JSON text in the query key `paramsAt` (a persisted GraphQL operation sent with GET). */
   paramsIn?: "query";
@@ -350,7 +350,7 @@ function describeFailure(error: unknown): { text: string; sent: "no" | "maybe" }
   if (code === "ENOTFOUND" || code === "EAI_AGAIN") return { text: "host name not found", sent: "no" };
   if (code === "ECONNRESET" || code === "ERR_STREAM_PREMATURE_CLOSE" || code === "EPIPE") return { text: "connection closed", sent: "maybe" };
   if (/^CERT_|_CERT_|^ERR_TLS|SELF_SIGNED/.test(code)) return { text: "TLS certificate not accepted", sent: "no" };
-  return { text: "request failed", sent: "maybe" };
+  return { text: `request failed${code ? `, ${code}` : ""}`, sent: "maybe" };
 }
 
 /**
@@ -426,14 +426,27 @@ function spaceOrigin(site: Site, alias: string, space: string): string {
 /** Is this space below the declared origin? One with a domain of its own is another site: it gets neither the cookies nor the tokens. */
 const isBelow = (site: Site, alias: string, space: string): boolean => !space.includes(".") || space.toLowerCase().endsWith(`.${new URL(site.hosts?.[alias]?.origin ?? site.origin).hostname}`);
 
-/** Fill `{name}` segments; a missing value is a bug in the command, not a user error. */
+/** The object with `value` at the end of a way of keys; what stands beside it stays. */
+function putAt(object: Dict, [key, ...rest]: string[], value: Dict): Dict {
+  return { ...object, [key as string]: rest.length ? putAt(dict(object[key as string]), rest, value) : value };
+}
+
+/** Fill `{name}` segments, and `{+name}` with a path of several segments as it is; a missing value is a bug in the command, not a user error. */
 export function fillPath(template: string, values: Record<string, string | number> = {}): string {
-  return template.replace(/\{([^}]+)\}/g, (_, name: string) => {
+  return template.replace(/\{(\+?)([^}]+)\}/g, (_, whole: string, name: string) => {
     const value = values[name];
     if (value === undefined || value === "") throw new Error(`path value "${name}" is missing for ${template}`);
-    return encodeURIComponent(String(value));
+    return whole ? String(value).split("/").map((part) => encodeURIComponent(decodeSegment(part))).join("/") : encodeURIComponent(String(value));
   });
 }
+
+const decodeSegment = (part: string): string => {
+  try {
+    return decodeURIComponent(part);
+  } catch {
+    return part;
+  }
+};
 
 function siteMessage(view: ResponseView): string {
   const body = view.json;
@@ -454,6 +467,7 @@ export class SiteClient {
   private readonly persist: boolean;
   private readonly timeoutMs: number;
   private readonly refreshing = new Set<string>();
+  private readonly asked = new Map<string, Promise<string>>();
   /** The new address of a space that has moved, by host alias and old name: the next read of this run goes there at once. */
   private readonly moved = new Map<string, string>();
   /** Total time one command may spend waiting on the site's rate limit before it reports RATE_LIMITED. */
@@ -582,6 +596,22 @@ export class SiteClient {
       if (stored && !force) return stored.value;
       fail("AUTH_REQUIRED", `the ${name} token is missing or no longer accepted; only the user can renew it`, loginHelp(this.site));
     }
+    if (spec.refresh.from === "program") {
+      // Several requests go out at once and all of them need it: one asks, the others wait for the same answer.
+      const asked = this.asked.get(name) ?? spec.refresh.value({ site: this.site, force });
+      this.asked.set(name, asked);
+      try {
+        const given = await asked;
+        if (typeof given !== "string" || !given) throw new Error(`the ${name} token: \`refresh.value\` gave no text`);
+        if (this.session.tokens[name]?.value !== given) {
+          this.session.tokens[name] = { value: given, obtainedAt: new Date().toISOString() };
+          this.store();
+        }
+        return given;
+      } finally {
+        this.asked.delete(name);
+      }
+    }
     this.refreshing.add(name);
     let value: unknown;
     try {
@@ -626,7 +656,7 @@ export class SiteClient {
     let body: Dict | undefined;
     if (op.body !== "none" && op.body !== "bytes") {
       const values = input.body ?? {};
-      body = op.paramsAt ? { ...op.fixed?.body, [op.paramsAt]: values } : { ...op.fixed?.body, ...values };
+      body = op.paramsAt ? putAt(op.fixed?.body ?? {}, op.paramsAt.split("."), values) : { ...op.fixed?.body, ...values };
     }
     const headers: Record<string, string> = { accept: op.response === "json" ? "application/json" : "text/html,*/*;q=0.8", ...lower(this.site.http?.headers ?? {}) };
     if (op.body === "json") headers["content-type"] = "application/json";
@@ -836,11 +866,12 @@ export class SiteClient {
     const own = site.hooks.errorOf?.(view);
     if (own) {
       const message = oneLine(own.message);
+      if (own.kind === "auth" && own.help) fail("AUTH_REQUIRED", message, own.help);
       if (own.kind === "auth") fail("AUTH_REQUIRED", `the ${site.name} session is missing or has expired (${message})`, loginHelp(site));
-      if (own.kind === "forbidden") fail("FORBIDDEN", `${site.name} does not allow this: ${message}`, ["The signed-in account may not do this; there is nothing to retry"]);
+      if (own.kind === "forbidden") fail("FORBIDDEN", `${site.name} does not allow this: ${message}`, own.help ?? ["The signed-in account may not do this; there is nothing to retry"]);
       if (own.kind === "not_found") fail("NOT_FOUND", message, this.whereToLook(view));
       if (own.kind === "rate_limited") this.rateLimited(retryAfter);
-      fail(site.errorCode, `${site.name} refused ${view.operation}: ${message}`);
+      fail(site.errorCode, `${site.name} refused ${view.operation}: ${message}`, own.help);
     }
     const status = view.status;
     if (status === 401) fail("AUTH_REQUIRED", `the ${site.name} session is missing or has expired (HTTP 401)`, loginHelp(site));
@@ -1090,7 +1121,8 @@ export class SiteClient {
 function viewOf(id: string, answer: Pick<StoredAnswer, "status" | "headers" | "text">): ResponseView {
   const contentType = (answer.headers["content-type"] ?? "").toLowerCase();
   let json: unknown;
-  if (answer.text && (contentType.includes("json") || /^\s*[[{]/.test(answer.text))) {
+  if (contentType.includes("event-stream")) json = lastEvent(answer.text);
+  else if (answer.text && (contentType.includes("json") || /^\s*[[{]/.test(answer.text))) {
     try {
       json = JSON.parse(answer.text);
     } catch {
@@ -1098,6 +1130,20 @@ function viewOf(id: string, answer: Pick<StoredAnswer, "status" | "headers" | "t
     }
   }
   return { operation: id, status: answer.status, headers: answer.headers, contentType, text: answer.text, json };
+}
+
+/** An answer sent as a stream of events (JSON-RPC over HTTP): its last event that carries JSON is the answer, the ones before it tell of progress. */
+function lastEvent(text: string): unknown {
+  for (const event of text.split(/\r?\n\r?\n/).reverse()) {
+    const data = event.split(/\r?\n/).filter((line) => line.startsWith("data:")).map((line) => line.slice(5).replace(/^ /, "")).join("\n");
+    if (!data) continue;
+    try {
+      return JSON.parse(data);
+    } catch {
+      // an event that is no JSON (a ping)
+    }
+  }
+  return undefined;
 }
 
 function lower(headers: Record<string, string>): Record<string, string> {
@@ -1160,3 +1206,6 @@ export function defineApi<Id extends string>(site: Site, operations: Record<Id, 
 
 /** True for an error that means "the session is the problem", which callers often turn into a status line instead of a failure. */
 export const isAuthRequired = (error: unknown): boolean => isAxiError(error) && error.code === "AUTH_REQUIRED";
+
+/** True when it is the session of the site itself, and not the sign-in that one of its other hosts has beside it: the help of the error says which. */
+export const isSessionLost = (site: Site, error: unknown): boolean => isAxiError(error) && isAuthRequired(error) && error.suggestions.join("\n") === loginHelp(site).join("\n");

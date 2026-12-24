@@ -1,0 +1,149 @@
+{
+  "fixture_version": 1,
+  "id": "view-count",
+  "feature": "view: db query",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/queryCollection",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "source": {
+          "type": "string",
+          "id": "string",
+          "spaceId": "string"
+        },
+        "collectionView": {
+          "id": "string",
+          "spaceId": "string"
+        },
+        "loader": {
+          "reducers": {
+            "*": "null"
+          },
+          "sort": [],
+          "filter": {
+            "operator": "string",
+            "filters": []
+          },
+          "userTimeZone": "string",
+          "archiveStatus": "string"
+        },
+        "clientType": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "result": {
+        "type": "reducer",
+        "reducerResults": {
+          "total": {
+            "type": "aggregation",
+            "aggregationResult": {
+              "type": "number",
+              "value": 4
+            }
+          }
+        },
+        "sizeHint": 4,
+        "rowCountStatus": "under"
+      },
+      "recordMap": {
+        "__version__": 3
+      },
+      "collectionIds": [
+        "0e0e14fb-59e0-46ef-839b-a755b4de544d"
+      ],
+      "allBlockIds": [
+        "0e0e3888-8c34-409c-8a99-53eb50a27501",
+        "0e0e9e09-127a-411c-830e-0a82c72b32ca",
+        "0e0eac58-12da-47b8-8c67-d6c104c56ed6",
+        "0e0ee00a-318f-4bde-82ce-7cb3b9b927df"
+      ],
+      "shouldUseClientMode": true,
+      "isViewSpecificClientMode": false,
+      "clientSettings": {
+        "throttleMs": 1000
+      },
+      "tags": {
+        "permissionMode": "all_rows_visible_by_default",
+        "backendUsed": [
+          "Örnek 1",
+          "Örnek 2"
+        ]
+      },
+      "debugging": {
+        "scannedBlocksSize": "small",
+        "formulaEvaluationTimeMs": 0,
+        "totalMs": 2,
+        "initializationMs": 5,
+        "pretraversalMs": -1,
+        "traversalMs": 0,
+        "cellRedactedColumns": 0,
+        "Örnek 3": 0
+      }
+    },
+    "shape": {
+      "result": {
+        "type": "string",
+        "reducerResults": {
+          "total": {
+            "type": "string",
+            "aggregationResult": {
+              "type": "string",
+              "value": "number"
+            }
+          }
+        },
+        "sizeHint": "number",
+        "rowCountStatus": "string"
+      },
+      "recordMap": {
+        "__version__": "number"
+      },
+      "collectionIds": [
+        "string"
+      ],
+      "allBlockIds": [
+        "string"
+      ],
+      "shouldUseClientMode": "boolean",
+      "isViewSpecificClientMode": "boolean",
+      "clientSettings": {
+        "throttleMs": "number"
+      },
+      "tags": {
+        "permissionMode": "string",
+        "backendUsed": [
+          "string"
+        ]
+      },
+      "debugging": {
+        "scannedBlocksSize": "string",
+        "formulaEvaluationTimeMs": "number",
+        "totalMs": "number",
+        "initializationMs": "number",
+        "pretraversalMs": "number",
+        "traversalMs": "number",
+        "cellRedactedColumns": "number",
+        "Örnek 3": "number"
+      }
+    }
+  }
+}

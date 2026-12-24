@@ -1,0 +1,18 @@
+{
+  "allow": [
+    {
+      "fixture": "mcp-favorites",
+      "key": "body.params.arguments.position.page_url",
+      "kind": "extra",
+      "reason": "An optional argument of the tool, in its input schema (contract of the MCP server); the fixture was recorded without it. It goes with the type after_page."
+    },
+    {
+      "fixture": "mcp-favorites",
+      "key": "body.params.arguments.position",
+      "kind": "missing",
+      "reason": "Optional: without a place the page goes on top. Tried live."
+    }
+  ],
+  "unused": [],
+  "unbacked": []
+}

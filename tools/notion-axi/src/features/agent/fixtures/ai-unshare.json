@@ -1,0 +1,36 @@
+{
+  "fixture_version": 1,
+  "id": "ai-unshare",
+  "feature": "agent: deleteSharedChat (from the published schema or the client's code, not captured)",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/deleteSharedChat",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie",
+      "x-notion-space-id"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "spaceId": "string",
+        "copyThreadId": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {},
+    "shape": {}
+  }
+}

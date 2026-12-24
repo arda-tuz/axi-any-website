@@ -1,0 +1,40 @@
+{
+  "fixture_version": 1,
+  "id": "connect-page",
+  "feature": "connect: connect-page",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/getUserAnalyticsSettings",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {}
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "user_id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+      "user_name": "Sample Reader",
+      "user_email": "reader@example.com"
+    },
+    "shape": {
+      "user_id": "string",
+      "user_name": "string",
+      "user_email": "string"
+    }
+  }
+}

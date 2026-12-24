@@ -16,13 +16,18 @@ export interface TokenSpec {
    *   (a signature with the time in it, by which the account proves that it holds the cookie);
    * - `page`: GET a page with the session and take the first capture group of `pattern`;
    * - `operation`: call a declared operation and take the value at the dot path `at`;
-   * - `import`: only the user can renew it (it came with `auth import` or `auth login`).
+   * - `import`: only the user can renew it (it came with `auth import` or `auth login`);
+   * - `program`: the site's own code gets it, for a second way into the same account that is not a cookie (an official API
+   *   beside the page: the key store of its command line tool, an OAuth grant). `force`: the site has just refused the value it
+   *   gave before. It answers with the token, or ends in an error that names the command to connect with. A grant that changes
+   *   with each use is renewed under a lock (`withLock`), because several commands run at the same time.
    */
   refresh:
     | { from: "cookie"; cookie: string; make?: (value: string) => string }
     | { from: "page"; path: string; pattern: RegExp }
     | { from: "operation"; operation: string; at: string }
-    | { from: "import" };
+    | { from: "import" }
+    | { from: "program"; value: (options: { site: Site; force: boolean }) => Promise<string> };
   /** Seconds a value stays usable; absent means "until the site rejects it". */
   ttlSeconds?: number;
 }
@@ -59,9 +64,11 @@ export interface SiteHooks {
   tokenRejected?: (response: ResponseView) => string | undefined;
   /**
    * The site's own error envelope on an answer whose status looks fine, or a better reading of a failed one.
-   * A read that is told `rate_limited` waits and asks again, like one that is answered 429.
+   * A read that is told `rate_limited` waits and asks again, like one that is answered 429. `help` says what to do about
+   * a refusal the site is known for. With `auth` it is for a host that has a sign-in of its own: how to renew that one; without it
+   * the session of the site is what has expired.
    */
-  errorOf?: (response: ResponseView) => { kind: "forbidden" | "not_found" | "auth" | "rate_limited" | "refused"; message: string } | undefined;
+  errorOf?: (response: ResponseView) => { kind: "forbidden" | "not_found" | "auth" | "rate_limited" | "refused"; message: string; help?: string[] } | undefined;
   /**
    * The help lines of a NOT_FOUND: the commands that list such things. `response.operation` says what was asked for. It counts for
    * every answer of the site that means "no such item"; a command that calls `fail("NOT_FOUND", ...)` itself gives its own lines.

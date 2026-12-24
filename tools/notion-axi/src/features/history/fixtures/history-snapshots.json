@@ -1,0 +1,101 @@
+{
+  "fixture_version": 1,
+  "id": "history-snapshots",
+  "feature": "history: history snapshots",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/getSnapshotsList",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie",
+      "x-notion-space-id"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "block": {
+          "id": "string",
+          "spaceId": "string"
+        },
+        "size": "number"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "snapshots": [
+        {
+          "id": "0e0eb60a-2420-4242-8dbd-02f2f92b7269",
+          "version": 1,
+          "last_version": 0,
+          "parent_table": "block",
+          "parent_id": "0e0e9001-b0f0-4e28-8e35-0714513f01a8",
+          "timestamp": "1798142418161",
+          "inline_collection_block_ids": null,
+          "collection_ids": null,
+          "author_ids": null,
+          "authors": [],
+          "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+          "key_schema_version": "v3",
+          "ekm_format_version": null,
+          "ekm_workspace_encryption_key_id": null,
+          "ekm_encrypted_data_key": null,
+          "ekm_encrypted_data": null
+        },
+        {
+          "id": "0e0edca8-e845-478f-894c-620533d43165",
+          "version": 1,
+          "last_version": 0,
+          "parent_table": "block",
+          "parent_id": "0e0e9001-b0f0-4e28-8e35-0714513f01a8",
+          "timestamp": "1798141925716",
+          "inline_collection_block_ids": null,
+          "collection_ids": null,
+          "author_ids": null,
+          "authors": [],
+          "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+          "key_schema_version": "v3",
+          "ekm_format_version": null,
+          "ekm_workspace_encryption_key_id": null,
+          "ekm_encrypted_data_key": null,
+          "ekm_encrypted_data": null
+        }
+      ],
+      "hasMore": false
+    },
+    "shape": {
+      "snapshots": [
+        {
+          "id": "string",
+          "version": "number",
+          "last_version": "number",
+          "parent_table": "string",
+          "parent_id": "string",
+          "timestamp": "string",
+          "inline_collection_block_ids": "null",
+          "collection_ids": "null",
+          "author_ids": "null",
+          "authors": [],
+          "space_id": "string",
+          "key_schema_version": "string",
+          "ekm_format_version": "null",
+          "ekm_workspace_encryption_key_id": "null",
+          "ekm_encrypted_data_key": "null",
+          "ekm_encrypted_data": "null"
+        }
+      ],
+      "hasMore": "boolean"
+    }
+  }
+}

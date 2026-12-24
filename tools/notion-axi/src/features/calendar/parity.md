@@ -1,0 +1,19 @@
+# calendar: Notion Calendar
+
+One calendar is connected to the account this was built on: a private database of the owner that Notion Calendar shows. Reading is
+tried live on it. An event made, changed or cancelled there would change that database, so the commands that write are built from the
+published schemas and tried against the fake only.
+
+| ID | Feature | Where on the page | Command | Status | Evidence |
+|---|---|---|---|---|---|
+| calendar-events | See the events of the next days | Notion Calendar, the week; sidebar, Meetings, Upcoming; MCP calendar-list-events | `notion-axi calendar list` | covered | fixtures: mcp-calendar-list-events; test: "the events of a day in their order, and a long range asked month by month"; live: 2026-12-24 |
+| calendar-event | Open an event: people, answers, place, call, description | a click on an event; MCP calendar-list-events | `notion-axi calendar show <event>` | covered | fixtures: mcp-calendar-list-events; test: "one event with its people, by id, by title and by link"; live: 2026-12-24 |
+| calendar-calendars | See the connected accounts and calendars | Notion Calendar, the list of calendars; MCP calendar-list-calendars | `notion-axi calendar calendars` | covered | fixtures: mcp-calendar-list-calendars; test: "calendars, contacts and rooms, and what to do when nothing is connected"; live: 2026-12-24 |
+| calendar-contacts | Find somebody's address | the box Participants of an event; MCP calendar-list-contacts | `notion-axi calendar contacts <words>` | covered | fixtures: mcp-calendar-list-contacts; test: "calendars, contacts and rooms, and what to do when nothing is connected"; live: 2026-12-24 |
+| calendar-free | Find time that is free | Notion Calendar, Share availability; MCP calendar-list-events, calendar-list-coworkers-events | `notion-axi calendar free` | covered | fixtures: mcp-calendar-list-events; test: "the gaps of a day, alone and with a coworker"; live: 2026-12-24 |
+| calendar-coworkers | See the events of coworkers | the search for a coworker's calendar; MCP calendar-list-coworkers-events | `notion-axi calendar list` | built: no-live-instance: the account is in no organization | fixtures: mcp-calendar-list-coworkers-events; test: "the events of a day in their order, and a long range asked month by month" |
+| calendar-rooms | Find a room that is free | the box Rooms of an event; MCP calendar-list-calendar-resources | `notion-axi calendar rooms` | built: no-live-instance: rooms exist in Google Workspace only | fixtures: mcp-calendar-list-calendar-resources; test: "calendars, contacts and rooms, and what to do when nothing is connected" |
+| calendar-add | Make an event, all day or timed, repeating, with people, rooms and a call | a click on a free place of the calendar; MCP calendar-create-events | `notion-axi calendar add <title>` | built: no-live-instance: the one calendar is the owner's own database | fixtures: mcp-calendar-create-events; test: "make an event, with every part of it" |
+| calendar-set | Move or change an event | dragging, or the panel of an event; MCP calendar-update-events (UPDATE) | `notion-axi calendar set <event>` | built: no-live-instance: the one calendar is the owner's own database | fixtures: mcp-calendar-update-events; test: "move, change, answer and cancel events" |
+| calendar-answer | Answer an invitation, with a comment | Going? Yes, No, Maybe; MCP calendar-update-events (RSVP) | `notion-axi calendar answer <answer> <event>` | built: reaches-people | fixtures: mcp-calendar-update-events; test: "move, change, answer and cancel events" |
+| calendar-cancel | Cancel an event | the panel of an event, Delete; MCP calendar-cancel-events | `notion-axi calendar cancel <event>` | built: no-live-instance: the one calendar is the owner's own database | fixtures: mcp-calendar-cancel-events; test: "move, change, answer and cancel events" |

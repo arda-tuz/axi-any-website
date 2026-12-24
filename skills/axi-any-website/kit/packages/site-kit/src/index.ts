@@ -34,7 +34,7 @@ export { defineSite, driftHelp, loginHelp } from "./site.ts";
 export type { HostSpec, Probe, Site, SiteDefinition, SiteHooks, TokenSpec } from "./site.ts";
 export { asOf, changed, count, cursorView, diffState, empty, fullHint, head, listView, moves, opens, pickFields, plural, preview, showing, showingFrom, truncate, view } from "./snapshot.ts";
 export type { Action, Change, CursorView, ListView, State, Surroundings, Truncated } from "./snapshot.ts";
-export { cachePath, concurrency, deleteSession, driftDir, listDriftReports, projectRoot, readJson, readSession, readSettings, savedDefault, saveDefault, stateDir, tilde, writeJsonAtomic, writeSession, writeSettings } from "./state.ts";
+export { cachePath, concurrency, deleteSession, driftDir, listDriftReports, projectRoot, readJson, readSession, readSettings, savedDefault, saveDefault, stateDir, tilde, withLock, writeJsonAtomic, writeSession, writeSettings } from "./state.ts";
 export type { SavedDefault, Session, Settings, StoredToken } from "./state.ts";
 export { diffSurface, EMPTY_SURFACE, readBaseline, writeBaseline } from "./surface.ts";
 export type { Baseline, BaselineOperation, Surface, SurfaceDiff } from "./surface.ts";

@@ -1,0 +1,76 @@
+{
+  "fixture_version": 1,
+  "id": "people-names",
+  "feature": "people: people-names",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/syncRecordValuesMain",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "requests": [
+          {
+            "pointer": {
+              "table": "string",
+              "id": "string"
+            },
+            "version": "number"
+          }
+        ]
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "recordMap": {
+        "__version__": 3,
+        "notion_user": {
+          "0e0e70ff-6bc8-48e0-8cd0-6c882077435f": {
+            "value": {
+              "value": {
+                "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                "version": 1,
+                "name": "Sample Reader",
+                "email": "reader@example.com"
+              },
+              "role": "reader"
+            }
+          }
+        }
+      }
+    },
+    "shape": {
+      "recordMap": {
+        "__version__": "number",
+        "notion_user": {
+          "*": {
+            "value": {
+              "value": {
+                "id": "string",
+                "version": "number",
+                "name": "string",
+                "email": "string"
+              },
+              "role": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

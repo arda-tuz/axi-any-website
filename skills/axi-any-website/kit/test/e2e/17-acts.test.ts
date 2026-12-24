@@ -336,6 +336,10 @@ test("rows: more than ten are read with real scrolls in between, and none is los
   assert.deepEqual([batch[3]?.input.text, batch[5]?.input.text, batch[7]?.input.text], ["await $r(1)", "await $r(1)", "await $r()"]);
   assert.ok(batch[1]?.input.text.length < 1100, `${batch[1]?.input.text.length} characters`);
   assert.deepEqual(names((await printed("rows-ten")).batch), ["navigate", "javascript_tool"]);
+  // Claude in Chrome draws the page at all times and answers each scroll with a picture: one read, no scroll.
+  const chrome = (await world.run(["books", "act", "rows", "--chrome", "--json"])).json() as { batch: BatchCall[] };
+  assert.deepEqual(names(chrome.batch), ["navigate", "javascript_tool"]);
+  assert.equal((await browser.batch(chrome.batch)).said.at(-1), `${Array.from({ length: 25 }, (_, i) => `${i + 1} | Row ${i + 1}`).join("\n")}\n-- 25 rows, there may be more`);
 
   const rows = (n: number, all = false): string => `${Array.from({ length: n }, (_, i) => `${i + 1} | Row ${i + 1}`).join("\n")}\n-- ${n} rows, ${all ? "no more came" : "there may be more"}`;
   for (const { way, last } of await both("rows")) assert.equal(last, rows(25), way);

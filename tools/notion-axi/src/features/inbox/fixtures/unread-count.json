@@ -1,0 +1,43 @@
+{
+  "fixture_version": 1,
+  "id": "unread-count",
+  "feature": "inbox: home",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/getWorkspaceUnreadNotificationsCount",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "spaceId": "string",
+        "bypassCache": "boolean"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "mentions": 2,
+      "following": 5,
+      "nonMentions": 7
+    },
+    "shape": {
+      "mentions": "number",
+      "following": "number",
+      "nonMentions": "number"
+    }
+  }
+}

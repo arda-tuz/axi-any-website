@@ -1,0 +1,893 @@
+{
+  "fixture_version": 1,
+  "id": "rest-block-children",
+  "feature": "block: block list",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "GET",
+    "origin": "https://api.notion.com",
+    "path": "/v1/blocks/{id}/children",
+    "query": {
+      "page_size": "string"
+    },
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "authorization",
+      "notion-version"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "none",
+      "shape": null
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "object": "list",
+      "results": [
+        {
+          "object": "block",
+          "id": "0e0ec868-5506-4789-8dbf-963c873991d5",
+          "parent": {
+            "type": "page_id",
+            "page_id": "0e0e53e5-7149-4fff-8b5a-4a5ec8a792dd"
+          },
+          "created_time": "2026-12-24T20:15:00.000Z",
+          "last_edited_time": "2026-12-24T20:15:00.000Z",
+          "created_by": {
+            "object": "user",
+            "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+          },
+          "last_edited_by": {
+            "object": "user",
+            "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+          },
+          "has_children": false,
+          "in_trash": false,
+          "type": "heading_2",
+          "heading_2": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "deneme heading",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "deneme heading",
+                "href": null
+              }
+            ],
+            "is_toggleable": false,
+            "color": "green"
+          }
+        },
+        {
+          "object": "block",
+          "id": "0e0e4359-3d4a-4502-86f5-327d5c1991bf",
+          "parent": {
+            "type": "page_id",
+            "page_id": "0e0e53e5-7149-4fff-8b5a-4a5ec8a792dd"
+          },
+          "created_time": "2026-12-24T20:15:00.000Z",
+          "last_edited_time": "2026-12-24T20:15:00.000Z",
+          "created_by": {
+            "object": "user",
+            "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+          },
+          "last_edited_by": {
+            "object": "user",
+            "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+          },
+          "has_children": false,
+          "in_trash": false,
+          "type": "paragraph",
+          "paragraph": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "deneme paragraph with ",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "deneme paragraph with ",
+                "href": null
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": "bold",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": true,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "bold",
+                "href": null
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": "Örnek 1",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "Örnek 1",
+                "href": null
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": "Örnek 2",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": true,
+                  "color": "default"
+                },
+                "plain_text": "Örnek 2",
+                "href": null
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": "Örnek 1",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "Örnek 1",
+                "href": null
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": "link",
+                  "link": {
+                    "url": "https://example.com/deneme?a=1&b=2"
+                  }
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "link",
+                "href": "https://example.com/deneme?a=1&b=2"
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": "Örnek 3",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "Örnek 3",
+                "href": null
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": "Örnek 4",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "Örnek 4",
+                "href": null
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": "Örnek 5",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "Örnek 5",
+                "href": null
+              }
+            ],
+            "icon": null,
+            "color": "default"
+          }
+        },
+        {
+          "object": "block",
+          "id": "0e0e1fae-5d95-4ffa-8bbd-8e3d4f4aa72b",
+          "parent": {
+            "type": "page_id",
+            "page_id": "0e0e53e5-7149-4fff-8b5a-4a5ec8a792dd"
+          },
+          "created_time": "2026-12-24T20:15:00.000Z",
+          "last_edited_time": "2026-12-24T20:15:00.000Z",
+          "created_by": {
+            "object": "user",
+            "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+          },
+          "last_edited_by": {
+            "object": "user",
+            "id": "0e0ea59a-70b7-47cf-852d-cc039f361b66"
+          },
+          "has_children": false,
+          "in_trash": false,
+          "type": "to_do",
+          "to_do": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "deneme call the bank",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "deneme call the bank",
+                "href": null
+              }
+            ],
+            "checked": true,
+            "color": "default"
+          }
+        },
+        {
+          "object": "block",
+          "id": "0e0eeb76-741f-4438-8c13-e721e16b2b54",
+          "parent": {
+            "type": "page_id",
+            "page_id": "0e0e53e5-7149-4fff-8b5a-4a5ec8a792dd"
+          },
+          "created_time": "2026-12-24T20:15:00.000Z",
+          "last_edited_time": "2026-12-24T20:15:00.000Z",
+          "created_by": {
+            "object": "user",
+            "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+          },
+          "last_edited_by": {
+            "object": "user",
+            "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+          },
+          "has_children": false,
+          "in_trash": false,
+          "type": "to_do",
+          "to_do": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "deneme buy milk",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "deneme buy milk",
+                "href": null
+              }
+            ],
+            "checked": false,
+            "color": "default"
+          }
+        },
+        {
+          "object": "block",
+          "id": "0e0e7b7c-459d-400a-8459-bbeaf40ac65e",
+          "parent": {
+            "type": "page_id",
+            "page_id": "0e0e53e5-7149-4fff-8b5a-4a5ec8a792dd"
+          },
+          "created_time": "2026-12-24T20:15:00.000Z",
+          "last_edited_time": "2026-12-24T20:15:00.000Z",
+          "created_by": {
+            "object": "user",
+            "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+          },
+          "last_edited_by": {
+            "object": "user",
+            "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+          },
+          "has_children": false,
+          "in_trash": false,
+          "type": "to_do",
+          "to_do": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "deneme buy bread",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "deneme buy bread",
+                "href": null
+              }
+            ],
+            "checked": true,
+            "color": "default"
+          }
+        },
+        {
+          "object": "block",
+          "id": "0e0eed39-8008-421b-8d98-32d81ea2dc6a",
+          "parent": {
+            "type": "page_id",
+            "page_id": "0e0e53e5-7149-4fff-8b5a-4a5ec8a792dd"
+          },
+          "created_time": "2026-12-24T20:15:00.000Z",
+          "last_edited_time": "2026-12-24T20:15:00.000Z",
+          "created_by": {
+            "object": "user",
+            "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+          },
+          "last_edited_by": {
+            "object": "user",
+            "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+          },
+          "has_children": false,
+          "in_trash": false,
+          "type": "to_do",
+          "to_do": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "deneme twice",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "deneme twice",
+                "href": null
+              }
+            ],
+            "checked": false,
+            "color": "default"
+          }
+        },
+        {
+          "object": "block",
+          "id": "0e0e613d-fd99-47b2-874c-5d2c68be9f45",
+          "parent": {
+            "type": "page_id",
+            "page_id": "0e0e53e5-7149-4fff-8b5a-4a5ec8a792dd"
+          },
+          "created_time": "2026-12-24T20:15:00.000Z",
+          "last_edited_time": "2026-12-24T20:15:00.000Z",
+          "created_by": {
+            "object": "user",
+            "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+          },
+          "last_edited_by": {
+            "object": "user",
+            "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+          },
+          "has_children": false,
+          "in_trash": false,
+          "type": "to_do",
+          "to_do": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "deneme twice",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "deneme twice",
+                "href": null
+              }
+            ],
+            "checked": false,
+            "color": "default"
+          }
+        },
+        {
+          "object": "block",
+          "id": "0e0ef145-b3f0-4e00-83d7-f70b3be23c19",
+          "parent": {
+            "type": "page_id",
+            "page_id": "0e0e53e5-7149-4fff-8b5a-4a5ec8a792dd"
+          },
+          "created_time": "2026-12-24T20:15:00.000Z",
+          "last_edited_time": "2026-12-24T20:15:00.000Z",
+          "created_by": {
+            "object": "user",
+            "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+          },
+          "last_edited_by": {
+            "object": "user",
+            "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+          },
+          "has_children": true,
+          "in_trash": false,
+          "type": "toggle",
+          "toggle": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "deneme toggle",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "deneme toggle",
+                "href": null
+              }
+            ],
+            "color": "default"
+          }
+        },
+        {
+          "object": "block",
+          "id": "0e0ebc95-aa3c-4f00-8108-5e7adb6e9636",
+          "parent": {
+            "type": "page_id",
+            "page_id": "0e0e53e5-7149-4fff-8b5a-4a5ec8a792dd"
+          },
+          "created_time": "2026-12-24T20:15:00.000Z",
+          "last_edited_time": "2026-12-24T20:15:00.000Z",
+          "created_by": {
+            "object": "user",
+            "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+          },
+          "last_edited_by": {
+            "object": "user",
+            "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+          },
+          "has_children": false,
+          "in_trash": false,
+          "type": "code",
+          "code": {
+            "caption": [],
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "if a < b & c: print(\"deneme\")",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "if a < b & c: print(\"deneme\")",
+                "href": null
+              }
+            ],
+            "language": "python"
+          }
+        },
+        {
+          "object": "block",
+          "id": "0e0e77dc-dcd8-4387-810d-912bf8377462",
+          "parent": {
+            "type": "page_id",
+            "page_id": "0e0e53e5-7149-4fff-8b5a-4a5ec8a792dd"
+          },
+          "created_time": "2026-12-24T20:15:00.000Z",
+          "last_edited_time": "2026-12-24T20:15:00.000Z",
+          "created_by": {
+            "object": "user",
+            "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+          },
+          "last_edited_by": {
+            "object": "user",
+            "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+          },
+          "has_children": false,
+          "in_trash": false,
+          "type": "quote",
+          "quote": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "deneme quote",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "deneme quote",
+                "href": null
+              }
+            ],
+            "color": "default"
+          }
+        },
+        {
+          "object": "block",
+          "id": "0e0e7f67-50f1-4603-8884-44d1474b8e09",
+          "parent": {
+            "type": "page_id",
+            "page_id": "0e0e53e5-7149-4fff-8b5a-4a5ec8a792dd"
+          },
+          "created_time": "2026-12-24T20:15:00.000Z",
+          "last_edited_time": "2026-12-24T20:15:00.000Z",
+          "created_by": {
+            "object": "user",
+            "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+          },
+          "last_edited_by": {
+            "object": "user",
+            "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+          },
+          "has_children": false,
+          "in_trash": false,
+          "type": "callout",
+          "callout": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "deneme callout",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "deneme callout",
+                "href": null
+              }
+            ],
+            "icon": {
+              "type": "emoji",
+              "emoji": "Örnek 6"
+            },
+            "color": "red_background"
+          }
+        },
+        {
+          "object": "block",
+          "id": "0e0ed71a-5678-40bb-86ef-ed0948e585bf",
+          "parent": {
+            "type": "page_id",
+            "page_id": "0e0e53e5-7149-4fff-8b5a-4a5ec8a792dd"
+          },
+          "created_time": "2026-12-24T20:15:00.000Z",
+          "last_edited_time": "2026-12-24T20:15:00.000Z",
+          "created_by": {
+            "object": "user",
+            "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+          },
+          "last_edited_by": {
+            "object": "user",
+            "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+          },
+          "has_children": true,
+          "in_trash": false,
+          "type": "table",
+          "table": {
+            "table_width": 2,
+            "has_column_header": true,
+            "has_row_header": false,
+            "merged_cells": []
+          }
+        }
+      ],
+      "next_cursor": null,
+      "has_more": false,
+      "type": "block",
+      "block": {},
+      "request_id": "0e0ec047-3207-40cc-8bee-ae0a67b8ab34"
+    },
+    "shape": {
+      "object": "string",
+      "results": [
+        {
+          "object": "string",
+          "id": "string",
+          "parent": {
+            "type": "string",
+            "page_id": "string"
+          },
+          "created_time": "string",
+          "last_edited_time": "string",
+          "created_by": {
+            "object": "string",
+            "id": "string"
+          },
+          "last_edited_by": {
+            "object": "string",
+            "id": "string"
+          },
+          "has_children": "boolean",
+          "in_trash": "boolean",
+          "type": "string",
+          "heading_2?": {
+            "rich_text": [
+              {
+                "type": "string",
+                "text": {
+                  "content": "string",
+                  "link": "null"
+                },
+                "annotations": {
+                  "bold": "boolean",
+                  "italic": "boolean",
+                  "strikethrough": "boolean",
+                  "underline": "boolean",
+                  "code": "boolean",
+                  "color": "string"
+                },
+                "plain_text": "string",
+                "href": "null"
+              }
+            ],
+            "is_toggleable": "boolean",
+            "color": "string"
+          },
+          "paragraph?": {
+            "rich_text": [
+              {
+                "type": "string",
+                "text": {
+                  "content": "string",
+                  "link": {
+                    "url": "string"
+                  }
+                },
+                "annotations": {
+                  "bold": "boolean",
+                  "italic": "boolean",
+                  "strikethrough": "boolean",
+                  "underline": "boolean",
+                  "code": "boolean",
+                  "color": "string"
+                },
+                "plain_text": "string",
+                "href": "null|string"
+              }
+            ],
+            "icon": "null",
+            "color": "string"
+          },
+          "to_do?": {
+            "rich_text": [
+              {
+                "type": "string",
+                "text": {
+                  "content": "string",
+                  "link": "null"
+                },
+                "annotations": {
+                  "bold": "boolean",
+                  "italic": "boolean",
+                  "strikethrough": "boolean",
+                  "underline": "boolean",
+                  "code": "boolean",
+                  "color": "string"
+                },
+                "plain_text": "string",
+                "href": "null"
+              }
+            ],
+            "checked": "boolean",
+            "color": "string"
+          },
+          "toggle?": {
+            "rich_text": [
+              {
+                "type": "string",
+                "text": {
+                  "content": "string",
+                  "link": "null"
+                },
+                "annotations": {
+                  "bold": "boolean",
+                  "italic": "boolean",
+                  "strikethrough": "boolean",
+                  "underline": "boolean",
+                  "code": "boolean",
+                  "color": "string"
+                },
+                "plain_text": "string",
+                "href": "null"
+              }
+            ],
+            "color": "string"
+          },
+          "code?": {
+            "caption": [],
+            "rich_text": [
+              {
+                "type": "string",
+                "text": {
+                  "content": "string",
+                  "link": "null"
+                },
+                "annotations": {
+                  "bold": "boolean",
+                  "italic": "boolean",
+                  "strikethrough": "boolean",
+                  "underline": "boolean",
+                  "code": "boolean",
+                  "color": "string"
+                },
+                "plain_text": "string",
+                "href": "null"
+              }
+            ],
+            "language": "string"
+          },
+          "quote?": {
+            "rich_text": [
+              {
+                "type": "string",
+                "text": {
+                  "content": "string",
+                  "link": "null"
+                },
+                "annotations": {
+                  "bold": "boolean",
+                  "italic": "boolean",
+                  "strikethrough": "boolean",
+                  "underline": "boolean",
+                  "code": "boolean",
+                  "color": "string"
+                },
+                "plain_text": "string",
+                "href": "null"
+              }
+            ],
+            "color": "string"
+          },
+          "callout?": {
+            "rich_text": [
+              {
+                "type": "string",
+                "text": {
+                  "content": "string",
+                  "link": "null"
+                },
+                "annotations": {
+                  "bold": "boolean",
+                  "italic": "boolean",
+                  "strikethrough": "boolean",
+                  "underline": "boolean",
+                  "code": "boolean",
+                  "color": "string"
+                },
+                "plain_text": "string",
+                "href": "null"
+              }
+            ],
+            "icon": {
+              "type": "string",
+              "emoji": "string"
+            },
+            "color": "string"
+          },
+          "table?": {
+            "table_width": "number",
+            "has_column_header": "boolean",
+            "has_row_header": "boolean",
+            "merged_cells": []
+          }
+        }
+      ],
+      "next_cursor": "null",
+      "has_more": "boolean",
+      "type": "string",
+      "block": {},
+      "request_id": "string"
+    }
+  }
+}

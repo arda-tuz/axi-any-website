@@ -1,0 +1,28 @@
+{
+  "live_check_version": 1,
+  "row": "raw-guide",
+  "command": [
+    "notion-axi",
+    "raw",
+    "guide",
+    "<name>"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 0,
+  "hosts": [
+    "mcp"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 12750,
+    "lines": 2,
+    "sha256": "6b9ca3abb00c8369f3faa53668ac34187a2654aa662186a87f0670290c8c6cbe",
+    "shape": {
+      "guide": "string",
+      "text": "string"
+    }
+  }
+}

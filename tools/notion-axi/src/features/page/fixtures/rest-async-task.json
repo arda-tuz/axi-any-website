@@ -1,0 +1,154 @@
+{
+  "fixture_version": 1,
+  "id": "rest-async-task",
+  "feature": "page: page task",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "GET",
+    "origin": "https://api.notion.com",
+    "path": "/v1/async_tasks/{id}",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "authorization",
+      "notion-version"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "none",
+      "shape": null
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "object": "async_task",
+      "id": "task_0e0e6649939e49088603d384ca6a4617",
+      "status": "succeeded",
+      "status_url": "https://api.notion.xxxxxxxxxxxxxxxxxxxxxxxx",
+      "created_time": "2026-12-24T20:10:42.739Z",
+      "operation": {
+        "surface": "rest",
+        "name": "Örnek 1"
+      },
+      "result": {
+        "object": "page",
+        "id": "0e0e63c5-6ec9-4189-8b91-e389197e8532",
+        "created_time": "2026-12-24T20:10:00.000Z",
+        "last_edited_time": "2026-12-24T20:10:00.000Z",
+        "created_by": {
+          "object": "user",
+          "id": "0e0ea59a-70b7-47cf-852d-cc039f361b66"
+        },
+        "last_edited_by": {
+          "object": "user",
+          "id": "0e0ea59a-70b7-47cf-852d-cc039f361b66"
+        },
+        "cover": null,
+        "icon": null,
+        "parent": {
+          "type": "page_id",
+          "page_id": "0e0e7957-3361-4c69-862e-a1b32d56bec7"
+        },
+        "in_trash": false,
+        "is_archived": false,
+        "is_locked": false,
+        "properties": {
+          "title": {
+            "id": "title",
+            "type": "title",
+            "title": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "deneme A async",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "deneme A async",
+                "href": null
+              }
+            ]
+          }
+        },
+        "url": "https://app.notion.xxxxxxxxxxxxxxxxxxxxxxxx",
+        "public_url": null
+      },
+      "request_id": "0e0e495d-08d1-4e09-8d93-c37993537850"
+    },
+    "shape": {
+      "object": "string",
+      "id": "string",
+      "status": "string",
+      "status_url": "string",
+      "created_time": "string",
+      "operation": {
+        "surface": "string",
+        "name": "string"
+      },
+      "result": {
+        "object": "string",
+        "id": "string",
+        "created_time": "string",
+        "last_edited_time": "string",
+        "created_by": {
+          "object": "string",
+          "id": "string"
+        },
+        "last_edited_by": {
+          "object": "string",
+          "id": "string"
+        },
+        "cover": "null",
+        "icon": "null",
+        "parent": {
+          "type": "string",
+          "page_id": "string"
+        },
+        "in_trash": "boolean",
+        "is_archived": "boolean",
+        "is_locked": "boolean",
+        "properties": {
+          "*": {
+            "id": "string",
+            "type": "string",
+            "title": [
+              {
+                "type": "string",
+                "text": {
+                  "content": "string",
+                  "link": "null"
+                },
+                "annotations": {
+                  "bold": "boolean",
+                  "italic": "boolean",
+                  "strikethrough": "boolean",
+                  "underline": "boolean",
+                  "code": "boolean",
+                  "color": "string"
+                },
+                "plain_text": "string",
+                "href": "null"
+              }
+            ]
+          }
+        },
+        "url": "string",
+        "public_url": "null"
+      },
+      "request_id": "string"
+    }
+  }
+}

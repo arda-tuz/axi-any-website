@@ -1,0 +1,84 @@
+{
+  "fixture_version": 1,
+  "id": "mcp-comment-create",
+  "feature": "comment: comment add",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://mcp.notion.com",
+    "path": "/mcp",
+    "query": {},
+    "discriminator": {
+      "in": "body",
+      "key": "params.name",
+      "value": "notion-create-comment"
+    },
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "jsonrpc": "string",
+        "id": "number",
+        "params": {
+          "name": "string",
+          "arguments": {
+            "page_id": "string",
+            "selection_with_ellipsis": "string",
+            "markdown": "string"
+          }
+        },
+        "method": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"result\":{\"status\":\"success\",\"id\":\"0e0e82ae-74ec-476e-82fe-47a22dd028b1\",\"discussion_id\":\"0e0ebb7b-0001-495a-8c96-afb857148377\"}}"
+          }
+        ],
+        "structuredContent": {
+          "result": {
+            "status": "success",
+            "id": "0e0e82ae-74ec-476e-82fe-47a22dd028b1",
+            "discussion_id": "0e0ebb7b-0001-495a-8c96-afb857148377"
+          }
+        }
+      },
+      "jsonrpc": "2.0",
+      "id": 1
+    },
+    "shape": {
+      "result": {
+        "content": [
+          {
+            "type": "string",
+            "text": "string"
+          }
+        ],
+        "structuredContent": {
+          "result": {
+            "status": "string",
+            "id": "string",
+            "discussion_id": "string"
+          }
+        }
+      },
+      "jsonrpc": "string",
+      "id": "number"
+    }
+  }
+}

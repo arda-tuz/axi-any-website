@@ -1,0 +1,54 @@
+{
+  "fixture_version": 1,
+  "id": "rest-meeting-link",
+  "feature": "meeting: /v1/meeting_notes/{id} (from the published schema or the client's code, not captured)",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "PATCH",
+    "origin": "https://api.notion.com",
+    "path": "/v1/meeting_notes/{id}",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "authorization",
+      "notion-version",
+      "content-type"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "calendar_event": {
+          "calendar": {
+            "account_id": "string",
+            "calendar_id": "string"
+          },
+          "event_id": "string"
+        },
+        "allow_other_meeting_notes?": "boolean"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "object": "meeting_note_page_result",
+      "meeting_note": {
+        "object": "block",
+        "id": "0e0e4771-cf5b-4a0a-8742-c69f1ead36b0"
+      }
+    },
+    "shape": {
+      "object": "string",
+      "meeting_note": {
+        "object": "string",
+        "id": "string"
+      }
+    }
+  }
+}

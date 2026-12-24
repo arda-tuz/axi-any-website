@@ -1,0 +1,45 @@
+{
+  "fixture_version": 1,
+  "id": "share-domain-sites",
+  "feature": "share: share domains",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/getSitesOnPublicDomain",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "spaceId": "string",
+        "domainId": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "publishedSitesCount": 2,
+      "publishedSitesWithAccess": [
+        "0e0e8e8c-1a4a-476c-8367-5422d9f1f54f"
+      ]
+    },
+    "shape": {
+      "publishedSitesCount": "number",
+      "publishedSitesWithAccess": [
+        "string"
+      ]
+    }
+  }
+}

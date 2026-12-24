@@ -1,0 +1,32 @@
+{
+  "live_check_version": 1,
+  "row": "agent-credits",
+  "command": [
+    "notion-axi",
+    "agent",
+    "credits"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 256,
+    "lines": 5,
+    "sha256": "064a23d0bd6d50b19ee45966952b480f9c3ef3cc5d8ca3e7f1d2970e8230da11",
+    "shape": {
+      "free": "string",
+      "notion_credits": "string",
+      "can_ask": "string",
+      "last_used": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

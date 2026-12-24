@@ -1,0 +1,65 @@
+{
+  "fixture_version": 1,
+  "id": "space-tokens",
+  "feature": "workspace: space-tokens",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/listPersonalAccessTokensBySpace",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "spaceId": "string",
+        "limit": "number"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "tokens": [
+        {
+          "botId": "0e0e0000-0000-4000-8000-000000000031",
+          "name": "Backup",
+          "createdAt": 1767225600000,
+          "status": "active",
+          "expiresAt": 1767312000000,
+          "lastUsedAt": 1767225660000,
+          "ownerUserId": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+          "ownerName": "Sample Reader",
+          "ownerEmail": "reader@example.com"
+        }
+      ],
+      "hasMore": false
+    },
+    "shape": {
+      "tokens": [
+        {
+          "botId": "string",
+          "name": "string",
+          "createdAt": "number",
+          "status": "string",
+          "expiresAt": "number",
+          "lastUsedAt": "number",
+          "ownerUserId": "string",
+          "ownerName": "string",
+          "ownerEmail": "string"
+        }
+      ],
+      "hasMore": "boolean"
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "fixture_version": 1,
+  "id": "rest-meeting-record",
+  "feature": "meeting: /v1/blocks/meeting_notes (from the published schema or the client's code, not captured)",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://api.notion.com",
+    "path": "/v1/blocks/meeting_notes",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "authorization",
+      "notion-version",
+      "content-type"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "source": {
+          "type": "string",
+          "file_upload_id?": "string",
+          "block_id?": "string"
+        },
+        "parent?": {
+          "type": "string",
+          "page_id": "string"
+        },
+        "title?": "string",
+        "language?": "string",
+        "options?": {
+          "kickoff_summary": "boolean"
+        }
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "object": "block",
+      "id": "0e0e4771-cf5b-4a0a-8742-c69f1ead36b0",
+      "type": "meeting_notes",
+      "meeting_notes": {
+        "title": [
+          {
+            "type": "text",
+            "plain_text": "deneme"
+          }
+        ],
+        "status": "transcription_in_progress"
+      }
+    },
+    "shape": {
+      "object": "string",
+      "id": "string",
+      "type": "string",
+      "meeting_notes": {
+        "title": [
+          {
+            "type": "string",
+            "plain_text": "string"
+          }
+        ],
+        "status": "string"
+      }
+    }
+  }
+}

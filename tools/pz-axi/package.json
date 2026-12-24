@@ -1,6 +1,6 @@
 {
   "name": "pz-axi",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "Agent-facing CLI for Piazza, built on axi-site-kit",
   "private": true,
   "type": "module",
@@ -21,7 +21,7 @@
     "check:final": "npm run check && site-kit verify-parity --final"
   },
   "dependencies": {
-    "axi-site-kit": "file:vendor/axi-site-kit-0.9.0.tgz",
+    "axi-site-kit": "file:vendor/axi-site-kit-0.10.0.tgz",
     "highlight.js": "11.11.1",
     "katex": "0.16.47",
     "markdown-it": "14.1.0"

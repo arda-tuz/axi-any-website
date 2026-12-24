@@ -1,0 +1,101 @@
+{
+  "fixture_version": 1,
+  "id": "mcp-skill-create",
+  "feature": "skill: skill create",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://mcp.notion.com",
+    "path": "/mcp",
+    "query": {},
+    "discriminator": {
+      "in": "body",
+      "key": "params.name",
+      "value": "notion-create-pages"
+    },
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "jsonrpc": "string",
+        "id": "number",
+        "params": {
+          "name": "string",
+          "arguments": {
+            "pages": [
+              {
+                "is_skill": "boolean",
+                "properties": {
+                  "title": "string"
+                },
+                "content": "string"
+              }
+            ],
+            "parent?": {
+              "page_id": "string"
+            }
+          }
+        },
+        "method": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"pages\":[{\"id\":\"0e0ed85b-c25d-4102-86e5-7acd26d17192\",\"url\":\"https://app.notion.com/p/0e0ed85bc25d410286e57acd26d17192?pvs=204\",\"properties\":{\"title\":\"deneme capture\"}}]}"
+          }
+        ],
+        "structuredContent": {
+          "pages": [
+            {
+              "id": "0e0ed85b-c25d-4102-86e5-7acd26d17192",
+              "url": "https://app.notion.com/p/0e0ed85bc25d410286e57acd26d17192?pvs=204",
+              "properties": {
+                "title": "deneme capture"
+              }
+            }
+          ]
+        }
+      },
+      "jsonrpc": "2.0",
+      "id": 1
+    },
+    "shape": {
+      "result": {
+        "content": [
+          {
+            "type": "string",
+            "text": "string"
+          }
+        ],
+        "structuredContent": {
+          "pages": [
+            {
+              "id": "string",
+              "url": "string",
+              "properties": {
+                "*": "string"
+              }
+            }
+          ]
+        }
+      },
+      "jsonrpc": "string",
+      "id": "number"
+    }
+  }
+}

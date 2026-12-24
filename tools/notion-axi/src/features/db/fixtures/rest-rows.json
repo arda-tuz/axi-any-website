@@ -1,0 +1,291 @@
+{
+  "fixture_version": 1,
+  "id": "rest-rows",
+  "feature": "db: db query",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://api.notion.com",
+    "path": "/v1/data_sources/{id}/query",
+    "query": {
+      "filter_properties": "string"
+    },
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type",
+      "notion-version"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "page_size": "number",
+        "sorts?": "null",
+        "start_cursor?": "null",
+        "filter?": "null",
+        "archive_status?": "null"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "object": "list",
+      "results": [
+        {
+          "object": "page",
+          "id": "0e0e3888-8c34-409c-8a99-53eb50a27501",
+          "created_time": "2026-12-24T20:25:00.000Z",
+          "last_edited_time": "2026-12-24T20:25:00.000Z",
+          "created_by": {
+            "object": "user",
+            "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+          },
+          "last_edited_by": {
+            "object": "user",
+            "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+          },
+          "cover": null,
+          "icon": null,
+          "parent": {
+            "type": "data_source_id",
+            "data_source_id": "0e0e14fb-59e0-46ef-839b-a755b4de544d",
+            "database_id": "0e0e7d60-97ce-4509-86ed-2fe745635520"
+          },
+          "in_trash": false,
+          "is_archived": false,
+          "is_locked": false,
+          "properties": {
+            "deneme Ad": {
+              "id": "title",
+              "type": "title",
+              "title": [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "deneme x",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "deneme x",
+                  "href": null
+                }
+              ]
+            },
+            "deneme Durum": {
+              "id": "Örnek 4",
+              "type": "status",
+              "status": {
+                "id": "0e0e5595-207e-4053-8b36-858d1f6daa89",
+                "name": "deneme a",
+                "color": "default"
+              }
+            },
+            "deneme Gün": {
+              "id": "Örnek 5",
+              "type": "date",
+              "date": null
+            },
+            "deneme Sayı": {
+              "id": "Örnek 6",
+              "type": "number",
+              "number": 1
+            },
+            "deneme Üst": {
+              "id": "Örnek 7",
+              "type": "relation",
+              "relation": [],
+              "has_more": false
+            },
+            "deneme No": {
+              "id": "Örnek 8",
+              "type": "unique_id",
+              "unique_id": {
+                "prefix": "Örnek 9",
+                "number": 2
+              }
+            }
+          },
+          "url": "https://app.notion.xxxxxxxxxxxxxxxxxxxxxxxx",
+          "public_url": null
+        },
+        {
+          "object": "page",
+          "id": "0e0e9e09-127a-411c-830e-0a82c72b32ca",
+          "created_time": "2026-12-24T20:25:00.000Z",
+          "last_edited_time": "2026-12-24T20:25:00.000Z",
+          "created_by": {
+            "object": "user",
+            "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+          },
+          "last_edited_by": {
+            "object": "user",
+            "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+          },
+          "cover": null,
+          "icon": null,
+          "parent": {
+            "type": "data_source_id",
+            "data_source_id": "0e0e14fb-59e0-46ef-839b-a755b4de544d",
+            "database_id": "0e0e7d60-97ce-4509-86ed-2fe745635520"
+          },
+          "in_trash": false,
+          "is_archived": false,
+          "is_locked": false,
+          "properties": {
+            "deneme Ad": {
+              "id": "title",
+              "type": "title",
+              "title": [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "deneme y",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "deneme y",
+                  "href": null
+                }
+              ]
+            },
+            "deneme Durum": {
+              "id": "Örnek 4",
+              "type": "status",
+              "status": {
+                "id": "0e0e5595-207e-4053-8b36-858d1f6daa89",
+                "name": "deneme a",
+                "color": "default"
+              }
+            },
+            "deneme Gün": {
+              "id": "Örnek 5",
+              "type": "date",
+              "date": null
+            },
+            "deneme Sayı": {
+              "id": "Örnek 6",
+              "type": "number",
+              "number": 2
+            },
+            "deneme Üst": {
+              "id": "Örnek 7",
+              "type": "relation",
+              "relation": [],
+              "has_more": false
+            },
+            "deneme No": {
+              "id": "Örnek 8",
+              "type": "unique_id",
+              "unique_id": {
+                "prefix": "Örnek 9",
+                "number": 3
+              }
+            }
+          },
+          "url": "https://app.notion.xxxxxxxxxxxxxxxxxxxxxxxx",
+          "public_url": null
+        }
+      ],
+      "next_cursor": "s:0e0edb9c-f54a-471f-80d7-528addb71db8:0e0eac58-12da-47b8-8c67-d6c104c56ed6",
+      "has_more": true,
+      "type": "page_or_data_source",
+      "page_or_data_source": {},
+      "request_id": "0e0e7f96-46ff-425c-8aa8-2980696ef151"
+    },
+    "shape": {
+      "object": "string",
+      "results": [
+        {
+          "object": "string",
+          "id": "string",
+          "created_time": "string",
+          "last_edited_time": "string",
+          "created_by": {
+            "object": "string",
+            "id": "string"
+          },
+          "last_edited_by": {
+            "object": "string",
+            "id": "string"
+          },
+          "cover": "null",
+          "icon": "null",
+          "parent": {
+            "type": "string",
+            "data_source_id": "string",
+            "database_id": "string"
+          },
+          "in_trash": "boolean",
+          "is_archived": "boolean",
+          "is_locked": "boolean",
+          "properties": {
+            "*": {
+              "id": "string",
+              "type": "string",
+              "title?": [
+                {
+                  "type": "string",
+                  "text": {
+                    "content": "string",
+                    "link": "null"
+                  },
+                  "annotations": {
+                    "bold": "boolean",
+                    "italic": "boolean",
+                    "strikethrough": "boolean",
+                    "underline": "boolean",
+                    "code": "boolean",
+                    "color": "string"
+                  },
+                  "plain_text": "string",
+                  "href": "null"
+                }
+              ],
+              "status?": {
+                "id": "string",
+                "name": "string",
+                "color": "string"
+              },
+              "date?": "null",
+              "number?": "number",
+              "relation?": [],
+              "has_more?": "boolean",
+              "unique_id?": {
+                "prefix": "string",
+                "number": "number"
+              }
+            }
+          },
+          "url": "string",
+          "public_url": "null"
+        }
+      ],
+      "next_cursor": "string",
+      "has_more": "boolean",
+      "type": "string",
+      "page_or_data_source": {},
+      "request_id": "string"
+    }
+  }
+}

@@ -42,10 +42,10 @@ Two sites and small samples, so read this as a direction, not as a law.
 
 There are good tools that turn sites into commands. The biggest go wide: many sites, a few commands on each. We go deep. On the five sites that both cover, [OpenCLI](https://github.com/jackwener/OpenCLI) has 76 commands. We have **505**.
 
-<p align="center"><img src="assets/depth.png" alt="Bar chart of commands per site, axi-any-website against OpenCLI. Piazza 258 and none. Substack 130 and 3. Overleaf 125 and none. X 124 and 48. Threads 120 and 3. Medium 68 and 4. YouTube 63 and 18." width="100%"></p>
+<p align="center"><img src="assets/depth.png" alt="Bar chart of commands per site, axi-any-website against OpenCLI. Piazza 258 and none. Substack 130 and 3. Overleaf 125 and none. X 124 and 48. Threads 120 and 3. Medium 68 and 4. YouTube 63 and 18. Notion 278 and none." width="100%"></p>
 
-- **The whole site, not the highlights.** The skill lists every feature the page offers your account, then builds the list. Seven sites so far: **739 features** mapped, and not one left without a status.
-- **Proof, not promises.** 533 of those features were compared with the live page. The rest say in plain words why not. Run `coverage` in any tool and see for yourself.
+- **The whole site, not the highlights.** The skill lists every feature the page offers your account, then builds the list. Eight sites so far: **1,014 features** mapped, and not one left without a status.
+- **Proof, not promises.** 738 of those features were compared with the live page. The rest say in plain words why not. Run `coverage` in any tool and see for yourself.
 - **Nothing to keep running.** No API key, no browser extension, no background service. Most commands go straight to the site with your own session, and nobody watches a tab load.
 - **Your agent is never lost.** Every answer says where it is, what is beside it, how much is left, and the exact next command. Other tools return data. An AXI returns a place.
 - **Attacked before it ships.** A fresh agent that saw nothing of the build gets one job: prove the tool wrong. On `youtube-axi` it found 25 problems. They were dealt with before you could meet them.
@@ -56,7 +56,7 @@ There are good tools that turn sites into commands. The biggest go wide: many si
 | **Made for** | Whole websites, as you see them signed in | Many websites, and driving a browser | Many websites, inside your Chrome | APIs, and sites without one | Any site, one learned route at a time | Software whose source code you have |
 | **To work as you, it needs** | Your session. Most commands need nothing running | Chrome, an extension and a daemon | Your Chrome, open | A key, token or cookie, depending on the tool | Its node, running | The software itself |
 | **You get** | A command line, a skill to use it, a skill to repair it | One command with an adapter per task, browser control, four skills | One command with an adapter per task, browser control | A command line, a skill, an MCP server, a local database | Direct calls, a shared index of routes | A command line and a skill |
-| **Ready today** | 7 sites, in depth | 176 sites | 36 platforms | 632 command lines | Learns as you go | 79 command lines |
+| **Ready today** | 8 sites, in depth | 176 sites | 36 platforms | 632 command lines | Learns as you go | 79 command lines |
 
 **When to take another one.** You want a little from very many sites: OpenCLI. You have an official API key, or want your data in a local database: [Printing Press](https://github.com/mvanhorn/cli-printing-press), whose X tool has even more commands than ours, on the paid API. You want to control Blender or GIMP: [CLI-Anything](https://github.com/HKUDS/CLI-Anything). You want one site, all of it, on your own account: **you are in the right place.**
 
@@ -68,8 +68,8 @@ Read on 24 December 2026 from the public repositories, not by running the other 
 
 - **OpenCLI**: `cli-manifest.json` at commit `58cef04`, 1,277 commands on 176 sites, sign-in commands included. 966 of them are marked as needing the browser, among them 74 of the 76 counted here.
 - **Ours**: the subcommands that each tool's `--help` lists, without the ones for setup and sign-in. A command is not a fixed measure, and one of theirs can do the work of two of ours. On X and above all on Medium, some of ours check your input and then hand exact steps to your browser: 15 of 121 features on X, 48 of 55 on Medium.
-- **[bb-browser](https://github.com/epiral/bb-browser)**: 9 commands for X and 6 for YouTube in [bb-sites](https://github.com/epiral/bb-sites), none for our other five sites. The number of platforms is from its README.
-- **Printing Press**: its [library](https://github.com/mvanhorn/printing-press-library) counts 632. Its X and YouTube tools use the official APIs with your own key. It has none for Overleaf, Piazza or Threads.
+- **[bb-browser](https://github.com/epiral/bb-browser)**: 9 commands for X and 6 for YouTube in [bb-sites](https://github.com/epiral/bb-sites), none for our other six sites. The number of platforms is from its README.
+- **Printing Press**: its [library](https://github.com/mvanhorn/printing-press-library) counts 632. Its X and YouTube tools use the official APIs with your own key. It has none for Overleaf, Piazza or Threads, and one for Notion, on the official API.
 - **[Unbrowse](https://github.com/unbrowse-ai/unbrowse)** and **CLI-Anything**: their READMEs, and the registry of CLI-Anything.
 </details>
 
@@ -83,6 +83,7 @@ An agent with an AXI should know as much as a person who looks at the page: wher
 
 <p align="center">
 <a href="tools/x-axi"><img src="assets/x-axi.png" alt="x-axi: X (Twitter) for agents. Feed, bookmarks, posts, people, search and more. 121 features of the site." width="49%"></a>
+<a href="tools/notion-axi"><img src="assets/notion-axi.png" alt="notion-axi: Notion for agents. Pages, databases, comments, files, sharing and history. 275 features, over the official API, the MCP server and the page itself." width="49%"></a>
 <a href="tools/overleaf-axi"><img src="assets/overleaf-axi.png" alt="overleaf-axi: Overleaf for agents. Edit LaTeX live, compile, answer comments, sync a folder. 95 features on a free plan." width="49%"></a>
 <a href="tools/substack-axi"><img src="assets/substack-axi.png" alt="substack-axi: Substack for agents. Inbox, posts, notes, chats and newsletters. 95 features." width="49%"></a>
 <a href="tools/threads-axi"><img src="assets/threads-axi.png" alt="threads-axi: Threads for agents. Feed, saved posts, people, drafts and replies. 77 features." width="49%"></a>
@@ -95,6 +96,7 @@ An agent with an AXI should know as much as a person who looks at the page: wher
 |---|---|---|
 | [**x‑axi**](tools/x-axi) | X (Twitter) | Scroll the feed, read posts with their media and comments, sort bookmarks into folders, follow, like, search |
 | [**youtube‑axi**](tools/youtube-axi) | YouTube | Read and search what is said in a video, look at its frames, read comments, keep playlists and watch later, search your history |
+| [**notion‑axi**](tools/notion-axi) | Notion | Read and write pages, query and change databases, comment, upload, share, restore old versions; one tool for the API, the MCP server and the page |
 | [**overleaf‑axi**](tools/overleaf-axi) | Overleaf | Edit LaTeX while others type, compile and fix errors, look at the pages, answer comments, keep a folder in step |
 | [**substack‑axi**](tools/substack-axi) | Substack | Read the inbox and the comments, follow newsletters, like, save and restack, write notes |
 | [**threads‑axi**](tools/threads-axi) | Threads | Scroll the feed, read whole threads, sort saved posts into folders, publish, schedule, reply |

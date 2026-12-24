@@ -1,0 +1,253 @@
+{
+  "fixture_version": 1,
+  "id": "memory-subtree",
+  "feature": "memory: memory show",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/loadBlockSubtree",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie",
+      "x-notion-space-id"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "block": {
+          "id": "string",
+          "spaceId": "string"
+        },
+        "shallow": "boolean"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "subtreeRecordMap": {
+        "__version__": 3,
+        "block": {
+          "0e0e342b-f725-488b-80d0-eac1e018b9eb": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "id": "0e0e342b-f725-488b-80d0-eac1e018b9eb",
+                "version": 7,
+                "type": "page",
+                "properties": {
+                  "type": [
+                    [
+                      "Work"
+                    ]
+                  ],
+                  "title": [
+                    [
+                      "deneme capture memory"
+                    ]
+                  ]
+                },
+                "content": [
+                  "0e0ec7df-cc1f-4d01-83cb-b8d769c25b04"
+                ],
+                "format": {
+                  "created_attribution": {
+                    "source": {
+                      "kind": "mcp",
+                      "mcpClientType": "other"
+                    },
+                    "triggeredBy": {
+                      "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                      "table": "notion_user"
+                    }
+                  },
+                  "last_edited_attribution": {
+                    "source": {
+                      "kind": "mcp",
+                      "mcpClientType": "other"
+                    },
+                    "triggeredBy": {
+                      "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                      "table": "notion_user"
+                    }
+                  }
+                },
+                "created_time": 1767298660255,
+                "last_edited_time": 1767298660256,
+                "parent_id": "0e0ea7ea-8759-43d2-8aa6-a849a4a89435",
+                "parent_table": "collection",
+                "alive": true,
+                "created_by_table": "notion_user",
+                "created_by_id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                "last_edited_by_table": "notion_user",
+                "last_edited_by_id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                "crdt_format_version": 1,
+                "nav_parent_table": "collection",
+                "nav_parent_id": "0e0ea7ea-8759-43d2-8aa6-a849a4a89435"
+              },
+              "role": "read_and_write"
+            }
+          },
+          "0e0ec7df-cc1f-4d01-83cb-b8d769c25b04": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "id": "0e0ec7df-cc1f-4d01-83cb-b8d769c25b04",
+                "version": 4,
+                "type": "text",
+                "properties": {
+                  "title": [
+                    [
+                      "deneme body"
+                    ]
+                  ]
+                },
+                "format": {
+                  "created_attribution": {
+                    "source": {
+                      "kind": "mcp",
+                      "mcpClientType": "other"
+                    },
+                    "triggeredBy": {
+                      "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                      "table": "notion_user"
+                    }
+                  },
+                  "last_edited_attribution": {
+                    "source": {
+                      "kind": "mcp",
+                      "mcpClientType": "other"
+                    },
+                    "triggeredBy": {
+                      "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                      "table": "notion_user"
+                    }
+                  }
+                },
+                "created_time": 1767298660280,
+                "last_edited_time": 1767298660281,
+                "parent_id": "0e0e342b-f725-488b-80d0-eac1e018b9eb",
+                "parent_table": "block",
+                "alive": true,
+                "created_by_table": "notion_user",
+                "created_by_id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                "last_edited_by_table": "notion_user",
+                "last_edited_by_id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                "crdt_format_version": 1,
+                "nav_parent_table": "block",
+                "nav_parent_id": "0e0e342b-f725-488b-80d0-eac1e018b9eb"
+              },
+              "role": "read_and_write"
+            }
+          }
+        },
+        "space": {
+          "0e0e18de-293e-4f2a-8292-b63833aea3a4": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                "version": 155,
+                "name": "Örnek 8",
+                "created_time": 1767274739489,
+                "last_edited_time": 1767295396021,
+                "plan_type": "personal"
+              },
+              "role": "editor"
+            }
+          }
+        }
+      }
+    },
+    "shape": {
+      "subtreeRecordMap": {
+        "__version__": "number",
+        "block": {
+          "*": {
+            "spaceId": "string",
+            "value": {
+              "value": {
+                "id": "string",
+                "version": "number",
+                "type": "string",
+                "properties": {
+                  "*": [
+                    [
+                      "string"
+                    ]
+                  ]
+                },
+                "content?": [
+                  "string"
+                ],
+                "format": {
+                  "created_attribution": {
+                    "source": {
+                      "kind": "string",
+                      "mcpClientType": "string"
+                    },
+                    "triggeredBy": {
+                      "id": "string",
+                      "table": "string"
+                    }
+                  },
+                  "last_edited_attribution": {
+                    "source": {
+                      "kind": "string",
+                      "mcpClientType": "string"
+                    },
+                    "triggeredBy": {
+                      "id": "string",
+                      "table": "string"
+                    }
+                  }
+                },
+                "created_time": "number",
+                "last_edited_time": "number",
+                "parent_id": "string",
+                "parent_table": "string",
+                "alive": "boolean",
+                "created_by_table": "string",
+                "created_by_id": "string",
+                "last_edited_by_table": "string",
+                "last_edited_by_id": "string",
+                "space_id": "string",
+                "crdt_format_version": "number",
+                "nav_parent_table": "string",
+                "nav_parent_id": "string"
+              },
+              "role": "string"
+            }
+          }
+        },
+        "space": {
+          "*": {
+            "spaceId": "string",
+            "value": {
+              "value": {
+                "id": "string",
+                "version": "number",
+                "name": "string",
+                "created_time": "number",
+                "last_edited_time": "number",
+                "plan_type": "string"
+              },
+              "role": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

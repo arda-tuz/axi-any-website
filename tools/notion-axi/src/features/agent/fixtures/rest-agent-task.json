@@ -1,0 +1,42 @@
+{
+  "fixture_version": 1,
+  "id": "rest-agent-task",
+  "feature": "agent: /v1/async_tasks/{id} (from the published schema or the client's code, not captured)",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "GET",
+    "origin": "https://api.notion.com",
+    "path": "/v1/async_tasks/{id}",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "authorization",
+      "notion-version"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "none",
+      "shape": null
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "object": "async_task",
+      "id": "task-7",
+      "status": "running",
+      "poll_after_seconds": 5
+    },
+    "shape": {
+      "object": "string",
+      "id": "string",
+      "status": "string",
+      "poll_after_seconds": "number"
+    }
+  }
+}

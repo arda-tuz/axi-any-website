@@ -1,0 +1,43 @@
+{
+  "fixture_version": 1,
+  "id": "history-restore-state",
+  "feature": "history: history restore",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/getRestoreVersionHistoryStatus",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie",
+      "x-notion-space-id"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "block": {
+          "id": "string",
+          "spaceId": "string"
+        },
+        "restoreId": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "status": "pending"
+    },
+    "shape": {
+      "status": "string"
+    }
+  }
+}

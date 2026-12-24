@@ -1,0 +1,126 @@
+{
+  "fixture_version": 1,
+  "id": "file-block",
+  "feature": "file: block get",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "GET",
+    "origin": "https://api.notion.com",
+    "path": "/v1/blocks/{id}",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "authorization",
+      "notion-version"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "none",
+      "shape": null
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "object": "block",
+      "id": "0e0e878a-0d05-460d-8221-2585ca0d7ee2",
+      "parent": {
+        "type": "page_id",
+        "page_id": "0e0e53e5-7149-4fff-8b5a-4a5ec8a792dd"
+      },
+      "created_time": "2026-12-24T20:15:00.000Z",
+      "last_edited_time": "2026-12-24T20:15:00.000Z",
+      "created_by": {
+        "object": "user",
+        "id": "0e0ea59a-70b7-47cf-852d-cc039f361b66"
+      },
+      "last_edited_by": {
+        "object": "user",
+        "id": "0e0ea59a-70b7-47cf-852d-cc039f361b66"
+      },
+      "has_children": false,
+      "in_trash": false,
+      "type": "pdf",
+      "pdf": {
+        "caption": [
+          {
+            "type": "text",
+            "text": {
+              "content": "deneme caption",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "deneme caption",
+            "href": null
+          }
+        ],
+        "type": "file",
+        "file": {
+          "url": "https://prod-files-secure.s3.us-west-2.amazonaws.com/0e0e18de-293e-4f2a-8292-b63833aea3a4/0e0e887a-3af8-4ba3-8fb5-5a278f55d313/deneme.pdf?X-Amz-Algorithm=x&X-Amz-Content-Sha256=x&X-Amz-Credential=x&X-Amz-Date=x&X-Amz-Expires=x&X-Amz-Security-Token=x&X-Amz-Signature=x&X-Amz-SignedHeaders=x&x-amz-checksum-mode=x&x-id=GetObject&x-notion-signing-id=b0a8d6b82ca66d29&x-notion-source=api",
+          "expiry_time": "2026-12-24T21:17:22.386Z"
+        }
+      },
+      "request_id": "0e0ef309-5163-403c-8ca2-ffec1856e628"
+    },
+    "shape": {
+      "object": "string",
+      "id": "string",
+      "parent": {
+        "type": "string",
+        "page_id": "string"
+      },
+      "created_time": "string",
+      "last_edited_time": "string",
+      "created_by": {
+        "object": "string",
+        "id": "string"
+      },
+      "last_edited_by": {
+        "object": "string",
+        "id": "string"
+      },
+      "has_children": "boolean",
+      "in_trash": "boolean",
+      "type": "string",
+      "pdf": {
+        "caption": [
+          {
+            "type": "string",
+            "text": {
+              "content": "string",
+              "link": "null"
+            },
+            "annotations": {
+              "bold": "boolean",
+              "italic": "boolean",
+              "strikethrough": "boolean",
+              "underline": "boolean",
+              "code": "boolean",
+              "color": "string"
+            },
+            "plain_text": "string",
+            "href": "null"
+          }
+        ],
+        "type": "string",
+        "file": {
+          "url": "string",
+          "expiry_time": "string"
+        }
+      },
+      "request_id": "string"
+    }
+  }
+}

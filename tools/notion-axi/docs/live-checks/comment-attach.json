@@ -1,0 +1,40 @@
+{
+  "live_check_version": 1,
+  "row": "comment-attach",
+  "command": [
+    "notion-axi",
+    "comment",
+    "add",
+    "<page or block>",
+    "--text",
+    "<markdown>",
+    "--attach",
+    "<path or address>"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 3,
+  "writes": 3,
+  "hosts": [
+    "api"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 325,
+    "lines": 9,
+    "sha256": "0c9f875cba10ce65b16ac0736ba514a6708376037f92f2859eba85c7ab9a9621",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "live_check_version": 1,
+  "row": "page-create-place",
+  "command": [
+    "notion-axi",
+    "page",
+    "create",
+    "<title>",
+    "--in",
+    "<parent>",
+    "--after",
+    "<text>",
+    "--text",
+    "<markdown>",
+    "--full-width"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 1,
+  "hosts": [
+    "main",
+    "mcp"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 272,
+    "lines": 7,
+    "sha256": "9566161f027b0bdd4281696b3bf4694e8062bb1191e78c26378ca9209f1c8cf0",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string"
+    }
+  }
+}

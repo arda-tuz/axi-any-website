@@ -188,9 +188,9 @@ export function loadFixtures(dirs: string | string[]): Fixture[] {
 /** `/api/books/{id}` -> a pattern in which each `{name}` matches one non-empty segment, or what a segment holds beside it (`c-{id}`). */
 export function templateRegex(template: string): RegExp {
   const pattern = template
-    .split(/\{[^}]+\}/)
-    .map((literal) => literal.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
-    .join("[^/]+");
+    .split(/(\{[^}]+\})/)
+    .map((part) => (/^\{\+/.test(part) ? ".+" : /^\{[^}]+\}$/.test(part) ? "[^/]+" : part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")))
+    .join("");
   return new RegExp(`^${pattern}/?$`);
 }
 

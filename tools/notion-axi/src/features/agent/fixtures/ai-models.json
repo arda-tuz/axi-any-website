@@ -1,0 +1,170 @@
+{
+  "fixture_version": 1,
+  "id": "ai-models",
+  "feature": "agent: agent models",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/getAvailableModels",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie",
+      "x-notion-space-id"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "spaceId": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "providerTokenSharing": {
+        "openai": {
+          "connectionStatus": "not_connected",
+          "workspace": {
+            "status": "ineligible",
+            "reason": "plan_required"
+          },
+          "enabled": false,
+          "eligible": false,
+          "supportedRuntimes": [
+            "legacy",
+            "agent_service"
+          ],
+          "preferredPersonalAgentModel": "orchard-oncall"
+        }
+      },
+      "modelSelectionRestricted": false,
+      "restrictedGeoPolicyApplied": false,
+      "restrictedGeoHiddenModelModes": [],
+      "restrictedGeoHiddenWorkflowModels": [],
+      "restrictedAccessModelsInPickerConfig": [
+        {
+          "codename": "rich-cake",
+          "modelMessage": "Gamma 3",
+          "modelFamily": "acme",
+          "disabledReason": "business_or_enterprise_plan_required"
+        }
+      ],
+      "models": [
+        {
+          "model": "plum-cake",
+          "modelMessage": "Alpha 1",
+          "modelFamily": "acme",
+          "modelProvider": "acme",
+          "displayGroup": "fast",
+          "modelConfiguration": {
+            "supportedReasoningEfforts": [
+              "low",
+              "high"
+            ],
+            "defaultReasoningEffort": "low"
+          },
+          "isDisabled": false
+        },
+        {
+          "model": "fig-tart",
+          "modelMessage": "Alpha 1 Mini",
+          "modelFamily": "acme",
+          "modelProvider": "acme",
+          "displayGroup": "fast",
+          "modelConfiguration": {
+            "supportedReasoningEfforts": [
+              "low",
+              "high"
+            ],
+            "defaultReasoningEffort": "low"
+          },
+          "isDisabled": false
+        },
+        {
+          "model": "kiwi-pie",
+          "modelMessage": "Beta 2",
+          "modelFamily": "other",
+          "modelProvider": "other",
+          "displayGroup": "fast",
+          "modelConfiguration": {
+            "supportedReasoningEfforts": [
+              "low",
+              "high"
+            ],
+            "defaultReasoningEffort": "low"
+          },
+          "isDisabled": false
+        },
+        {
+          "model": "old-pie",
+          "modelMessage": "Gone",
+          "modelFamily": "other",
+          "modelProvider": "other",
+          "displayGroup": "fast",
+          "modelConfiguration": {
+            "supportedReasoningEfforts": [
+              "low",
+              "high"
+            ],
+            "defaultReasoningEffort": "low"
+          },
+          "isDisabled": true
+        }
+      ]
+    },
+    "shape": {
+      "providerTokenSharing": {
+        "openai": {
+          "connectionStatus": "string",
+          "workspace": {
+            "status": "string",
+            "reason": "string"
+          },
+          "enabled": "boolean",
+          "eligible": "boolean",
+          "supportedRuntimes": [
+            "string"
+          ],
+          "preferredPersonalAgentModel": "string"
+        }
+      },
+      "modelSelectionRestricted": "boolean",
+      "restrictedGeoPolicyApplied": "boolean",
+      "restrictedGeoHiddenModelModes": [],
+      "restrictedGeoHiddenWorkflowModels": [],
+      "restrictedAccessModelsInPickerConfig": [
+        {
+          "codename": "string",
+          "modelMessage": "string",
+          "modelFamily": "string",
+          "disabledReason": "string"
+        }
+      ],
+      "models": [
+        {
+          "model": "string",
+          "modelMessage": "string",
+          "modelFamily": "string",
+          "modelProvider": "string",
+          "displayGroup": "string",
+          "modelConfiguration": {
+            "supportedReasoningEfforts": [
+              "string"
+            ],
+            "defaultReasoningEffort": "string"
+          },
+          "isDisabled": "boolean"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "fixture_version": 1,
+  "id": "people-guest-pages",
+  "feature": "people: people-guest-pages",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/getGuestPagesForUserIds",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "spaceId": "string",
+        "guestUserIds": [
+          "string"
+        ],
+        "includeRecordMap": "boolean"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "guestIdToPages": {
+        "0e0e0000-0000-4000-8000-000000000001": {
+          "pageIds": [
+            "0e0e0000-0000-4000-8000-000000000001"
+          ]
+        }
+      },
+      "recordMap": {
+        "__version__": 3,
+        "block": {
+          "0e0e0000-0000-4000-8000-000000000001": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "id": "0e0e0000-0000-4000-8000-000000000001",
+                "version": 2,
+                "type": "page",
+                "properties": {
+                  "title": [
+                    [
+                      "Shared page"
+                    ]
+                  ]
+                },
+                "permissions": [
+                  {
+                    "role": "editor",
+                    "type": "user_permission",
+                    "user_id": "0e0e0000-0000-4000-8000-000000000001",
+                    "invite_id": "0e0e0000-0000-4000-8000-000000000001"
+                  }
+                ],
+                "created_time": 1767225600000,
+                "parent_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                "parent_table": "space",
+                "alive": true,
+                "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4"
+              },
+              "role": "editor"
+            }
+          }
+        }
+      }
+    },
+    "shape": {
+      "guestIdToPages": {
+        "*": {
+          "pageIds": [
+            "string"
+          ]
+        }
+      },
+      "recordMap": {
+        "__version__": "number",
+        "block": {
+          "*": {
+            "spaceId": "string",
+            "value": {
+              "value": {
+                "id": "string",
+                "version": "number",
+                "type": "string",
+                "properties": {
+                  "*": [
+                    [
+                      "string"
+                    ]
+                  ]
+                },
+                "permissions": [
+                  {
+                    "role": "string",
+                    "type": "string",
+                    "user_id": "string",
+                    "invite_id": "string"
+                  }
+                ],
+                "created_time": "number",
+                "parent_id": "string",
+                "parent_table": "string",
+                "alive": "boolean",
+                "space_id": "string"
+              },
+              "role": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

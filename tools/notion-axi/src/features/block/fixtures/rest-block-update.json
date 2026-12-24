@@ -1,0 +1,123 @@
+{
+  "fixture_version": 1,
+  "id": "rest-block-update",
+  "feature": "block: block untick",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "PATCH",
+    "origin": "https://api.notion.com",
+    "path": "/v1/blocks/{id}",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type",
+      "notion-version"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "*": "null"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "object": "block",
+      "id": "0e0e1fae-5d95-4ffa-8bbd-8e3d4f4aa72b",
+      "parent": {
+        "type": "page_id",
+        "page_id": "0e0e53e5-7149-4fff-8b5a-4a5ec8a792dd"
+      },
+      "created_time": "2026-12-24T20:15:00.000Z",
+      "last_edited_time": "2026-12-24T20:17:00.000Z",
+      "created_by": {
+        "object": "user",
+        "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+      },
+      "last_edited_by": {
+        "object": "user",
+        "id": "0e0ea59a-70b7-47cf-852d-cc039f361b66"
+      },
+      "has_children": false,
+      "in_trash": false,
+      "type": "to_do",
+      "to_do": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "deneme call the bank",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "deneme call the bank",
+            "href": null
+          }
+        ],
+        "checked": false,
+        "color": "default"
+      },
+      "request_id": "0e0e9fc6-fe4a-4597-81cc-7a2df0ba7dd0"
+    },
+    "shape": {
+      "object": "string",
+      "id": "string",
+      "parent": {
+        "type": "string",
+        "page_id": "string"
+      },
+      "created_time": "string",
+      "last_edited_time": "string",
+      "created_by": {
+        "object": "string",
+        "id": "string"
+      },
+      "last_edited_by": {
+        "object": "string",
+        "id": "string"
+      },
+      "has_children": "boolean",
+      "in_trash": "boolean",
+      "type": "string",
+      "to_do": {
+        "rich_text": [
+          {
+            "type": "string",
+            "text": {
+              "content": "string",
+              "link": "null"
+            },
+            "annotations": {
+              "bold": "boolean",
+              "italic": "boolean",
+              "strikethrough": "boolean",
+              "underline": "boolean",
+              "code": "boolean",
+              "color": "string"
+            },
+            "plain_text": "string",
+            "href": "null"
+          }
+        ],
+        "checked": "boolean",
+        "color": "string"
+      },
+      "request_id": "string"
+    }
+  }
+}

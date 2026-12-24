@@ -1,0 +1,144 @@
+{
+  "fixture_version": 1,
+  "id": "rest-database-create",
+  "feature": "db: db create",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://api.notion.com",
+    "path": "/v1/databases",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type",
+      "notion-version"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "parent": {
+          "type": "string",
+          "page_id": "string"
+        },
+        "title": [
+          {
+            "type": "string",
+            "text": {
+              "content": "string"
+            }
+          }
+        ],
+        "initial_data_source?": {
+          "properties": {
+            "*": "null"
+          }
+        },
+        "description?": "null",
+        "icon?": "null",
+        "database_type?": "null"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "object": "database",
+      "id": "0e0e7d60-97ce-4509-86ed-2fe745635520",
+      "title": [
+        {
+          "type": "text",
+          "text": {
+            "content": "deneme Fix",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "deneme Fix",
+          "href": null
+        }
+      ],
+      "description": [],
+      "parent": {
+        "type": "page_id",
+        "page_id": "0e0eb536-6a12-4cea-8f84-e0da31a06d8a"
+      },
+      "is_inline": false,
+      "database_type": null,
+      "in_trash": false,
+      "is_locked": false,
+      "show_data_source_title": true,
+      "created_time": "2026-12-24T20:24:56.792+00:00",
+      "last_edited_time": "2026-12-24T20:24:56.792+00:00",
+      "data_sources": [
+        {
+          "id": "0e0e14fb-59e0-46ef-839b-a755b4de544d",
+          "name": "deneme Fix"
+        }
+      ],
+      "icon": null,
+      "cover": null,
+      "url": "https://app.notion.com/p/0e0e7d6097ce450986ed2fe745635520",
+      "public_url": null,
+      "request_id": "0e0ed813-0e49-405f-89f8-5bba34069055"
+    },
+    "shape": {
+      "object": "string",
+      "id": "string",
+      "title": [
+        {
+          "type": "string",
+          "text": {
+            "content": "string",
+            "link": "null"
+          },
+          "annotations": {
+            "bold": "boolean",
+            "italic": "boolean",
+            "strikethrough": "boolean",
+            "underline": "boolean",
+            "code": "boolean",
+            "color": "string"
+          },
+          "plain_text": "string",
+          "href": "null"
+        }
+      ],
+      "description": [],
+      "parent": {
+        "type": "string",
+        "page_id": "string"
+      },
+      "is_inline": "boolean",
+      "database_type": "null",
+      "in_trash": "boolean",
+      "is_locked": "boolean",
+      "show_data_source_title": "boolean",
+      "created_time": "string",
+      "last_edited_time": "string",
+      "data_sources": [
+        {
+          "id": "string",
+          "name": "string"
+        }
+      ],
+      "icon": "null",
+      "cover": "null",
+      "url": "string",
+      "public_url": "null",
+      "request_id": "string"
+    }
+  }
+}

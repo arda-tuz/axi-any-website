@@ -359,7 +359,7 @@ says what stood on the page instead.
 | `{ gone }`, `{ shows, within? }`, `{ ends, within? }` | waits until a window is closed, a text is there, a text such as "Sending" is gone |
 | `{ link, within, has, after? }` | says the address of what was just made, as `made: <address>`: the proof that it is done, so nothing is read back. Only a new address counts: one that was not there before the last press, or, with `after`, one whose number is higher (for a site whose numbers grow with time) |
 | `{ address, loads? }` | the last step: waits until the address of the page contains this text and says it, as `made: <address>`, for a page that goes to what it has made; when it does not come, the error says the address and what the page shows. `loads: true` when the site loads that page anew: a pause of 4 s comes first |
-| `{ rows, limit, id?, around?, more?, icons?, nested?, rest?, marks?, settle?, drawn? }` | the last step of a read: one line for each element of a list, `<id> \| <its lines>`. `id` takes the id out of a link of the row; `around`: `rows` finds links, and a row is all that belongs to one of them, for a page whose class names say nothing (a selector in place of `true`: something no row holds, such as the headings between the rows, for a list that may have one row only); `more` is the button that loads the next ones; `icons` adds the numbers beside icons, each said once. `nested`: a row further to the right belongs to the one above and gets `>` for each step. `marks: { <words>: <selector> }`: what an icon without a name says. `settle: <ms>`: marks come late, so wait until nothing has changed and nothing was loaded for so long (12 s at most). `rest`: buttons that hide more of the list, named in the last line. The last line is `-- <n> rows, no more came` or `-- <n> rows, there may be more`. For a `limit` above `drawn` (10, or how many rows stand there without a scroll) the call has real scrolls between the reads |
+| `{ rows, limit, id?, around?, more?, icons?, nested?, rest?, marks?, settle?, drawn? }` | the last step of a read: one line for each element of a list, `<id> \| <its lines>`. `id` takes the id out of a link of the row; `around`: `rows` finds links, and a row is all that belongs to one of them, for a page whose class names say nothing (a selector in place of `true`: something no row holds, such as the headings between the rows, for a list that may have one row only); `more` is the button that loads the next ones; `icons` adds the numbers beside icons, each said once. `nested`: a row further to the right belongs to the one above and gets `>` for each step. `marks: { <words>: <selector> }`: what an icon without a name says. `settle: <ms>`: marks come late, so wait until nothing has changed and nothing was loaded for so long (12 s at most). `rest`: buttons that hide more of the list, named in the last line. The last line is `-- <n> rows, no more came` or `-- <n> rows, there may be more`. For a `limit` above `drawn` (10, or how many rows stand there without a scroll) the call has real scrolls between the reads (not with `--chrome`) |
 | `{ text: n, from? }` | the last step of a read: the text of the page's main part, at most n characters, once it has stood still for 1.2 s and is not nearly empty (12 s at most). `from`: another part than the main one, when the page has it. For `rows` and `text` an address that leads nowhere is an error: `404: no such page` |
 
 - `has` and `near` are two things. `has` asks whether the box holds a text: is this the right window? It does not choose: of several
@@ -369,6 +369,9 @@ says what stood on the page instead.
 - `within` is always the LAST element its selector finds, so `within: "li"` with `has` does not look for the row that holds the text: use `near`.
 - `recipeLeaves` names what is left by hand when a recipe cannot reach the last button; the output then says that it
   is NOT done after the batch.
+- The same `batch` runs in the built-in browser of the desktop app and in Claude in Chrome. What a page says is answered line by line,
+  because Chrome cuts every string of an answer at 1000 characters. `--chrome` leaves out the real scrolls: a page in Chrome is drawn at all
+  times and scrolls by itself, and each scroll there comes back as a picture; a hidden pane of the desktop app draws nothing without them.
 - `--script` prints the recipe as a script for `chrome-devtools-axi`, for a harness that has only a shell.
 - With `kind: "read"` in its spec the command shows something and changes nothing: the last answer of the batch is the
   content, `rows` or `text` is its last act, and nothing is read back.
@@ -441,6 +444,9 @@ The command with no arguments prints live content: who is signed in, what is the
 The SDK puts `bin` and `description` first. The kit adds `commands`: one line per group with every subcommand and what it
 cannot do without (required arguments and flags, and the flags its spec names in `needs`), so that the next call can be the right one. An unknown command gets the same map, a group's `--help` and an
 unknown subcommand every usage with all flags. `--json` prints the same as ONE JSON document.
+
+A tool with more than 200 commands names the subcommands only; what each needs is in `<bin> <group> --help`. A part of the home view whose own
+sign-in is missing stands under `not_shown` with the command that renews it, and the rest is printed as always.
 
 ```
 bin: ~/.local/bin/bookshop-axi

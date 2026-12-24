@@ -1,0 +1,28 @@
+{
+  "live_check_version": 1,
+  "row": "file-storage",
+  "command": [
+    "notion-axi",
+    "file",
+    "storage"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 84,
+    "lines": 3,
+    "sha256": "6b7b96801601221368a311ad9091daec09158a5c0b2884434a4536bad0a88a1d",
+    "shape": {
+      "workspace": "string",
+      "as_of": "string",
+      "files_take": "string"
+    }
+  }
+}

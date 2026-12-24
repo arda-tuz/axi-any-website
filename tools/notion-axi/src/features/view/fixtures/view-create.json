@@ -1,0 +1,81 @@
+{
+  "fixture_version": 1,
+  "id": "view-create",
+  "feature": "view: view create",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://mcp.notion.com",
+    "path": "/mcp",
+    "query": {},
+    "discriminator": {
+      "in": "body",
+      "key": "params.name",
+      "value": "notion-create-view"
+    },
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "jsonrpc": "string",
+        "id": "number",
+        "params": {
+          "name": "string",
+          "arguments": {
+            "data_source_id": "string",
+            "name": "string",
+            "type": "string",
+            "configure?": "null",
+            "database_id?": "string",
+            "parent_page_id?": "null",
+            "show_data_source_title?": "null",
+            "dashboard_view_id?": "null"
+          }
+        },
+        "method": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"result\":\"Created view \\\"deneme form\\\" (form)\"}"
+          }
+        ],
+        "structuredContent": {
+          "result": "Created view \"deneme form\" (form)"
+        }
+      },
+      "jsonrpc": "2.0",
+      "id": 1
+    },
+    "shape": {
+      "result": {
+        "content": [
+          {
+            "type": "string",
+            "text": "string"
+          }
+        ],
+        "structuredContent": {
+          "result": "string"
+        }
+      },
+      "jsonrpc": "string",
+      "id": "number"
+    }
+  }
+}

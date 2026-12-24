@@ -1,0 +1,39 @@
+{
+  "live_check_version": 1,
+  "row": "skill-convert",
+  "command": [
+    "notion-axi",
+    "skill",
+    "convert",
+    "<page>",
+    "--description",
+    "<words>"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 5,
+  "writes": 2,
+  "hosts": [
+    "main",
+    "mcp"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 252,
+    "lines": 7,
+    "sha256": "c5fa6d2c7a04b7295deffdad6433e7bc6ccb55060fa395a8fc390d2c21322fd7",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string"
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "fixture_version": 1,
+  "id": "mcp-list-page-backlinks",
+  "feature": "page: page links",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://mcp.notion.com",
+    "path": "/mcp",
+    "query": {},
+    "discriminator": {
+      "in": "body",
+      "key": "params.name",
+      "value": "notion-list-page-backlinks"
+    },
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "jsonrpc": "string",
+        "id": "number",
+        "params": {
+          "name": "string",
+          "arguments": {
+            "page_id": "string",
+            "page_size": "number"
+          }
+        },
+        "method": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"backlinks\":[{\"type\":\"page_mention\",\"source\":{\"id\":\"0e0ef2bb-e0ac-43c3-89e7-d47c9d60f9f5\",\"url\":\"https://app.notion.com/p/0e0ef2bbe0ac43c389e7d47c9d60f9f5\",\"title\":\"🌿 deneme A yeni\",\"last_edited_time\":\"2026-12-24T20:13:32.517Z\"},\"block_id\":\"0e0e7ede-1520-47e5-8020-ab233f7aec96\"}]}"
+          }
+        ],
+        "structuredContent": {
+          "backlinks": [
+            {
+              "type": "page_mention",
+              "source": {
+                "id": "0e0ef2bb-e0ac-43c3-89e7-d47c9d60f9f5",
+                "url": "https://app.notion.com/p/0e0ef2bbe0ac43c389e7d47c9d60f9f5",
+                "title": "🌿 deneme A yeni",
+                "last_edited_time": "2026-12-24T20:13:32.517Z"
+              },
+              "block_id": "0e0e7ede-1520-47e5-8020-ab233f7aec96"
+            }
+          ]
+        }
+      },
+      "jsonrpc": "2.0",
+      "id": 1
+    },
+    "shape": {
+      "result": {
+        "content": [
+          {
+            "type": "string",
+            "text": "string"
+          }
+        ],
+        "structuredContent": {
+          "backlinks": [
+            {
+              "type": "string",
+              "source": {
+                "id": "string",
+                "url": "string",
+                "title": "string",
+                "last_edited_time": "string"
+              },
+              "block_id": "string"
+            }
+          ]
+        }
+      },
+      "jsonrpc": "string",
+      "id": "number"
+    }
+  }
+}

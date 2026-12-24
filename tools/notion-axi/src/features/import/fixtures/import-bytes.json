@@ -1,0 +1,45 @@
+{
+  "fixture_version": 1,
+  "id": "import-bytes",
+  "feature": "import: import /tmp/claude-1000/s/431138562245/scratchpad/imp/deneme-md.md",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "PUT",
+    "origin": "https://amazonaws.com",
+    "path": "/{+path}",
+    "query": {
+      "X-Amz-Algorithm?": "string",
+      "X-Amz-Content-Sha256?": "string",
+      "X-Amz-Credential?": "string",
+      "X-Amz-Date?": "string",
+      "X-Amz-Expires?": "string",
+      "X-Amz-Security-Token?": "string",
+      "X-Amz-Signature": "string",
+      "X-Amz-SignedHeaders?": "string",
+      "x-amz-checksum-crc32?": "string",
+      "x-amz-sdk-checksum-algorithm?": "string",
+      "x-id": "string"
+    },
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-length",
+      "content-type",
+      "x-amz-tagging"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "binary",
+      "shape": null
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "text/plain; charset=utf-8"
+    },
+    "body_kind": "text",
+    "body": "",
+    "shape": null
+  }
+}

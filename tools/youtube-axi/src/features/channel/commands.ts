@@ -7,7 +7,7 @@ import { did, lately } from "../../kept.ts";
 import { defineList, tabRow, word } from "../../listing.ts";
 import { aboutOf } from "../../packed.ts";
 import { CHANNEL, channelRef, notThere } from "../../refs.ts";
-import { bar, defineScreen } from "../../screens.ts";
+import { bar, defineScreen, readItems } from "../../screens.ts";
 import { site } from "../../site.ts";
 import { api } from "./api.ts";
 
@@ -173,6 +173,8 @@ const search = defineScreen(
     return { list: `channel search ${id} ${words}`, view: view(`search for '${words}' in channel ${at}`, "most fitting first"), ask: (cursor) => screen({ browseId: id, params: SEARCH, query: words }, cursor), page: `${channelPage(at, "search")}?query=${encodeURIComponent(words)}`, tabs: tabsOf(at, "Search"), open: OPEN_ANY, command: `${BIN} channel search ${word(at)} ${word(words)}`, emptyScope: `for '${words}' in channel ${at}` };
   },
 );
+/** YouTube's page of the subscribed channels names no more than this. */
+const CEILING = 1000;
 const mine = defineScreen(
   {
     path: "channel subscribed",
@@ -192,6 +194,8 @@ const mine = defineScreen(
       list: `subscribed ${words ?? ""}`,
       view: view(words ? `channels you subscribe to, with '${words}'` : "channels you subscribe to", "as YouTube orders them"),
       ask: (cursor) => screen({ browseId: "FEchannels" }, cursor),
+      // The page ends at exactly so many, with no cursor and no word about the rest.
+      extra: (answer) => (readItems(answer, "channel subscribed").items.length < CEILING ? {} : { showing: `what matches among the first ${CEILING}: YouTube names no more than ${CEILING}, so there may be others. \`${BIN} channel view <channel>\` says of any channel whether you subscribe` }),
       ...(words ? { only: (item) => `${item.title} ${item.by_id} ${item.text}`.toLocaleLowerCase().includes(words) } : {}),
       page: `${site.origin}/feed/channels`,
       tabs: bar("Channels you follow"),

@@ -1,0 +1,24 @@
+{
+  "allow": [
+    {
+      "fixture": "mcp-list-pages",
+      "key": "body.params.arguments.cursor",
+      "kind": "extra",
+      "reason": "An optional argument of the tool, in its input schema (contract of the MCP server); the fixture was recorded without it."
+    },
+    {
+      "fixture": "mcp-meetings",
+      "key": "body.params.arguments.filter",
+      "kind": "extra",
+      "reason": "An optional argument of the tool, in its input schema (contract of the MCP server); the fixture was recorded without it."
+    },
+    {
+      "fixture": "recent-visits",
+      "key": "body.beforeTimestamp",
+      "kind": "extra",
+      "reason": "The page sends it for the rows below the first ones; seen in its code and tried live."
+    }
+  ],
+  "unused": [],
+  "unbacked": []
+}

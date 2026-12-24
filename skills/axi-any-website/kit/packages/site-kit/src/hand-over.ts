@@ -30,15 +30,17 @@ export interface HandOver {
   recipeLeaves?: string;
   /** Set by `--script`: print the recipe as a script for a shell instead. */
   asScript?: boolean;
+  /** Set by `--chrome`: the call for Claude in Chrome, whose page scrolls by itself. */
+  inChrome?: boolean;
   /** The command that shows afterwards whether it is done. A recipe that ends with `link` needs it only when no address came back. */
   readBack?: string;
   help?: string[];
 }
 
 /** Hand over from inside any command, one that does the thing itself in other cases included. */
-export function handOver({ because, target, about, page, steps, recipe, recipeLeaves, asScript, readBack, help }: HandOver): never {
+export function handOver({ because, target, about, page, steps, recipe, recipeLeaves, asScript, inChrome, readBack, help }: HandOver): never {
   const site = getSite();
-  const ready = !recipe?.length ? undefined : asScript && site ? writeScript(site, recipe) : recipeFields(recipe);
+  const ready = !recipe?.length ? undefined : asScript && site ? writeScript(site, recipe) : recipeFields(recipe, inChrome);
   if (steps.length === 0) throw new Error("handOver: a hand-over without steps helps nobody");
   // A recipe that ends with the address of what it made, or with the page showing it, proves itself: the read is for when that did not come.
   const proof = ready && recipe && !recipeLeaves ? provenBy(recipe) : undefined;
@@ -79,6 +81,7 @@ export interface HandOverDefinition {
 }
 
 const SCRIPT: FlagSpec = { name: "script", type: "boolean", desc: "Print the steps as one shell command (chrome-devtools-axi) instead of a call for a browser tool" };
+const CHROME: FlagSpec = { name: "chrome", type: "boolean", desc: "The call for Claude in Chrome (mcp__claude-in-chrome__browser_batch) instead of the built-in browser: a long list without its scroll pictures" };
 
 /** Send what a hand-over prepares, once and in order. A failure in between says what is done, as that of a write does. */
 async function prepare({ api, plan }: Preparation, parsed: Parsed): Promise<unknown[]> {
@@ -103,7 +106,7 @@ export function defineHandOver(definition: HandOverDefinition): Command {
     spec: {
       ...definition.spec,
       kind: definition.spec.kind ?? "write",
-      flags: [...(definition.spec.flags ?? []), ...(prepares ? [DRY_RUN_FLAG] : []), SCRIPT],
+      flags: [...(definition.spec.flags ?? []), ...(prepares ? [DRY_RUN_FLAG] : []), CHROME, SCRIPT],
       handsOver: true,
       ...(prepares ? { prepares: prepares.says } : {}),
       notes: [...(definition.spec.notes ?? []), `${prepares ? `Changes state: it ${prepares.says} (--dry-run prints that request and does not send it)` : "Changes nothing: it checks the input"}, and prints the page and the steps. ${definition.spec.kind === "read" ? "Exit code 1 with `code: NEEDS_BROWSER`: the last answer of the batch is the content" : `Exit code 1 with \`code: NEEDS_BROWSER\`: nothing ${prepares ? "more " : ""}is done until the steps are done in a browser`}`],
@@ -118,7 +121,7 @@ export function defineHandOver(definition: HandOverDefinition): Command {
       const prepared = prepares ? await prepare(prepares, parsed) : [];
       const plan = await definition.plan(parsed, prepared);
       if ("already" in plan) return { result: `${plan.already} (no-op)`, target: plan.target, outcome: "no-op", ...(plan.help?.length ? { help: plan.help } : {}) };
-      return handOver({ ...plan, ...(prepares ? { about: { prepared: prepares.says, ...plan.about } } : {}), asScript: flagBool(parsed, "script") });
+      return handOver({ ...plan, ...(prepares ? { about: { prepared: prepares.says, ...plan.about } } : {}), asScript: flagBool(parsed, "script"), inChrome: flagBool(parsed, "chrome") });
     },
   };
 }

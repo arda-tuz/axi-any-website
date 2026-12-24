@@ -1,0 +1,254 @@
+{
+  "fixture_version": 1,
+  "id": "rest-data-source",
+  "feature": "site: page collection://0e0e0856-e591-4148-8940-000bdd42cd8b",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "GET",
+    "origin": "https://api.notion.com",
+    "path": "/v1/data_sources/{id}",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "authorization",
+      "notion-version"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "none",
+      "shape": null
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "object": "data_source",
+      "id": "0e0eae8a-ca71-4974-8c07-b8cd992ad5bc",
+      "cover": null,
+      "icon": null,
+      "created_time": "2026-12-24T19:45:00.000Z",
+      "created_by": {
+        "object": "user",
+        "id": "0e0ea59a-70b7-47cf-852d-cc039f361b66"
+      },
+      "last_edited_by": {
+        "object": "user",
+        "id": "0e0ea59a-70b7-47cf-852d-cc039f361b66"
+      },
+      "last_edited_time": "2026-12-24T19:45:00.000Z",
+      "title": [
+        {
+          "type": "text",
+          "text": {
+            "content": "deneme A tablo",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "deneme A tablo",
+          "href": null
+        }
+      ],
+      "description": [],
+      "is_inline": false,
+      "database_type": null,
+      "properties": {
+        "Note": {
+          "id": "Örnek 1",
+          "name": "Örnek 2",
+          "description": null,
+          "type": "rich_text",
+          "rich_text": {}
+        },
+        "Due": {
+          "id": "Örnek 3",
+          "name": "Örnek 4",
+          "description": null,
+          "type": "date",
+          "date": {}
+        },
+        "Tags": {
+          "id": "Örnek 5",
+          "name": "Örnek 6",
+          "description": null,
+          "type": "multi_select",
+          "multi_select": {
+            "options": [
+              {
+                "id": "0e0e2b7e-ca25-4ad8-8603-5f5ed970afce",
+                "name": "x",
+                "color": "default",
+                "description": null
+              },
+              {
+                "id": "0e0ec5e4-f76c-436d-86ab-62590c4d65ae",
+                "name": "y",
+                "color": "default",
+                "description": null
+              },
+              {
+                "id": "0e0e7e75-6287-491c-83de-4e3d1ba6d6c7",
+                "name": "z",
+                "color": "default",
+                "description": null
+              }
+            ]
+          }
+        },
+        "Ok": {
+          "id": "Örnek 7",
+          "name": "Örnek 8",
+          "description": null,
+          "type": "checkbox",
+          "checkbox": {}
+        },
+        "Status": {
+          "id": "Örnek 9",
+          "name": "Örnek 10",
+          "description": null,
+          "type": "select",
+          "select": {
+            "options": [
+              {
+                "id": "0e0ee420-dd27-45e0-807e-119236a35b02",
+                "name": "Örnek 11",
+                "color": "default",
+                "description": null
+              },
+              {
+                "id": "0e0eb05a-8283-4fb4-838e-bb58d427154e",
+                "name": "Örnek 12",
+                "color": "default",
+                "description": null
+              }
+            ]
+          }
+        },
+        "Count": {
+          "id": "Örnek 13",
+          "name": "Örnek 14",
+          "description": null,
+          "type": "number",
+          "number": {
+            "format": "number"
+          }
+        },
+        "Name": {
+          "id": "title",
+          "name": "Örnek 15",
+          "description": null,
+          "type": "title",
+          "title": {}
+        }
+      },
+      "parent": {
+        "type": "database_id",
+        "database_id": "0e0e0263-4166-4455-8f86-2776bcf08c79"
+      },
+      "database_parent": {
+        "type": "page_id",
+        "page_id": "0e0e7957-3361-4c69-862e-a1b32d56bec7"
+      },
+      "url": "https://app.notion.com/p/0e0e0263416644558f862776bcf08c79",
+      "public_url": null,
+      "in_trash": false,
+      "request_id": "0e0e31be-445d-4dd7-8af4-6b1e5d33b00f"
+    },
+    "shape": {
+      "object": "string",
+      "id": "string",
+      "cover": "null",
+      "icon": "null",
+      "created_time": "string",
+      "created_by": {
+        "object": "string",
+        "id": "string"
+      },
+      "last_edited_by": {
+        "object": "string",
+        "id": "string"
+      },
+      "last_edited_time": "string",
+      "title": [
+        {
+          "type": "string",
+          "text": {
+            "content": "string",
+            "link": "null"
+          },
+          "annotations": {
+            "bold": "boolean",
+            "italic": "boolean",
+            "strikethrough": "boolean",
+            "underline": "boolean",
+            "code": "boolean",
+            "color": "string"
+          },
+          "plain_text": "string",
+          "href": "null"
+        }
+      ],
+      "description": [],
+      "is_inline": "boolean",
+      "database_type": "null",
+      "properties": {
+        "*": {
+          "id": "string",
+          "name": "string",
+          "description": "null",
+          "type": "string",
+          "rich_text?": {},
+          "date?": {},
+          "multi_select?": {
+            "options": [
+              {
+                "id": "string",
+                "name": "string",
+                "color": "string",
+                "description": "null"
+              }
+            ]
+          },
+          "checkbox?": {},
+          "select?": {
+            "options": [
+              {
+                "id": "string",
+                "name": "string",
+                "color": "string",
+                "description": "null"
+              }
+            ]
+          },
+          "number?": {
+            "format": "string"
+          },
+          "title?": {}
+        }
+      },
+      "parent": {
+        "type": "string",
+        "database_id": "string"
+      },
+      "database_parent": {
+        "type": "string",
+        "page_id": "string"
+      },
+      "url": "string",
+      "public_url": "null",
+      "in_trash": "boolean",
+      "request_id": "string"
+    }
+  }
+}

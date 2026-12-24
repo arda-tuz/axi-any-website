@@ -1,0 +1,38 @@
+{
+  "fixture_version": 1,
+  "id": "share-scan",
+  "feature": "share: share publish",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/enqueueScanContentTask",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "pagePointer": {
+          "id": "string",
+          "table": "string",
+          "spaceId": "string"
+        }
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {},
+    "shape": {}
+  }
+}

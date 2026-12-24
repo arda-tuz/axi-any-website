@@ -1,6 +1,6 @@
 {
   "name": "substack-axi",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Agent-facing CLI for Substack, built on axi-site-kit",
   "private": true,
   "type": "module",
@@ -25,6 +25,6 @@
     "typescript": "7.0.2"
   },
   "dependencies": {
-    "axi-site-kit": "file:vendor/axi-site-kit-0.9.0.tgz"
+    "axi-site-kit": "file:vendor/axi-site-kit-0.10.0.tgz"
   }
 }

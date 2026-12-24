@@ -1,0 +1,87 @@
+{
+  "fixture_version": 1,
+  "id": "mcp-view-version",
+  "feature": "history: history show",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://mcp.notion.com",
+    "path": "/mcp",
+    "query": {},
+    "discriminator": {
+      "in": "body",
+      "key": "params.name",
+      "value": "notion-view-version"
+    },
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "jsonrpc": "string",
+        "id": "number",
+        "params": {
+          "name": "string",
+          "arguments": {
+            "page": "string",
+            "time": "string"
+          }
+        },
+        "method": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"type\":\"page\",\"url\":\"https://app.notion.com/p/0e0ef2bbe0ac43c389e7d47c9d60f9f5\",\"properties\":{\"title\":\"deneme A yeni\"},\"content\":\"Örnek 1\",\"truncated\":false}"
+          }
+        ],
+        "structuredContent": {
+          "type": "page",
+          "url": "https://app.notion.com/p/0e0ef2bbe0ac43c389e7d47c9d60f9f5",
+          "properties": {
+            "title": "deneme A yeni"
+          },
+          "content": "Örnek 1",
+          "truncated": false
+        }
+      },
+      "jsonrpc": "2.0",
+      "id": 1
+    },
+    "shape": {
+      "result": {
+        "content": [
+          {
+            "type": "string",
+            "text": "string"
+          }
+        ],
+        "structuredContent": {
+          "type": "string",
+          "url": "string",
+          "properties": {
+            "*": "string"
+          },
+          "content": "string",
+          "truncated": "boolean"
+        }
+      },
+      "jsonrpc": "string",
+      "id": "number"
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "live_check_version": 1,
+  "row": "comment-list",
+  "command": [
+    "notion-axi",
+    "comment",
+    "list",
+    "<page or block>"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 1508,
+    "lines": 29,
+    "sha256": "50b28c372bf039f0ad839c6f72b5dd45eff39b01a4b7ae91cfbd6bd55b319902",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "as_of": "string",
+      "count": "string",
+      "showing": "string",
+      "open": "string",
+      "threads": [
+        {
+          "id": "string",
+          "on": "string",
+          "comments": [
+            {
+              "id": "string",
+              "who": "string",
+              "when": "string",
+              "text": "string",
+              "files?": "string",
+              "reactions?": "string"
+            }
+          ]
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

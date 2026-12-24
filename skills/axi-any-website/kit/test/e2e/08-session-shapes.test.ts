@@ -416,3 +416,51 @@ test("a site nobody signs in to: no auth command, no session to store, the comma
     await w.close();
   }
 });
+
+test("a second way into the account: a token the site's own code gets, asked for once by requests that go out together, and an answer sent as events", { timeout: 120_000 }, async () => {
+  edit(SITE_TS(), (text) =>
+    text
+      .replace(COOKIE_TOKEN, `${COOKIE_TOKEN}\n      tools: { send: { header: "authorization", prefix: "Bearer " }, hosts: ["tools"], refresh: { from: "program", value: async ({ site, force }) => withLock(site, "grant", async () => { appendFileSync(process.env.GRANTS as string, force ? "forced\\n" : "asked\\n"); return force ? "grant-2" : "grant-1"; }) } },`)
+      .replace("    discoverSurface,\n", '    tokenRejected: (response) => (response.operation.startsWith("tool-") && response.status === 401 ? "tools" : undefined),\n    discoverSurface,\n')
+      .replace(/import \{([^}]*)\} from "axi-site-kit";/, 'import { appendFileSync } from "node:fs";\nimport { withLock,$1} from "axi-site-kit";')
+      .replace("  hosts: { ", '  hosts: { tools: { origin: "https://tools.bookshop.example" }, '),
+  );
+  edit(API_TS(), (text) =>
+    withBuilders(text).replace(
+      '  "page-home":',
+      '  "tool-find": rpc("/mcp", "tools/call", { host: "tools", write: false, paramsKey: "params.arguments", unwrap: "result", fixed: { body: { jsonrpc: "2.0", id: 1, params: { name: "find" } } }, discriminator: { in: "body", key: "params.name", value: "find" }, summary: "find" }),\n' +
+        '  "tool-file": rest("GET", "/files/{+path}", { host: "tools", summary: "a file" }),\n  "page-home":',
+    ),
+  );
+  const fixture = (id: string, request: object, response: object): void => writeFileSync(join(copy.root, "fixtures", `${id}.json`), JSON.stringify({ fixture_version: 1, id, request: { origin: "https://tools.bookshop.example", query: {}, headers: [], ...request }, response: { status: 200, headers: { "content-type": "application/json" }, body_kind: "json", ...response } }));
+  const answer = { jsonrpc: "2.0", id: 1, result: { found: 3 } };
+  fixture("tool-find", { method: "POST", path: "/mcp", discriminator: { in: "body", key: "params.name", value: "find" }, body: { kind: "json", shape: { jsonrpc: "string", id: "number", method: "string", params: { name: "string", arguments: { "q?": "string" } } } } }, { body: answer, shape: { jsonrpc: "string", id: "number", result: { found: "number" } } });
+  fixture("tool-file", { method: "GET", path: "/files/{path}/{name}", discriminator: null, body: { kind: "none", shape: null } }, { body: { ok: true }, shape: { ok: "boolean" } });
+  await rebuild();
+  const { world: w } = await world();
+  try {
+    await w.signIn();
+    const grants = join(w.state, "grants.txt");
+    const env = { GRANTS: grants, BOOKSHOP_AXI_BASE_URL_TOOLS: w.fake.urls["https://tools.bookshop.example"] as string };
+    w.fake.allowAnonymous(["tool-find", "tool-file"]);
+    w.fake.handle("tool-find", (request) =>
+      request.headers.authorization === "Bearer grant-2"
+        ? { headers: { "content-type": "text/event-stream" }, body: `event: message\ndata: {"jsonrpc":"2.0","method":"notifications/progress"}\n\nevent: message\ndata: ${JSON.stringify(answer)}\n\n: ping\n\n` }
+        : { status: 401, body: { error: "invalid_token" }, unchecked: true },
+    );
+    const found = await w.run(["api", "tool-find", "-p", "q=river", "--json"], { env });
+    assert.equal(found.code, 0, found.stdout);
+    assert.match(found.stdout, /"found": ?3/);
+    assert.deepEqual(w.fake.sent("tool-find").at(-1)?.body, { jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "find", arguments: { q: "river" } } });
+    assert.equal(w.fake.sent("tool-find").at(-1)?.headers.cookie, undefined, "the other host got the cookies of the site");
+    assert.equal(readFileSync(grants, "utf8"), "asked\nforced\n");
+
+    // The accepted grant is kept: the next command asks for none. A path of several segments goes out as it is.
+    const file = await w.run(["api", "tool-file", "--path", "path=a b/c.txt"], { env });
+    assert.equal(file.code, 0, file.stdout);
+    assert.equal(w.fake.sent("tool-file")[0]?.path, "/files/a%20b/c.txt");
+    assert.equal(readFileSync(grants, "utf8"), "asked\nforced\n");
+  } finally {
+    await w.close();
+  }
+});

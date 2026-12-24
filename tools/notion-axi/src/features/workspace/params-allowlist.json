@@ -1,0 +1,34 @@
+{
+  "allow": [
+    {
+      "fixture": "space-audit",
+      "key": "body.cursor",
+      "kind": "missing",
+      "reason": "the first page has no cursor"
+    },
+    {
+      "fixture": "space-audit",
+      "key": "body.filters.actors",
+      "kind": "missing",
+      "reason": "without --by the log is of everybody"
+    },
+    {
+      "fixture": "space-audit",
+      "key": "body.filters.actions",
+      "kind": "missing",
+      "reason": "without --action the log has every kind of event"
+    },
+    {
+      "fixture": "space-client-off",
+      "key": "body.userId",
+      "kind": "missing",
+      "reason": "without --of the program is disconnected for everybody, as the page does"
+    },
+    {
+      "fixture": "space-delete",
+      "key": "body.organizationId",
+      "kind": "missing",
+      "reason": "only a workspace of an organization has one"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "fixture_version": 1,
+  "id": "favorite-list",
+  "feature": "favorite: favorite-list",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://mcp.notion.com",
+    "path": "/mcp",
+    "query": {},
+    "discriminator": {
+      "in": "body",
+      "key": "params.name",
+      "value": "notion-list-pages"
+    },
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "jsonrpc": "string",
+        "id": "number",
+        "params": {
+          "name": "string",
+          "arguments": {
+            "source": "string",
+            "limit": "number"
+          }
+        },
+        "method": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"results\":[{\"type\":\"page\",\"url\":\"https://app.notion.com/p/0e0edde73b0d4f1a8c0ac2f03598a49e?pvs=204\",\"title\":\"Örnek 1\",\"icon\":\"Örnek 2\"},{\"type\":\"page\",\"url\":\"https://app.notion.com/p/0e0edc1e1ef04182870358c139e2a919?pvs=204\",\"title\":\"Örnek 3\",\"icon\":\"Örnek 4\"},{\"type\":\"page\",\"url\":\"https://app.notion.com/p/0e0e652ce69d4622876d249c8b6e7aba?pvs=204\",\"title\":\"Örnek 5\"}],\"nextCursor\":\"offset:3\"}"
+          }
+        ],
+        "structuredContent": {
+          "results": [
+            {
+              "type": "page",
+              "url": "https://app.notion.com/p/0e0edde73b0d4f1a8c0ac2f03598a49e?pvs=204",
+              "title": "Örnek 1",
+              "icon": "Örnek 2"
+            },
+            {
+              "type": "page",
+              "url": "https://app.notion.com/p/0e0edc1e1ef04182870358c139e2a919?pvs=204",
+              "title": "Örnek 3",
+              "icon": "Örnek 4"
+            },
+            {
+              "type": "page",
+              "url": "https://app.notion.com/p/0e0e652ce69d4622876d249c8b6e7aba?pvs=204",
+              "title": "Örnek 5"
+            }
+          ],
+          "nextCursor": "offset:3"
+        }
+      },
+      "jsonrpc": "2.0",
+      "id": 1
+    },
+    "shape": {
+      "result": {
+        "content": [
+          {
+            "type": "string",
+            "text": "string"
+          }
+        ],
+        "structuredContent": {
+          "results": [
+            {
+              "type": "string",
+              "url": "string",
+              "title": "string",
+              "icon?": "string"
+            }
+          ],
+          "nextCursor": "string"
+        }
+      },
+      "jsonrpc": "string",
+      "id": "number"
+    }
+  }
+}

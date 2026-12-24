@@ -1,0 +1,45 @@
+{
+  "live_check_version": 1,
+  "row": "db-templates",
+  "command": [
+    "notion-axi",
+    "db",
+    "templates",
+    "<database>"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 5,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 774,
+    "lines": 12,
+    "sha256": "177d722e06719854c989430a807c807d5c002debc78175996abfd44cf4ff1f69",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "as_of": "string",
+      "count": "number",
+      "templates": [
+        {
+          "id": "string",
+          "name": "string",
+          "default": "string",
+          "repeats": "string"
+        }
+      ],
+      "open": "string",
+      "actions": [
+        {
+          "action": "string",
+          "command": "string"
+        }
+      ]
+    }
+  }
+}

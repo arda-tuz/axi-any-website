@@ -1,0 +1,94 @@
+{
+  "fixture_version": 1,
+  "id": "import-start",
+  "feature": "import: import /tmp/claude-1000/s/431138562245/scratchpad/imp/deneme-md.md",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/enqueueImportTask",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie",
+      "x-notion-space-id"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "spaceId": "string",
+        "entitySize": {
+          "importSource": "string",
+          "entity": "string",
+          "count": "number"
+        },
+        "task": {
+          "eventName": "string",
+          "request": {
+            "spaceId": "string",
+            "fileName": "string",
+            "flowId": "string",
+            "importId": "string",
+            "importInstanceId": "string",
+            "fileURL": "string",
+            "signedToken": "string",
+            "destination?": {
+              "type": "string",
+              "importLocation?": {
+                "type": "string",
+                "pointer?": {
+                  "table": "string",
+                  "id": "string",
+                  "spaceId": "string"
+                }
+              },
+              "collection?": {
+                "id": "string",
+                "spaceId": "string"
+              },
+              "block?": {
+                "id": "string",
+                "spaceId": "string"
+              }
+            },
+            "fileSize?": "number",
+            "rootPageId?": "string",
+            "rootTableId?": "string",
+            "userTimeZone?": "string",
+            "importEntryPoint?": "string",
+            "page?": {
+              "id": "string",
+              "spaceId": "string"
+            },
+            "loggerPageId?": "string",
+            "importIntoCollection?": "boolean"
+          }
+        }
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "type": "singleFile",
+      "taskId": "wf_gaqwhkja2f9k8agdj",
+      "singleFileImportResponse": {
+        "landingPageId": "0e0e5c2a-c899-45d3-8975-5a82273e45d5"
+      }
+    },
+    "shape": {
+      "type": "string",
+      "taskId": "string",
+      "singleFileImportResponse": {
+        "landingPageId": "string"
+      }
+    }
+  }
+}

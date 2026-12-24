@@ -1,0 +1,167 @@
+{
+  "fixture_version": 1,
+  "id": "rest-source-create",
+  "feature": "db: db source",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://api.notion.com",
+    "path": "/v1/data_sources",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type",
+      "notion-version"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "parent": {
+          "type": "string",
+          "database_id": "string"
+        },
+        "title": [
+          {
+            "type": "string",
+            "text": {
+              "content": "string"
+            }
+          }
+        ],
+        "properties": {
+          "Name": {
+            "title": {}
+          }
+        }
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "object": "data_source",
+      "id": "0e0e8cb5-7147-4615-8346-40a9569056d9",
+      "cover": null,
+      "icon": null,
+      "created_time": "2026-12-24T20:24:00.000Z",
+      "created_by": {
+        "object": "user",
+        "id": "0e0ea59a-70b7-47cf-852d-cc039f361b66"
+      },
+      "last_edited_by": {
+        "object": "user",
+        "id": "0e0ea59a-70b7-47cf-852d-cc039f361b66"
+      },
+      "last_edited_time": "2026-12-24T20:25:00.000Z",
+      "title": [
+        {
+          "type": "text",
+          "text": {
+            "content": "deneme İkinci",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "deneme İkinci",
+          "href": null
+        }
+      ],
+      "description": [],
+      "is_inline": false,
+      "database_type": null,
+      "properties": {
+        "Name": {
+          "id": "title",
+          "name": "Örnek 1",
+          "description": null,
+          "type": "title",
+          "title": {}
+        }
+      },
+      "parent": {
+        "type": "database_id",
+        "database_id": "0e0e7d60-97ce-4509-86ed-2fe745635520"
+      },
+      "database_parent": {
+        "type": "page_id",
+        "page_id": "0e0eb536-6a12-4cea-8f84-e0da31a06d8a"
+      },
+      "url": "https://app.notion.com/p/0e0e7d6097ce450986ed2fe745635520",
+      "public_url": null,
+      "in_trash": false,
+      "request_id": "0e0e0b3c-ad91-4f99-8547-e83f45b50ce8"
+    },
+    "shape": {
+      "object": "string",
+      "id": "string",
+      "cover": "null",
+      "icon": "null",
+      "created_time": "string",
+      "created_by": {
+        "object": "string",
+        "id": "string"
+      },
+      "last_edited_by": {
+        "object": "string",
+        "id": "string"
+      },
+      "last_edited_time": "string",
+      "title": [
+        {
+          "type": "string",
+          "text": {
+            "content": "string",
+            "link": "null"
+          },
+          "annotations": {
+            "bold": "boolean",
+            "italic": "boolean",
+            "strikethrough": "boolean",
+            "underline": "boolean",
+            "code": "boolean",
+            "color": "string"
+          },
+          "plain_text": "string",
+          "href": "null"
+        }
+      ],
+      "description": [],
+      "is_inline": "boolean",
+      "database_type": "null",
+      "properties": {
+        "*": {
+          "id": "string",
+          "name": "string",
+          "description": "null",
+          "type": "string",
+          "title": {}
+        }
+      },
+      "parent": {
+        "type": "string",
+        "database_id": "string"
+      },
+      "database_parent": {
+        "type": "string",
+        "page_id": "string"
+      },
+      "url": "string",
+      "public_url": "null",
+      "in_trash": "boolean",
+      "request_id": "string"
+    }
+  }
+}

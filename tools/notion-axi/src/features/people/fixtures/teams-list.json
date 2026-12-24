@@ -1,0 +1,221 @@
+{
+  "fixture_version": 1,
+  "id": "teams-list",
+  "feature": "people: teams-list",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/getTeamsV2",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "spaceId": "string",
+        "teamTypes": [
+          "string"
+        ],
+        "canTruncateRecordMap": "boolean",
+        "includeMembershipSummary": "boolean"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "teams": [
+        {
+          "id": "0e0e0000-0000-4000-8000-000000000011",
+          "type": "Joined",
+          "title": "Makers",
+          "displayedOwner": {
+            "type": "user",
+            "user_id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+          },
+          "lastEditedTime": 1767225600000,
+          "securitySettings": {
+            "disablePublicAccess": false,
+            "disableGuests": false,
+            "disableExport": false
+          },
+          "teamRole": "owner",
+          "isDefaultTeam": false,
+          "accessLevel": "open",
+          "membershipSummary": {
+            "totalMembersAndGuestsCount": 1,
+            "ownersCount": 1,
+            "displayedOwner": {
+              "type": "user",
+              "user_id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+            },
+            "membersIncludingOwnersCount": 1,
+            "teamGuestsCount": 0,
+            "sampleMemberUserIds": [
+              "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+            ]
+          }
+        }
+      ],
+      "recordMap": {
+        "__version__": 3,
+        "team": {
+          "0e0e0000-0000-4000-8000-000000000011": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "id": "0e0e0000-0000-4000-8000-000000000011",
+                "version": 4,
+                "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                "name": "Makers",
+                "description": "What we make",
+                "created_time": 1767225600000,
+                "created_by_table": "notion_user",
+                "created_by_id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                "last_edited_time": 1767225600001,
+                "last_edited_by_table": "notion_user",
+                "last_edited_by_id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                "team_pages": [
+                  "0e0e0000-0000-4000-8000-000000000001"
+                ],
+                "parent_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                "parent_table": "space",
+                "settings": {
+                  "visibility": "space_members",
+                  "invite_access": "team_members",
+                  "disable_export": false,
+                  "disable_guests": false,
+                  "disable_public_access": false,
+                  "disable_team_page_edits": false,
+                  "space_member_join_access": "self_join"
+                },
+                "is_default": false,
+                "permissions": [
+                  {
+                    "role": "editor",
+                    "type": "explicit_team_permission",
+                    "team_id": "0e0e0000-0000-4000-8000-000000000011"
+                  }
+                ],
+                "membership": [
+                  {
+                    "type": "owner",
+                    "user_id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                    "entity_type": "user"
+                  }
+                ],
+                "team_page_id": "0e0e0000-0000-4000-8000-000000000001",
+                "nav_parent_table": "space",
+                "nav_parent_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4"
+              },
+              "role": "editor"
+            }
+          }
+        }
+      },
+      "hasUnjoinedActiveTeams": false
+    },
+    "shape": {
+      "teams": [
+        {
+          "id": "string",
+          "type": "string",
+          "title": "string",
+          "displayedOwner": {
+            "type": "string",
+            "user_id": "string"
+          },
+          "lastEditedTime": "number",
+          "securitySettings": {
+            "disablePublicAccess": "boolean",
+            "disableGuests": "boolean",
+            "disableExport": "boolean"
+          },
+          "teamRole": "string",
+          "isDefaultTeam": "boolean",
+          "accessLevel": "string",
+          "membershipSummary": {
+            "totalMembersAndGuestsCount": "number",
+            "ownersCount": "number",
+            "displayedOwner": {
+              "type": "string",
+              "user_id": "string"
+            },
+            "membersIncludingOwnersCount": "number",
+            "teamGuestsCount": "number",
+            "sampleMemberUserIds": [
+              "string"
+            ]
+          }
+        }
+      ],
+      "recordMap": {
+        "__version__": "number",
+        "team": {
+          "*": {
+            "spaceId": "string",
+            "value": {
+              "value": {
+                "id": "string",
+                "version": "number",
+                "space_id": "string",
+                "name": "string",
+                "description": "string",
+                "created_time": "number",
+                "created_by_table": "string",
+                "created_by_id": "string",
+                "last_edited_time": "number",
+                "last_edited_by_table": "string",
+                "last_edited_by_id": "string",
+                "team_pages": [
+                  "string"
+                ],
+                "parent_id": "string",
+                "parent_table": "string",
+                "settings": {
+                  "visibility": "string",
+                  "invite_access": "string",
+                  "disable_export": "boolean",
+                  "disable_guests": "boolean",
+                  "disable_public_access": "boolean",
+                  "disable_team_page_edits": "boolean",
+                  "space_member_join_access": "string"
+                },
+                "is_default": "boolean",
+                "permissions": [
+                  {
+                    "role": "string",
+                    "type": "string",
+                    "team_id": "string"
+                  }
+                ],
+                "membership": [
+                  {
+                    "type": "string",
+                    "user_id": "string",
+                    "entity_type": "string"
+                  }
+                ],
+                "team_page_id": "string",
+                "nav_parent_table": "string",
+                "nav_parent_id": "string"
+              },
+              "role": "string"
+            }
+          }
+        }
+      },
+      "hasUnjoinedActiveTeams": "boolean"
+    }
+  }
+}

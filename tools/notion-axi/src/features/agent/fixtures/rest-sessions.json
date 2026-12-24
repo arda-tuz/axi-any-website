@@ -1,0 +1,74 @@
+{
+  "fixture_version": 1,
+  "id": "rest-sessions",
+  "feature": "agent: /v1/sessions/query (from the published schema or the client's code, not captured)",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://api.notion.com",
+    "path": "/v1/sessions/query",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "authorization",
+      "notion-version",
+      "content-type"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "page_size": "number",
+        "sorts": [
+          {
+            "property": "string",
+            "direction": "string"
+          }
+        ],
+        "query?": "string",
+        "filter?": "object",
+        "start_cursor?": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "object": "list",
+      "results": [
+        {
+          "object": "session",
+          "id": "0e0e5555-aaaa-4aaa-8aaa-000000000005",
+          "agent_id": "0e0e5555-aaaa-4aaa-8aaa-000000000003",
+          "title": "Yeni | <işler>",
+          "status": "completed",
+          "created_at": "2026-12-20T10:00:00.000Z",
+          "updated_at": "2026-12-20T10:01:00.000Z"
+        }
+      ],
+      "has_more": false,
+      "next_cursor": null
+    },
+    "shape": {
+      "object": "string",
+      "results": [
+        {
+          "object": "string",
+          "id": "string",
+          "agent_id": "string",
+          "title": "string",
+          "status": "string",
+          "created_at": "string",
+          "updated_at": "string"
+        }
+      ],
+      "has_more": "boolean",
+      "next_cursor": "null"
+    }
+  }
+}

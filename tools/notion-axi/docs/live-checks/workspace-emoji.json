@@ -1,0 +1,44 @@
+{
+  "live_check_version": 1,
+  "row": "workspace-emoji",
+  "command": [
+    "notion-axi",
+    "workspace",
+    "emoji"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 0,
+  "hosts": [
+    "main",
+    "mcp"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 466,
+    "lines": 9,
+    "sha256": "af94e438779f14dba3eda0268dfd519fc4062c838cf69674382063801eb84f63",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "as_of": "string",
+      "count": "string",
+      "showing": "string",
+      "open": "string",
+      "emojis": [
+        {
+          "name": "string",
+          "id": "string",
+          "by": "string",
+          "added": "string",
+          "picture": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

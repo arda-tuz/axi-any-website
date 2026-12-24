@@ -1,0 +1,53 @@
+{
+  "fixture_version": 1,
+  "id": "history-restore",
+  "feature": "history: history restore",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/restoreVersionHistory",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie",
+      "x-notion-space-id"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "block": {
+          "id": "string",
+          "spaceId": "string"
+        },
+        "restoreToTimestampMs": "number",
+        "restoreOptions": {
+          "restoreInlineCollections": "boolean",
+          "collection": {
+            "restoreSchema": "boolean",
+            "restoreRowPropertyValues": "boolean",
+            "restoreRowTitles": "boolean"
+          }
+        }
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "enqueued": true,
+      "restoreId": "0e0ea250-9689-4c1d-8cda-8cd1d5d24182"
+    },
+    "shape": {
+      "enqueued": "boolean",
+      "restoreId": "string"
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "fixture_version": 1,
+  "id": "history-names",
+  "feature": "history: history times",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/getRecordHistoryBookmarks",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie",
+      "x-notion-space-id"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "groupingKey": "string",
+        "spaceId": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "bookmarks": [
+        {
+          "timestampMs": 1767297755339,
+          "createdAtMs": 1767298094458,
+          "name": "deneme surum"
+        }
+      ]
+    },
+    "shape": {
+      "bookmarks": [
+        {
+          "timestampMs": "number",
+          "createdAtMs": "number",
+          "name": "string"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,602 @@
+{
+  "fixture_version": 1,
+  "id": "mcp-fetch-self",
+  "feature": "context: context --self",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://mcp.notion.com",
+    "path": "/mcp",
+    "query": {},
+    "discriminator": {
+      "in": "body",
+      "key": "params.name",
+      "value": "notion-fetch"
+    },
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "jsonrpc": "string",
+        "id": "number",
+        "params": {
+          "name": "string",
+          "arguments": {
+            "id": "string"
+          }
+        },
+        "method": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"metadata\":{\"type\":\"self\"},\"title\":\"Örnek 1\",\"url\":\"https://app.notion.com\",\"text\":\"Örnek 3\",\"self\":{\"workspace\":{\"id\":\"0e0e18de-293e-4f2a-8292-b63833aea3a4\",\"name\":\"Örnek 1\"},\"user\":{\"type\":\"person\",\"id\":\"0e0e70ff-6bc8-48e0-8cd0-6c882077435f\",\"name\":\"Örnek 2\",\"email\":\"reader@example.com\"},\"current_tool_access\":{\"search\":{\"status\":\"available\",\"restricted_parameters\":{\"filters.edited_by_user_ids\":\"Örnek 4\",\"filters.last_edited_date_range\":\"Örnek 5\",\"filters.teamspace_ids\":\"Örnek 6\",\"filters.title_only\":\"Örnek 7\",\"filters.content_status\":\"Örnek 8\",\"sort\":\"Örnek 9\"}},\"get_tool_access\":{\"status\":\"available\"},\"fetch\":{\"status\":\"available\"},\"create_attachment\":{\"status\":\"available\"},\"create_file_upload\":{\"status\":\"available\"},\"download_attachment\":{\"status\":\"available\"},\"get_file_download_urls\":{\"status\":\"available\"},\"create_pages\":{\"status\":\"available\"},\"update_page\":{\"status\":\"available\"},\"convert_page_to_skill\":{\"status\":\"available\"},\"upload_skill\":{\"status\":\"available\"},\"download_skill\":{\"status\":\"available\"},\"move_pages\":{\"status\":\"available\"},\"duplicate_page\":{\"status\":\"available\"},\"create_database\":{\"status\":\"available\"},\"create_folder\":{\"status\":\"available\"},\"update_folder\":{\"status\":\"available\"},\"update_data_source\":{\"status\":\"available\"},\"create_comment\":{\"status\":\"available\"},\"get_comments\":{\"status\":\"available\"},\"create_suggested_edit\":{\"status\":\"plan_required\",\"landing_page_action\":\"learn_more\",\"landing_page_url\":\"https://app.notion.com/notion-mcp?source=mcp_self_discovery&tool=create_suggested_edit&product=business&mcpRequestId=0e0e769e-22cd-487c-83b3-f85836f8b42f&mcpUpsellOpportunityId=0e0efd66-dba6-4388-8960-0c2edb3496b0&mcpClickSource=markdown_link&spaceId=0e0e18de-293e-4f2a-8292-b63833aea3a4&notionAccountId=0e0e70ff-6bc8-48e0-8cd0-6c882077435f&action=learn_more\"},\"get_suggested_edit\":{\"status\":\"plan_required\",\"landing_page_action\":\"learn_more\",\"landing_page_url\":\"https://app.notion.com/notion-mcp?source=mcp_self_discovery&tool=get_suggested_edit&product=business&mcpRequestId=0e0e769e-22cd-487c-83b3-f85836f8b42f&mcpUpsellOpportunityId=0e0e1da6-c29b-482b-84fe-8498325afaec&mcpClickSource=markdown_link&spaceId=0e0e18de-293e-4f2a-8292-b63833aea3a4&notionAccountId=0e0e70ff-6bc8-48e0-8cd0-6c882077435f&action=learn_more\"},\"resolve_suggested_edit\":{\"status\":\"plan_required\",\"landing_page_action\":\"learn_more\",\"landing_page_url\":\"https://app.notion.com/notion-mcp?source=mcp_self_discovery&tool=resolve_suggested_edit&product=business&mcpRequestId=0e0e769e-22cd-487c-83b3-f85836f8b42f&mcpUpsellOpportunityId=0e0e5246-2062-4f72-8aea-5840429200b3&mcpClickSource=markdown_link&spaceId=0e0e18de-293e-4f2a-8292-b63833aea3a4&notionAccountId=0e0e70ff-6bc8-48e0-8cd0-6c882077435f&action=learn_more\"},\"get_async_task\":{\"status\":\"available\"},\"get_teams\":{\"status\":\"available\"},\"get_groups\":{\"status\":\"available\"},\"get_users\":{\"status\":\"available\"},\"query_data_sources\":{\"status\":\"available_with_limit\",\"landing_page_action\":\"learn_more\",\"landing_page_url\":\"https://app.notion.com/notion-mcp?source=mcp_self_discovery&tool=query_data_sources&product=business&mcpRequestId=0e0e769e-22cd-487c-83b3-f85836f8b42f&mcpUpsellOpportunityId=0e0e8417-8fd8-42e3-8c3d-b9ceaf6689f3&mcpClickSource=markdown_link&spaceId=0e0e18de-293e-4f2a-8292-b63833aea3a4&notionAccountId=0e0e70ff-6bc8-48e0-8cd0-6c882077435f&action=learn_more\"},\"query_meeting_notes\":{\"status\":\"available\"},\"list_pages\":{\"status\":\"available\"},\"create_view\":{\"status\":\"available\"},\"update_view\":{\"status\":\"available\"},\"get_self\":{\"status\":\"available\"},\"connector_search\":{\"status\":\"plan_required\",\"landing_page_action\":\"learn_more\",\"landing_page_url\":\"https://app.notion.com/notion-mcp?source=mcp_self_discovery&tool=connector_search&product=business&mcpRequestId=0e0e769e-22cd-487c-83b3-f85836f8b42f&mcpUpsellOpportunityId=0e0e4df8-178b-420b-8b0b-1ae1509a8277&mcpClickSource=markdown_link&spaceId=0e0e18de-293e-4f2a-8292-b63833aea3a4&notionAccountId=0e0e70ff-6bc8-48e0-8cd0-6c882077435f&action=learn_more\"},\"memory_search\":{\"status\":\"available\"},\"delete_pages\":{\"status\":\"available\"},\"delete_databases\":{\"status\":\"available\"},\"restore_pages\":{\"status\":\"available\"},\"get_enabled_skills\":{\"status\":\"available\"},\"update_skill_settings\":{\"status\":\"available\"},\"complete_mcp_setup\":{\"status\":\"available\"},\"update_comment\":{\"status\":\"plan_required\",\"landing_page_action\":\"learn_more\",\"landing_page_url\":\"https://app.notion.com/notion-mcp?source=mcp_self_discovery&tool=update_comment&product=business&mcpRequestId=0e0e769e-22cd-487c-83b3-f85836f8b42f&mcpUpsellOpportunityId=0e0e8547-404c-4a1b-8610-ea8222a4a0e2&mcpClickSource=markdown_link&spaceId=0e0e18de-293e-4f2a-8292-b63833aea3a4&notionAccountId=0e0e70ff-6bc8-48e0-8cd0-6c882077435f&action=learn_more\"},\"delete_comment\":{\"status\":\"plan_required\",\"landing_page_action\":\"learn_more\",\"landing_page_url\":\"https://app.notion.com/notion-mcp?source=mcp_self_discovery&tool=delete_comment&product=business&mcpRequestId=0e0e769e-22cd-487c-83b3-f85836f8b42f&mcpUpsellOpportunityId=0e0e1e6f-c749-4076-88d9-c60e945182e5&mcpClickSource=markdown_link&spaceId=0e0e18de-293e-4f2a-8292-b63833aea3a4&notionAccountId=0e0e70ff-6bc8-48e0-8cd0-6c882077435f&action=learn_more\"},\"set_discussion_resolved\":{\"status\":\"plan_required\",\"landing_page_action\":\"learn_more\",\"landing_page_url\":\"https://app.notion.com/notion-mcp?source=mcp_self_discovery&tool=set_discussion_resolved&product=business&mcpRequestId=0e0e769e-22cd-487c-83b3-f85836f8b42f&mcpUpsellOpportunityId=0e0e9f68-1e92-4e23-876a-e0253cf947e4&mcpClickSource=markdown_link&spaceId=0e0e18de-293e-4f2a-8292-b63833aea3a4&notionAccountId=0e0e70ff-6bc8-48e0-8cd0-6c882077435f&action=learn_more\"},\"set_comment_reaction\":{\"status\":\"plan_required\",\"landing_page_action\":\"learn_more\",\"landing_page_url\":\"https://app.notion.com/notion-mcp?source=mcp_self_discovery&tool=set_comment_reaction&product=business&mcpRequestId=0e0e769e-22cd-487c-83b3-f85836f8b42f&mcpUpsellOpportunityId=0e0e287d-90c4-4664-8c2d-bbbca4d18f3f&mcpClickSource=markdown_link&spaceId=0e0e18de-293e-4f2a-8292-b63833aea3a4&notionAccountId=0e0e70ff-6bc8-48e0-8cd0-6c882077435f&action=learn_more\"},\"get_version_changes\":{\"status\":\"available\"},\"view_version\":{\"status\":\"available\"},\"restore_version\":{\"status\":\"available\"},\"list_page_backlinks\":{\"status\":\"available\"},\"get_sidebar_tabs\":{\"status\":\"available\"},\"update_sidebar_tabs\":{\"status\":\"available\"},\"update_page_favorites\":{\"status\":\"available\"},\"calendar_list_calendars\":{\"status\":\"available\"},\"calendar_list_events\":{\"status\":\"available\"},\"calendar_list_coworkers_events\":{\"status\":\"available\"},\"calendar_list_calendar_resources\":{\"status\":\"available\"},\"calendar_list_contacts\":{\"status\":\"available\"},\"calendar_create_events\":{\"status\":\"available\"},\"calendar_update_events\":{\"status\":\"available\"},\"calendar_cancel_events\":{\"status\":\"available\"},\"link_meeting_note_to_calendar_event\":{\"status\":\"available\"},\"convert_to_meetings_database\":{\"status\":\"available\"},\"create_meeting_note\":{\"status\":\"available\"},\"dbsync_create_sync\":{\"status\":\"available_with_limit\",\"restricted_parameters\":{\"provider\":\"Örnek 10\"}},\"dbsync_delete_sync\":{\"status\":\"available\"},\"dbsync_list_syncs\":{\"status\":\"available\"},\"dbsync_update_sync\":{\"status\":\"available_with_limit\",\"restricted_parameters\":{\"provider\":\"Örnek 11\"}},\"get_context\":{\"status\":\"available\"},\"get_data_source_property\":{\"status\":\"available\"},\"get_file_content\":{\"status\":\"available\"},\"get_setup_guide\":{\"status\":\"available\"}}}}"
+          }
+        ],
+        "structuredContent": {
+          "metadata": {
+            "type": "self"
+          },
+          "title": "Örnek 1",
+          "url": "https://app.notion.com",
+          "text": "Örnek 3",
+          "self": {
+            "workspace": {
+              "id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+              "name": "Örnek 1"
+            },
+            "user": {
+              "type": "person",
+              "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+              "name": "Örnek 2",
+              "email": "reader@example.com"
+            },
+            "current_tool_access": {
+              "search": {
+                "status": "available",
+                "restricted_parameters": {
+                  "filters.edited_by_user_ids": "Örnek 4",
+                  "filters.last_edited_date_range": "Örnek 5",
+                  "filters.teamspace_ids": "Örnek 6",
+                  "filters.title_only": "Örnek 7",
+                  "filters.content_status": "Örnek 8",
+                  "sort": "Örnek 9"
+                }
+              },
+              "get_tool_access": {
+                "status": "available"
+              },
+              "fetch": {
+                "status": "available"
+              },
+              "create_attachment": {
+                "status": "available"
+              },
+              "create_file_upload": {
+                "status": "available"
+              },
+              "download_attachment": {
+                "status": "available"
+              },
+              "get_file_download_urls": {
+                "status": "available"
+              },
+              "create_pages": {
+                "status": "available"
+              },
+              "update_page": {
+                "status": "available"
+              },
+              "convert_page_to_skill": {
+                "status": "available"
+              },
+              "upload_skill": {
+                "status": "available"
+              },
+              "download_skill": {
+                "status": "available"
+              },
+              "move_pages": {
+                "status": "available"
+              },
+              "duplicate_page": {
+                "status": "available"
+              },
+              "create_database": {
+                "status": "available"
+              },
+              "create_folder": {
+                "status": "available"
+              },
+              "update_folder": {
+                "status": "available"
+              },
+              "update_data_source": {
+                "status": "available"
+              },
+              "create_comment": {
+                "status": "available"
+              },
+              "get_comments": {
+                "status": "available"
+              },
+              "create_suggested_edit": {
+                "status": "plan_required",
+                "landing_page_action": "learn_more",
+                "landing_page_url": "https://app.notion.com/notion-mcp?source=mcp_self_discovery&tool=create_suggested_edit&product=business&mcpRequestId=0e0e769e-22cd-487c-83b3-f85836f8b42f&mcpUpsellOpportunityId=0e0efd66-dba6-4388-8960-0c2edb3496b0&mcpClickSource=markdown_link&spaceId=0e0e18de-293e-4f2a-8292-b63833aea3a4&notionAccountId=0e0e70ff-6bc8-48e0-8cd0-6c882077435f&action=learn_more"
+              },
+              "get_suggested_edit": {
+                "status": "plan_required",
+                "landing_page_action": "learn_more",
+                "landing_page_url": "https://app.notion.com/notion-mcp?source=mcp_self_discovery&tool=get_suggested_edit&product=business&mcpRequestId=0e0e769e-22cd-487c-83b3-f85836f8b42f&mcpUpsellOpportunityId=0e0e1da6-c29b-482b-84fe-8498325afaec&mcpClickSource=markdown_link&spaceId=0e0e18de-293e-4f2a-8292-b63833aea3a4&notionAccountId=0e0e70ff-6bc8-48e0-8cd0-6c882077435f&action=learn_more"
+              },
+              "resolve_suggested_edit": {
+                "status": "plan_required",
+                "landing_page_action": "learn_more",
+                "landing_page_url": "https://app.notion.com/notion-mcp?source=mcp_self_discovery&tool=resolve_suggested_edit&product=business&mcpRequestId=0e0e769e-22cd-487c-83b3-f85836f8b42f&mcpUpsellOpportunityId=0e0e5246-2062-4f72-8aea-5840429200b3&mcpClickSource=markdown_link&spaceId=0e0e18de-293e-4f2a-8292-b63833aea3a4&notionAccountId=0e0e70ff-6bc8-48e0-8cd0-6c882077435f&action=learn_more"
+              },
+              "get_async_task": {
+                "status": "available"
+              },
+              "get_teams": {
+                "status": "available"
+              },
+              "get_groups": {
+                "status": "available"
+              },
+              "get_users": {
+                "status": "available"
+              },
+              "query_data_sources": {
+                "status": "available_with_limit",
+                "landing_page_action": "learn_more",
+                "landing_page_url": "https://app.notion.com/notion-mcp?source=mcp_self_discovery&tool=query_data_sources&product=business&mcpRequestId=0e0e769e-22cd-487c-83b3-f85836f8b42f&mcpUpsellOpportunityId=0e0e8417-8fd8-42e3-8c3d-b9ceaf6689f3&mcpClickSource=markdown_link&spaceId=0e0e18de-293e-4f2a-8292-b63833aea3a4&notionAccountId=0e0e70ff-6bc8-48e0-8cd0-6c882077435f&action=learn_more"
+              },
+              "query_meeting_notes": {
+                "status": "available"
+              },
+              "list_pages": {
+                "status": "available"
+              },
+              "create_view": {
+                "status": "available"
+              },
+              "update_view": {
+                "status": "available"
+              },
+              "get_self": {
+                "status": "available"
+              },
+              "connector_search": {
+                "status": "plan_required",
+                "landing_page_action": "learn_more",
+                "landing_page_url": "https://app.notion.com/notion-mcp?source=mcp_self_discovery&tool=connector_search&product=business&mcpRequestId=0e0e769e-22cd-487c-83b3-f85836f8b42f&mcpUpsellOpportunityId=0e0e4df8-178b-420b-8b0b-1ae1509a8277&mcpClickSource=markdown_link&spaceId=0e0e18de-293e-4f2a-8292-b63833aea3a4&notionAccountId=0e0e70ff-6bc8-48e0-8cd0-6c882077435f&action=learn_more"
+              },
+              "memory_search": {
+                "status": "available"
+              },
+              "delete_pages": {
+                "status": "available"
+              },
+              "delete_databases": {
+                "status": "available"
+              },
+              "restore_pages": {
+                "status": "available"
+              },
+              "get_enabled_skills": {
+                "status": "available"
+              },
+              "update_skill_settings": {
+                "status": "available"
+              },
+              "complete_mcp_setup": {
+                "status": "available"
+              },
+              "update_comment": {
+                "status": "plan_required",
+                "landing_page_action": "learn_more",
+                "landing_page_url": "https://app.notion.com/notion-mcp?source=mcp_self_discovery&tool=update_comment&product=business&mcpRequestId=0e0e769e-22cd-487c-83b3-f85836f8b42f&mcpUpsellOpportunityId=0e0e8547-404c-4a1b-8610-ea8222a4a0e2&mcpClickSource=markdown_link&spaceId=0e0e18de-293e-4f2a-8292-b63833aea3a4&notionAccountId=0e0e70ff-6bc8-48e0-8cd0-6c882077435f&action=learn_more"
+              },
+              "delete_comment": {
+                "status": "plan_required",
+                "landing_page_action": "learn_more",
+                "landing_page_url": "https://app.notion.com/notion-mcp?source=mcp_self_discovery&tool=delete_comment&product=business&mcpRequestId=0e0e769e-22cd-487c-83b3-f85836f8b42f&mcpUpsellOpportunityId=0e0e1e6f-c749-4076-88d9-c60e945182e5&mcpClickSource=markdown_link&spaceId=0e0e18de-293e-4f2a-8292-b63833aea3a4&notionAccountId=0e0e70ff-6bc8-48e0-8cd0-6c882077435f&action=learn_more"
+              },
+              "set_discussion_resolved": {
+                "status": "plan_required",
+                "landing_page_action": "learn_more",
+                "landing_page_url": "https://app.notion.com/notion-mcp?source=mcp_self_discovery&tool=set_discussion_resolved&product=business&mcpRequestId=0e0e769e-22cd-487c-83b3-f85836f8b42f&mcpUpsellOpportunityId=0e0e9f68-1e92-4e23-876a-e0253cf947e4&mcpClickSource=markdown_link&spaceId=0e0e18de-293e-4f2a-8292-b63833aea3a4&notionAccountId=0e0e70ff-6bc8-48e0-8cd0-6c882077435f&action=learn_more"
+              },
+              "set_comment_reaction": {
+                "status": "plan_required",
+                "landing_page_action": "learn_more",
+                "landing_page_url": "https://app.notion.com/notion-mcp?source=mcp_self_discovery&tool=set_comment_reaction&product=business&mcpRequestId=0e0e769e-22cd-487c-83b3-f85836f8b42f&mcpUpsellOpportunityId=0e0e287d-90c4-4664-8c2d-bbbca4d18f3f&mcpClickSource=markdown_link&spaceId=0e0e18de-293e-4f2a-8292-b63833aea3a4&notionAccountId=0e0e70ff-6bc8-48e0-8cd0-6c882077435f&action=learn_more"
+              },
+              "get_version_changes": {
+                "status": "available"
+              },
+              "view_version": {
+                "status": "available"
+              },
+              "restore_version": {
+                "status": "available"
+              },
+              "list_page_backlinks": {
+                "status": "available"
+              },
+              "get_sidebar_tabs": {
+                "status": "available"
+              },
+              "update_sidebar_tabs": {
+                "status": "available"
+              },
+              "update_page_favorites": {
+                "status": "available"
+              },
+              "calendar_list_calendars": {
+                "status": "available"
+              },
+              "calendar_list_events": {
+                "status": "available"
+              },
+              "calendar_list_coworkers_events": {
+                "status": "available"
+              },
+              "calendar_list_calendar_resources": {
+                "status": "available"
+              },
+              "calendar_list_contacts": {
+                "status": "available"
+              },
+              "calendar_create_events": {
+                "status": "available"
+              },
+              "calendar_update_events": {
+                "status": "available"
+              },
+              "calendar_cancel_events": {
+                "status": "available"
+              },
+              "link_meeting_note_to_calendar_event": {
+                "status": "available"
+              },
+              "convert_to_meetings_database": {
+                "status": "available"
+              },
+              "create_meeting_note": {
+                "status": "available"
+              },
+              "dbsync_create_sync": {
+                "status": "available_with_limit",
+                "restricted_parameters": {
+                  "provider": "Örnek 10"
+                }
+              },
+              "dbsync_delete_sync": {
+                "status": "available"
+              },
+              "dbsync_list_syncs": {
+                "status": "available"
+              },
+              "dbsync_update_sync": {
+                "status": "available_with_limit",
+                "restricted_parameters": {
+                  "provider": "Örnek 11"
+                }
+              },
+              "get_context": {
+                "status": "available"
+              },
+              "get_data_source_property": {
+                "status": "available"
+              },
+              "get_file_content": {
+                "status": "available"
+              },
+              "get_setup_guide": {
+                "status": "available"
+              }
+            }
+          }
+        }
+      },
+      "jsonrpc": "2.0",
+      "id": 1
+    },
+    "shape": {
+      "result": {
+        "content": [
+          {
+            "type": "string",
+            "text": "string"
+          }
+        ],
+        "structuredContent": {
+          "metadata": {
+            "type": "string"
+          },
+          "title": "string",
+          "url": "string",
+          "text": "string",
+          "self": {
+            "workspace": {
+              "id": "string",
+              "name": "string"
+            },
+            "user": {
+              "type": "string",
+              "id": "string",
+              "name": "string",
+              "email": "string"
+            },
+            "current_tool_access": {
+              "search": {
+                "status": "string",
+                "restricted_parameters": {
+                  "filters.edited_by_user_ids": "string",
+                  "filters.last_edited_date_range": "string",
+                  "filters.teamspace_ids": "string",
+                  "filters.title_only": "string",
+                  "filters.content_status": "string",
+                  "sort": "string"
+                }
+              },
+              "get_tool_access": {
+                "status": "string"
+              },
+              "fetch": {
+                "status": "string"
+              },
+              "create_attachment": {
+                "status": "string"
+              },
+              "create_file_upload": {
+                "status": "string"
+              },
+              "download_attachment": {
+                "status": "string"
+              },
+              "get_file_download_urls": {
+                "status": "string"
+              },
+              "create_pages": {
+                "status": "string"
+              },
+              "update_page": {
+                "status": "string"
+              },
+              "convert_page_to_skill": {
+                "status": "string"
+              },
+              "upload_skill": {
+                "status": "string"
+              },
+              "download_skill": {
+                "status": "string"
+              },
+              "move_pages": {
+                "status": "string"
+              },
+              "duplicate_page": {
+                "status": "string"
+              },
+              "create_database": {
+                "status": "string"
+              },
+              "create_folder": {
+                "status": "string"
+              },
+              "update_folder": {
+                "status": "string"
+              },
+              "update_data_source": {
+                "status": "string"
+              },
+              "create_comment": {
+                "status": "string"
+              },
+              "get_comments": {
+                "status": "string"
+              },
+              "create_suggested_edit": {
+                "status": "string",
+                "landing_page_action": "string",
+                "landing_page_url": "string"
+              },
+              "get_suggested_edit": {
+                "status": "string",
+                "landing_page_action": "string",
+                "landing_page_url": "string"
+              },
+              "resolve_suggested_edit": {
+                "status": "string",
+                "landing_page_action": "string",
+                "landing_page_url": "string"
+              },
+              "get_async_task": {
+                "status": "string"
+              },
+              "get_teams": {
+                "status": "string"
+              },
+              "get_groups": {
+                "status": "string"
+              },
+              "get_users": {
+                "status": "string"
+              },
+              "query_data_sources": {
+                "status": "string",
+                "landing_page_action": "string",
+                "landing_page_url": "string"
+              },
+              "query_meeting_notes": {
+                "status": "string"
+              },
+              "list_pages": {
+                "status": "string"
+              },
+              "create_view": {
+                "status": "string"
+              },
+              "update_view": {
+                "status": "string"
+              },
+              "get_self": {
+                "status": "string"
+              },
+              "connector_search": {
+                "status": "string",
+                "landing_page_action": "string",
+                "landing_page_url": "string"
+              },
+              "memory_search": {
+                "status": "string"
+              },
+              "delete_pages": {
+                "status": "string"
+              },
+              "delete_databases": {
+                "status": "string"
+              },
+              "restore_pages": {
+                "status": "string"
+              },
+              "get_enabled_skills": {
+                "status": "string"
+              },
+              "update_skill_settings": {
+                "status": "string"
+              },
+              "complete_mcp_setup": {
+                "status": "string"
+              },
+              "update_comment": {
+                "status": "string",
+                "landing_page_action": "string",
+                "landing_page_url": "string"
+              },
+              "delete_comment": {
+                "status": "string",
+                "landing_page_action": "string",
+                "landing_page_url": "string"
+              },
+              "set_discussion_resolved": {
+                "status": "string",
+                "landing_page_action": "string",
+                "landing_page_url": "string"
+              },
+              "set_comment_reaction": {
+                "status": "string",
+                "landing_page_action": "string",
+                "landing_page_url": "string"
+              },
+              "get_version_changes": {
+                "status": "string"
+              },
+              "view_version": {
+                "status": "string"
+              },
+              "restore_version": {
+                "status": "string"
+              },
+              "list_page_backlinks": {
+                "status": "string"
+              },
+              "get_sidebar_tabs": {
+                "status": "string"
+              },
+              "update_sidebar_tabs": {
+                "status": "string"
+              },
+              "update_page_favorites": {
+                "status": "string"
+              },
+              "calendar_list_calendars": {
+                "status": "string"
+              },
+              "calendar_list_events": {
+                "status": "string"
+              },
+              "calendar_list_coworkers_events": {
+                "status": "string"
+              },
+              "calendar_list_calendar_resources": {
+                "status": "string"
+              },
+              "calendar_list_contacts": {
+                "status": "string"
+              },
+              "calendar_create_events": {
+                "status": "string"
+              },
+              "calendar_update_events": {
+                "status": "string"
+              },
+              "calendar_cancel_events": {
+                "status": "string"
+              },
+              "link_meeting_note_to_calendar_event": {
+                "status": "string"
+              },
+              "convert_to_meetings_database": {
+                "status": "string"
+              },
+              "create_meeting_note": {
+                "status": "string"
+              },
+              "dbsync_create_sync": {
+                "status": "string",
+                "restricted_parameters": {
+                  "provider": "string"
+                }
+              },
+              "dbsync_delete_sync": {
+                "status": "string"
+              },
+              "dbsync_list_syncs": {
+                "status": "string"
+              },
+              "dbsync_update_sync": {
+                "status": "string",
+                "restricted_parameters": {
+                  "provider": "string"
+                }
+              },
+              "get_context": {
+                "status": "string"
+              },
+              "get_data_source_property": {
+                "status": "string"
+              },
+              "get_file_content": {
+                "status": "string"
+              },
+              "get_setup_guide": {
+                "status": "string"
+              }
+            }
+          }
+        }
+      },
+      "jsonrpc": "string",
+      "id": "number"
+    }
+  }
+}

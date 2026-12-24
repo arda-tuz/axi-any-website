@@ -1,0 +1,53 @@
+{
+  "fixture_version": 1,
+  "id": "groups-members",
+  "feature": "people: groups-members",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/getSpacePermissionGroupMembers",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "groupIds": [
+          "string"
+        ],
+        "spaceId": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "groupUsersMap": {
+        "0e0e0000-0000-4000-8000-000000000010": {
+          "userIds": [
+            "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+          ]
+        }
+      }
+    },
+    "shape": {
+      "groupUsersMap": {
+        "*": {
+          "userIds": [
+            "string"
+          ]
+        }
+      }
+    }
+  }
+}

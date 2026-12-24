@@ -1,0 +1,43 @@
+{
+  "fixture_version": 1,
+  "id": "groups-create",
+  "feature": "people: groups-create",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/createPermissionGroup",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "spaceId": "string",
+        "name": "string",
+        "icon": "string",
+        "userIds": [
+          "string"
+        ]
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "groupId": "0e0e0000-0000-4000-8000-000000000010"
+    },
+    "shape": {
+      "groupId": "string"
+    }
+  }
+}

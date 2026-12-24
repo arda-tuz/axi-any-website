@@ -1,0 +1,76 @@
+{
+  "fixture_version": 1,
+  "id": "rest-comment-delete",
+  "feature": "comment: comment delete",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "DELETE",
+    "origin": "https://api.notion.com",
+    "path": "/v1/comments/{id}",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "authorization",
+      "notion-version"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "none",
+      "shape": null
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "object": "comment",
+      "id": "0e0e82ae-74ec-476e-82fe-47a22dd028b1",
+      "parent": {
+        "type": "block_id",
+        "block_id": "0e0e4359-3d4a-4502-86f5-327d5c1991bf"
+      },
+      "discussion_id": "0e0ebb7b-0001-495a-8c96-afb857148377",
+      "created_time": "2026-12-24T20:17:00.000Z",
+      "last_edited_time": "2026-12-24T20:17:00.000Z",
+      "created_by": {
+        "object": "user",
+        "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+      },
+      "rich_text": [],
+      "display_name": {
+        "type": "user",
+        "resolved_name": "Örnek 1"
+      },
+      "original_content_deleted": true,
+      "has_pending_attachments": false,
+      "request_id": "0e0e0361-67fd-4447-89d4-43ae53215a8b"
+    },
+    "shape": {
+      "object": "string",
+      "id": "string",
+      "parent": {
+        "type": "string",
+        "block_id": "string"
+      },
+      "discussion_id": "string",
+      "created_time": "string",
+      "last_edited_time": "string",
+      "created_by": {
+        "object": "string",
+        "id": "string"
+      },
+      "rich_text": [],
+      "display_name": {
+        "type": "string",
+        "resolved_name": "string"
+      },
+      "original_content_deleted": "boolean",
+      "has_pending_attachments": "boolean",
+      "request_id": "string"
+    }
+  }
+}

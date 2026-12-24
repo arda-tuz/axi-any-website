@@ -1,0 +1,82 @@
+{
+  "fixture_version": 1,
+  "id": "mcp-folder-update",
+  "feature": "folder: folder add",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://mcp.notion.com",
+    "path": "/mcp",
+    "query": {},
+    "discriminator": {
+      "in": "body",
+      "key": "params.name",
+      "value": "notion-update-folder"
+    },
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "jsonrpc": "string",
+        "id": "number",
+        "params": {
+          "name": "string",
+          "arguments": {
+            "folder_id": "string",
+            "command": "string",
+            "file_upload_ids": [
+              "string"
+            ]
+          }
+        },
+        "method": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"folder_id\":\"0e0e40b2-964a-492d-834b-e8b54c944c3d\",\"command\":\"add_files\",\"updated_item_count\":1}"
+          }
+        ],
+        "structuredContent": {
+          "folder_id": "0e0e40b2-964a-492d-834b-e8b54c944c3d",
+          "command": "add_files",
+          "updated_item_count": 1
+        }
+      },
+      "jsonrpc": "2.0",
+      "id": 1
+    },
+    "shape": {
+      "result": {
+        "content": [
+          {
+            "type": "string",
+            "text": "string"
+          }
+        ],
+        "structuredContent": {
+          "folder_id": "string",
+          "command": "string",
+          "updated_item_count": "number"
+        }
+      },
+      "jsonrpc": "string",
+      "id": "number"
+    }
+  }
+}

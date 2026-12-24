@@ -1,0 +1,108 @@
+{
+  "fixture_version": 1,
+  "id": "mcp-query",
+  "feature": "db: db query",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://mcp.notion.com",
+    "path": "/mcp",
+    "query": {},
+    "discriminator": {
+      "in": "body",
+      "key": "params.name",
+      "value": "notion-query-data-sources"
+    },
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "jsonrpc": "string",
+        "id": "number",
+        "params": {
+          "name": "string",
+          "arguments": {
+            "data": {
+              "mode": "string",
+              "data_source_urls": [
+                "string"
+              ],
+              "query": "string",
+              "params?": [
+                "number|string"
+              ]
+            }
+          }
+        },
+        "method": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"results\":[{\"deneme Ad\":\"deneme bir\"},{\"deneme Ad\":\"deneme x\"},{\"deneme Ad\":\"deneme y\"},{\"deneme Ad\":\"deneme z\"}],\"has_more\":false,\"data_source_ids\":[\"0e0e14fb-59e0-46ef-839b-a755b4de544d\"]}"
+          }
+        ],
+        "structuredContent": {
+          "results": [
+            {
+              "deneme Ad": "deneme bir"
+            },
+            {
+              "deneme Ad": "deneme x"
+            },
+            {
+              "deneme Ad": "deneme y"
+            },
+            {
+              "deneme Ad": "deneme z"
+            }
+          ],
+          "has_more": false,
+          "data_source_ids": [
+            "0e0e14fb-59e0-46ef-839b-a755b4de544d"
+          ]
+        }
+      },
+      "jsonrpc": "2.0",
+      "id": 1
+    },
+    "shape": {
+      "result": {
+        "content": [
+          {
+            "type": "string",
+            "text": "string"
+          }
+        ],
+        "structuredContent": {
+          "results": [
+            {
+              "deneme Ad": "string"
+            }
+          ],
+          "has_more": "boolean",
+          "data_source_ids": [
+            "string"
+          ]
+        }
+      },
+      "jsonrpc": "string",
+      "id": "number"
+    }
+  }
+}

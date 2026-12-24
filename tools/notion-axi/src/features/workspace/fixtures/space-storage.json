@@ -1,0 +1,38 @@
+{
+  "fixture_version": 1,
+  "id": "space-storage",
+  "feature": "workspace: space-storage",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/getSpaceFileStorageUsage",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "spaceId": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "storedBytes": 2097152
+    },
+    "shape": {
+      "storedBytes": "number"
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "fixture_version": 1,
+  "id": "mcp-calendar-list-calendar-resources",
+  "feature": "calendar: calendar-list-calendar-resources (from the published schema or the client's code, not captured)",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://mcp.notion.com",
+    "path": "/mcp",
+    "query": {},
+    "discriminator": {
+      "in": "body",
+      "key": "params.name",
+      "value": "notion-calendar-list-calendar-resources"
+    },
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "jsonrpc": "string",
+        "id": "number",
+        "params": {
+          "name": "string",
+          "arguments": {
+            "timeSlots": [
+              {
+                "startAt": "string",
+                "endAt": "string"
+              }
+            ],
+            "minCapacity": "number",
+            "timeZone": "string",
+            "maxCount?": "number",
+            "ignoreWorkingLocation?": "boolean",
+            "calendar?": {
+              "accountId": "string",
+              "calendarId": "string"
+            }
+          }
+        },
+        "method": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"timeSlots\": [{\"startAt\": \"2026-12-28T14:00:00+03:00\", \"endAt\": \"2026-12-28T15:00:00+03:00\", \"resources\": [{\"displayName\": \"Lab & Atölye\", \"email\": \"room-1@resource.example.com\", \"capacity\": 8, \"buildingName\": \"A\", \"floorName\": \"2\"}]}]}"
+          }
+        ],
+        "structuredContent": {
+          "timeSlots": [
+            {
+              "startAt": "2026-12-28T14:00:00+03:00",
+              "endAt": "2026-12-28T15:00:00+03:00",
+              "resources": [
+                {
+                  "displayName": "Lab & Atölye",
+                  "email": "room-1@resource.example.com",
+                  "capacity": 8,
+                  "buildingName": "A",
+                  "floorName": "2"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "jsonrpc": "2.0",
+      "id": 1
+    },
+    "shape": {
+      "result": {
+        "content": [
+          {
+            "type": "string",
+            "text": "string"
+          }
+        ],
+        "structuredContent": {
+          "timeSlots": [
+            {
+              "startAt": "string",
+              "endAt": "string",
+              "resources": [
+                {
+                  "displayName": "string",
+                  "email": "string",
+                  "capacity": "number",
+                  "buildingName": "string",
+                  "floorName": "string"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "jsonrpc": "string",
+      "id": "number"
+    }
+  }
+}

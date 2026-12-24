@@ -1,0 +1,348 @@
+{
+  "fixture_version": 1,
+  "id": "rest-page-property",
+  "feature": "page: page get",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "GET",
+    "origin": "https://api.notion.com",
+    "path": "/v1/pages/{id}/properties/{property}",
+    "query": {
+      "page_size": "string"
+    },
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "authorization",
+      "notion-version"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "none",
+      "shape": null
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "object": "list",
+      "results": [
+        {
+          "object": "property_item",
+          "type": "rich_text",
+          "id": "Örnek 1",
+          "rich_text": {
+            "type": "text",
+            "text": {
+              "content": "Örnek 2",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "Örnek 2",
+            "href": null
+          }
+        },
+        {
+          "object": "property_item",
+          "type": "rich_text",
+          "id": "Örnek 1",
+          "rich_text": {
+            "type": "text",
+            "text": {
+              "content": "Örnek 3",
+              "link": null
+            },
+            "annotations": {
+              "bold": true,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "Örnek 3",
+            "href": null
+          }
+        },
+        {
+          "object": "property_item",
+          "type": "rich_text",
+          "id": "Örnek 1",
+          "rich_text": {
+            "type": "text",
+            "text": {
+              "content": "Örnek 4",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "Örnek 4",
+            "href": null
+          }
+        },
+        {
+          "object": "property_item",
+          "type": "rich_text",
+          "id": "Örnek 1",
+          "rich_text": {
+            "type": "text",
+            "text": {
+              "content": "Örnek 5",
+              "link": null
+            },
+            "annotations": {
+              "bold": true,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "Örnek 5",
+            "href": null
+          }
+        },
+        {
+          "object": "property_item",
+          "type": "rich_text",
+          "id": "Örnek 1",
+          "rich_text": {
+            "type": "text",
+            "text": {
+              "content": "Örnek 6",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "Örnek 6",
+            "href": null
+          }
+        },
+        {
+          "object": "property_item",
+          "type": "rich_text",
+          "id": "Örnek 1",
+          "rich_text": {
+            "type": "text",
+            "text": {
+              "content": "Örnek 7",
+              "link": null
+            },
+            "annotations": {
+              "bold": true,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "Örnek 7",
+            "href": null
+          }
+        },
+        {
+          "object": "property_item",
+          "type": "rich_text",
+          "id": "Örnek 1",
+          "rich_text": {
+            "type": "text",
+            "text": {
+              "content": "Örnek 8",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "Örnek 8",
+            "href": null
+          }
+        },
+        {
+          "object": "property_item",
+          "type": "rich_text",
+          "id": "Örnek 1",
+          "rich_text": {
+            "type": "text",
+            "text": {
+              "content": "Örnek 9",
+              "link": null
+            },
+            "annotations": {
+              "bold": true,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "Örnek 9",
+            "href": null
+          }
+        },
+        {
+          "object": "property_item",
+          "type": "rich_text",
+          "id": "Örnek 1",
+          "rich_text": {
+            "type": "text",
+            "text": {
+              "content": "Örnek 10",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "Örnek 10",
+            "href": null
+          }
+        },
+        {
+          "object": "property_item",
+          "type": "rich_text",
+          "id": "Örnek 1",
+          "rich_text": {
+            "type": "text",
+            "text": {
+              "content": "Örnek 11",
+              "link": null
+            },
+            "annotations": {
+              "bold": true,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "Örnek 11",
+            "href": null
+          }
+        },
+        {
+          "object": "property_item",
+          "type": "rich_text",
+          "id": "Örnek 1",
+          "rich_text": {
+            "type": "text",
+            "text": {
+              "content": "Örnek 12",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "Örnek 12",
+            "href": null
+          }
+        },
+        {
+          "object": "property_item",
+          "type": "rich_text",
+          "id": "Örnek 1",
+          "rich_text": {
+            "type": "text",
+            "text": {
+              "content": "Örnek 13",
+              "link": null
+            },
+            "annotations": {
+              "bold": true,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "Örnek 13",
+            "href": null
+          }
+        }
+      ],
+      "next_cursor": null,
+      "has_more": false,
+      "type": "property_item",
+      "property_item": {
+        "id": "Örnek 1",
+        "next_url": null,
+        "type": "rich_text",
+        "rich_text": {}
+      },
+      "request_id": "0e0e28a2-bfc4-4f7e-8327-c905e06ee481"
+    },
+    "shape": {
+      "object": "string",
+      "results": [
+        {
+          "object": "string",
+          "type": "string",
+          "id": "string",
+          "rich_text": {
+            "type": "string",
+            "text": {
+              "content": "string",
+              "link": "null"
+            },
+            "annotations": {
+              "bold": "boolean",
+              "italic": "boolean",
+              "strikethrough": "boolean",
+              "underline": "boolean",
+              "code": "boolean",
+              "color": "string"
+            },
+            "plain_text": "string",
+            "href": "null"
+          }
+        }
+      ],
+      "next_cursor": "null",
+      "has_more": "boolean",
+      "type": "string",
+      "property_item": {
+        "id": "string",
+        "next_url": "null",
+        "type": "string",
+        "rich_text": {}
+      },
+      "request_id": "string"
+    }
+  }
+}

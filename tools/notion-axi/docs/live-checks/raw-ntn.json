@@ -1,0 +1,27 @@
+{
+  "live_check_version": 1,
+  "row": "raw-ntn",
+  "command": [
+    "notion-axi",
+    "raw",
+    "ntn",
+    "<arguments>",
+    "<arguments>"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 0,
+  "writes": 0,
+  "hosts": [],
+  "downloads": 0,
+  "local": true,
+  "output": {
+    "bytes": 17,
+    "lines": 1,
+    "sha256": "6b72f6e2ef35fb95a190d88093ddc16d7237d564e4d26ccd6feec6aac20cef58",
+    "shape": {
+      "ntn": "string"
+    }
+  }
+}

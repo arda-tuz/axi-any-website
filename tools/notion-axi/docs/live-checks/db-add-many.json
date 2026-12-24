@@ -1,0 +1,39 @@
+{
+  "live_check_version": 1,
+  "row": "db-add-many",
+  "command": [
+    "notion-axi",
+    "db",
+    "add",
+    "<database>",
+    "--rows",
+    "<path|->"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 3,
+  "writes": 1,
+  "hosts": [
+    "main",
+    "mcp"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 377,
+    "lines": 8,
+    "sha256": "f630087d211ed07ca76b52a3b5fb36bc096d69459b14390459e532e32dff5c72",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "added": [
+        {
+          "id": "string",
+          "title": "string"
+        }
+      ],
+      "as_of": "string"
+    }
+  }
+}

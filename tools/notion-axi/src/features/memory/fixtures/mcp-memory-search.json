@@ -1,0 +1,89 @@
+{
+  "fixture_version": 1,
+  "id": "mcp-memory-search",
+  "feature": "memory: memory search",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://mcp.notion.com",
+    "path": "/mcp",
+    "query": {},
+    "discriminator": {
+      "in": "body",
+      "key": "params.name",
+      "value": "notion-memory-search"
+    },
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "jsonrpc": "string",
+        "id": "number",
+        "params": {
+          "name": "string",
+          "arguments": {
+            "query": "string",
+            "limit": "number"
+          }
+        },
+        "method": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"results\":[{\"id\":\"0e0e9e9a-5d6b-4315-816c-4890ead0f5ea\",\"title\":\"deneme prefers short mails\",\"url\":\"https://app.notion.com/p/0e0e9e9a5d6b4315816c4890ead0f5ea\",\"snippet\":\"**deneme** line one\"}]}"
+          }
+        ],
+        "structuredContent": {
+          "results": [
+            {
+              "id": "0e0e9e9a-5d6b-4315-816c-4890ead0f5ea",
+              "title": "deneme prefers short mails",
+              "url": "https://app.notion.com/p/0e0e9e9a5d6b4315816c4890ead0f5ea",
+              "snippet": "**deneme** line one"
+            }
+          ]
+        }
+      },
+      "jsonrpc": "2.0",
+      "id": 1
+    },
+    "shape": {
+      "result": {
+        "content": [
+          {
+            "type": "string",
+            "text": "string"
+          }
+        ],
+        "structuredContent": {
+          "results": [
+            {
+              "id": "string",
+              "title": "string",
+              "url": "string",
+              "snippet": "string"
+            }
+          ]
+        }
+      },
+      "jsonrpc": "string",
+      "id": "number"
+    }
+  }
+}

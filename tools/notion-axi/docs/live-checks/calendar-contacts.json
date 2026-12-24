@@ -1,0 +1,30 @@
+{
+  "live_check_version": 1,
+  "row": "calendar-contacts",
+  "command": [
+    "notion-axi",
+    "calendar",
+    "contacts",
+    "<words>"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "mcp"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 114,
+    "lines": 4,
+    "sha256": "df7bdb7f1c1c422b75245bb9da98f9657cbce4292267d73641d1b0089da3cb4d",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "as_of": "string",
+      "contacts": "string"
+    }
+  }
+}

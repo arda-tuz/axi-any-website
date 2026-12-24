@@ -1,0 +1,70 @@
+{
+  "fixture_version": 1,
+  "id": "people-visible",
+  "feature": "people: people-visible",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/getVisibleUsers",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "spaceId": "string",
+        "supportsEdgeCache": "boolean",
+        "earlyReturnForEdgeCache": "boolean"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "users": [
+        {
+          "membershipType": "owner",
+          "userId": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+          "isPageGuest": false,
+          "isTeamGuest": false,
+          "aliases": [
+            "reader@example.com"
+          ]
+        }
+      ],
+      "userSimilarity": {},
+      "shouldUseEdgeCache": false,
+      "joinedMemberIds": [
+        "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+      ]
+    },
+    "shape": {
+      "users": [
+        {
+          "membershipType": "string",
+          "userId": "string",
+          "isPageGuest": "boolean",
+          "isTeamGuest": "boolean",
+          "aliases": [
+            "string"
+          ]
+        }
+      ],
+      "userSimilarity": {},
+      "shouldUseEdgeCache": "boolean",
+      "joinedMemberIds": [
+        "string"
+      ]
+    }
+  }
+}

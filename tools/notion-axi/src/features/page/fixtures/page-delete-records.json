@@ -1,0 +1,692 @@
+{
+  "fixture_version": 1,
+  "id": "page-delete-records",
+  "feature": "page: page delete",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/deleteContentRecords",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie",
+      "x-notion-space-id"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "records": [
+          {
+            "table": "string",
+            "id": "string",
+            "spaceId": "string"
+          }
+        ],
+        "permanentlyDelete": "boolean"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "recordMap": {
+        "__version__": 3,
+        "block": {
+          "0e0ee1ed-0440-4c84-8987-e1976862543c": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "id": "0e0ee1ed-0440-4c84-8987-e1976862543c",
+                "version": 7,
+                "type": "page",
+                "properties": {
+                  "title": [
+                    [
+                      "deneme A x1"
+                    ]
+                  ]
+                },
+                "created_time": 1767298660235,
+                "last_edited_time": 1767298660236,
+                "parent_id": "0e0e5e59-1ebc-4563-8b7f-bffa6e0197cc",
+                "parent_table": "block",
+                "alive": false,
+                "created_by_table": "bot",
+                "created_by_id": "0e0ea59a-70b7-47cf-852d-cc039f361b66",
+                "last_edited_by_table": "bot",
+                "last_edited_by_id": "0e0ea59a-70b7-47cf-852d-cc039f361b66",
+                "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                "moved_to_trash_table": "notion_user",
+                "moved_to_trash_id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                "moved_to_trash_time": 1767298661269,
+                "crdt_format_version": 1,
+                "nav_parent_table": "block",
+                "nav_parent_id": "0e0e5e59-1ebc-4563-8b7f-bffa6e0197cc",
+                "crdt_data": {
+                  "title": {
+                    "r": "Örnek 1",
+                    "n": {
+                      "Örnek 1": {
+                        "s": {
+                          "x": "Örnek 2",
+                          "i": [
+                            {
+                              "t": "s"
+                            },
+                            {
+                              "t": "t",
+                              "i": [
+                                "Örnek 3",
+                                1
+                              ],
+                              "o": "start",
+                              "l": 11,
+                              "c": "deneme A x1"
+                            },
+                            {
+                              "t": "e"
+                            }
+                          ],
+                          "l": ""
+                        },
+                        "c": []
+                      }
+                    }
+                  }
+                }
+              },
+              "role": "editor"
+            }
+          },
+          "0e0e5e59-1ebc-4563-8b7f-bffa6e0197cc": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "id": "0e0e5e59-1ebc-4563-8b7f-bffa6e0197cc",
+                "version": 130,
+                "type": "page",
+                "properties": {
+                  "title": [
+                    [
+                      "deneme A baslik 4"
+                    ]
+                  ]
+                },
+                "content": [
+                  "0e0ed405-0ceb-4994-8f60-5262b7d6007c",
+                  "0e0e84b1-d120-44ae-8183-3c1fd6c64910",
+                  "0e0e8711-18b2-48b1-8126-2d776e42c793",
+                  "0e0e96c4-be84-43d3-8c33-ea1bfee8d90e",
+                  "0e0e4f98-c1fb-406a-81e9-564e4f82a9bb",
+                  "0e0ee093-7c5c-4fd8-84f5-09ef881330b7",
+                  "0e0e7565-c24b-4d39-821b-5574716ccc5e",
+                  "0e0e91e0-ffd8-4aa9-8c5d-0b4b8a430480",
+                  "0e0e7de8-d780-4d6c-8f0f-24b7bac4b7d2",
+                  "0e0e1a72-37ff-4166-8ff1-938a289b5a9b",
+                  "0e0e3c2d-a4c6-445d-853d-6cfe6cf684b0",
+                  "0e0e3984-7a07-4809-8cec-3cae1ee215fc"
+                ],
+                "format": {
+                  "block_locked": false,
+                  "block_locked_by": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                  "page_full_width": false,
+                  "page_small_text": false,
+                  "page_cover_position": 0.3,
+                  "page_section_visibility": {
+                    "comments": "section_show",
+                    "margin_comments": "inline"
+                  },
+                  "page_floating_table_of_contents": {
+                    "state": "minimal"
+                  }
+                },
+                "created_time": 1767296953538,
+                "last_edited_time": 1767298660235,
+                "parent_id": "0e0e7957-3361-4c69-862e-a1b32d56bec7",
+                "parent_table": "block",
+                "alive": true,
+                "created_by_table": "bot",
+                "created_by_id": "0e0ea59a-70b7-47cf-852d-cc039f361b66",
+                "last_edited_by_table": "bot",
+                "last_edited_by_id": "0e0ea59a-70b7-47cf-852d-cc039f361b66",
+                "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                "crdt_format_version": 1,
+                "nav_parent_table": "block",
+                "nav_parent_id": "0e0e7957-3361-4c69-862e-a1b32d56bec7",
+                "crdt_data": {
+                  "title": {
+                    "r": "Örnek 4",
+                    "n": {
+                      "Örnek 4": {
+                        "s": {
+                          "x": "Örnek 5",
+                          "i": [
+                            {
+                              "t": "s"
+                            },
+                            {
+                              "t": "t",
+                              "i": [
+                                "Örnek 6",
+                                1
+                              ],
+                              "o": "start",
+                              "l": 15,
+                              "c": "deneme A baslik"
+                            },
+                            {
+                              "t": "t",
+                              "i": [
+                                "Örnek 7",
+                                16
+                              ],
+                              "o": [
+                                "Örnek 6",
+                                15
+                              ],
+                              "l": 1,
+                              "c": " "
+                            },
+                            {
+                              "t": "t",
+                              "i": [
+                                "Örnek 8",
+                                20
+                              ],
+                              "o": [
+                                "Örnek 7",
+                                16
+                              ],
+                              "l": 1,
+                              "c": "4"
+                            },
+                            {
+                              "t": "t",
+                              "i": [
+                                "Örnek 9",
+                                19
+                              ],
+                              "o": [
+                                "Örnek 7",
+                                16
+                              ],
+                              "l": -1
+                            },
+                            {
+                              "t": "t",
+                              "i": [
+                                "Örnek 10",
+                                18
+                              ],
+                              "o": [
+                                "Örnek 7",
+                                16
+                              ],
+                              "l": -1
+                            },
+                            {
+                              "t": "t",
+                              "i": [
+                                "Örnek 7",
+                                17
+                              ],
+                              "o": [
+                                "Örnek 7",
+                                16
+                              ],
+                              "l": -1
+                            },
+                            {
+                              "t": "e"
+                            }
+                          ],
+                          "l": ""
+                        },
+                        "c": []
+                      }
+                    }
+                  }
+                }
+              },
+              "role": "editor"
+            }
+          },
+          "0e0e7957-3361-4c69-862e-a1b32d56bec7": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "id": "0e0e7957-3361-4c69-862e-a1b32d56bec7",
+                "version": 55,
+                "type": "page",
+                "properties": {
+                  "title": [
+                    [
+                      "deneme A sayfa"
+                    ]
+                  ]
+                },
+                "content": [
+                  "0e0e9001-b0f0-4e28-8e35-0714513f01a8",
+                  "0e0e0263-4166-4455-8f86-2776bcf08c79",
+                  "0e0e5e59-1ebc-4563-8b7f-bffa6e0197cc",
+                  "0e0e63c5-6ec9-4189-8b91-e389197e8532",
+                  "0e0ef2bb-e0ac-43c3-89e7-d47c9d60f9f5",
+                  "0e0ed0f6-d67c-44bb-81cb-c2b9b93f56ea"
+                ],
+                "created_time": 1767296379311,
+                "last_edited_time": 1767298341410,
+                "parent_id": "0e0ee10f-8f9f-4b66-8422-1107ca90b343",
+                "parent_table": "block",
+                "alive": true,
+                "created_by_table": "bot",
+                "created_by_id": "0e0ea59a-70b7-47cf-852d-cc039f361b66",
+                "last_edited_by_table": "bot",
+                "last_edited_by_id": "0e0ea59a-70b7-47cf-852d-cc039f361b66",
+                "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                "crdt_format_version": 1,
+                "nav_parent_table": "block",
+                "nav_parent_id": "0e0ee10f-8f9f-4b66-8422-1107ca90b343",
+                "crdt_data": {
+                  "title": {
+                    "r": "Örnek 11",
+                    "n": {
+                      "Örnek 11": {
+                        "s": {
+                          "x": "Örnek 12",
+                          "i": [
+                            {
+                              "t": "s"
+                            },
+                            {
+                              "t": "t",
+                              "i": [
+                                "Örnek 13",
+                                1
+                              ],
+                              "o": "start",
+                              "l": 14,
+                              "c": "deneme A sayfa"
+                            },
+                            {
+                              "t": "e"
+                            }
+                          ],
+                          "l": ""
+                        },
+                        "c": []
+                      }
+                    }
+                  }
+                }
+              },
+              "role": "editor"
+            }
+          },
+          "0e0ee10f-8f9f-4b66-8422-1107ca90b343": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "id": "0e0ee10f-8f9f-4b66-8422-1107ca90b343",
+                "version": 49,
+                "type": "page",
+                "properties": {
+                  "title": [
+                    [
+                      "deneme"
+                    ]
+                  ]
+                },
+                "content": [
+                  "0e0e2fd1-808b-4415-8f41-56ae7967bad1",
+                  "0e0e62d0-997e-47b1-807d-bbc24b11646b",
+                  "0e0e4387-2ac2-4889-82ad-bbc894b1f10e",
+                  "0e0ecc9c-f917-42c7-88e5-7d9708cb43b8",
+                  "0e0e7957-3361-4c69-862e-a1b32d56bec7",
+                  "0e0eb536-6a12-4cea-8f84-e0da31a06d8a",
+                  "0e0eb3f0-d311-4242-816a-a909d84340b6",
+                  "0e0edc8b-6da9-4a95-8515-d225a6a6b119",
+                  "0e0e8e8c-1a4a-476c-8367-5422d9f1f54f",
+                  "0e0e005b-1a0c-4a76-8418-676dd95c74ab",
+                  "0e0ef2a0-86b4-4477-831f-7cd4ace5f09d",
+                  "0e0e5115-5b65-4271-827d-466598728862"
+                ],
+                "format": {
+                  "block_locked": false,
+                  "block_locked_by": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                  "page_full_width": false,
+                  "page_small_text": false
+                },
+                "permissions": [
+                  {
+                    "role": "editor",
+                    "type": "user_permission",
+                    "user_id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+                  },
+                  {
+                    "role": {
+                      "read_comment": true,
+                      "read_content": true,
+                      "insert_comment": true,
+                      "insert_content": true,
+                      "update_content": true
+                    },
+                    "type": "bot_permission",
+                    "bot_id": "0e0ea59a-70b7-47cf-852d-cc039f361b66"
+                  }
+                ],
+                "created_time": 1767295243672,
+                "last_edited_time": 1767297089832,
+                "parent_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                "parent_table": "space",
+                "alive": true,
+                "created_by_table": "bot",
+                "created_by_id": "0e0ea59a-70b7-47cf-852d-cc039f361b66",
+                "last_edited_by_table": "bot",
+                "last_edited_by_id": "0e0ea59a-70b7-47cf-852d-cc039f361b66",
+                "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                "crdt_format_version": 1,
+                "nav_parent_table": "space",
+                "nav_parent_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                "crdt_data": {
+                  "title": {
+                    "r": "Örnek 14",
+                    "n": {
+                      "Örnek 14": {
+                        "s": {
+                          "x": "Örnek 15",
+                          "i": [
+                            {
+                              "t": "s"
+                            },
+                            {
+                              "t": "t",
+                              "i": [
+                                "Örnek 16",
+                                1
+                              ],
+                              "o": "start",
+                              "l": 6,
+                              "c": "deneme"
+                            },
+                            {
+                              "t": "e"
+                            }
+                          ],
+                          "l": ""
+                        },
+                        "c": []
+                      }
+                    }
+                  }
+                }
+              },
+              "role": "editor"
+            }
+          }
+        },
+        "space": {
+          "0e0e18de-293e-4f2a-8292-b63833aea3a4": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                "version": 155,
+                "name": "Örnek 17",
+                "beta_enabled": false,
+                "pages": [
+                  "0e0e5721-853b-43d2-84d7-67536da2a730",
+                  "0e0ebf20-cd22-4a42-8d16-927d1ee59f8d"
+                ],
+                "created_time": 1767274739489,
+                "last_edited_time": 1767295396021,
+                "created_by_table": "notion_user",
+                "created_by_id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                "last_edited_by_table": "notion_user",
+                "last_edited_by_id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                "plan_type": "personal",
+                "invite_link_enabled": true,
+                "settings": {
+                  "crdt_status": "migrating",
+                  "is_teams_enabled": false,
+                  "enable_ai_feature": true,
+                  "space_survey_data": {
+                    "intent": {
+                      "value": "school",
+                      "version": 1,
+                      "collected_at": 1767274751748,
+                      "collected_from": "onboarding"
+                    }
+                  },
+                  "disable_ai_feature": false,
+                  "is_personal_home_enabled": true,
+                  "connection_allowlist_mode": "no_restrictions",
+                  "trusted_domains_migration": {
+                    "dual_write_complete": true
+                  },
+                  "disallow_custom_mcp_servers": false,
+                  "restrict_mcp_urls_to_allowlist": false,
+                  "sharded_entitlement_usage_tables": true,
+                  "ai_meeting_notes_free_credit_mins_v2": 300,
+                  "personal_access_token_creation_policy": "workspace_owners_only",
+                  "auto_approve_preconfigured_connections": true,
+                  "restrict_workflow_modules_to_allowlist": false
+                },
+                "subscription_tier": "student",
+                "short_id": 10000000001,
+                "short_id_str": "10000000001"
+              },
+              "role": "editor"
+            }
+          }
+        }
+      }
+    },
+    "shape": {
+      "recordMap": {
+        "__version__": "number",
+        "block": {
+          "*": {
+            "spaceId": "string",
+            "value": {
+              "value": {
+                "id": "string",
+                "version": "number",
+                "type": "string",
+                "properties": {
+                  "*": [
+                    [
+                      "string"
+                    ]
+                  ]
+                },
+                "created_time": "number",
+                "last_edited_time": "number",
+                "parent_id": "string",
+                "parent_table": "string",
+                "alive": "boolean",
+                "created_by_table": "string",
+                "created_by_id": "string",
+                "last_edited_by_table": "string",
+                "last_edited_by_id": "string",
+                "space_id": "string",
+                "moved_to_trash_table?": "string",
+                "moved_to_trash_id?": "string",
+                "moved_to_trash_time?": "number",
+                "crdt_format_version": "number",
+                "nav_parent_table": "string",
+                "nav_parent_id": "string",
+                "crdt_data": {
+                  "title": {
+                    "r": "string",
+                    "n": {
+                      "Örnek 1?": {
+                        "s": {
+                          "x": "string",
+                          "i": [
+                            {
+                              "t": "string",
+                              "i?": [
+                                "number|string"
+                              ],
+                              "o?": "string",
+                              "l?": "number",
+                              "c?": "string"
+                            }
+                          ],
+                          "l": "string"
+                        },
+                        "c": []
+                      },
+                      "Örnek 4?": {
+                        "s": {
+                          "x": "string",
+                          "i": [
+                            {
+                              "t": "string",
+                              "i?": [
+                                "number|string"
+                              ],
+                              "o?": "array|string",
+                              "l?": "number",
+                              "c?": "string"
+                            }
+                          ],
+                          "l": "string"
+                        },
+                        "c": []
+                      },
+                      "Örnek 11?": {
+                        "s": {
+                          "x": "string",
+                          "i": [
+                            {
+                              "t": "string",
+                              "i?": [
+                                "number|string"
+                              ],
+                              "o?": "string",
+                              "l?": "number",
+                              "c?": "string"
+                            }
+                          ],
+                          "l": "string"
+                        },
+                        "c": []
+                      },
+                      "Örnek 14?": {
+                        "s": {
+                          "x": "string",
+                          "i": [
+                            {
+                              "t": "string",
+                              "i?": [
+                                "number|string"
+                              ],
+                              "o?": "string",
+                              "l?": "number",
+                              "c?": "string"
+                            }
+                          ],
+                          "l": "string"
+                        },
+                        "c": []
+                      }
+                    }
+                  }
+                },
+                "content?": [
+                  "string"
+                ],
+                "format?": {
+                  "block_locked": "boolean",
+                  "block_locked_by": "string",
+                  "page_full_width": "boolean",
+                  "page_small_text": "boolean",
+                  "page_cover_position?": "number",
+                  "page_section_visibility?": {
+                    "comments": "string",
+                    "margin_comments": "string"
+                  },
+                  "page_floating_table_of_contents?": {
+                    "state": "string"
+                  }
+                },
+                "permissions?": [
+                  {
+                    "role": "object|string",
+                    "type": "string",
+                    "user_id?": "string",
+                    "bot_id?": "string"
+                  }
+                ]
+              },
+              "role": "string"
+            }
+          }
+        },
+        "space": {
+          "*": {
+            "spaceId": "string",
+            "value": {
+              "value": {
+                "id": "string",
+                "version": "number",
+                "name": "string",
+                "beta_enabled": "boolean",
+                "pages": [
+                  "string"
+                ],
+                "created_time": "number",
+                "last_edited_time": "number",
+                "created_by_table": "string",
+                "created_by_id": "string",
+                "last_edited_by_table": "string",
+                "last_edited_by_id": "string",
+                "plan_type": "string",
+                "invite_link_enabled": "boolean",
+                "settings": {
+                  "crdt_status": "string",
+                  "is_teams_enabled": "boolean",
+                  "enable_ai_feature": "boolean",
+                  "space_survey_data": {
+                    "intent": {
+                      "value": "string",
+                      "version": "number",
+                      "collected_at": "number",
+                      "collected_from": "string"
+                    }
+                  },
+                  "disable_ai_feature": "boolean",
+                  "is_personal_home_enabled": "boolean",
+                  "connection_allowlist_mode": "string",
+                  "trusted_domains_migration": {
+                    "dual_write_complete": "boolean"
+                  },
+                  "disallow_custom_mcp_servers": "boolean",
+                  "restrict_mcp_urls_to_allowlist": "boolean",
+                  "sharded_entitlement_usage_tables": "boolean",
+                  "ai_meeting_notes_free_credit_mins_v2": "number",
+                  "personal_access_token_creation_policy": "string",
+                  "auto_approve_preconfigured_connections": "boolean",
+                  "restrict_workflow_modules_to_allowlist": "boolean"
+                },
+                "subscription_tier": "string",
+                "short_id": "number",
+                "short_id_str": "string"
+              },
+              "role": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "fixture_version": 1,
+  "id": "mcp-create-rows",
+  "feature": "db: db add",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://mcp.notion.com",
+    "path": "/mcp",
+    "query": {},
+    "discriminator": {
+      "in": "body",
+      "key": "params.name",
+      "value": "notion-create-pages"
+    },
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "jsonrpc": "string",
+        "id": "number",
+        "params": {
+          "name": "string",
+          "arguments": {
+            "parent": {
+              "type": "string",
+              "data_source_id": "string"
+            },
+            "pages": [
+              {
+                "properties": {
+                  "*": "null"
+                },
+                "as_template?": "null",
+                "content?": "null"
+              }
+            ]
+          }
+        },
+        "method": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"pages\":[{\"id\":\"0e0e3888-8c34-409c-8a99-53eb50a27501\",\"url\":\"https://app.notion.com/p/0e0e38888c34409c8a9953eb50a27501?pvs=204\",\"properties\":{\"deneme Ad\":\"deneme x\",\"deneme Sayı\":1}},{\"id\":\"0e0e9e09-127a-411c-830e-0a82c72b32ca\",\"url\":\"https://app.notion.com/p/0e0e9e09127a411c830e0a82c72b32ca?pvs=204\",\"properties\":{\"deneme Ad\":\"deneme y\",\"deneme Sayı\":2}},{\"id\":\"0e0eac58-12da-47b8-8c67-d6c104c56ed6\",\"url\":\"https://app.notion.com/p/0e0eac5812da47b88c67d6c104c56ed6?pvs=204\",\"properties\":{\"deneme Ad\":\"deneme z\",\"deneme Sayı\":3}}]}"
+          }
+        ],
+        "structuredContent": {
+          "pages": [
+            {
+              "id": "0e0e3888-8c34-409c-8a99-53eb50a27501",
+              "url": "https://app.notion.com/p/0e0e38888c34409c8a9953eb50a27501?pvs=204",
+              "properties": {
+                "deneme Ad": "deneme x",
+                "deneme Sayı": 1
+              }
+            },
+            {
+              "id": "0e0e9e09-127a-411c-830e-0a82c72b32ca",
+              "url": "https://app.notion.com/p/0e0e9e09127a411c830e0a82c72b32ca?pvs=204",
+              "properties": {
+                "deneme Ad": "deneme y",
+                "deneme Sayı": 2
+              }
+            },
+            {
+              "id": "0e0eac58-12da-47b8-8c67-d6c104c56ed6",
+              "url": "https://app.notion.com/p/0e0eac5812da47b88c67d6c104c56ed6?pvs=204",
+              "properties": {
+                "deneme Ad": "deneme z",
+                "deneme Sayı": 3
+              }
+            }
+          ]
+        }
+      },
+      "jsonrpc": "2.0",
+      "id": 1
+    },
+    "shape": {
+      "result": {
+        "content": [
+          {
+            "type": "string",
+            "text": "string"
+          }
+        ],
+        "structuredContent": {
+          "pages": [
+            {
+              "id": "string",
+              "url": "string",
+              "properties": {
+                "*": "number|string"
+              }
+            }
+          ]
+        }
+      },
+      "jsonrpc": "string",
+      "id": "number"
+    }
+  }
+}

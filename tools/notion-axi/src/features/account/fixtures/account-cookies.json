@@ -1,0 +1,42 @@
+{
+  "fixture_version": 1,
+  "id": "account-cookies",
+  "feature": "account: account-cookies",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/recordCookieConsent",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "id": "string",
+        "permission": {
+          "necessary": "boolean",
+          "preference": "boolean",
+          "performance": "boolean",
+          "targeting": "boolean"
+        },
+        "document_version": "string",
+        "userId": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {},
+    "shape": {}
+  }
+}

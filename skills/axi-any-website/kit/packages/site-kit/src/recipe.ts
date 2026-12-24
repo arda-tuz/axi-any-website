@@ -196,12 +196,14 @@ function inPage(acts: InPage[], result: string, deep: boolean, seen: { press: Ac
 }
 /** An address that leads nowhere still shows a page, often with other things to read on it. */
 const FOUND = "if(performance.getEntriesByType('navigation')[0]?.responseStatus==404)throw Error('404: no such page | '+location.href);";
+/** What a page says is answered line by line: Claude in Chrome cuts every string of an answer at 1000 characters, but not how many there are. */
+const PIECES = "s=>s.match(/.{1,900}/gu)??[]";
 /** Whether real scrolls stand between the reads of this list. */
 const scrolled = ({ limit, drawn = 10 }: Extract<Act, { rows: string }>): boolean => limit > drawn;
 /** The list of a page as lines, as short as it can be: every character is one the agent has to repeat. */
-function readRows(act: Extract<Act, { rows: string }>): string {
+function readRows(act: Extract<Act, { rows: string }>, draws: boolean): string {
   const { rows, limit, id, around, nested, more, rest, icons, marks, settle } = act;
-  const far = scrolled(act);
+  const far = scrolled(act) && !draws;
   const key = around ? "K(e)" : id ? `[...e.querySelectorAll('a')].map(a=>a.href.split('?')[0].match(${pattern(id)})?.[1]).find(Boolean)` : "e.innerText";
   const stop = quoted(`h1,nav,[role=tab],[role=textbox]${typeof around === "string" ? `,${around}` : ""}`);
   // A number beside an icon is said once, with the name of the icon.
@@ -209,12 +211,12 @@ function readRows(act: Extract<Act, { rows: string }>): string {
   const line = `[...e.innerText.split('\\n').filter(s=>/[\\p{L}\\d]/u.test(s)${icons ? "&&!u.some(d=>d[1]==s.trim())" : ""})${icons ? ",...new Set(u.map(d=>d.join(' ')))" : ""}${Object.entries(marks ?? {}).map(([words, selector]) => `,...e.querySelector(${quoted(selector)})?[${quoted(words)}]:[]`).join("")}].join(' | ')`;
   // `$r.x`: how many real scrolls in a row brought nothing. After two the list has ended, and the calls that are left answer at once.
   const count = `const r=[...m].slice(0,${limit})${nested ? ",X=[...new Set(r.map(r=>r[2]=x.get(r[0])))].sort((a,b)=>a-b)" : ""}`;
-  const last = `'\\n-- '+r.length+' rows, '+(m.size<${limit}?'no more came':'there may be more')${rest ? `+[...D.querySelectorAll('button')].filter(b=>b.getClientRects()[0]&&${pattern(rest)}.test(b.innerText)).map(b=>'; '+b.innerText).join('')` : ""}`;
-  return `(${far ? "window.$r=async q" : "async()"}=>{const D=document,m=${far ? "$r.m??=new Map" : "new Map"},n=Date.now${nested ? ",x=new Map" : ""}${around ? `,A=${quoted(rows)},K=a=>a.href.split('?')[0].match(${pattern(id ?? /(.+)/)})?.[1]` : ""};${FOUND}let k=n(),z,l${far ? ",o=m.size" : ""}${settle ? ",c=k,g,h" : ""};while(${far ? "!($r.x>1)&&(" : ""}${settle ? `m.size<${limit}?` : `m.size<${limit}&&`}n()-k<(z?${far ? "q?1500:" : ""}3e3:9e3)${settle ? `:${far ? "!q&&" : ""}n()-c<${settle}&&n()-k<12e3` : ""}${far ? ")" : ""}){${settle ? "g=performance.getEntriesByType('resource').length;" : ""}${nested ? "m.clear();" : ""}for(${around ? "let e of D.querySelectorAll(A)" : `const e of D.querySelectorAll(${quoted(rows)})`}){const i=${key};if(i${around ? "&&e.getClientRects()[0]" : ""}){${nested ? "x.set(i,Math.round(e.getBoundingClientRect().x));" : ""}${around ? `for(let p;(p=e.parentElement)&&p.innerText.length<2e3&&!p.querySelector(${stop})&&[...p.querySelectorAll(A)].every(a=>(K(a)??i)==i);)e=p;` : ""}${numbers}m.set(i,${line}),l=e${settle ? ",g+=e.innerHTML.length" : ""}}}${settle ? "if(g!=h)c=n();h=g;" : ""}if(m.size>z||!z&&m.size)k=n();z=m.size;l?.scrollIntoView();${more ? `[...D.querySelectorAll('button')].find(b=>${pattern(more)}.test(b.innerText))?.click();` : ""}await new Promise(r=>setTimeout(r,250))}${far ? "if(q){$r.x=m.size>o?0:-~$r.x;return m.size+' rows'}" : ""}${count};return r[0]?r.map(r=>${nested ? "'> '.repeat(X.indexOf(r[2]))+" : ""}${id ? "r[0]+' | '+r[1]" : "r[1]"}).join('\\n')+${last}:'0 rows | '+D.body.innerText.slice(0,300)})(${far ? 1 : ""})`;
+  const last = `'-- '+r.length+' rows, '+(m.size<${limit}?'no more came':'there may be more')${rest ? `+[...D.querySelectorAll('button')].filter(b=>b.getClientRects()[0]&&${pattern(rest)}.test(b.innerText)).map(b=>'; '+b.innerText).join('')` : ""}`;
+  return `(${far ? "window.$r=async q" : "async()"}=>{const D=document,m=${far ? "$r.m??=new Map" : "new Map"},n=Date.now${nested ? ",x=new Map" : ""}${around ? `,A=${quoted(rows)},K=a=>a.href.split('?')[0].match(${pattern(id ?? /(.+)/)})?.[1]` : ""};${FOUND}let k=n(),z,l${far ? ",o=m.size" : ""}${settle ? ",c=k,g,h" : ""};while(${far ? "!($r.x>1)&&(" : ""}${settle ? `m.size<${limit}?` : `m.size<${limit}&&`}n()-k<(z?${far ? "q?1500:" : ""}3e3:9e3)${settle ? `:${far ? "!q&&" : ""}n()-c<${settle}&&n()-k<12e3` : ""}${far ? ")" : ""}){${settle ? "g=performance.getEntriesByType('resource').length;" : ""}${nested ? "m.clear();" : ""}for(${around ? "let e of D.querySelectorAll(A)" : `const e of D.querySelectorAll(${quoted(rows)})`}){const i=${key};if(i${around ? "&&e.getClientRects()[0]" : ""}){${nested ? "x.set(i,Math.round(e.getBoundingClientRect().x));" : ""}${around ? `for(let p;(p=e.parentElement)&&p.innerText.length<2e3&&!p.querySelector(${stop})&&[...p.querySelectorAll(A)].every(a=>(K(a)??i)==i);)e=p;` : ""}${numbers}m.set(i,${line}),l=e${settle ? ",g+=e.innerHTML.length" : ""}}}${settle ? "if(g!=h)c=n();h=g;" : ""}if(m.size>z||!z&&m.size)k=n();z=m.size;l?.scrollIntoView();${more ? `[...D.querySelectorAll('button')].find(b=>${pattern(more)}.test(b.innerText))?.click();` : ""}await new Promise(r=>setTimeout(r,250))}${far ? "if(q){$r.x=m.size>o?0:-~$r.x;return m.size+' rows'}" : ""}${count};return r[0]?[...r.map(r=>${nested ? "'> '.repeat(X.indexOf(r[2]))+" : ""}${id ? "r[0]+' | '+r[1]" : "r[1]"}).flatMap(${PIECES}),${last}]:'0 rows | '+D.body.innerText.slice(0,300)})(${far ? 1 : ""})`;
 }
 /** The text of a page, once it stands still: a page that is still loading is nearly empty. */
 const readText = (max: number, from?: string): string =>
-  `(async()=>{const D=document;${FOUND}let t='',k=Date.now(),s=k;for(;(Date.now()-k<1200||t.length<99)&&Date.now()-s<12e3;await new Promise(r=>setTimeout(r,200))){const n=(${from ? `[...D.querySelectorAll(${quoted(from)})].pop()??` : ""}D.querySelector('main')??D.body).innerText;if(n!=t)t=n,k=Date.now()}return t.slice(0,${max})})()`;
+  `(async()=>{const D=document;${FOUND}let t='',k=Date.now(),s=k;for(;(Date.now()-k<1200||t.length<99)&&Date.now()-s<12e3;await new Promise(r=>setTimeout(r,200))){const n=(${from ? `[...D.querySelectorAll(${quoted(from)})].pop()??` : ""}D.querySelector('main')??D.body).innerText;if(n!=t)t=n,k=Date.now()}return t.slice(0,${max}).split('\\n').flatMap(${PIECES})})()`;
 
 /** What a call answers when its last step is this one. */
 const answer = (act: InPage | undefined): string => (!act ? "'done'" : "link" in act ? "u?'made: '+u:'done, address not on the page yet'" : "press" in act ? (act.key ? "'ready'" : act.unless ? "'done'" : "'pressed, nothing looked at after it'") : "type" in act ? "'ready'" : "'done'");
@@ -224,8 +226,12 @@ interface Call {
   input: Record<string, string | number | number[]>;
 }
 
-/** One list of browser calls per stretch between two uploads, in the form a `browser_batch` tool takes as `actions`. */
-export function toBatches(acts: Act[]): Array<{ calls: Call[]; upload?: string[] }> {
+/**
+ * One list of browser calls per stretch between two uploads, in the form a `browser_batch` tool takes as `actions`.
+ * `draws`: the browser draws the page at all times (Claude in Chrome), so the page can scroll by itself. The built-in browser
+ * of the desktop app draws nothing while its pane is hidden, except after a real scroll; in Chrome each of those answers with a picture.
+ */
+export function toBatches(acts: Act[], draws = false): Array<{ calls: Call[]; upload?: string[] }> {
   const out: Array<{ calls: Call[]; upload?: string[] }> = [{ calls: [] }];
   // Steps with no real key press between them are one call: each call is words that the agent has to repeat.
   let steps: InPage[] = [];
@@ -255,9 +261,9 @@ export function toBatches(acts: Act[]): Array<{ calls: Call[]; upload?: string[]
       out.push({ calls: [] });
     } else if ("rows" in act) {
       const run = (text: string): void => push({ name: "javascript_tool", input: { action: "javascript_exec", text } });
-      run(`await${readRows(act)}`);
+      run(`await${readRows(act, draws)}`);
       // One more than the rows need: a page that is slow brings nothing for one of them, and a read that has enough ends at once.
-      const scrolls = scrolled(act) ? Math.min(Math.ceil(act.limit / 10), 6) : 0;
+      const scrolls = scrolled(act) && !draws ? Math.min(Math.ceil(act.limit / 10), 6) : 0;
       for (let i = 1; i <= scrolls; i++) {
         push({ name: "computer", input: { action: "scroll", coordinate: [300, 300], scroll_direction: "down", scroll_amount: 10 } });
         run(i === scrolls ? "await $r()" : "await $r(1)");
@@ -281,16 +287,14 @@ export function toBatches(acts: Act[]): Array<{ calls: Call[]; upload?: string[]
 /** The same recipe for `chrome-devtools-axi run`, which any harness with a shell has. Uploads have no form there. */
 export function toScript(acts: Act[]): string | undefined {
   if (acts.some((act) => "upload" in act)) return undefined;
-  return `${toBatches(acts)
+  return `${toBatches(acts, true)
     .flatMap(({ calls }) => calls)
     .map(({ name, input }) => {
       if (name === "navigate") return `await page.open(${JSON.stringify(input.url)});`;
-      // This browser draws at all times: the last read alone goes on to the end.
       if (input.action === "wait") return `await new Promise(r=>setTimeout(r,${Number(input.duration)}e3));`;
-      if (input.action === "scroll" || input.text === "await $r(1)") return "";
       if (input.action === "type") return `await page.type(${JSON.stringify(input.text)});`;
       if (name === "computer") return `await page.press(${JSON.stringify(String(input.text ?? "").replace("Return", "Enter"))});`;
-      return `console.log(await page.eval(${JSON.stringify(`async()=>${String(input.text ?? "").replace(/^await/, "")}`)}));`;
+      return `console.log([].concat(await page.eval(${JSON.stringify(`async()=>${String(input.text ?? "").replace(/^await/, "")}`)})).join("\\n"));`;
     })
     .filter(Boolean)
     .join("\n")}\n`;
@@ -303,15 +307,15 @@ export const provenBy = (acts: Act[]): "made" | "done" | "read" | undefined => {
 };
 const PROOF = { made: " Its answer `made: <address>` is the proof that it is done: check nothing more.", done: " Its last answer `done` means that the page shows the result: check nothing more.", read: " Its last answer IS the content: there is nothing to read back." };
 export const recipeHelp = (proof?: "made" | "done" | "read"): string =>
-  `Send \`batch\`, word for word, as the \`actions\` of ONE browser_batch call, now: it takes the tab in front (another one: its tabId in every \`input\`) and waits for every control by itself.${proof ? PROOF[proof] : ""} A step that does not fit stops the batch and says what is there: go on from it with \`steps\`, by hand`;
+  `Send \`batch\`, word for word, as the \`actions\` of ONE browser_batch call, now: it takes the tab in front, in Claude in Chrome the first tab of the session's group (another one: its tabId in every \`input\`) and waits for every control by itself.${proof ? PROOF[proof] : ""} A step that does not fit stops the batch and says what is there: go on from it with \`steps\`, by hand`;
 
 /** What a hand-over prints of its recipe. */
-export function recipeFields(acts: Act[]): Output {
-  const batches = toBatches(acts);
+export function recipeFields(acts: Act[], draws = false): Output {
+  const batches = toBatches(acts, draws);
   const out: Output = {};
   batches.forEach(({ calls, upload }, i) => {
     out[i === 0 ? "batch" : `batch_${i + 1}`] = calls;
-    if (upload) out[i === 0 ? "then_upload" : `then_upload_${i + 1}`] = { with: "the browser's file_upload tool, one call per file, on the LAST ref that `find` listed", paths: upload };
+    if (upload) out[i === 0 ? "then_upload" : `then_upload_${i + 1}`] = { with: "the browser's file_upload tool, one call per file, on the LAST ref that `find` listed as a file input (Claude in Chrome lists other controls after them)", paths: upload };
   });
   return out;
 }

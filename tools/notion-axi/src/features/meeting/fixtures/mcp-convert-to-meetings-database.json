@@ -1,0 +1,80 @@
+{
+  "fixture_version": 1,
+  "id": "mcp-convert-to-meetings-database",
+  "feature": "meeting: meeting convert",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://mcp.notion.com",
+    "path": "/mcp",
+    "query": {},
+    "discriminator": {
+      "in": "body",
+      "key": "params.name",
+      "value": "notion-convert-to-meetings-database"
+    },
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "jsonrpc": "string",
+        "id": "number",
+        "params": {
+          "name": "string",
+          "arguments": {
+            "databaseUrl": "string",
+            "dateProperty?": "string",
+            "attendeesProperty?": "string"
+          }
+        },
+        "method": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"databaseUrl\":\"https://app.notion.com/p/0e0e422a09ab49208afdd3cdbafc6f0e\",\"dateProperty\":\"Örnek 1\",\"attendeesProperty\":\"Örnek 2\"}"
+          }
+        ],
+        "structuredContent": {
+          "databaseUrl": "https://app.notion.com/p/0e0e422a09ab49208afdd3cdbafc6f0e",
+          "dateProperty": "Örnek 1",
+          "attendeesProperty": "Örnek 2"
+        }
+      },
+      "jsonrpc": "2.0",
+      "id": 1
+    },
+    "shape": {
+      "result": {
+        "content": [
+          {
+            "type": "string",
+            "text": "string"
+          }
+        ],
+        "structuredContent": {
+          "databaseUrl": "string",
+          "dateProperty": "string",
+          "attendeesProperty": "string"
+        }
+      },
+      "jsonrpc": "string",
+      "id": "number"
+    }
+  }
+}

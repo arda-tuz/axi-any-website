@@ -1,0 +1,102 @@
+{
+  "fixture_version": 1,
+  "id": "ai-templates",
+  "feature": "agent: agent templates",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/getAgentTemplates",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie",
+      "x-notion-space-id"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "spaceId": "string",
+        "locale": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "templates": [
+        {
+          "id": "slack-qa-helper",
+          "title": "Örnek 1",
+          "description": "Örnek 2",
+          "iconUrl": "https://dev.notion.xxxxxxxxxxxxxxxxxxxxxxxx.png",
+          "workflowPointer": {
+            "table": "workflow",
+            "id": "0e0edbcb-c821-4d0e-8b38-b81b0a872c83",
+            "spaceId": "0e0ec828-7e3e-43dd-8d3c-f0676bbc44de"
+          },
+          "section": "suggested"
+        },
+        {
+          "id": "slack-task-triager",
+          "title": "Örnek 3",
+          "description": "Örnek 4",
+          "iconUrl": "https://dev.notion.xxxxxxxxxxxxxxxxxxxxxxxx.png",
+          "workflowPointer": {
+            "table": "workflow",
+            "id": "0e0e6343-4fa4-46a4-8e85-b3a197ac4141",
+            "spaceId": "0e0ec828-7e3e-43dd-8d3c-f0676bbc44de"
+          },
+          "section": "suggested"
+        },
+        {
+          "id": "weekly-project-update",
+          "title": "Örnek 5",
+          "description": "Örnek 6",
+          "iconUrl": "https://dev.notion.xxxxxxxxxxxxxxxxxxxxxxxx.png",
+          "workflowPointer": {
+            "table": "workflow",
+            "id": "0e0ea080-8436-4454-8be2-c303792881c7",
+            "spaceId": "0e0ec828-7e3e-43dd-8d3c-f0676bbc44de"
+          },
+          "section": "suggested"
+        },
+        {
+          "id": "morning-brief",
+          "title": "Örnek 7",
+          "description": "Örnek 8",
+          "iconUrl": "https://dev.notion.xxxxxxxxxxxxxxxxxxxxxxxx.png",
+          "workflowPointer": {
+            "table": "workflow",
+            "id": "0e0e5d72-e0d6-4cb4-8180-28faa86b3659",
+            "spaceId": "0e0ec828-7e3e-43dd-8d3c-f0676bbc44de"
+          },
+          "section": "suggested"
+        }
+      ]
+    },
+    "shape": {
+      "templates": [
+        {
+          "id": "string",
+          "title": "string",
+          "description": "string",
+          "iconUrl": "string",
+          "workflowPointer": {
+            "table": "string",
+            "id": "string",
+            "spaceId": "string"
+          },
+          "section": "string"
+        }
+      ]
+    }
+  }
+}

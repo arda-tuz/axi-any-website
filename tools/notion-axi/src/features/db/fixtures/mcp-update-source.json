@@ -1,0 +1,90 @@
+{
+  "fixture_version": 1,
+  "id": "mcp-update-source",
+  "feature": "db: db edit",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://mcp.notion.com",
+    "path": "/mcp",
+    "query": {},
+    "discriminator": {
+      "in": "body",
+      "key": "params.name",
+      "value": "notion-update-data-source"
+    },
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "jsonrpc": "string",
+        "id": "number",
+        "params": {
+          "name": "string",
+          "arguments": {
+            "data_source_id": "string",
+            "statements?": "null",
+            "page_layout?": {
+              "main": [
+                {
+                  "type": "string",
+                  "pinnedProperties?": [
+                    "string"
+                  ]
+                }
+              ],
+              "sidebar": [
+                {
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        "method": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"result\":\"Updated data source: <database url=\\\"https://app.notion.com/p/0e0e7d6097ce450986ed2fe745635520\\\" inline=\\\"false\\\">\\nThe title of this Database is: deneme Fix\\n<ancestor-path>\\n<parent-page url=\\\"https://app.notion.com/p/0e0eb5366a124cea8f84e0da31a06d8a\\\" title=\\\"deneme B veritabanı\\\"/>\\n<ancestor-2-page url=\\\"https://app.notion.com/p/0e0ee10f8f9f4b6684221107ca90b343\\\" title=\\\"deneme\\\"/>\\n</ancestor-path>\\nHere are the Database's Data Sources:\\nYou can use the \\\"fetch\\\" tool on the URL of any Data Source to see its full schema configuration.\\n<data-sources>\\n<data-source url=\\\"collection://0e0e14fb-59e0-46ef-839b-a755b4de544d\\\" database-url=\\\"https://app.notion.com/p/0e0e7d6097ce450986ed2fe745635520\\\">\\nThe title of this Data Source is: deneme Fix\\nThe description of this Data Source is: deneme açıklama\\n\\nHere is the database's configurable state:\\nProperties with `readOnly: true` are synced or system-managed. Do not try to update their values with page update tools.\\n<data-source-state>\\n{\\\"name\\\":\\\"deneme Fix\\\",\\\"schema\\\":{\\\"deneme Ad\\\":{\\\"name\\\":\\\"deneme Ad\\\",\\\"type\\\":\\\"title\\\"},\\\"deneme Durum\\\":{\\\"defaultOption\\\":\\\"deneme a\\\",\\\"groups\\\":{\\\"complete\\\":[{\\\"name\\\":\\\"deneme c\\\"}],\\\"in_progress\\\":[{\\\"name\\\":\\\"deneme b\\\"}],\\\"to_do\\\":[{\\\"name\\\":\\\"deneme a\\\"}]},\\\"name\\\":\\\"deneme Durum\\\",\\\"type\\\":\\\"status\\\"},\\\"deneme Gün\\\":{\\\"name\\\":\\\"deneme Gün\\\",\\\"querySqlColumns\\\":{\\\"columns\\\":[{\\\"name\\\":\\\"date:deneme Gün:start\\\",\\\"sqlType\\\":\\\"TEXT\\\"},{\\\"name\\\":\\\"date:deneme Gün:end\\\",\\\"sqlType\\\":\\\"TEXT\\\"},{\\\"name\\\":\\\"date:deneme Gün:is_datetime\\\",\\\"sqlType\\\":\\\"INTEGER\\\"}],\\\"usage\\\":\\\"For connections.notion.querySql. Main schema name not queryable.\\\"},\\\"type\\\":\\\"date\\\"},\\\"deneme No\\\":{\\\"name\\\":\\\"deneme No\\\",\\\"type\\\":\\\"auto_increment_id\\\"},\\\"deneme Sayı\\\":{\\\"name\\\":\\\"deneme Sayı\\\",\\\"number_format\\\":\\\"number\\\",\\\"type\\\":\\\"number\\\"},\\\"deneme Üst\\\":{\\\"dataSourceUrl\\\":\\\"collection://0e0e14fb-59e0-46ef-839b-a755b4de544d\\\",\\\"name\\\":\\\"deneme Üst\\\",\\\"type\\\":\\\"relation\\\"}},\\\"url\\\":\\\"collection://0e0e14fb-59e0-46ef-839b-a755b4de544d\\\"}\\n</data-source-state>\\n\\nHere is the SQLite table definition for this data source.\\n<sqlite-table>\\nCREATE TABLE IF NOT EXISTS \\\"collection://0e0e14fb-59e0-46ef-839b-a755b4de544d\\\" (\\n\\turl TEXT UNIQUE,\\n\\tcreatedTime TEXT, -- ISO-8601 datetime string, automatically set. This is the canonical time for when the page was created.\\n\\t\\\"deneme Sayı\\\" FLOAT,\\n\\t\\\"date:deneme Gün:start\\\" TEXT, -- ISO-8601 date or datetime string. Use the expanded property (date:<column_name>:start) to set this value.\\n\\t\\\"date:deneme Gün:end\\\" TEXT, -- ISO-8601 date or datetime string, can be empty. Must be NULL if the date is a single date, and must be present if the date is a range. Use the expanded property (date:<column_name>:end) to set this value.\\n\\t\\\"date:deneme Gün:is_datetime\\\" INTEGER, -- 1 if the date is a datetime, 0 if it is a date, NULL defaults to 0. Use the expanded property (date:<column_name>:is_datetime) to set this value.\\n\\t\\\"deneme Üst\\\" TEXT, -- JSON array of page URLs relating to collection://0e0e14fb-59e0-46ef-839b-a755b4de544d data source, you must \\\"fetch\\\" collection://0e0e14fb-59e0-46ef-839b-a755b4de544d to query this column\\n\\t\\\"deneme No\\\" INTEGER,\\n\\t\\\"deneme Durum\\\" TEXT, -- one of [\\\"deneme a\\\", \\\"deneme b\\\", \\\"deneme c\\\"] Default: \\\"deneme a\\\".\\n\\t\\\"deneme Ad\\\" TEXT\\n)\\n</sqlite-table>\\n\\n<page-layout>\\n{\\\"main\\\":[{\\\"type\\\":\\\"cover\\\"},{\\\"type\\\":\\\"title\\\",\\\"pinnedProperties\\\":[\\\"deneme Durum\\\"]},{\\\"type\\\":\\\"editor\\\"},{\\\"type\\\":\\\"discussions\\\"}],\\\"sidebar\\\":[{\\\"type\\\":\\\"properties\\\"}]}\\n</page-layout>\\n</data-source>\\n</data-sources>\\n</database>\"}"
+          }
+        ],
+        "structuredContent": {
+          "result": "Updated data source: <database url=\"https://app.notion.com/p/0e0e7d6097ce450986ed2fe745635520\" inline=\"false\">\nThe title of this Database is: deneme Fix\n<ancestor-path>\n<parent-page url=\"https://app.notion.com/p/0e0eb5366a124cea8f84e0da31a06d8a\" title=\"deneme B veritabanı\"/>\n<ancestor-2-page url=\"https://app.notion.com/p/0e0ee10f8f9f4b6684221107ca90b343\" title=\"deneme\"/>\n</ancestor-path>\nHere are the Database's Data Sources:\nYou can use the \"fetch\" tool on the URL of any Data Source to see its full schema configuration.\n<data-sources>\n<data-source url=\"collection://0e0e14fb-59e0-46ef-839b-a755b4de544d\" database-url=\"https://app.notion.com/p/0e0e7d6097ce450986ed2fe745635520\">\nThe title of this Data Source is: deneme Fix\nThe description of this Data Source is: deneme açıklama\n\nHere is the database's configurable state:\nProperties with `readOnly: true` are synced or system-managed. Do not try to update their values with page update tools.\n<data-source-state>\n{\"name\":\"deneme Fix\",\"schema\":{\"deneme Ad\":{\"name\":\"deneme Ad\",\"type\":\"title\"},\"deneme Durum\":{\"defaultOption\":\"deneme a\",\"groups\":{\"complete\":[{\"name\":\"deneme c\"}],\"in_progress\":[{\"name\":\"deneme b\"}],\"to_do\":[{\"name\":\"deneme a\"}]},\"name\":\"deneme Durum\",\"type\":\"status\"},\"deneme Gün\":{\"name\":\"deneme Gün\",\"querySqlColumns\":{\"columns\":[{\"name\":\"date:deneme Gün:start\",\"sqlType\":\"TEXT\"},{\"name\":\"date:deneme Gün:end\",\"sqlType\":\"TEXT\"},{\"name\":\"date:deneme Gün:is_datetime\",\"sqlType\":\"INTEGER\"}],\"usage\":\"For connections.notion.querySql. Main schema name not queryable.\"},\"type\":\"date\"},\"deneme No\":{\"name\":\"deneme No\",\"type\":\"auto_increment_id\"},\"deneme Sayı\":{\"name\":\"deneme Sayı\",\"number_format\":\"number\",\"type\":\"number\"},\"deneme Üst\":{\"dataSourceUrl\":\"collection://0e0e14fb-59e0-46ef-839b-a755b4de544d\",\"name\":\"deneme Üst\",\"type\":\"relation\"}},\"url\":\"collection://0e0e14fb-59e0-46ef-839b-a755b4de544d\"}\n</data-source-state>\n\nHere is the SQLite table definition for this data source.\n<sqlite-table>\nCREATE TABLE IF NOT EXISTS \"collection://0e0e14fb-59e0-46ef-839b-a755b4de544d\" (\n\turl TEXT UNIQUE,\n\tcreatedTime TEXT, -- ISO-8601 datetime string, automatically set. This is the canonical time for when the page was created.\n\t\"deneme Sayı\" FLOAT,\n\t\"date:deneme Gün:start\" TEXT, -- ISO-8601 date or datetime string. Use the expanded property (date:<column_name>:start) to set this value.\n\t\"date:deneme Gün:end\" TEXT, -- ISO-8601 date or datetime string, can be empty. Must be NULL if the date is a single date, and must be present if the date is a range. Use the expanded property (date:<column_name>:end) to set this value.\n\t\"date:deneme Gün:is_datetime\" INTEGER, -- 1 if the date is a datetime, 0 if it is a date, NULL defaults to 0. Use the expanded property (date:<column_name>:is_datetime) to set this value.\n\t\"deneme Üst\" TEXT, -- JSON array of page URLs relating to collection://0e0e14fb-59e0-46ef-839b-a755b4de544d data source, you must \"fetch\" collection://0e0e14fb-59e0-46ef-839b-a755b4de544d to query this column\n\t\"deneme No\" INTEGER,\n\t\"deneme Durum\" TEXT, -- one of [\"deneme a\", \"deneme b\", \"deneme c\"] Default: \"deneme a\".\n\t\"deneme Ad\" TEXT\n)\n</sqlite-table>\n\n<page-layout>\n{\"main\":[{\"type\":\"cover\"},{\"type\":\"title\",\"pinnedProperties\":[\"deneme Durum\"]},{\"type\":\"editor\"},{\"type\":\"discussions\"}],\"sidebar\":[{\"type\":\"properties\"}]}\n</page-layout>\n</data-source>\n</data-sources>\n</database>"
+        }
+      },
+      "jsonrpc": "2.0",
+      "id": 1
+    },
+    "shape": {
+      "result": {
+        "content": [
+          {
+            "type": "string",
+            "text": "string"
+          }
+        ],
+        "structuredContent": {
+          "result": "string"
+        }
+      },
+      "jsonrpc": "string",
+      "id": "number"
+    }
+  }
+}

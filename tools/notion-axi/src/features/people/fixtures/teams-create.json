@@ -1,0 +1,60 @@
+{
+  "fixture_version": 1,
+  "id": "teams-create",
+  "feature": "people: teams-create",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/createTeam",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "spaceId": "string",
+        "name": "string",
+        "description": "string",
+        "isDefault": "boolean",
+        "accessLevel": "string",
+        "teamPermissionRole": "string",
+        "spacePermissionRole": "string",
+        "members": [
+          {
+            "type": "string",
+            "entity_type": "string",
+            "user_id": "string"
+          }
+        ],
+        "settings": {
+          "visibility": "string",
+          "space_member_join_access": "string",
+          "invite_access": "string",
+          "disable_guests": "boolean",
+          "disable_public_access": "boolean",
+          "disable_export": "boolean",
+          "disable_team_page_edits": "boolean"
+        }
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "teamId": "0e0e0000-0000-4000-8000-000000000011"
+    },
+    "shape": {
+      "teamId": "string"
+    }
+  }
+}

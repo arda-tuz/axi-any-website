@@ -1,0 +1,30 @@
+{
+  "live_check_version": 1,
+  "row": "history-snapshots",
+  "command": [
+    "notion-axi",
+    "history",
+    "snapshots",
+    "<page>"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 174,
+    "lines": 4,
+    "sha256": "8369f6a191226905828df6a11accd503832b8ad24f921c2d225b333570a2f6fc",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "as_of": "string",
+      "snapshots": "string"
+    }
+  }
+}

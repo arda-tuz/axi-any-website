@@ -1,0 +1,124 @@
+{
+  "fixture_version": 1,
+  "id": "rest-meeting-status",
+  "feature": "meeting: meeting status",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "GET",
+    "origin": "https://api.notion.com",
+    "path": "/v1/blocks/{id}",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "authorization",
+      "notion-version"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "none",
+      "shape": null
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "object": "block",
+      "id": "0e0e4771-cf5b-4a0a-8742-c69f1ead36b0",
+      "parent": {
+        "type": "page_id",
+        "page_id": "0e0e005b-1a0c-4a76-8418-676dd95c74ab"
+      },
+      "created_time": "2026-12-24T19:51:00.000Z",
+      "last_edited_time": "2026-12-24T19:51:00.000Z",
+      "created_by": {
+        "object": "user",
+        "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+      },
+      "last_edited_by": {
+        "object": "user",
+        "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+      },
+      "has_children": true,
+      "in_trash": false,
+      "type": "meeting_notes",
+      "meeting_notes": {
+        "is_full_page": true,
+        "title": [
+          {
+            "type": "text",
+            "text": {
+              "content": "deneme toplantı REST",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "deneme toplantı REST",
+            "href": null
+          }
+        ],
+        "children": {
+          "notes_block_id": "0e0eb823-bd49-4ef1-8a84-97b11eb5478e"
+        }
+      },
+      "request_id": "0e0e6888-f32e-4c67-8331-426942b39a10"
+    },
+    "shape": {
+      "object": "string",
+      "id": "string",
+      "parent": {
+        "type": "string",
+        "page_id": "string"
+      },
+      "created_time": "string",
+      "last_edited_time": "string",
+      "created_by": {
+        "object": "string",
+        "id": "string"
+      },
+      "last_edited_by": {
+        "object": "string",
+        "id": "string"
+      },
+      "has_children": "boolean",
+      "in_trash": "boolean",
+      "type": "string",
+      "meeting_notes": {
+        "is_full_page": "boolean",
+        "title": [
+          {
+            "type": "string",
+            "text": {
+              "content": "string",
+              "link": "null"
+            },
+            "annotations": {
+              "bold": "boolean",
+              "italic": "boolean",
+              "strikethrough": "boolean",
+              "underline": "boolean",
+              "code": "boolean",
+              "color": "string"
+            },
+            "plain_text": "string",
+            "href": "null"
+          }
+        ],
+        "children": {
+          "notes_block_id": "string"
+        }
+      },
+      "request_id": "string"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "live_check_version": 1,
+  "row": "skill-download",
+  "command": [
+    "notion-axi",
+    "skill",
+    "download",
+    "<skill>",
+    "--out",
+    "<folder>"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 0,
+  "hosts": [
+    "api",
+    "packs"
+  ],
+  "downloads": 1,
+  "output": {
+    "bytes": 228,
+    "lines": 3,
+    "sha256": "76e77ea3b0171888207948e2754514d9c0f1dd9dd6ec75465a0d7ee3be686839",
+    "shape": {
+      "as_of": "string",
+      "saved": "string",
+      "files": [
+        "string"
+      ]
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "fixture_version": 1,
+  "id": "share-resolve",
+  "feature": "share: share-resolve",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/resolveAccessRequest",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "accessRequestId": "string",
+        "status": "string",
+        "spaceId": "string",
+        "permissionRole": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {},
+    "shape": {}
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "fixture_version": 1,
+  "id": "mcp-skill-settings",
+  "feature": "skill: skill set",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://mcp.notion.com",
+    "path": "/mcp",
+    "query": {},
+    "discriminator": {
+      "in": "body",
+      "key": "params.name",
+      "value": "notion-update-skill-settings"
+    },
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "jsonrpc": "string",
+        "id": "number",
+        "params": {
+          "name": "string",
+          "arguments": {
+            "skill_url": "string",
+            "settings": {
+              "enabled?": "boolean",
+              "use_automatically?": "boolean",
+              "use_in_connected_agents?": "boolean",
+              "show_in_chat?": "boolean",
+              "show_in_editor?": "boolean",
+              "show_during_meetings?": "boolean",
+              "show_after_meetings?": "boolean"
+            }
+          }
+        },
+        "method": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"skill_url\":\"https://app.notion.com/p/0e0e3ebc199c41d8865bff81fb691871\",\"settings\":{\"enabled\":true,\"use_automatically\":true,\"use_in_connected_agents\":true,\"show_in_chat\":true,\"show_in_editor\":false,\"show_during_meetings\":false,\"show_after_meetings\":false}}"
+          }
+        ],
+        "structuredContent": {
+          "skill_url": "https://app.notion.com/p/0e0e3ebc199c41d8865bff81fb691871",
+          "settings": {
+            "enabled": true,
+            "use_automatically": true,
+            "use_in_connected_agents": true,
+            "show_in_chat": true,
+            "show_in_editor": false,
+            "show_during_meetings": false,
+            "show_after_meetings": false
+          }
+        }
+      },
+      "jsonrpc": "2.0",
+      "id": 1
+    },
+    "shape": {
+      "result": {
+        "content": [
+          {
+            "type": "string",
+            "text": "string"
+          }
+        ],
+        "structuredContent": {
+          "skill_url": "string",
+          "settings": {
+            "enabled": "boolean",
+            "use_automatically": "boolean",
+            "use_in_connected_agents": "boolean",
+            "show_in_chat": "boolean",
+            "show_in_editor": "boolean",
+            "show_during_meetings": "boolean",
+            "show_after_meetings": "boolean"
+          }
+        }
+      },
+      "jsonrpc": "string",
+      "id": "number"
+    }
+  }
+}

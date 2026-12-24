@@ -1,0 +1,40 @@
+{
+  "live_check_version": 1,
+  "row": "db-count",
+  "command": [
+    "notion-axi",
+    "db",
+    "query",
+    "<database>",
+    "--group-by",
+    "<property>",
+    "--total",
+    "<what:property>"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 3,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 208,
+    "lines": 5,
+    "sha256": "ad66ec0f36df7d2101f421a342a1ec163eb870f1910dab609b19f3cbeba2433d",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "as_of": "string",
+      "groups": [
+        {
+          "deneme Durum": "string",
+          "rows": "number",
+          "sum of deneme Sayı": "number"
+        }
+      ]
+    }
+  }
+}

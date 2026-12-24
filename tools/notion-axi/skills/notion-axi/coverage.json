@@ -1,0 +1,1927 @@
+{
+  "coverage_version": 1,
+  "site": "Notion",
+  "bin": "notion-axi",
+  "counts": {
+    "covered": 205,
+    "built": 57,
+    "needs-role": 0,
+    "needs-browser": 13,
+    "open": 0
+  },
+  "rows": [
+    {
+      "id": "account-show",
+      "feature": "See name, picture, addresses, language, password, passkeys, second step, access for the support",
+      "status": "covered",
+      "command": "notion-axi account show"
+    },
+    {
+      "id": "account-settings",
+      "feature": "See language, time zone, week, numbers, privacy, start page, notifications",
+      "status": "covered",
+      "command": "notion-axi account settings"
+    },
+    {
+      "id": "account-set",
+      "feature": "Change them",
+      "status": "covered",
+      "command": "notion-axi account set <setting=value>"
+    },
+    {
+      "id": "account-profile",
+      "feature": "Change name or picture",
+      "status": "built",
+      "command": "notion-axi account profile",
+      "reason": "account-change"
+    },
+    {
+      "id": "account-devices",
+      "feature": "See where the account is signed in",
+      "status": "covered",
+      "command": "notion-axi account devices"
+    },
+    {
+      "id": "account-sign-out",
+      "feature": "Sign one device out, or all others",
+      "status": "built",
+      "command": "notion-axi account sign-out <device>",
+      "reason": "account-change"
+    },
+    {
+      "id": "account-emails",
+      "feature": "Make another address the main one, remove an address",
+      "status": "built",
+      "command": "notion-axi account email-main <email>, notion-axi account email-remove <email>",
+      "reason": "account-change"
+    },
+    {
+      "id": "account-cookies",
+      "feature": "Choose the cookies",
+      "status": "built",
+      "command": "notion-axi account cookies",
+      "reason": "account-change"
+    },
+    {
+      "id": "account-support",
+      "feature": "Let Notion's support look into the account",
+      "status": "built",
+      "command": "notion-axi account support <days>",
+      "reason": "account-change"
+    },
+    {
+      "id": "account-delete",
+      "feature": "Delete the account",
+      "status": "built",
+      "command": "notion-axi account delete",
+      "reason": "account-change"
+    },
+    {
+      "id": "account-theme",
+      "feature": "Theme, contrast, links in the desktop app",
+      "status": "needs-browser",
+      "command": "notion-axi account theme"
+    },
+    {
+      "id": "activity-workspace",
+      "feature": "See what changed in the workspace, by whom and since when",
+      "status": "covered",
+      "command": "notion-axi activity, notion-axi activity --by <person> --since <when>"
+    },
+    {
+      "id": "activity-page",
+      "feature": "See what changed on a page",
+      "status": "covered",
+      "command": "notion-axi activity <page>"
+    },
+    {
+      "id": "activity-following",
+      "feature": "See what changed on followed pages",
+      "status": "covered",
+      "command": "notion-axi activity --following"
+    },
+    {
+      "id": "agent-ask",
+      "feature": "Ask Notion AI, choose model, effort, web and read-only mode, go on with a chat",
+      "status": "built",
+      "command": "notion-axi agent ask \"<question>\"",
+      "reason": "no-live-instance: no AI credit is left"
+    },
+    {
+      "id": "agent-chats",
+      "feature": "List, search and page through chats, archived and shared ones too",
+      "status": "covered",
+      "command": "notion-axi agent chats"
+    },
+    {
+      "id": "agent-chat",
+      "feature": "Read a chat",
+      "status": "covered",
+      "command": "notion-axi agent chat <chat>"
+    },
+    {
+      "id": "agent-rename",
+      "feature": "Give a chat another title or icon",
+      "status": "built",
+      "command": "notion-axi agent rename <chat> \"<title>\"",
+      "reason": "no-live-instance: the only chats are private ones of the owner"
+    },
+    {
+      "id": "agent-archive",
+      "feature": "Archive chats and bring them back",
+      "status": "built",
+      "command": "notion-axi agent archive <chat>",
+      "reason": "no-live-instance: the only chats are private ones of the owner"
+    },
+    {
+      "id": "agent-seen",
+      "feature": "Mark a chat, or all, as read or unread",
+      "status": "built",
+      "command": "notion-axi agent seen <chat>",
+      "reason": "no-live-instance: the only chats are private ones of the owner"
+    },
+    {
+      "id": "agent-forget",
+      "feature": "Delete chats",
+      "status": "built",
+      "command": "notion-axi agent forget <chat>",
+      "reason": "no-live-instance: the only chats are private ones of the owner"
+    },
+    {
+      "id": "agent-unshare",
+      "feature": "End the link of a shared chat",
+      "status": "built",
+      "command": "notion-axi agent unshare <chat>",
+      "reason": "no-live-instance: the only chats are private ones of the owner"
+    },
+    {
+      "id": "agent-credits",
+      "feature": "See AI credits used and left",
+      "status": "covered",
+      "command": "notion-axi agent credits"
+    },
+    {
+      "id": "agent-models",
+      "feature": "See the models",
+      "status": "covered",
+      "command": "notion-axi agent models"
+    },
+    {
+      "id": "agent-templates",
+      "feature": "See the templates of custom agents",
+      "status": "covered",
+      "command": "notion-axi agent templates"
+    },
+    {
+      "id": "agent-list",
+      "feature": "List custom agents",
+      "status": "covered",
+      "command": "notion-axi agent list"
+    },
+    {
+      "id": "agent-show",
+      "feature": "See one agent with its credits and runs",
+      "status": "built",
+      "command": "notion-axi agent show <agent>",
+      "reason": "no-live-instance: the site opens it to Business plans only"
+    },
+    {
+      "id": "agent-set",
+      "feature": "Turn agents on or off, change name, description, model, credit limit, favorite",
+      "status": "built",
+      "command": "notion-axi agent set <agent>",
+      "reason": "no-live-instance: the site opens it to Business plans only"
+    },
+    {
+      "id": "agent-delete",
+      "feature": "Delete agents",
+      "status": "built",
+      "command": "notion-axi agent delete <agent>",
+      "reason": "no-live-instance: the site opens it to Business plans only"
+    },
+    {
+      "id": "agent-task",
+      "feature": "See how far a change to several agents is",
+      "status": "built",
+      "command": "notion-axi agent task <task>",
+      "reason": "no-live-instance: the site opens it to Business plans only"
+    },
+    {
+      "id": "agent-create",
+      "feature": "Make an agent from a template or as a copy",
+      "status": "built",
+      "command": "notion-axi agent create <template>",
+      "reason": "no-live-instance: the site opens it to Business plans only"
+    },
+    {
+      "id": "agent-run",
+      "feature": "Send a message with files to an agent and get its answer",
+      "status": "built",
+      "command": "notion-axi agent run <agent> \"<message>\"",
+      "reason": "no-live-instance: the site opens it to Business plans only"
+    },
+    {
+      "id": "agent-reply",
+      "feature": "Say more, approve or reject what an agent asks for",
+      "status": "built",
+      "command": "notion-axi agent reply <session>",
+      "reason": "no-live-instance: the site opens it to Business plans only"
+    },
+    {
+      "id": "agent-sessions",
+      "feature": "List and filter sessions",
+      "status": "built",
+      "command": "notion-axi agent sessions",
+      "reason": "no-live-instance: the site opens it to Business plans only"
+    },
+    {
+      "id": "agent-session",
+      "feature": "Read a session",
+      "status": "built",
+      "command": "notion-axi agent session <session>",
+      "reason": "no-live-instance: the site opens it to Business plans only"
+    },
+    {
+      "id": "agent-stop",
+      "feature": "Stop a session",
+      "status": "built",
+      "command": "notion-axi agent stop <session>",
+      "reason": "no-live-instance: the site opens it to Business plans only"
+    },
+    {
+      "id": "block-list",
+      "feature": "List the blocks of a page or block, with depth, kind and text",
+      "status": "covered",
+      "command": "notion-axi block <page>"
+    },
+    {
+      "id": "block-get",
+      "feature": "See one block with what is inside it",
+      "status": "covered",
+      "command": "notion-axi block get <block>"
+    },
+    {
+      "id": "block-tick",
+      "feature": "Tick to-dos by their words",
+      "status": "covered",
+      "command": "notion-axi block tick <page> <words>, notion-axi block untick <page> <words>"
+    },
+    {
+      "id": "block-add",
+      "feature": "Add blocks from Markdown or JSON anywhere",
+      "status": "covered",
+      "command": "notion-axi block add <page or block>"
+    },
+    {
+      "id": "block-set",
+      "feature": "Change text, kind, colour, language, caption, address or anything else of a block",
+      "status": "covered",
+      "command": "notion-axi block set <block>"
+    },
+    {
+      "id": "block-move",
+      "feature": "Move blocks to another place or page",
+      "status": "covered",
+      "command": "notion-axi block move <block>"
+    },
+    {
+      "id": "block-duplicate",
+      "feature": "Copy blocks with what is inside them",
+      "status": "covered",
+      "command": "notion-axi block duplicate <block>"
+    },
+    {
+      "id": "block-delete",
+      "feature": "Delete blocks and bring them back",
+      "status": "covered",
+      "command": "notion-axi block delete <block>, notion-axi block restore <block>"
+    },
+    {
+      "id": "block-table",
+      "feature": "Rows, cells, columns and headers of a simple table",
+      "status": "covered",
+      "command": "notion-axi block row-add <table>, notion-axi block row-set <table> <row>, notion-axi block row-delete <table> <row>, notion-axi block table-set <table>"
+    },
+    {
+      "id": "block-columns",
+      "feature": "Put blocks side by side",
+      "status": "covered",
+      "command": "notion-axi block columns <block>"
+    },
+    {
+      "id": "block-synced",
+      "feature": "Synced blocks: make one, put copies elsewhere, unsync",
+      "status": "covered",
+      "command": "notion-axi block sync <block>, notion-axi block unsync <block>"
+    },
+    {
+      "id": "block-purge",
+      "feature": "Delete blocks for good",
+      "status": "built",
+      "command": "notion-axi block purge <block>",
+      "reason": "no-live-instance"
+    },
+    {
+      "id": "calendar-events",
+      "feature": "See the events of the next days",
+      "status": "covered",
+      "command": "notion-axi calendar list"
+    },
+    {
+      "id": "calendar-event",
+      "feature": "Open an event: people, answers, place, call, description",
+      "status": "covered",
+      "command": "notion-axi calendar show <event>"
+    },
+    {
+      "id": "calendar-calendars",
+      "feature": "See the connected accounts and calendars",
+      "status": "covered",
+      "command": "notion-axi calendar calendars"
+    },
+    {
+      "id": "calendar-contacts",
+      "feature": "Find somebody's address",
+      "status": "covered",
+      "command": "notion-axi calendar contacts <words>"
+    },
+    {
+      "id": "calendar-free",
+      "feature": "Find time that is free",
+      "status": "covered",
+      "command": "notion-axi calendar free"
+    },
+    {
+      "id": "calendar-coworkers",
+      "feature": "See the events of coworkers",
+      "status": "built",
+      "command": "notion-axi calendar list",
+      "reason": "no-live-instance: the account is in no organization"
+    },
+    {
+      "id": "calendar-rooms",
+      "feature": "Find a room that is free",
+      "status": "built",
+      "command": "notion-axi calendar rooms",
+      "reason": "no-live-instance: rooms exist in Google Workspace only"
+    },
+    {
+      "id": "calendar-add",
+      "feature": "Make an event, all day or timed, repeating, with people, rooms and a call",
+      "status": "built",
+      "command": "notion-axi calendar add <title>",
+      "reason": "no-live-instance: the one calendar is the owner's own database"
+    },
+    {
+      "id": "calendar-set",
+      "feature": "Move or change an event",
+      "status": "built",
+      "command": "notion-axi calendar set <event>",
+      "reason": "no-live-instance: the one calendar is the owner's own database"
+    },
+    {
+      "id": "calendar-answer",
+      "feature": "Answer an invitation, with a comment",
+      "status": "built",
+      "command": "notion-axi calendar answer <answer> <event>",
+      "reason": "reaches-people"
+    },
+    {
+      "id": "calendar-cancel",
+      "feature": "Cancel an event",
+      "status": "built",
+      "command": "notion-axi calendar cancel <event>",
+      "reason": "no-live-instance: the one calendar is the owner's own database"
+    },
+    {
+      "id": "comment-list",
+      "feature": "Read the threads of a page with what they stand on, reactions and files",
+      "status": "covered",
+      "command": "notion-axi comment <page>"
+    },
+    {
+      "id": "comment-add",
+      "feature": "Comment on a page, a block or some words, and reply",
+      "status": "covered",
+      "command": "notion-axi comment add <page>"
+    },
+    {
+      "id": "comment-attach",
+      "feature": "Send a file with a comment",
+      "status": "covered",
+      "command": "notion-axi comment add <page> --attach <file>"
+    },
+    {
+      "id": "comment-edit",
+      "feature": "Change the words of a comment",
+      "status": "covered",
+      "command": "notion-axi comment edit <comment>"
+    },
+    {
+      "id": "comment-react",
+      "feature": "React to a comment",
+      "status": "covered",
+      "command": "notion-axi comment react <comment> <emoji>"
+    },
+    {
+      "id": "comment-delete",
+      "feature": "Delete comments",
+      "status": "covered",
+      "command": "notion-axi comment delete <comment>"
+    },
+    {
+      "id": "comment-resolve",
+      "feature": "Resolve threads and open them again",
+      "status": "covered",
+      "command": "notion-axi comment resolve <thread>, notion-axi comment reopen <thread>"
+    },
+    {
+      "id": "connect-show",
+      "feature": "See the three connections, whose they are, and how long they last",
+      "status": "covered",
+      "command": "notion-axi connect show"
+    },
+    {
+      "id": "connect-rest",
+      "feature": "Connect the official API, through `ntn` or with a token",
+      "status": "built",
+      "command": "notion-axi connect rest",
+      "reason": "account-change: a person allows it"
+    },
+    {
+      "id": "connect-mcp",
+      "feature": "Connect the MCP server",
+      "status": "built",
+      "command": "notion-axi connect mcp",
+      "reason": "account-change: a person allows it"
+    },
+    {
+      "id": "connect-off",
+      "feature": "Forget a connection",
+      "status": "built",
+      "command": "notion-axi connect off <way>",
+      "reason": "account-change"
+    },
+    {
+      "id": "context-task",
+      "feature": "Instructions, skills, memory and related pages for a task",
+      "status": "covered",
+      "command": "notion-axi context \"<intent>\""
+    },
+    {
+      "id": "context-brief",
+      "feature": "Wait for the brief from the background",
+      "status": "built",
+      "command": "notion-axi context \"<intent>\" --wait, notion-axi context --task <id>",
+      "reason": "no-live-instance"
+    },
+    {
+      "id": "context-self",
+      "feature": "Who this is and what the plan allows",
+      "status": "covered",
+      "command": "notion-axi context --self"
+    },
+    {
+      "id": "db-get",
+      "feature": "A database in one call: data sources, properties, options, views, number of rows, first rows",
+      "status": "covered",
+      "command": "notion-axi db <database>, notion-axi db get <database> --rows <n>"
+    },
+    {
+      "id": "db-property-values",
+      "feature": "One property with everything about it, and the values it has",
+      "status": "covered",
+      "command": "notion-axi db get <database> --property <name>, notion-axi db query <database> --group-by <property>"
+    },
+    {
+      "id": "db-query",
+      "feature": "Rows with exactly the columns asked for, sorted, page by page, archived ones too",
+      "status": "covered",
+      "command": "notion-axi db query <database> --columns <names> --sort <property>, notion-axi db query <database> --archived only"
+    },
+    {
+      "id": "db-filter",
+      "feature": "Filter in words or as JSON",
+      "status": "covered",
+      "command": "notion-axi db query <database> --where <filter>, notion-axi db query <database> --filter <json>"
+    },
+    {
+      "id": "db-query-view",
+      "feature": "Run a saved view",
+      "status": "covered",
+      "command": "notion-axi db query <database> --view <view>"
+    },
+    {
+      "id": "db-sql",
+      "feature": "Rows by SQL, with parameters",
+      "status": "covered",
+      "command": "notion-axi db query <database> --sql <SELECT ...> --param <value>"
+    },
+    {
+      "id": "db-sql-several",
+      "feature": "SQL over several databases",
+      "status": "built",
+      "command": "notion-axi db query <database> <database> --sql <SELECT ...>",
+      "reason": "no-live-instance: the plan of the account refuses SQL over more than one database"
+    },
+    {
+      "id": "db-count",
+      "feature": "Counts, sums and groups",
+      "status": "covered",
+      "command": "notion-axi db query <database> --count, notion-axi db query <database> --group-by <property> --total sum:<property>"
+    },
+    {
+      "id": "db-csv",
+      "feature": "Rows as a CSV file",
+      "status": "covered",
+      "command": "notion-axi db query <database> --all --csv <file>"
+    },
+    {
+      "id": "db-add",
+      "feature": "Add a row, with content, icon, cover or from a template",
+      "status": "covered",
+      "command": "notion-axi db add <database> --set <property=value> --text <markdown>"
+    },
+    {
+      "id": "db-add-many",
+      "feature": "Add many rows from JSON, CSV or stdin",
+      "status": "covered",
+      "command": "notion-axi db add <database> --rows <file>"
+    },
+    {
+      "id": "db-set",
+      "feature": "Change properties of a row, or of several",
+      "status": "covered",
+      "command": "notion-axi db set <row> --set <property=value>"
+    },
+    {
+      "id": "db-set-where",
+      "feature": "Change all rows that fit a filter",
+      "status": "covered",
+      "command": "notion-axi db set <database> --where <filter> --set <property=value>"
+    },
+    {
+      "id": "db-create",
+      "feature": "Make a database: properties as a list or as SQL",
+      "status": "covered",
+      "command": "notion-axi db create <title> --parent <page> --property <name:type>, notion-axi db create <title> --schema <sql>"
+    },
+    {
+      "id": "db-create-type",
+      "feature": "Make a task or project database",
+      "status": "covered",
+      "command": "notion-axi db create <title> --type tasks"
+    },
+    {
+      "id": "db-create-skills",
+      "feature": "Make a database of skills",
+      "status": "built",
+      "command": "notion-axi db create <title> --type skills",
+      "reason": "account-change: a skills database changes what Notion AI may use in the workspace; only --dry-run was run"
+    },
+    {
+      "id": "db-edit",
+      "feature": "Title, description, icon, cover, inline, lock, place",
+      "status": "covered",
+      "command": "notion-axi db edit <database> --title <text> --lock yes"
+    },
+    {
+      "id": "db-layout",
+      "feature": "The layout of the pages of rows",
+      "status": "covered",
+      "command": "notion-axi db edit <database> --pin <names>, notion-axi db edit <database> --layout <json>"
+    },
+    {
+      "id": "db-property",
+      "feature": "Add, rename, retype, describe, order, remove properties, change options",
+      "status": "covered",
+      "command": "notion-axi db property <database> --add <name:type> --rename <old=new> --options <name+=option>, notion-axi db property <database> --ddl <sql>"
+    },
+    {
+      "id": "db-source",
+      "feature": "Data sources: add, link, rename, move, remove",
+      "status": "covered",
+      "command": "notion-axi db source <database> --add <title>, notion-axi db source <database> --link <database>"
+    },
+    {
+      "id": "db-features",
+      "feature": "Sub-items and dependencies",
+      "status": "covered",
+      "command": "notion-axi db features <database> --sub-items on --dependencies on"
+    },
+    {
+      "id": "db-tasks",
+      "feature": "Make a database one of tasks, or no longer",
+      "status": "covered",
+      "command": "notion-axi db features <database> --tasks on"
+    },
+    {
+      "id": "db-templates",
+      "feature": "Templates: list, add, default, delete, repeat",
+      "status": "covered",
+      "command": "notion-axi db templates <database>, notion-axi db template <database> <template> --repeat <when>"
+    },
+    {
+      "id": "db-automations",
+      "feature": "Automations and buttons: list, add, change, pause, copy, delete",
+      "status": "covered",
+      "command": "notion-axi db automations <database>, notion-axi db automation <database> --add <name> --when <event> --do <action>"
+    },
+    {
+      "id": "db-form",
+      "feature": "A form: its questions, open or closed",
+      "status": "covered",
+      "command": "notion-axi db form <database> <form>"
+    },
+    {
+      "id": "db-submit",
+      "feature": "Send an answer to a form",
+      "status": "covered",
+      "command": "notion-axi db submit <database> <form> --set <property=value>"
+    },
+    {
+      "id": "db-duplicate",
+      "feature": "Copy a database",
+      "status": "covered",
+      "command": "notion-axi db duplicate <database>"
+    },
+    {
+      "id": "db-delete",
+      "feature": "Move databases to the trash",
+      "status": "covered",
+      "command": "notion-axi db delete <database>"
+    },
+    {
+      "id": "db-restore",
+      "feature": "Take a database or data source back out of the trash",
+      "status": "covered",
+      "command": "notion-axi db restore <database>"
+    },
+    {
+      "id": "db-purge",
+      "feature": "Delete a database or data source for good",
+      "status": "covered",
+      "command": "notion-axi db purge <database>"
+    },
+    {
+      "id": "favorite-change",
+      "feature": "Put pages among the favorites and take them out",
+      "status": "covered",
+      "command": "notion-axi favorite add <page>, notion-axi favorite remove <page>, notion-axi favorite list"
+    },
+    {
+      "id": "favorite-order",
+      "feature": "Order the favorites",
+      "status": "covered",
+      "command": "notion-axi favorite move <page>"
+    },
+    {
+      "id": "file-upload",
+      "feature": "Upload a file and put it on a page, as icon or cover, or into a property",
+      "status": "covered",
+      "command": "notion-axi file upload <file> --to <page>"
+    },
+    {
+      "id": "file-upload-big",
+      "feature": "Upload a file over 20 MB",
+      "status": "covered",
+      "command": "notion-axi file upload <file>"
+    },
+    {
+      "id": "file-list",
+      "feature": "List the files of a page",
+      "status": "covered",
+      "command": "notion-axi file list <page>"
+    },
+    {
+      "id": "file-uploads",
+      "feature": "List the uploads and see one",
+      "status": "covered",
+      "command": "notion-axi file list, notion-axi file show <upload>"
+    },
+    {
+      "id": "file-get",
+      "feature": "Download the files of pages, or get addresses that open them",
+      "status": "covered",
+      "command": "notion-axi file get <page> --out <folder>, notion-axi file get <page> --links"
+    },
+    {
+      "id": "file-text",
+      "feature": "Read the text of a file",
+      "status": "covered",
+      "command": "notion-axi file text <block>"
+    },
+    {
+      "id": "file-storage",
+      "feature": "See how much room the files take",
+      "status": "covered",
+      "command": "notion-axi file storage"
+    },
+    {
+      "id": "folder-show",
+      "feature": "See what is in a folder",
+      "status": "covered",
+      "command": "notion-axi folder <folder>"
+    },
+    {
+      "id": "folder-create",
+      "feature": "Make a folder on a page or in a folder",
+      "status": "covered",
+      "command": "notion-axi folder create <title> --in <page>"
+    },
+    {
+      "id": "folder-add",
+      "feature": "Put files into a folder",
+      "status": "covered",
+      "command": "notion-axi folder add <folder> <file>"
+    },
+    {
+      "id": "folder-get",
+      "feature": "Download a folder whole",
+      "status": "covered",
+      "command": "notion-axi folder get <folder> --out <folder>"
+    },
+    {
+      "id": "folder-change",
+      "feature": "Take items out, rename, delete",
+      "status": "covered",
+      "command": "notion-axi folder remove <folder> <item>, notion-axi folder rename <folder> <title>, notion-axi folder delete <folder>"
+    },
+    {
+      "id": "history-changes",
+      "feature": "What changed since a time, by whom, through what",
+      "status": "covered",
+      "command": "notion-axi history <page> --since <time>"
+    },
+    {
+      "id": "history-times",
+      "feature": "The versions and their names",
+      "status": "covered",
+      "command": "notion-axi history times <page>, notion-axi history times <page> --named"
+    },
+    {
+      "id": "history-show",
+      "feature": "A page or database as it was",
+      "status": "covered",
+      "command": "notion-axi history show <page> --at <time>"
+    },
+    {
+      "id": "history-restore",
+      "feature": "Put a page or database back",
+      "status": "covered",
+      "command": "notion-axi history restore <page> --at <time>, notion-axi history restore <database> --at <time> --parts values"
+    },
+    {
+      "id": "history-name",
+      "feature": "Name a version",
+      "status": "covered",
+      "command": "notion-axi history name <page> <name> --at <time>, notion-axi history name <page> --off"
+    },
+    {
+      "id": "history-snapshots",
+      "feature": "The copies Notion made from time to time",
+      "status": "covered",
+      "command": "notion-axi history snapshots <page>"
+    },
+    {
+      "id": "history-activity",
+      "feature": "The edit activity of one page",
+      "status": "covered",
+      "command": "notion-axi history activity <page>"
+    },
+    {
+      "id": "import-markdown",
+      "feature": "Import markdown files",
+      "status": "covered",
+      "command": "notion-axi import file <files>"
+    },
+    {
+      "id": "import-file",
+      "feature": "Import html, text, csv, xlsx, docx, pdf, epub",
+      "status": "covered",
+      "command": "notion-axi import file <files>"
+    },
+    {
+      "id": "import-merge",
+      "feature": "Add the rows of a csv or xlsx to a database",
+      "status": "covered",
+      "command": "notion-axi import file <files>"
+    },
+    {
+      "id": "import-zip",
+      "feature": "Import a .zip: an export of Notion, or markdown and html with their pictures",
+      "status": "covered",
+      "command": "notion-axi import file <files>"
+    },
+    {
+      "id": "import-confluence",
+      "feature": "Import a space exported from Confluence",
+      "status": "built",
+      "command": "notion-axi import file <files>",
+      "reason": "no-live-instance: no export of Confluence at hand"
+    },
+    {
+      "id": "import-web",
+      "feature": "Clip web pages with their content",
+      "status": "covered",
+      "command": "notion-axi import web <url>"
+    },
+    {
+      "id": "import-list",
+      "feature": "See earlier and running imports",
+      "status": "covered",
+      "command": "notion-axi import list"
+    },
+    {
+      "id": "inbox-list",
+      "feature": "Read the notifications, all, unread, archived, mentions, comments",
+      "status": "covered",
+      "command": "notion-axi inbox, notion-axi inbox --unread, notion-axi inbox --archived"
+    },
+    {
+      "id": "inbox-view",
+      "feature": "Read one notification whole",
+      "status": "covered",
+      "command": "notion-axi inbox view <id>"
+    },
+    {
+      "id": "inbox-mark",
+      "feature": "Mark as read or unread, archive and put back",
+      "status": "covered",
+      "command": "notion-axi inbox read <id>, notion-axi inbox unread <id>, notion-axi inbox archive <id>, notion-axi inbox unarchive <id>"
+    },
+    {
+      "id": "inbox-all",
+      "feature": "Mark or archive all at once",
+      "status": "built",
+      "command": "notion-axi inbox read --all, notion-axi inbox archive --all",
+      "reason": "account-change"
+    },
+    {
+      "id": "list-recent",
+      "feature": "See the pages opened last",
+      "status": "covered",
+      "command": "notion-axi list recent"
+    },
+    {
+      "id": "list-sidebar",
+      "feature": "See favorites, shared and private pages",
+      "status": "covered",
+      "command": "notion-axi list favorites, notion-axi list shared, notion-axi list private"
+    },
+    {
+      "id": "list-teamspaces",
+      "feature": "See the teamspaces and the pages of one",
+      "status": "covered",
+      "command": "notion-axi list teamspaces, notion-axi list teamspace <teamspace>"
+    },
+    {
+      "id": "list-library",
+      "feature": "See every page of the workspace",
+      "status": "covered",
+      "command": "notion-axi list library"
+    },
+    {
+      "id": "list-meetings",
+      "feature": "See the meeting notes",
+      "status": "covered",
+      "command": "notion-axi list meetings"
+    },
+    {
+      "id": "list-tree",
+      "feature": "See what is below a page, several levels at once",
+      "status": "covered",
+      "command": "notion-axi list tree <page>"
+    },
+    {
+      "id": "meeting-list",
+      "feature": "List and filter meeting notes",
+      "status": "covered",
+      "command": "notion-axi meeting list"
+    },
+    {
+      "id": "meeting-show",
+      "feature": "Read a note: summary, action items, notes, people, transcript",
+      "status": "covered",
+      "command": "notion-axi meeting show <note>"
+    },
+    {
+      "id": "meeting-create",
+      "feature": "Make a note in a page, a database, a teamspace or the private pages",
+      "status": "covered",
+      "command": "notion-axi meeting create"
+    },
+    {
+      "id": "meeting-event",
+      "feature": "Make or find the note of a calendar event",
+      "status": "built",
+      "command": "notion-axi meeting create",
+      "reason": "no-live-instance: the one calendar is the owner's own database"
+    },
+    {
+      "id": "meeting-link",
+      "feature": "Link a note to a calendar event",
+      "status": "built",
+      "command": "notion-axi meeting link <note> <event>",
+      "reason": "no-live-instance: the one calendar is the owner's own database"
+    },
+    {
+      "id": "meeting-convert",
+      "feature": "Make a database one of meetings",
+      "status": "covered",
+      "command": "notion-axi meeting convert <database>"
+    },
+    {
+      "id": "meeting-transcribe",
+      "feature": "Have a note written from an audio or video file",
+      "status": "built",
+      "command": "notion-axi meeting transcribe <recording>",
+      "reason": "no-live-instance: the plan of the account has no notetaker for the API, Notion refuses the last step"
+    },
+    {
+      "id": "meeting-status",
+      "feature": "See how far a transcript is, and the free time that is left",
+      "status": "covered",
+      "command": "notion-axi meeting status"
+    },
+    {
+      "id": "memory-list",
+      "feature": "Read the memories",
+      "status": "covered",
+      "command": "notion-axi memory"
+    },
+    {
+      "id": "memory-search",
+      "feature": "Find memories by words",
+      "status": "covered",
+      "command": "notion-axi memory search <words>"
+    },
+    {
+      "id": "memory-show",
+      "feature": "Read one memory whole",
+      "status": "covered",
+      "command": "notion-axi memory show <memory>"
+    },
+    {
+      "id": "memory-change",
+      "feature": "Save, change and forget memories",
+      "status": "covered",
+      "command": "notion-axi memory add <memory>, notion-axi memory set <memory>, notion-axi memory forget <memory>"
+    },
+    {
+      "id": "memory-about",
+      "feature": "Read and write the About page",
+      "status": "covered",
+      "command": "notion-axi memory about, notion-axi memory about-set"
+    },
+    {
+      "id": "page-read",
+      "feature": "Read a page: place, properties, content",
+      "status": "covered",
+      "command": "notion-axi page get <page>, notion-axi page <page>"
+    },
+    {
+      "id": "page-part",
+      "feature": "Read the outline or one section, or save the content",
+      "status": "covered",
+      "command": "notion-axi page get <page> --outline, notion-axi page get <page> --section <heading>, notion-axi page get <page> --out <file>"
+    },
+    {
+      "id": "page-props",
+      "feature": "Read only the properties, long ones to their end",
+      "status": "covered",
+      "command": "notion-axi page get <page> --props"
+    },
+    {
+      "id": "page-discussions",
+      "feature": "Read a page with its discussions and transcripts",
+      "status": "covered",
+      "command": "notion-axi page get <page> --comments, notion-axi page get <page> --transcript"
+    },
+    {
+      "id": "page-database",
+      "feature": "A link to a database",
+      "status": "covered",
+      "command": "notion-axi page get <database>"
+    },
+    {
+      "id": "page-create",
+      "feature": "Make a page or a row, also from a template",
+      "status": "covered",
+      "command": "notion-axi page create <title> --in <parent> --text <markdown>"
+    },
+    {
+      "id": "page-create-place",
+      "feature": "Make a page beside a text, in full width, as a template, a draft or a skill",
+      "status": "covered",
+      "command": "notion-axi page create <title> --in <parent> --after <text> --full-width"
+    },
+    {
+      "id": "page-create-memory",
+      "feature": "Make a page in Notion's memory",
+      "status": "built",
+      "command": "notion-axi page create <title> --in memory",
+      "reason": "no-live-instance: worked once by hand; the page it makes cannot be deleted for good by this account, so it is not run again"
+    },
+    {
+      "id": "page-create-team",
+      "feature": "Make a page in a teamspace, or move one there",
+      "status": "built",
+      "command": "notion-axi page create <title> --in <teamspace>, notion-axi page move <page> --to <teamspace>",
+      "reason": "no-live-instance: the account has no teamspace"
+    },
+    {
+      "id": "page-create-many",
+      "feature": "Make many pages at once",
+      "status": "covered",
+      "command": "notion-axi page create --in <parent> --pages <file>"
+    },
+    {
+      "id": "page-edit",
+      "feature": "Change words, tick a to-do, add at a place",
+      "status": "covered",
+      "command": "notion-axi page edit <page> --replace <old> --with <new>, notion-axi page edit <page> --check <to-do>, notion-axi page edit <page> --text <markdown> --after <text>"
+    },
+    {
+      "id": "page-edit-whole",
+      "feature": "Put in all of the content anew",
+      "status": "covered",
+      "command": "notion-axi page edit <page> --whole --file <path>"
+    },
+    {
+      "id": "page-set",
+      "feature": "Set properties, title, icon, cover, of several pages too",
+      "status": "covered",
+      "command": "notion-axi page set <page> --set <property=value> --title <text> --icon <icon> --cover <url>"
+    },
+    {
+      "id": "page-look",
+      "feature": "Font, small text, full width, lock, table of contents, where comments show",
+      "status": "covered",
+      "command": "notion-axi page look <page> --font serif --small on --lock on"
+    },
+    {
+      "id": "page-move",
+      "feature": "Move pages and databases",
+      "status": "covered",
+      "command": "notion-axi page move <page> --to <parent>"
+    },
+    {
+      "id": "page-duplicate",
+      "feature": "Copy a page",
+      "status": "covered",
+      "command": "notion-axi page duplicate <page>"
+    },
+    {
+      "id": "page-translate",
+      "feature": "Read or copy a page in another language",
+      "status": "built",
+      "command": "notion-axi page translate <page> --to <language>, notion-axi page duplicate <page> --language <language>",
+      "reason": "no-live-instance: Notion AI has no credit on this account"
+    },
+    {
+      "id": "page-delete",
+      "feature": "Move pages to the trash",
+      "status": "covered",
+      "command": "notion-axi page delete <page>"
+    },
+    {
+      "id": "page-restore",
+      "feature": "Take pages back out of the trash",
+      "status": "covered",
+      "command": "notion-axi page restore <page>"
+    },
+    {
+      "id": "page-purge",
+      "feature": "Delete pages for good",
+      "status": "covered",
+      "command": "notion-axi page purge <page>"
+    },
+    {
+      "id": "page-template",
+      "feature": "Fill a page from a template",
+      "status": "covered",
+      "command": "notion-axi page template <page> <template>"
+    },
+    {
+      "id": "page-links",
+      "feature": "What links to a page",
+      "status": "covered",
+      "command": "notion-axi page links <page>"
+    },
+    {
+      "id": "page-export",
+      "feature": "Save a page or database as files",
+      "status": "covered",
+      "command": "notion-axi page export <page> --format markdown"
+    },
+    {
+      "id": "page-analytics",
+      "feature": "Views and visitors",
+      "status": "covered",
+      "command": "notion-axi page analytics <page>"
+    },
+    {
+      "id": "page-notify",
+      "feature": "Choose what to be notified of",
+      "status": "covered",
+      "command": "notion-axi page notify <page> <what>"
+    },
+    {
+      "id": "page-verify",
+      "feature": "Mark a page as verified",
+      "status": "covered",
+      "command": "notion-axi page verify <page> --days <n>, notion-axi page verify <page> --off"
+    },
+    {
+      "id": "page-wiki",
+      "feature": "Turn a page into a wiki and back",
+      "status": "covered",
+      "command": "notion-axi page wiki <page>, notion-axi page wiki <page> --undo"
+    },
+    {
+      "id": "page-task",
+      "feature": "How far a change in the background is",
+      "status": "covered",
+      "command": "notion-axi page task <task>"
+    },
+    {
+      "id": "people-list",
+      "feature": "See members and guests with role, address and last visit, open invitations, people removed lately",
+      "status": "covered",
+      "command": "notion-axi people list"
+    },
+    {
+      "id": "people-get",
+      "feature": "See one person: time zone, groups, teamspaces, pages of a guest",
+      "status": "covered",
+      "command": "notion-axi people get <who>"
+    },
+    {
+      "id": "people-guests",
+      "feature": "See the guests and every page each can open",
+      "status": "covered",
+      "command": "notion-axi people guests"
+    },
+    {
+      "id": "people-invite",
+      "feature": "Invite members, with a message, without an email, until a day",
+      "status": "built",
+      "command": "notion-axi people invite <email...>",
+      "reason": "reaches-people"
+    },
+    {
+      "id": "people-change",
+      "feature": "Change a role or the end of a membership, remove people, hand over what they left",
+      "status": "built",
+      "command": "notion-axi people role <who> --role member, notion-axi people remove <who>, notion-axi people transfer <from> <to>",
+      "reason": "reaches-people"
+    },
+    {
+      "id": "people-link",
+      "feature": "See the invite link",
+      "status": "covered",
+      "command": "notion-axi people link"
+    },
+    {
+      "id": "people-link-set",
+      "feature": "Turn the invite link on or off, make a new one",
+      "status": "covered",
+      "command": "notion-axi people link-set --allow off"
+    },
+    {
+      "id": "people-groups",
+      "feature": "See the groups",
+      "status": "covered",
+      "command": "notion-axi people groups"
+    },
+    {
+      "id": "people-group",
+      "feature": "See who is in a group; make, change and delete groups",
+      "status": "covered",
+      "command": "notion-axi people group <group>, notion-axi people group-create <name>, notion-axi people group-edit <group> --add <who>, notion-axi people group-delete <group>"
+    },
+    {
+      "id": "people-teams",
+      "feature": "See the teamspaces, archived ones too, and one with its settings, people and pages",
+      "status": "covered",
+      "command": "notion-axi people teams, notion-axi people team <team>"
+    },
+    {
+      "id": "people-team-change",
+      "feature": "Make a teamspace, change its name, access and rights, archive it, bring it back",
+      "status": "covered",
+      "command": "notion-axi people team-create <name>, notion-axi people team-edit <team> --name <name>, notion-axi people team-archive <team>, notion-axi people team-restore <team>"
+    },
+    {
+      "id": "people-team-people",
+      "feature": "Add people to a teamspace, make them owners, take them out",
+      "status": "built",
+      "command": "notion-axi people team-edit <team> --add <who> --add-owner <who> --remove <who>",
+      "reason": "reaches-people"
+    },
+    {
+      "id": "people-team-join",
+      "feature": "Join a teamspace, ask to join a closed one, leave",
+      "status": "built",
+      "command": "notion-axi people team-join <team>, notion-axi people team-leave <team>",
+      "reason": "no-live-instance: the only person of the workspace owns every teamspace and an owner cannot leave the last one"
+    },
+    {
+      "id": "raw-rest",
+      "feature": "Send any request of the official API",
+      "status": "covered",
+      "command": "notion-axi raw rest <method> <path>"
+    },
+    {
+      "id": "raw-mcp",
+      "feature": "Call any tool of the MCP server, list the tools, read one schema",
+      "status": "covered",
+      "command": "notion-axi raw mcp <tool>, notion-axi raw tools [<tool>]"
+    },
+    {
+      "id": "raw-guide",
+      "feature": "Read the guides of the MCP server",
+      "status": "covered",
+      "command": "notion-axi raw guide [<name>]"
+    },
+    {
+      "id": "raw-page",
+      "feature": "Call any endpoint of the page",
+      "status": "covered",
+      "command": "notion-axi raw page <endpoint>"
+    },
+    {
+      "id": "raw-ntn",
+      "feature": "Run Notion's own tool: workers, Notion as code, connection tokens",
+      "status": "covered",
+      "command": "notion-axi raw ntn -- <arguments>"
+    },
+    {
+      "id": "search-words",
+      "feature": "Find pages and databases by their words, with path and the piece of the text",
+      "status": "covered",
+      "command": "notion-axi search \"<words>\""
+    },
+    {
+      "id": "search-filters",
+      "feature": "Every filter and order of the search",
+      "status": "covered",
+      "command": "notion-axi search --in <page>, notion-axi search --since <day>, notion-axi search --databases"
+    },
+    {
+      "id": "search-all",
+      "feature": "Go on below the first results",
+      "status": "covered",
+      "command": "notion-axi search \"<words>\" --all"
+    },
+    {
+      "id": "search-people",
+      "feature": "Find people of the workspace",
+      "status": "covered",
+      "command": "notion-axi search <name> --people"
+    },
+    {
+      "id": "search-semantic",
+      "feature": "The search of the MCP server with its own ranking",
+      "status": "covered",
+      "command": "notion-axi search \"<words>\" --semantic"
+    },
+    {
+      "id": "share-show",
+      "feature": "See who can open a page, from which page above they have it, its link, form and site",
+      "status": "covered",
+      "command": "notion-axi share show <page>"
+    },
+    {
+      "id": "share-link",
+      "feature": "Share by link: what it lets people do, when it ends, whether readers may copy it, off",
+      "status": "covered",
+      "command": "notion-axi share link <page> --can view"
+    },
+    {
+      "id": "share-form",
+      "feature": "Open a form to everyone with the link, and close it",
+      "status": "covered",
+      "command": "notion-axi share link <database> --can fill"
+    },
+    {
+      "id": "share-members",
+      "feature": "Give members, groups and teamspaces access, change it, take it away",
+      "status": "covered",
+      "command": "notion-axi share add <page> <who...> --can edit, notion-axi share set <page> <who...> --can view, notion-axi share remove <page> <who...>"
+    },
+    {
+      "id": "share-invite",
+      "feature": "Invite somebody from outside, with a message or without an email",
+      "status": "built",
+      "command": "notion-axi share add <page> <email> --can view --message <text>, notion-axi share add <page> <email> --quiet",
+      "reason": "reaches-people"
+    },
+    {
+      "id": "share-workspace",
+      "feature": "Open a page to everyone in the workspace, or close it",
+      "status": "covered",
+      "command": "notion-axi share workspace <page> --can view"
+    },
+    {
+      "id": "share-restrict",
+      "feature": "Stop a page from inheriting, and let it inherit again",
+      "status": "covered",
+      "command": "notion-axi share restrict <page>, notion-axi share inherit <page>"
+    },
+    {
+      "id": "share-publish",
+      "feature": "Publish a page as a site and set its address, look, menu, search engine texts and analytics; take it down",
+      "status": "covered",
+      "command": "notion-axi share publish <page>, notion-axi share unpublish <page>"
+    },
+    {
+      "id": "share-sites",
+      "feature": "List everything open to the web: sites, links, forms",
+      "status": "covered",
+      "command": "notion-axi share sites"
+    },
+    {
+      "id": "share-requests",
+      "feature": "See who asked for access",
+      "status": "covered",
+      "command": "notion-axi share requests"
+    },
+    {
+      "id": "share-answer",
+      "feature": "Approve or reject a request",
+      "status": "built",
+      "command": "notion-axi share answer <request> yes",
+      "reason": "reaches-people"
+    },
+    {
+      "id": "share-domains",
+      "feature": "See the addresses under which sites are published",
+      "status": "covered",
+      "command": "notion-axi share domains"
+    },
+    {
+      "id": "share-domain",
+      "feature": "Add, rename or delete an address, set its home page",
+      "status": "covered",
+      "command": "notion-axi share domain <address> --add"
+    },
+    {
+      "id": "sidebar-read",
+      "feature": "See the tabs with their shortcuts and sections, and what can be added",
+      "status": "covered",
+      "command": "notion-axi sidebar, notion-axi sidebar catalog"
+    },
+    {
+      "id": "sidebar-tabs",
+      "feature": "Add, rename, change, move and remove tabs",
+      "status": "built",
+      "command": "notion-axi sidebar tab <action> <tab>",
+      "reason": "account-change"
+    },
+    {
+      "id": "sidebar-parts",
+      "feature": "Add, order, change and hide sections and shortcuts",
+      "status": "built",
+      "command": "notion-axi sidebar section <action> <section>, notion-axi sidebar shortcut <action> <shortcut>",
+      "reason": "account-change"
+    },
+    {
+      "id": "sidebar-set",
+      "feature": "Replace the whole sidebar",
+      "status": "built",
+      "command": "notion-axi sidebar set --config <json>",
+      "reason": "account-change"
+    },
+    {
+      "id": "skill-list",
+      "feature": "List the skills that are turned on",
+      "status": "covered",
+      "command": "notion-axi skill, notion-axi skill list --connected"
+    },
+    {
+      "id": "skill-show",
+      "feature": "Read a skill with its settings and use",
+      "status": "covered",
+      "command": "notion-axi skill show <skill>"
+    },
+    {
+      "id": "skill-create",
+      "feature": "Make a skill from Markdown",
+      "status": "covered",
+      "command": "notion-axi skill create <name>"
+    },
+    {
+      "id": "skill-convert",
+      "feature": "Make a page a skill",
+      "status": "covered",
+      "command": "notion-axi skill convert <page>"
+    },
+    {
+      "id": "skill-upload",
+      "feature": "Bring in a skill folder, new or over an old one",
+      "status": "covered",
+      "command": "notion-axi skill upload <path>"
+    },
+    {
+      "id": "skill-download",
+      "feature": "Save skills with their files",
+      "status": "covered",
+      "command": "notion-axi skill download <skill>"
+    },
+    {
+      "id": "skill-settings",
+      "feature": "Say where a skill shows, turn it on and off, delete it",
+      "status": "covered",
+      "command": "notion-axi skill set <skill>, notion-axi skill enable <skill>, notion-axi skill disable <skill>, notion-axi skill delete <skill>"
+    },
+    {
+      "id": "skill-plugins",
+      "feature": "List the plugins of skills and save one",
+      "status": "covered",
+      "command": "notion-axi skill plugins, notion-axi skill plugin-download <plugin>"
+    },
+    {
+      "id": "suggest-list",
+      "feature": "Read the suggested edits of a page",
+      "status": "covered",
+      "command": "notion-axi suggest <page>, notion-axi suggest show <suggestion>"
+    },
+    {
+      "id": "suggest-add",
+      "feature": "Suggest other words, more words or fewer",
+      "status": "covered",
+      "command": "notion-axi suggest add <page>"
+    },
+    {
+      "id": "suggest-accept",
+      "feature": "Accept a suggestion",
+      "status": "covered",
+      "command": "notion-axi suggest accept <suggestion>"
+    },
+    {
+      "id": "suggest-reject",
+      "feature": "Reject a suggestion",
+      "status": "covered",
+      "command": "notion-axi suggest reject <suggestion>"
+    },
+    {
+      "id": "trash-list",
+      "feature": "See what was deleted, by words, person, page, teamspace",
+      "status": "covered",
+      "command": "notion-axi trash, notion-axi trash <words> --by <person> --in <page> --teamspace <id>"
+    },
+    {
+      "id": "trash-restore",
+      "feature": "Take back several at once, databases too",
+      "status": "covered",
+      "command": "notion-axi trash restore <page>"
+    },
+    {
+      "id": "trash-purge",
+      "feature": "Delete several for good",
+      "status": "covered",
+      "command": "notion-axi trash purge <page>"
+    },
+    {
+      "id": "trash-empty",
+      "feature": "Delete everything for good, or all that the filters match",
+      "status": "covered",
+      "command": "notion-axi trash empty, notion-axi trash empty --in <page>"
+    },
+    {
+      "id": "ui-open",
+      "feature": "Show a page, a view, a block or a settings page",
+      "status": "needs-browser",
+      "command": "notion-axi ui open <page>"
+    },
+    {
+      "id": "ui-present",
+      "feature": "Show a page as slides",
+      "status": "needs-browser",
+      "command": "notion-axi ui present <page>"
+    },
+    {
+      "id": "ui-record",
+      "feature": "Record a meeting with the microphone",
+      "status": "needs-browser",
+      "command": "notion-axi ui record <note>"
+    },
+    {
+      "id": "ui-draw",
+      "feature": "Draw by hand in a page",
+      "status": "needs-browser",
+      "command": "notion-axi ui draw <page>"
+    },
+    {
+      "id": "ui-connect",
+      "feature": "Connect an outside account: calendar, mail, Slack, GitHub, Google Drive, Jira, Linear, Figma, SharePoint, Teams, Discord",
+      "status": "needs-browser",
+      "command": "notion-axi ui connect <service>"
+    },
+    {
+      "id": "ui-import",
+      "feature": "Import from another app by signing in to it",
+      "status": "needs-browser",
+      "command": "notion-axi ui import <app>"
+    },
+    {
+      "id": "ui-email",
+      "feature": "Change the email address of the account",
+      "status": "needs-browser",
+      "command": "notion-axi ui email"
+    },
+    {
+      "id": "ui-password",
+      "feature": "Set, change or remove the password",
+      "status": "needs-browser",
+      "command": "notion-axi ui password"
+    },
+    {
+      "id": "ui-passkey",
+      "feature": "Add or delete a passkey",
+      "status": "needs-browser",
+      "command": "notion-axi ui passkey"
+    },
+    {
+      "id": "ui-two-step",
+      "feature": "Turn two-factor authentication on or off",
+      "status": "needs-browser",
+      "command": "notion-axi ui two-step"
+    },
+    {
+      "id": "ui-plan",
+      "feature": "Change the plan, add AI credits",
+      "status": "needs-browser",
+      "command": "notion-axi ui plan"
+    },
+    {
+      "id": "ui-app",
+      "feature": "Install the desktop app, Notion Calendar or the web clipper",
+      "status": "needs-browser",
+      "command": "notion-axi ui app"
+    },
+    {
+      "id": "view-list",
+      "feature": "The views of a database with type, filter, order, group",
+      "status": "covered",
+      "command": "notion-axi view <database>"
+    },
+    {
+      "id": "view-get",
+      "feature": "One view with all of its settings",
+      "status": "covered",
+      "command": "notion-axi view get <view>, notion-axi view get <database> <name>"
+    },
+    {
+      "id": "view-query",
+      "feature": "The rows a view shows, narrowed too",
+      "status": "covered",
+      "command": "notion-axi view query <view>"
+    },
+    {
+      "id": "view-create",
+      "feature": "Make a view of any type, with its settings",
+      "status": "covered",
+      "command": "notion-axi view create <database> --type board --group-by <property> --where <filter>, notion-axi view create <database> --on <page>, notion-axi view create <database> --dashboard <view>"
+    },
+    {
+      "id": "view-set",
+      "feature": "Name, filter, quick filters, order, group, properties, layout",
+      "status": "covered",
+      "command": "notion-axi view set <view> --where <filter> --show <names>, notion-axi view set <view> --configure <text>"
+    },
+    {
+      "id": "view-order",
+      "feature": "Put the views in another order",
+      "status": "covered",
+      "command": "notion-axi view order <database> <view> <view>"
+    },
+    {
+      "id": "view-duplicate",
+      "feature": "Copy a view",
+      "status": "covered",
+      "command": "notion-axi view duplicate <view> --as <name>"
+    },
+    {
+      "id": "view-delete",
+      "feature": "Delete views",
+      "status": "covered",
+      "command": "notion-axi view delete <view>"
+    },
+    {
+      "id": "workspace-list",
+      "feature": "See every workspace with plan, people, blocks, storage and which one is open",
+      "status": "covered",
+      "command": "notion-axi workspace list"
+    },
+    {
+      "id": "workspace-use",
+      "feature": "Go to another workspace",
+      "status": "covered",
+      "command": "notion-axi workspace use <workspace>"
+    },
+    {
+      "id": "workspace-settings",
+      "feature": "Read every setting: general, privacy, security, people, AI, connections",
+      "status": "covered",
+      "command": "notion-axi workspace settings"
+    },
+    {
+      "id": "workspace-set",
+      "feature": "Change settings",
+      "status": "covered",
+      "command": "notion-axi workspace set <setting=value>"
+    },
+    {
+      "id": "workspace-plan",
+      "feature": "See plan, bill, invoices and what is used of blocks, storage, Notion AI and meeting notes",
+      "status": "covered",
+      "command": "notion-axi workspace plan"
+    },
+    {
+      "id": "workspace-create",
+      "feature": "Make a workspace",
+      "status": "covered",
+      "command": "notion-axi workspace create <name>"
+    },
+    {
+      "id": "workspace-delete",
+      "feature": "Delete a workspace",
+      "status": "built",
+      "command": "notion-axi workspace delete <workspace>",
+      "reason": "account-change"
+    },
+    {
+      "id": "workspace-leave",
+      "feature": "Leave a workspace",
+      "status": "built",
+      "command": "notion-axi workspace leave <workspace>",
+      "reason": "account-change"
+    },
+    {
+      "id": "workspace-export",
+      "feature": "Export the whole workspace",
+      "status": "covered",
+      "command": "notion-axi workspace export"
+    },
+    {
+      "id": "workspace-exports",
+      "feature": "See the exports that are being made",
+      "status": "covered",
+      "command": "notion-axi workspace exports"
+    },
+    {
+      "id": "workspace-connections",
+      "feature": "See programs on the MCP server, personal access tokens, integrations, outside services",
+      "status": "covered",
+      "command": "notion-axi workspace connections"
+    },
+    {
+      "id": "workspace-disconnect",
+      "feature": "Disconnect a program for one person or all, delete a token or integration, rename a token",
+      "status": "built",
+      "command": "notion-axi workspace disconnect <connection>, notion-axi workspace token-rename <token> <name>",
+      "reason": "account-change"
+    },
+    {
+      "id": "workspace-trusted",
+      "feature": "See the email domains whose people may join",
+      "status": "covered",
+      "command": "notion-axi workspace trusted"
+    },
+    {
+      "id": "workspace-trust",
+      "feature": "Add or remove such a domain",
+      "status": "built",
+      "command": "notion-axi workspace trust <domain>, notion-axi workspace untrust <domain>",
+      "reason": "reaches-people"
+    },
+    {
+      "id": "workspace-audit",
+      "feature": "Read the audit log with day, person and kind of event",
+      "status": "built",
+      "command": "notion-axi workspace audit",
+      "reason": "no-live-instance: Enterprise plan"
+    },
+    {
+      "id": "workspace-emoji",
+      "feature": "See the emojis of the workspace",
+      "status": "covered",
+      "command": "notion-axi workspace emoji"
+    },
+    {
+      "id": "workspace-emoji-change",
+      "feature": "Add an emoji from a picture, rename it, change its picture, delete it",
+      "status": "covered",
+      "command": "notion-axi workspace emoji-add <name> <picture>, notion-axi workspace emoji-edit <emoji>, notion-axi workspace emoji-delete <emoji>"
+    }
+  ],
+  "needs_role": [],
+  "needs_browser": [
+    {
+      "id": "account-theme",
+      "feature": "Theme, contrast, links in the desktop app",
+      "steps_followed": "2026-12-24",
+      "command": "notion-axi account theme",
+      "where": "https://app.notion.com/?target=user_settings, the rows Theme, High contrast and Open links in desktop app",
+      "why": "the browser keeps these in its own storage; no request goes to Notion, so nothing outside that browser can change them",
+      "steps": [
+        "Open https://app.notion.com/?target=user_settings in the browser whose look is to change",
+        "In the row Theme open the list and choose Use system setting, Light or Dark",
+        "In the row High contrast open the list and choose Use system setting, Standard contrast or High contrast",
+        "Turn the switch Open links in desktop app on or off"
+      ],
+      "inputs": "the theme, the contrast, or on/off for the links",
+      "verify": "the page changes its look at once; the row shows the chosen value",
+      "axi_help": "`notion-axi account theme --look dark` prints these steps with the values filled in"
+    },
+    {
+      "id": "ui-open",
+      "feature": "Show a page, a view, a block or a settings page",
+      "steps_followed": "2026-12-24",
+      "command": "notion-axi ui open <page>",
+      "where": "any address; page: `/?target=<settings>`",
+      "why": "Nothing is shown to a person without a browser",
+      "steps": [
+        "Open the address the command prints"
+      ],
+      "inputs": "the page, and a view or block of it",
+      "verify": "the page is on the screen",
+      "axi_help": "`ui open` works out the address from id, link, title or the name of a settings page"
+    },
+    {
+      "id": "ui-present",
+      "feature": "Show a page as slides",
+      "steps_followed": "2026-12-24",
+      "command": "notion-axi ui present <page>",
+      "where": "a page, `...`, Present",
+      "why": "A presentation runs full screen in the browser",
+      "steps": [
+        "Open the page",
+        "Open the menu `...` at the top right",
+        "Type Present into the search box of the menu and press 'Present'",
+        "Go through the slides with the arrow keys, leave with Escape"
+      ],
+      "inputs": "the page",
+      "verify": "the first slide fills the window",
+      "axi_help": "`ui present` prints the steps; `page edit` adds the dividers that separate slides"
+    },
+    {
+      "id": "ui-record",
+      "feature": "Record a meeting with the microphone",
+      "command": "notion-axi ui record <note>",
+      "where": "a meeting note, Start transcribing; `/ai meeting notes`",
+      "why": "Only the page or the desktop app can hear the microphone",
+      "steps": [
+        "Open the meeting note",
+        "Press 'Start transcribing'",
+        "The person allows the microphone",
+        "Press 'Stop' at the end"
+      ],
+      "inputs": "the meeting note, and everybody's consent to be recorded",
+      "verify": "`meeting show <note> --transcript` prints what was said",
+      "axi_help": "`meeting create` makes the note before, `meeting transcribe` takes a recording that exists"
+    },
+    {
+      "id": "ui-draw",
+      "feature": "Draw by hand in a page",
+      "command": "notion-axi ui draw <page>",
+      "where": "`/drawing` (some accounts), `/excalidraw`",
+      "why": "The strokes are made on the page's own canvas",
+      "steps": [
+        "Open the page",
+        "Click below the last line, type /drawing (or /excalidraw) and press Enter",
+        "Draw, then click outside the canvas"
+      ],
+      "inputs": "the page",
+      "verify": "the drawing stands in the page",
+      "axi_help": "`page edit` adds diagrams made of text (mermaid) and pictures without a browser"
+    },
+    {
+      "id": "ui-connect",
+      "feature": "Connect an outside account: calendar, mail, Slack, GitHub, Google Drive, Jira, Linear, Figma, SharePoint, Teams, Discord",
+      "command": "notion-axi ui connect <service>",
+      "where": "Settings, Connections, Browse Connections; Settings, Mail & Calendar",
+      "why": "The service asks the person to sign in and to agree in its own window (OAuth)",
+      "steps": [
+        "Open the settings page the command prints",
+        "Type its name into 'Search connections' and press 'Connect' beside it",
+        "The person signs in and agrees"
+      ],
+      "inputs": "the service, and the person at the screen",
+      "verify": "`workspace connections` lists it; for a calendar `calendar calendars`",
+      "axi_help": "`ui connect` opens the right settings page"
+    },
+    {
+      "id": "ui-import",
+      "feature": "Import from another app by signing in to it",
+      "command": "notion-axi ui import <app>",
+      "where": "Settings, Import, Third-party imports",
+      "why": "The app asks the person to sign in and to agree in its own window (OAuth)",
+      "steps": [
+        "Open the import settings",
+        "Press the app under 'Third-party imports'",
+        "The person connects the account",
+        "Choose what to import and where to, and start it"
+      ],
+      "inputs": "the app, and the person at the screen",
+      "verify": "`import list` shows the import and its pages",
+      "axi_help": "`import <file>` takes the same data as an exported file without a browser"
+    },
+    {
+      "id": "ui-email",
+      "feature": "Change the email address of the account",
+      "command": "notion-axi ui email",
+      "where": "Settings, Profile, Email",
+      "why": "Notion sends codes to both addresses, which the person reads",
+      "steps": [
+        "Open the profile settings",
+        "Press 'Change email' or 'Manage emails'",
+        "The person types the codes and the new address"
+      ],
+      "inputs": "the new address and the codes, typed by the person",
+      "verify": "`account show` prints the new address",
+      "axi_help": "`ui email` opens the window"
+    },
+    {
+      "id": "ui-password",
+      "feature": "Set, change or remove the password",
+      "command": "notion-axi ui password",
+      "where": "Settings, Profile, Password",
+      "why": "A password is typed by the person alone",
+      "steps": [
+        "Open the profile settings",
+        "Press 'Change password' or 'Add password'",
+        "The person types the passwords"
+      ],
+      "inputs": "the passwords, typed by the person",
+      "verify": "the page says 'Your password has been saved'",
+      "axi_help": "`ui password` opens the window"
+    },
+    {
+      "id": "ui-passkey",
+      "feature": "Add or delete a passkey",
+      "command": "notion-axi ui passkey",
+      "where": "Settings, Profile, Passkeys",
+      "why": "The key is made by the person's own device (WebAuthn)",
+      "steps": [
+        "Open the profile settings",
+        "Press 'Add passkey' or 'Manage passkeys'",
+        "The person confirms on the device"
+      ],
+      "inputs": "the person at the device",
+      "verify": "the passkey stands in the list",
+      "axi_help": "`ui passkey` opens the window"
+    },
+    {
+      "id": "ui-two-step",
+      "feature": "Turn two-factor authentication on or off",
+      "command": "notion-axi ui two-step",
+      "where": "Settings, Profile",
+      "why": "The code comes from the person's phone",
+      "steps": [
+        "Open the profile settings",
+        "Press 'Add verification method' beside Two-factor authentication",
+        "The person types password and code and keeps the backup codes"
+      ],
+      "inputs": "password and code, typed by the person",
+      "verify": "the method stands in the profile settings",
+      "axi_help": "`ui two-step` opens the page"
+    },
+    {
+      "id": "ui-plan",
+      "feature": "Change the plan, add AI credits",
+      "command": "notion-axi ui plan",
+      "where": "Settings, Upgrade plan; Settings, Notion AI, usage",
+      "why": "The person chooses and pays; a checkout page of the payment service takes the card",
+      "steps": [
+        "Open the page of plans",
+        "The person chooses the plan and pays"
+      ],
+      "inputs": "the choice and the payment, made by the person",
+      "verify": "`workspace plan` prints the plan, `agent credits` the credits",
+      "axi_help": "`ui plan` and `ui plan --credits` open the right page"
+    },
+    {
+      "id": "ui-app",
+      "feature": "Install the desktop app, Notion Calendar or the web clipper",
+      "command": "notion-axi ui app",
+      "where": "notion.com/desktop",
+      "why": "A program is installed by the person on their own computer",
+      "steps": [
+        "Open the download page",
+        "The person downloads and installs it"
+      ],
+      "inputs": "the person at the computer",
+      "verify": "the app starts",
+      "axi_help": "`ui app` opens the right page"
+    }
+  ],
+  "built_reasons": {
+    "no-live-instance": "the site has no instance of it that this account can reach (nothing to compare with)",
+    "account-change": "it would change the account itself: name, email address, password, membership",
+    "reaches-people": "it would notify or affect real people outside the test area"
+  }
+}

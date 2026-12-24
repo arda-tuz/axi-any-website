@@ -1,0 +1,32 @@
+{
+  "live_check_version": 1,
+  "row": "workspace-trusted",
+  "command": [
+    "notion-axi",
+    "workspace",
+    "trusted"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 210,
+    "lines": 5,
+    "sha256": "175ab0532311531ee7ff73dcf26ccfdc4dbf93a1331b61fe4e70ad517d870252",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "as_of": "string",
+      "domains": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

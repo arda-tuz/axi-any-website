@@ -1,0 +1,74 @@
+{
+  "fixture_version": 1,
+  "id": "space-public",
+  "feature": "workspace: space-public",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/getPublicSpaceData",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "type": "string",
+        "spaceIds": [
+          "string"
+        ],
+        "includeCounts": "boolean"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "results": [
+        {
+          "membershipType": "owner",
+          "role": "editor",
+          "createdTime": 1767225600000,
+          "memberCount": 3,
+          "ownerCount": 1,
+          "guestCount": 2,
+          "planType": "team",
+          "subscriptionTier": "free",
+          "id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+          "name": "Workshop",
+          "domain": "example",
+          "disableGuests": false,
+          "inviteLinkEnabled": true
+        }
+      ]
+    },
+    "shape": {
+      "results": [
+        {
+          "membershipType": "string",
+          "role": "string",
+          "createdTime": "number",
+          "memberCount": "number",
+          "ownerCount": "number",
+          "guestCount": "number",
+          "planType": "string",
+          "subscriptionTier": "string",
+          "id": "string",
+          "name": "string",
+          "domain": "string",
+          "disableGuests": "boolean",
+          "inviteLinkEnabled": "boolean"
+        }
+      ]
+    }
+  }
+}

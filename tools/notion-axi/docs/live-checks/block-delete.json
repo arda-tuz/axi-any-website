@@ -1,0 +1,39 @@
+{
+  "live_check_version": 1,
+  "row": "block-delete",
+  "command": [
+    "notion-axi",
+    "block",
+    "delete",
+    "<block>"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 1,
+  "hosts": [
+    "api"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 327,
+    "lines": 7,
+    "sha256": "d96e029c7c018e3c246e1920609c50a127ffeb4b919c35f5d8f1a808a62abfc3",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

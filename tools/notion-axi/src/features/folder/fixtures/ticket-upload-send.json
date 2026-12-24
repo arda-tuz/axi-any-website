@@ -1,0 +1,50 @@
+{
+  "fixture_version": 1,
+  "id": "ticket-upload-send",
+  "feature": "folder: folder add",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://api.notion.com",
+    "path": "/v1/mcp/file_uploads/{id}/send",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "multipart",
+      "shape": {
+        "file": "file"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "file_upload_id": "0e0edc44-ccea-4fd9-85dd-31cfca926d99",
+      "filename": "deneme.csv",
+      "content_type": "text/csv",
+      "content_length": 8,
+      "status": "uploaded",
+      "markdown_source": "file-upload://0e0edc44-ccea-4fd9-85dd-31cfca926d99",
+      "suggested_markdown": "Örnek 3"
+    },
+    "shape": {
+      "file_upload_id": "string",
+      "filename": "string",
+      "content_type": "string",
+      "content_length": "number",
+      "status": "string",
+      "markdown_source": "string",
+      "suggested_markdown": "string"
+    }
+  }
+}

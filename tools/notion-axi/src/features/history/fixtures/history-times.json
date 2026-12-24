@@ -1,0 +1,245 @@
+{
+  "fixture_version": 1,
+  "id": "history-times",
+  "feature": "history: history times",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/getRecordHistoryTimeline",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie",
+      "x-notion-space-id"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "groupingKey": "string",
+        "spaceId": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "entries": [
+        {
+          "timestamp": 1767298346329,
+          "recordId": "0e0ef2bb-e0ac-43c3-89e7-d47c9d60f9f5",
+          "recordTable": "block",
+          "author": {
+            "id": "0e0ea781-5984-4c9d-822f-a2a0479c8285",
+            "table": "bot"
+          },
+          "metadata": {
+            "changeAttribution": {
+              "source": {
+                "kind": "mcp",
+                "mcpClientType": "other"
+              },
+              "triggeredBy": {
+                "table": "notion_user",
+                "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+              }
+            }
+          }
+        },
+        {
+          "timestamp": 1767298339361,
+          "recordId": "0e0e310b-6967-4e89-8f02-7346d9b43567",
+          "recordTable": "block",
+          "author": {
+            "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+            "table": "notion_user"
+          },
+          "metadata": {
+            "changeAttribution": {
+              "source": {
+                "kind": "mcp",
+                "mcpClientType": "other"
+              },
+              "triggeredBy": {
+                "table": "notion_user",
+                "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+              }
+            }
+          }
+        },
+        {
+          "timestamp": 1767298339361,
+          "recordId": "0e0ef2bb-e0ac-43c3-89e7-d47c9d60f9f5",
+          "recordTable": "block",
+          "author": {
+            "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+            "table": "notion_user"
+          },
+          "metadata": {
+            "changeAttribution": {
+              "source": {
+                "kind": "mcp",
+                "mcpClientType": "other"
+              },
+              "triggeredBy": {
+                "table": "notion_user",
+                "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+              }
+            }
+          }
+        },
+        {
+          "timestamp": 1767298338045,
+          "recordId": "0e0e8b70-23fa-493d-8a4d-9da73cad2810",
+          "recordTable": "block",
+          "author": {
+            "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+            "table": "notion_user"
+          }
+        },
+        {
+          "timestamp": 1767298338045,
+          "recordId": "0e0ef2bb-e0ac-43c3-89e7-d47c9d60f9f5",
+          "recordTable": "block",
+          "author": {
+            "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+            "table": "notion_user"
+          }
+        },
+        {
+          "timestamp": 1767298198388,
+          "recordId": "0e0ef2bb-e0ac-43c3-89e7-d47c9d60f9f5",
+          "recordTable": "block",
+          "author": {
+            "id": "0e0ea781-5984-4c9d-822f-a2a0479c8285",
+            "table": "bot"
+          },
+          "metadata": {
+            "changeAttribution": {
+              "source": {
+                "kind": "mcp",
+                "mcpClientType": "other"
+              },
+              "triggeredBy": {
+                "table": "notion_user",
+                "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+              }
+            }
+          }
+        },
+        {
+          "timestamp": 1767298191881,
+          "recordId": "0e0e1ba8-6517-489c-8251-4cab7abcc841",
+          "recordTable": "block",
+          "author": {
+            "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+            "table": "notion_user"
+          },
+          "metadata": {
+            "changeAttribution": {
+              "source": {
+                "kind": "mcp",
+                "mcpClientType": "other"
+              },
+              "triggeredBy": {
+                "table": "notion_user",
+                "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+              }
+            }
+          }
+        },
+        {
+          "timestamp": 1767298191881,
+          "recordId": "0e0ef2bb-e0ac-43c3-89e7-d47c9d60f9f5",
+          "recordTable": "block",
+          "author": {
+            "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+            "table": "notion_user"
+          },
+          "metadata": {
+            "changeAttribution": {
+              "source": {
+                "kind": "mcp",
+                "mcpClientType": "other"
+              },
+              "triggeredBy": {
+                "table": "notion_user",
+                "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+              }
+            }
+          }
+        },
+        {
+          "timestamp": 1767298190812,
+          "recordId": "0e0edc8b-fbcc-4279-8f01-eac4c16801dd",
+          "recordTable": "block",
+          "author": {
+            "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+            "table": "notion_user"
+          }
+        },
+        {
+          "timestamp": 1767298190812,
+          "recordId": "0e0ef2bb-e0ac-43c3-89e7-d47c9d60f9f5",
+          "recordTable": "block",
+          "author": {
+            "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+            "table": "notion_user"
+          }
+        },
+        {
+          "timestamp": 1767298129879,
+          "recordId": "0e0e7ede-1520-47e5-8020-ab233f7aec96",
+          "recordTable": "block",
+          "author": {
+            "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+            "table": "notion_user"
+          }
+        },
+        {
+          "timestamp": 1767298129879,
+          "recordId": "0e0ef2bb-e0ac-43c3-89e7-d47c9d60f9f5",
+          "recordTable": "block",
+          "author": {
+            "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+            "table": "notion_user"
+          }
+        }
+      ],
+      "collectionCount": 0
+    },
+    "shape": {
+      "entries": [
+        {
+          "timestamp": "number",
+          "recordId": "string",
+          "recordTable": "string",
+          "author": {
+            "id": "string",
+            "table": "string"
+          },
+          "metadata?": {
+            "changeAttribution": {
+              "source": {
+                "kind": "string",
+                "mcpClientType": "string"
+              },
+              "triggeredBy": {
+                "table": "string",
+                "id": "string"
+              }
+            }
+          }
+        }
+      ],
+      "collectionCount": "number"
+    }
+  }
+}

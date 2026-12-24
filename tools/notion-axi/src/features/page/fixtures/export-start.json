@@ -1,0 +1,55 @@
+{
+  "fixture_version": 1,
+  "id": "export-start",
+  "feature": "page: page export",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/enqueueExportBlock",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie",
+      "x-notion-space-id"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "block": {
+          "id": "string",
+          "spaceId": "string"
+        },
+        "recursive": "boolean",
+        "shouldExportComments": "boolean",
+        "exportOptions": {
+          "exportType": "string",
+          "timeZone": "string",
+          "locale": "string",
+          "collectionViewExportType": "string",
+          "includeContents": "string",
+          "flattenExportFiletree": "boolean",
+          "preferredViewMap": {}
+        }
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "outputKey": "0e0e4630-4b62-4432-8490-5b5180da86f8",
+      "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4"
+    },
+    "shape": {
+      "outputKey": "string",
+      "spaceId": "string"
+    }
+  }
+}

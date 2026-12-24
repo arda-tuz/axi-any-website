@@ -1,0 +1,197 @@
+{
+  "fixture_version": 1,
+  "id": "ai-usage",
+  "feature": "agent: agent credits",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/getAIUsageEligibilityV2",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie",
+      "x-notion-space-id"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "spaceId": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "usage": {
+        "currentServicePeriod": {
+          "spaceUsage": 0,
+          "userUsage": 0
+        },
+        "lifetime": {
+          "spaceUsage": 152,
+          "userUsage": 153,
+          "userPromotionalUsage": 0
+        },
+        "totalCreditBalance": 0,
+        "creditsInOverage": 0,
+        "lastSpaceUsageAtMs": 1767298568003,
+        "lastSpaceUserUsageAtMs": 1767298512797
+      },
+      "limits": {
+        "purchased": {
+          "totalLimit": 0,
+          "perSource": {
+            "allocated": 0,
+            "flexible_recurring": 0,
+            "monthlyAllocated": 0,
+            "monthlyCommitted": 0,
+            "yearlyElastic": 0
+          }
+        },
+        "free": {
+          "spaceLimit": 50,
+          "userLimit": 51,
+          "userPromotionalLimit": 0
+        }
+      },
+      "basicCredits": {
+        "spaceUsage": 152,
+        "spaceUsageMicros": 152906923,
+        "userUsage": 154,
+        "userUsageMicros": 152906924,
+        "userPromotionalUsage": 0,
+        "userPromotionalUsageMicros": 0,
+        "spaceLimit": 50,
+        "userLimit": 52,
+        "userPromotionalLimit": 0,
+        "lastSpaceUsageAtMs": 1767298568003,
+        "lastSpaceUserUsageAtMs": 1767298512797
+      },
+      "premiumCredits": {
+        "totalCreditBalance": 0,
+        "creditsInOverage": 0,
+        "overageLimit": 0,
+        "perSource": {
+          "monthlyAllocated": {
+            "usageTotal": 0,
+            "usageTotalMicros": 0,
+            "limit": 0
+          },
+          "monthlyCommitted": {
+            "usageTotal": 0,
+            "usageTotalMicros": 0,
+            "limit": 0
+          },
+          "stackedTrial": {
+            "usageTotal": 0,
+            "usageTotalMicros": 0,
+            "limit": 0
+          },
+          "yearlyElastic": {
+            "usageTotal": 0,
+            "usageTotalMicros": 0,
+            "limit": 0
+          }
+        }
+      },
+      "dependencies": [
+        {
+          "key": "ai_usage_eligibility/0e0e18de-293e-4f2a-8292-b63833aea3a4/0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+          "version": -1
+        },
+        {
+          "key": "ai_usage_eligibility/0e0e18de-293e-4f2a-8292-b63833aea3a4",
+          "version": -1
+        }
+      ]
+    },
+    "shape": {
+      "usage": {
+        "currentServicePeriod": {
+          "spaceUsage": "number",
+          "userUsage": "number"
+        },
+        "lifetime": {
+          "spaceUsage": "number",
+          "userUsage": "number",
+          "userPromotionalUsage": "number"
+        },
+        "totalCreditBalance": "number",
+        "creditsInOverage": "number",
+        "lastSpaceUsageAtMs": "number",
+        "lastSpaceUserUsageAtMs": "number"
+      },
+      "limits": {
+        "purchased": {
+          "totalLimit": "number",
+          "perSource": {
+            "allocated": "number",
+            "flexible_recurring": "number",
+            "monthlyAllocated": "number",
+            "monthlyCommitted": "number",
+            "yearlyElastic": "number"
+          }
+        },
+        "free": {
+          "spaceLimit": "number",
+          "userLimit": "number",
+          "userPromotionalLimit": "number"
+        }
+      },
+      "basicCredits": {
+        "spaceUsage": "number",
+        "spaceUsageMicros": "number",
+        "userUsage": "number",
+        "userUsageMicros": "number",
+        "userPromotionalUsage": "number",
+        "userPromotionalUsageMicros": "number",
+        "spaceLimit": "number",
+        "userLimit": "number",
+        "userPromotionalLimit": "number",
+        "lastSpaceUsageAtMs": "number",
+        "lastSpaceUserUsageAtMs": "number"
+      },
+      "premiumCredits": {
+        "totalCreditBalance": "number",
+        "creditsInOverage": "number",
+        "overageLimit": "number",
+        "perSource": {
+          "monthlyAllocated": {
+            "usageTotal": "number",
+            "usageTotalMicros": "number",
+            "limit": "number"
+          },
+          "monthlyCommitted": {
+            "usageTotal": "number",
+            "usageTotalMicros": "number",
+            "limit": "number"
+          },
+          "stackedTrial": {
+            "usageTotal": "number",
+            "usageTotalMicros": "number",
+            "limit": "number"
+          },
+          "yearlyElastic": {
+            "usageTotal": "number",
+            "usageTotalMicros": "number",
+            "limit": "number"
+          }
+        }
+      },
+      "dependencies": [
+        {
+          "key": "string",
+          "version": "number"
+        }
+      ]
+    }
+  }
+}

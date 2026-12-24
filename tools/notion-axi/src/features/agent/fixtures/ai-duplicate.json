@@ -1,0 +1,48 @@
+{
+  "fixture_version": 1,
+  "id": "ai-duplicate",
+  "feature": "agent: duplicateAgent (from the published schema or the client's code, not captured)",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/duplicateAgent",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie",
+      "x-notion-space-id"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "workflowPointer": {
+          "table": "string",
+          "id": "string",
+          "spaceId": "string"
+        },
+        "targetSpaceId": "string",
+        "targetWorkflowId": "string",
+        "addToFavorites": "boolean"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "outputKey": "k",
+      "spaceId": "s"
+    },
+    "shape": {
+      "outputKey": "string",
+      "spaceId": "string"
+    }
+  }
+}

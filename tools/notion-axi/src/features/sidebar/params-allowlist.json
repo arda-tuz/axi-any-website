@@ -1,0 +1,18 @@
+{
+  "allow": [
+    {
+      "fixture": "mcp-sidebar-set",
+      "key": "body.params.arguments.tabs[].shortcuts[]",
+      "kind": "type",
+      "reason": "A shortcut is a name or an object with settings, as the input schema of the tool says."
+    },
+    {
+      "fixture": "mcp-sidebar-set",
+      "key": "body.params.arguments.tabs[].sections[]",
+      "kind": "type",
+      "reason": "A section is a name or an object with settings, as the input schema of the tool says."
+    }
+  ],
+  "unused": [],
+  "unbacked": []
+}

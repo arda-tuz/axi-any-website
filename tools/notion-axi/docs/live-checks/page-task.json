@@ -1,0 +1,32 @@
+{
+  "live_check_version": 1,
+  "row": "page-task",
+  "command": [
+    "notion-axi",
+    "page",
+    "task",
+    "<task>"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "api"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 191,
+    "lines": 5,
+    "sha256": "ec72b003e7ba9563835f8e096675a4b9dc421d5105d37aa4d2193603aeef2b84",
+    "shape": {
+      "task": "string",
+      "status": "string",
+      "result": {
+        "id": "string",
+        "url": "string"
+      }
+    }
+  }
+}

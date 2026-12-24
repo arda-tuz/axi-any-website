@@ -1,0 +1,100 @@
+{
+  "fixture_version": 1,
+  "id": "mcp-memory-add",
+  "feature": "memory: memory add",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://mcp.notion.com",
+    "path": "/mcp",
+    "query": {},
+    "discriminator": {
+      "in": "body",
+      "key": "params.name",
+      "value": "notion-create-pages"
+    },
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "jsonrpc": "string",
+        "id": "number",
+        "params": {
+          "name": "string",
+          "arguments": {
+            "parent": "string",
+            "pages": [
+              {
+                "properties": {
+                  "title": "string",
+                  "Type": "string"
+                },
+                "content?": "string"
+              }
+            ]
+          }
+        },
+        "method": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"pages\":[{\"id\":\"0e0e64f3-8248-41ba-87c3-bce75d967fee\",\"url\":\"https://app.notion.com/p/0e0e64f3824841ba87c3bce75d967fee?pvs=204\",\"properties\":{\"Type\":\"Work\",\"Title\":\"deneme second memory\"}}]}"
+          }
+        ],
+        "structuredContent": {
+          "pages": [
+            {
+              "id": "0e0e64f3-8248-41ba-87c3-bce75d967fee",
+              "url": "https://app.notion.com/p/0e0e64f3824841ba87c3bce75d967fee?pvs=204",
+              "properties": {
+                "Type": "Work",
+                "Title": "deneme second memory"
+              }
+            }
+          ]
+        }
+      },
+      "jsonrpc": "2.0",
+      "id": 1
+    },
+    "shape": {
+      "result": {
+        "content": [
+          {
+            "type": "string",
+            "text": "string"
+          }
+        ],
+        "structuredContent": {
+          "pages": [
+            {
+              "id": "string",
+              "url": "string",
+              "properties": {
+                "*": "string"
+              }
+            }
+          ]
+        }
+      },
+      "jsonrpc": "string",
+      "id": "number"
+    }
+  }
+}

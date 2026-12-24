@@ -1,0 +1,12 @@
+{
+  "allow": [
+    {
+      "fixture": "mcp-context",
+      "key": "body.params.arguments.context",
+      "kind": "extra",
+      "reason": "An optional argument of the tool, in its input schema (contract of the MCP server); the fixture was recorded without it."
+    }
+  ],
+  "unused": [],
+  "unbacked": []
+}

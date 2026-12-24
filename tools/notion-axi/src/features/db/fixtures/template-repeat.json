@@ -1,0 +1,50 @@
+{
+  "fixture_version": 1,
+  "id": "template-repeat",
+  "feature": "db: db template",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/mutateRecurrenceAutomation",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "action": "string",
+        "spaceId": "string",
+        "templatePageId": "string",
+        "recurrence?": {
+          "start_date": "number",
+          "timezone": "string",
+          "hour": "number",
+          "minute": "number",
+          "frequency": "string",
+          "interval": "number",
+          "weekdays?": "null"
+        },
+        "automationId?": "null"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "automationId": "0e0e997f-b156-4abb-86ab-545479b07796"
+    },
+    "shape": {
+      "automationId": "string"
+    }
+  }
+}

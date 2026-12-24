@@ -1,0 +1,55 @@
+{
+  "fixture_version": 1,
+  "id": "connect-register",
+  "feature": "connect: connect-register",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://mcp.notion.com",
+    "path": "/register",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "client_name": "string",
+        "redirect_uris": [
+          "string"
+        ],
+        "grant_types": [
+          "string"
+        ],
+        "response_types": [
+          "string"
+        ],
+        "token_endpoint_auth_method": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "client_id": "example-client",
+      "client_name": "notion-axi",
+      "redirect_uris": [
+        "http://127.0.0.1:1/callback"
+      ]
+    },
+    "shape": {
+      "client_id": "string",
+      "client_name": "string",
+      "redirect_uris": [
+        "string"
+      ]
+    }
+  }
+}

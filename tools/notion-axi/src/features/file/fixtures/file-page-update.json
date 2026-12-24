@@ -1,0 +1,151 @@
+{
+  "fixture_version": 1,
+  "id": "file-page-update",
+  "feature": "file: file upload",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "PATCH",
+    "origin": "https://api.notion.com",
+    "path": "/v1/pages/{id}",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type",
+      "notion-version"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "cover?": "null",
+        "icon?": "null",
+        "properties?": {
+          "*": "null"
+        }
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "object": "page",
+      "id": "0e0e53e5-7149-4fff-8b5a-4a5ec8a792dd",
+      "created_time": "2026-12-24T20:15:00.000Z",
+      "last_edited_time": "2026-12-24T20:17:00.000Z",
+      "created_by": {
+        "object": "user",
+        "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+      },
+      "last_edited_by": {
+        "object": "user",
+        "id": "0e0ea59a-70b7-47cf-852d-cc039f361b66"
+      },
+      "cover": {
+        "type": "file",
+        "file": {
+          "url": "https://prod-files-secure.s3.us-west-2.amazonaws.com/0e0e18de-293e-4f2a-8292-b63833aea3a4/0e0eda1b-c146-43a4-87ca-415d31d3d220/deneme_resim_.png?X-Amz-Algorithm=x&X-Amz-Content-Sha256=x&X-Amz-Credential=x&X-Amz-Date=x&X-Amz-Expires=x&X-Amz-Security-Token=x&X-Amz-Signature=x&X-Amz-SignedHeaders=x&x-amz-checksum-mode=x&x-id=GetObject&x-notion-signing-id=a478ead3b7d05502&x-notion-source=api",
+          "expiry_time": "2026-12-24T21:17:15.924Z"
+        }
+      },
+      "icon": null,
+      "parent": {
+        "type": "page_id",
+        "page_id": "0e0edc8b-6da9-4a95-8515-d225a6a6b119"
+      },
+      "in_trash": false,
+      "is_archived": false,
+      "is_locked": false,
+      "properties": {
+        "title": {
+          "id": "title",
+          "type": "title",
+          "title": [
+            {
+              "type": "text",
+              "text": {
+                "content": "deneme fixture",
+                "link": null
+              },
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              },
+              "plain_text": "deneme fixture",
+              "href": null
+            }
+          ]
+        }
+      },
+      "url": "https://app.notion.com/p/deneme-0e0e53e571494fff8b5a4a5ec8a792dd",
+      "public_url": null,
+      "request_id": "0e0e1be5-25b5-4846-8411-1a9ce97963db"
+    },
+    "shape": {
+      "object": "string",
+      "id": "string",
+      "created_time": "string",
+      "last_edited_time": "string",
+      "created_by": {
+        "object": "string",
+        "id": "string"
+      },
+      "last_edited_by": {
+        "object": "string",
+        "id": "string"
+      },
+      "cover": {
+        "type": "string",
+        "file": {
+          "url": "string",
+          "expiry_time": "string"
+        }
+      },
+      "icon": "null",
+      "parent": {
+        "type": "string",
+        "page_id": "string"
+      },
+      "in_trash": "boolean",
+      "is_archived": "boolean",
+      "is_locked": "boolean",
+      "properties": {
+        "*": {
+          "id": "string",
+          "type": "string",
+          "title": [
+            {
+              "type": "string",
+              "text": {
+                "content": "string",
+                "link": "null"
+              },
+              "annotations": {
+                "bold": "boolean",
+                "italic": "boolean",
+                "strikethrough": "boolean",
+                "underline": "boolean",
+                "code": "boolean",
+                "color": "string"
+              },
+              "plain_text": "string",
+              "href": "null"
+            }
+          ]
+        }
+      },
+      "url": "string",
+      "public_url": "null",
+      "request_id": "string"
+    }
+  }
+}

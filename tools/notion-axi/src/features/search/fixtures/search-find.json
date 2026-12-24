@@ -1,0 +1,638 @@
+{
+  "fixture_version": 1,
+  "id": "search-find",
+  "feature": "search: search deneme",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/search",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "type": "string",
+        "query": "string",
+        "spaceId": "string",
+        "limit": "number",
+        "filters": {
+          "isDeletedOnly": "boolean",
+          "excludeTemplates": "boolean",
+          "navigableBlockContentOnly": "boolean",
+          "requireEditPermissions": "boolean",
+          "includePublicPagesWithoutExplicitAccess": "boolean",
+          "ancestors": [
+            "string"
+          ],
+          "createdBy": [
+            "string"
+          ],
+          "editedBy": [
+            "string"
+          ],
+          "lastEditedTime": {
+            "starting?": "null",
+            "ending?": "null"
+          },
+          "createdTime": {
+            "starting?": "null",
+            "ending?": "null"
+          },
+          "inTeams": [
+            "string"
+          ],
+          "blockTypes?": [
+            "string"
+          ],
+          "contentStatusFilter?": "null"
+        },
+        "sort": {
+          "field": "string",
+          "direction?": "string"
+        },
+        "source": "string",
+        "excludedBlockIds?": [
+          "string"
+        ]
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "results": [
+        {
+          "id": "0e0edda7-13ac-4977-8e78-58f0056adece",
+          "highlight": {
+            "text": "<gzkNfoUU>deneme</gzkNfoUU> metni: nehir kenarında bir ev",
+            "pathText": "<gzkNfoUU>deneme</gzkNfoUU> <gzkNfoUU>deneme</gzkNfoUU> C arama <gzkNfoUU>deneme</gzkNfoUU> C nehir",
+            "title": "<gzkNfoUU>deneme</gzkNfoUU> C nehir"
+          },
+          "highlightBlockId": "0e0e7749-d7df-49b0-81c3-4c8686a94ea8",
+          "highlights": {
+            "textHighlights": [
+              {
+                "highlightedText": "<gzkNfoUU>deneme</gzkNfoUU> metni: nehir kenarında bir ev",
+                "highlightBlockId": "0e0e7749-d7df-49b0-81c3-4c8686a94ea8",
+                "relevanceRankES": 0
+              },
+              {
+                "highlightedText": "<gzkNfoUU>deneme</gzkNfoUU> ikinci satır",
+                "highlightBlockId": "0e0e1ed4-af4d-4e3d-8635-c6552fae9989",
+                "relevanceRankES": 1
+              }
+            ],
+            "pathTextHighlight": "<gzkNfoUU>deneme</gzkNfoUU> <gzkNfoUU>deneme</gzkNfoUU> C arama <gzkNfoUU>deneme</gzkNfoUU> C nehir",
+            "titleHighlight": "<gzkNfoUU>deneme</gzkNfoUU> C nehir"
+          },
+          "score": 79.71455,
+          "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+          "sources": [
+            "es"
+          ],
+          "analytics": {
+            "pageViews": {},
+            "uniquePageViews": {}
+          },
+          "isSurrogateCollection": false,
+          "badges": []
+        },
+        {
+          "id": "0e0ef29d-9805-4d26-8bee-d76b02f6a11f",
+          "highlight": {
+            "text": "<gzkNfoUU>deneme</gzkNfoUU> dağ yolu, nehir de var",
+            "pathText": "<gzkNfoUU>deneme</gzkNfoUU> <gzkNfoUU>deneme</gzkNfoUU> C arama <gzkNfoUU>deneme</gzkNfoUU> C dağ",
+            "title": "<gzkNfoUU>deneme</gzkNfoUU> C dağ"
+          },
+          "highlightBlockId": "0e0ef93c-a323-4d6e-8496-4c545ba43806",
+          "highlights": {
+            "textHighlights": [
+              {
+                "highlightedText": "<gzkNfoUU>deneme</gzkNfoUU> dağ yolu, nehir de var",
+                "highlightBlockId": "0e0ef93c-a323-4d6e-8496-4c545ba43806",
+                "relevanceRankES": 0
+              }
+            ],
+            "pathTextHighlight": "<gzkNfoUU>deneme</gzkNfoUU> <gzkNfoUU>deneme</gzkNfoUU> C arama <gzkNfoUU>deneme</gzkNfoUU> C dağ",
+            "titleHighlight": "<gzkNfoUU>deneme</gzkNfoUU> C dağ"
+          },
+          "score": 74.053185,
+          "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+          "sources": [
+            "es"
+          ],
+          "analytics": {
+            "pageViews": {},
+            "uniquePageViews": {}
+          },
+          "isSurrogateCollection": false,
+          "badges": []
+        },
+        {
+          "id": "0e0eb3f0-d311-4242-816a-a909d84340b6",
+          "highlight": {
+            "text": "<gzkNfoUU>deneme</gzkNfoUU> C nehir",
+            "pathText": "<gzkNfoUU>deneme</gzkNfoUU> <gzkNfoUU>deneme</gzkNfoUU> C arama",
+            "title": "<gzkNfoUU>deneme</gzkNfoUU> C arama"
+          },
+          "highlightBlockId": "0e0edda7-13ac-4977-8e78-58f0056adece",
+          "highlights": {
+            "textHighlights": [
+              {
+                "highlightedText": "<gzkNfoUU>deneme</gzkNfoUU> C nehir",
+                "highlightBlockId": "0e0edda7-13ac-4977-8e78-58f0056adece",
+                "relevanceRankES": 0
+              },
+              {
+                "highlightedText": "<gzkNfoUU>deneme</gzkNfoUU> C dağ",
+                "highlightBlockId": "0e0ef29d-9805-4d26-8bee-d76b02f6a11f",
+                "relevanceRankES": 1
+              },
+              {
+                "highlightedText": "<gzkNfoUU>deneme</gzkNfoUU> C liste",
+                "highlightBlockId": "0e0ebba4-7278-4c87-891a-06ee6aa9c7f6",
+                "relevanceRankES": 2
+              }
+            ],
+            "pathTextHighlight": "<gzkNfoUU>deneme</gzkNfoUU> <gzkNfoUU>deneme</gzkNfoUU> C arama",
+            "titleHighlight": "<gzkNfoUU>deneme</gzkNfoUU> C arama"
+          },
+          "score": 39.894707,
+          "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+          "sources": [
+            "es"
+          ],
+          "analytics": {
+            "pageViews": {},
+            "uniquePageViews": {}
+          },
+          "isSurrogateCollection": false,
+          "badges": []
+        },
+        {
+          "id": "0e0ecf28-b268-4cb1-8c3f-31ec6d00ab1b",
+          "highlight": {
+            "pathText": "<gzkNfoUU>deneme</gzkNfoUU> <gzkNfoUU>deneme</gzkNfoUU> C arama <gzkNfoUU>deneme</gzkNfoUU> C liste <gzkNfoUU>deneme</gzkNfoUU> C satır",
+            "title": "<gzkNfoUU>deneme</gzkNfoUU> C satır"
+          },
+          "highlights": {
+            "textHighlights": [],
+            "pathTextHighlight": "<gzkNfoUU>deneme</gzkNfoUU> <gzkNfoUU>deneme</gzkNfoUU> C arama <gzkNfoUU>deneme</gzkNfoUU> C liste <gzkNfoUU>deneme</gzkNfoUU> C satır",
+            "titleHighlight": "<gzkNfoUU>deneme</gzkNfoUU> C satır"
+          },
+          "score": 39.09737,
+          "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+          "sources": [
+            "es"
+          ],
+          "analytics": {
+            "pageViews": {},
+            "uniquePageViews": {}
+          },
+          "isSurrogateCollection": false,
+          "badges": []
+        },
+        {
+          "id": "0e0ebba4-7278-4c87-891a-06ee6aa9c7f6",
+          "highlight": {
+            "pathText": "<gzkNfoUU>deneme</gzkNfoUU> <gzkNfoUU>deneme</gzkNfoUU> C arama <gzkNfoUU>deneme</gzkNfoUU> C liste",
+            "title": "<gzkNfoUU>deneme</gzkNfoUU> C liste"
+          },
+          "highlights": {
+            "textHighlights": [],
+            "pathTextHighlight": "<gzkNfoUU>deneme</gzkNfoUU> <gzkNfoUU>deneme</gzkNfoUU> C arama <gzkNfoUU>deneme</gzkNfoUU> C liste",
+            "titleHighlight": "<gzkNfoUU>deneme</gzkNfoUU> C liste"
+          },
+          "score": 38.749664,
+          "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+          "sources": [
+            "es"
+          ],
+          "analytics": {
+            "pageViews": {},
+            "uniquePageViews": {}
+          },
+          "collectionId": "0e0eb923-b3bc-4c36-876e-b70552708f25",
+          "isSurrogateCollection": false,
+          "badges": [
+            {
+              "type": "is_collection",
+              "properties": {},
+              "label": "Örnek 1"
+            }
+          ]
+        }
+      ],
+      "total": 5,
+      "recordMap": {
+        "__version__": 3,
+        "block": {
+          "0e0edda7-13ac-4977-8e78-58f0056adece": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "id": "0e0edda7-13ac-4977-8e78-58f0056adece",
+                "version": 6,
+                "type": "page",
+                "properties": {
+                  "title": [
+                    [
+                      "deneme C nehir"
+                    ]
+                  ]
+                },
+                "content": [
+                  "0e0e7749-d7df-49b0-81c3-4c8686a94ea8",
+                  "0e0e1ed4-af4d-4e3d-8635-c6552fae9989"
+                ],
+                "created_time": 1767297518366,
+                "last_edited_time": 1767297518367,
+                "parent_id": "0e0eb3f0-d311-4242-816a-a909d84340b6",
+                "parent_table": "block",
+                "alive": true,
+                "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4"
+              },
+              "role": "editor"
+            }
+          },
+          "0e0eb3f0-d311-4242-816a-a909d84340b6": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "id": "0e0eb3f0-d311-4242-816a-a909d84340b6",
+                "version": 6,
+                "type": "page",
+                "properties": {
+                  "title": [
+                    [
+                      "deneme C arama"
+                    ]
+                  ]
+                },
+                "content": [
+                  "0e0edda7-13ac-4977-8e78-58f0056adece",
+                  "0e0ef29d-9805-4d26-8bee-d76b02f6a11f",
+                  "0e0ebba4-7278-4c87-891a-06ee6aa9c7f6"
+                ],
+                "created_time": 1767296380018,
+                "last_edited_time": 1767296380019,
+                "parent_id": "0e0ee10f-8f9f-4b66-8422-1107ca90b343",
+                "parent_table": "block",
+                "alive": true,
+                "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4"
+              },
+              "role": "editor"
+            }
+          },
+          "0e0ee10f-8f9f-4b66-8422-1107ca90b343": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "id": "0e0ee10f-8f9f-4b66-8422-1107ca90b343",
+                "version": 49,
+                "type": "page",
+                "properties": {
+                  "title": [
+                    [
+                      "deneme"
+                    ]
+                  ]
+                },
+                "content": [
+                  "0e0e2fd1-808b-4415-8f41-56ae7967bad1",
+                  "0e0e62d0-997e-47b1-807d-bbc24b11646b",
+                  "0e0e4387-2ac2-4889-82ad-bbc894b1f10e",
+                  "0e0ecc9c-f917-42c7-88e5-7d9708cb43b8"
+                ],
+                "created_time": 1767295243672,
+                "last_edited_time": 1767297089832,
+                "parent_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                "parent_table": "space",
+                "alive": true,
+                "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4"
+              },
+              "role": "editor"
+            }
+          },
+          "0e0ef29d-9805-4d26-8bee-d76b02f6a11f": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "id": "0e0ef29d-9805-4d26-8bee-d76b02f6a11f",
+                "version": 6,
+                "type": "page",
+                "properties": {
+                  "title": [
+                    [
+                      "deneme C dağ"
+                    ]
+                  ]
+                },
+                "content": [
+                  "0e0ef93c-a323-4d6e-8496-4c545ba43806"
+                ],
+                "created_time": 1767297518366,
+                "last_edited_time": 1767297518368,
+                "parent_id": "0e0eb3f0-d311-4242-816a-a909d84340b6",
+                "parent_table": "block",
+                "alive": true,
+                "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4"
+              },
+              "role": "editor"
+            }
+          },
+          "0e0ecf28-b268-4cb1-8c3f-31ec6d00ab1b": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "id": "0e0ecf28-b268-4cb1-8c3f-31ec6d00ab1b",
+                "version": 6,
+                "type": "page",
+                "properties": {
+                  "title": [
+                    [
+                      "deneme C satır"
+                    ]
+                  ]
+                },
+                "created_time": 1767297532118,
+                "last_edited_time": 1767297532119,
+                "parent_id": "0e0eb923-b3bc-4c36-876e-b70552708f25",
+                "parent_table": "collection",
+                "alive": true,
+                "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4"
+              },
+              "role": "editor"
+            }
+          },
+          "0e0ebba4-7278-4c87-891a-06ee6aa9c7f6": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "id": "0e0ebba4-7278-4c87-891a-06ee6aa9c7f6",
+                "version": 3,
+                "type": "collection_view_page",
+                "properties": {
+                  "title": [
+                    [
+                      "deneme C liste"
+                    ]
+                  ]
+                },
+                "collection_id": "0e0eb923-b3bc-4c36-876e-b70552708f25",
+                "created_time": 1767297523320,
+                "last_edited_time": 1767297523321,
+                "parent_id": "0e0eb3f0-d311-4242-816a-a909d84340b6",
+                "parent_table": "block",
+                "alive": true,
+                "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4"
+              },
+              "role": "editor"
+            }
+          }
+        },
+        "collection": {
+          "0e0eb923-b3bc-4c36-876e-b70552708f25": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "id": "0e0eb923-b3bc-4c36-876e-b70552708f25",
+                "version": 3,
+                "name": [
+                  [
+                    "deneme C liste"
+                  ]
+                ],
+                "parent_id": "0e0ebba4-7278-4c87-891a-06ee6aa9c7f6",
+                "parent_table": "block",
+                "alive": true,
+                "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4"
+              },
+              "role": "editor"
+            }
+          }
+        }
+      },
+      "trackEventProperties": {
+        "query": {
+          "query": "deneme",
+          "filters": {
+            "requireEditPermissions": false,
+            "isDeletedOnly": false,
+            "includePublicPagesWithoutExplicitAccess": false,
+            "includeOnlyPermanentlyDeletedPages": false,
+            "includeOnlyVerifiedPages": false
+          },
+          "type": "Örnek 24"
+        },
+        "queryLength": 6,
+        "queryTokensNaive": 1,
+        "truncatedQueryLength": 7,
+        "truncatedQueryTokensNaive": 1,
+        "workspaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+        "took": 20,
+        "totalTook": 63,
+        "allTimings": {
+          "total": 63,
+          "getSpaceId": 0,
+          "queryContext": 18,
+          "addVectorRecall": 0,
+          "searchDocuments": 26,
+          "recallStageFinished": 27,
+          "permissionsLoaded": 19,
+          "filterDocuments": 0,
+          "highlightedResults": 0,
+          "searchServiceDone": 0
+        },
+        "indexAlias": "block",
+        "language": "en",
+        "searchExperiments": {
+          "search-mentions-models": ""
+        },
+        "resultIds": [
+          "0e0edda7-13ac-4977-8e78-58f0056adece",
+          "0e0ef29d-9805-4d26-8bee-d76b02f6a11f",
+          "0e0eb3f0-d311-4242-816a-a909d84340b6",
+          "0e0ecf28-b268-4cb1-8c3f-31ec6d00ab1b",
+          "0e0ebba4-7278-4c87-891a-06ee6aa9c7f6"
+        ],
+        "resultDepths": [
+          4,
+          4,
+          3,
+          6,
+          4
+        ],
+        "queryType": "Örnek 24",
+        "requestSource": "quick_find_input_change",
+        "countryCodeFromIp": "Örnek 25",
+        "inUseFilters": [
+          "ancestors"
+        ]
+      },
+      "clusterInfo": {
+        "isFullPageIndexing": true
+      }
+    },
+    "shape": {
+      "results": [
+        {
+          "id": "string",
+          "highlight": {
+            "text?": "string",
+            "pathText": "string",
+            "title": "string"
+          },
+          "highlightBlockId?": "string",
+          "highlights": {
+            "textHighlights": [
+              {
+                "highlightedText": "string",
+                "highlightBlockId": "string",
+                "relevanceRankES": "number"
+              }
+            ],
+            "pathTextHighlight": "string",
+            "titleHighlight": "string"
+          },
+          "score": "number",
+          "spaceId": "string",
+          "sources": [
+            "string"
+          ],
+          "analytics": {
+            "pageViews": {},
+            "uniquePageViews": {}
+          },
+          "isSurrogateCollection": "boolean",
+          "badges": [
+            {
+              "type": "string",
+              "properties": {},
+              "label": "string"
+            }
+          ],
+          "collectionId?": "string"
+        }
+      ],
+      "total": "number",
+      "recordMap": {
+        "__version__": "number",
+        "block": {
+          "*": {
+            "spaceId": "string",
+            "value": {
+              "value": {
+                "id": "string",
+                "version": "number",
+                "type": "string",
+                "properties": {
+                  "*": [
+                    [
+                      "string"
+                    ]
+                  ]
+                },
+                "content?": [
+                  "string"
+                ],
+                "created_time": "number",
+                "last_edited_time": "number",
+                "parent_id": "string",
+                "parent_table": "string",
+                "alive": "boolean",
+                "space_id": "string",
+                "collection_id?": "string"
+              },
+              "role": "string"
+            }
+          }
+        },
+        "collection": {
+          "*": {
+            "spaceId": "string",
+            "value": {
+              "value": {
+                "id": "string",
+                "version": "number",
+                "name": [
+                  [
+                    "string"
+                  ]
+                ],
+                "parent_id": "string",
+                "parent_table": "string",
+                "alive": "boolean",
+                "space_id": "string"
+              },
+              "role": "string"
+            }
+          }
+        }
+      },
+      "trackEventProperties": {
+        "query": {
+          "query": "string",
+          "filters": {
+            "requireEditPermissions": "boolean",
+            "isDeletedOnly": "boolean",
+            "includePublicPagesWithoutExplicitAccess": "boolean",
+            "includeOnlyPermanentlyDeletedPages": "boolean",
+            "includeOnlyVerifiedPages": "boolean"
+          },
+          "type": "string"
+        },
+        "queryLength": "number",
+        "queryTokensNaive": "number",
+        "truncatedQueryLength": "number",
+        "truncatedQueryTokensNaive": "number",
+        "workspaceId": "string",
+        "took": "number",
+        "totalTook": "number",
+        "allTimings": {
+          "total": "number",
+          "getSpaceId": "number",
+          "queryContext": "number",
+          "addVectorRecall": "number",
+          "searchDocuments": "number",
+          "recallStageFinished": "number",
+          "permissionsLoaded": "number",
+          "filterDocuments": "number",
+          "highlightedResults": "number",
+          "searchServiceDone": "number"
+        },
+        "indexAlias": "string",
+        "language": "string",
+        "searchExperiments": {
+          "search-mentions-models": "string"
+        },
+        "resultIds": [
+          "string"
+        ],
+        "resultDepths": [
+          "number"
+        ],
+        "queryType": "string",
+        "requestSource": "string",
+        "countryCodeFromIp": "string",
+        "inUseFilters": [
+          "string"
+        ]
+      },
+      "clusterInfo": {
+        "isFullPageIndexing": "boolean"
+      }
+    }
+  }
+}

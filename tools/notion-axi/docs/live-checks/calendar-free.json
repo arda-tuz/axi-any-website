@@ -1,0 +1,40 @@
+{
+  "live_check_version": 1,
+  "row": "calendar-free",
+  "command": [
+    "notion-axi",
+    "calendar",
+    "free",
+    "<day>"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "mcp"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 311,
+    "lines": 7,
+    "sha256": "d5bb259c8ed9bdfda1bde1a2b27261d6bcef2d742336a92758f98cd10a3831bc",
+    "shape": {
+      "view": "string",
+      "as_of": "string",
+      "time_zone": "string",
+      "count": "string",
+      "gaps": [
+        {
+          "day": "string",
+          "free": "string",
+          "long": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "fixture_version": 1,
+  "id": "rest-comment-create",
+  "feature": "comment: comment add",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://api.notion.com",
+    "path": "/v1/comments",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type",
+      "notion-version"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "parent?": {
+          "block_id": "string"
+        },
+        "discussion_id?": "string",
+        "markdown": "string",
+        "attachments?": [
+          {
+            "file_upload_id": "string"
+          }
+        ]
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "object": "comment",
+      "id": "0e0ef1f3-ed7c-4eac-8056-867ca17d41fa",
+      "parent": {
+        "type": "page_id",
+        "page_id": "0e0e53e5-7149-4fff-8b5a-4a5ec8a792dd"
+      },
+      "discussion_id": "0e0ef29e-9aa6-4fde-8acf-17e78565c467",
+      "created_time": "2026-12-24T20:17:00.000Z",
+      "last_edited_time": "2026-12-24T20:17:00.000Z",
+      "created_by": {
+        "object": "user",
+        "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+      },
+      "rich_text": [
+        {
+          "type": "text",
+          "text": {
+            "content": "deneme fresh",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "deneme fresh",
+          "href": null
+        }
+      ],
+      "display_name": {
+        "type": "user",
+        "resolved_name": "Örnek 1"
+      },
+      "original_content_deleted": false,
+      "has_pending_attachments": false,
+      "attachments": [
+        {
+          "category": "productivity",
+          "file": {
+            "url": "https://prod-files-secure.s3.us-west-2.amazonaws.com/0e0e18de-293e-4f2a-8292-b63833aea3a4/0e0ed6d0-d191-4c00-8a55-aad1e44817d6/deneme.csv?X-Amz-Algorithm=x&X-Amz-Content-Sha256=x&X-Amz-Credential=x&X-Amz-Date=x&X-Amz-Expires=x&X-Amz-Security-Token=x&X-Amz-Signature=x&X-Amz-SignedHeaders=x&x-amz-checksum-mode=x&x-id=GetObject&x-notion-signing-id=8ea16c8b0d4c038f&x-notion-source=api",
+            "expiry_time": "2026-12-24T21:17:04.501Z"
+          }
+        }
+      ],
+      "request_id": "0e0e1e59-d22c-4153-8bb2-c9e6f4b95160"
+    },
+    "shape": {
+      "object": "string",
+      "id": "string",
+      "parent": {
+        "type": "string",
+        "page_id": "string"
+      },
+      "discussion_id": "string",
+      "created_time": "string",
+      "last_edited_time": "string",
+      "created_by": {
+        "object": "string",
+        "id": "string"
+      },
+      "rich_text": [
+        {
+          "type": "string",
+          "text": {
+            "content": "string",
+            "link": "null"
+          },
+          "annotations": {
+            "bold": "boolean",
+            "italic": "boolean",
+            "strikethrough": "boolean",
+            "underline": "boolean",
+            "code": "boolean",
+            "color": "string"
+          },
+          "plain_text": "string",
+          "href": "null"
+        }
+      ],
+      "display_name": {
+        "type": "string",
+        "resolved_name": "string"
+      },
+      "original_content_deleted": "boolean",
+      "has_pending_attachments": "boolean",
+      "attachments": [
+        {
+          "category": "string",
+          "file": {
+            "url": "string",
+            "expiry_time": "string"
+          }
+        }
+      ],
+      "request_id": "string"
+    }
+  }
+}

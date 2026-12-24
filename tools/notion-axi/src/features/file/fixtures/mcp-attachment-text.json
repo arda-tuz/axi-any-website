@@ -1,0 +1,82 @@
+{
+  "fixture_version": 1,
+  "id": "mcp-attachment-text",
+  "feature": "file: file text",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://mcp.notion.com",
+    "path": "/mcp",
+    "query": {},
+    "discriminator": {
+      "in": "body",
+      "key": "params.name",
+      "value": "notion-download-attachment"
+    },
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "jsonrpc": "string",
+        "id": "number",
+        "params": {
+          "name": "string",
+          "arguments": {
+            "file_upload_id": "string"
+          }
+        },
+        "method": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"file_upload_id\": \"0e0e3621-0ba0-4db1-86f1-4855b2e71bd1\", \"filename\": \"deneme.csv\", \"content_type\": \"text/csv\", \"content_length\": 8, \"content\": \"a,b\\n1,2\\n\"}"
+          }
+        ],
+        "structuredContent": {
+          "file_upload_id": "0e0e3621-0ba0-4db1-86f1-4855b2e71bd1",
+          "filename": "deneme.csv",
+          "content_type": "text/csv",
+          "content_length": 8,
+          "content": "a,b\n1,2\n"
+        }
+      },
+      "jsonrpc": "2.0",
+      "id": 1
+    },
+    "shape": {
+      "result": {
+        "content": [
+          {
+            "type": "string",
+            "text": "string"
+          }
+        ],
+        "structuredContent": {
+          "file_upload_id": "string",
+          "filename": "string",
+          "content_type": "string",
+          "content_length": "number",
+          "content": "string"
+        }
+      },
+      "jsonrpc": "string",
+      "id": "number"
+    }
+  }
+}

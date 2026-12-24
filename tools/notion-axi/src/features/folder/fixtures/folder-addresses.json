@@ -1,0 +1,55 @@
+{
+  "fixture_version": 1,
+  "id": "folder-addresses",
+  "feature": "folder: folder get",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/getSignedFileUrls",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie",
+      "x-notion-space-id"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "urls": [
+          {
+            "url": "string",
+            "download": "boolean",
+            "downloadName": "string",
+            "permissionRecord": {
+              "table": "string",
+              "id": "string",
+              "spaceId": "string"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "signedUrls": [
+        "https://file.notion.com/f/f/0e0e18de-293e-4f2a-8292-b63833aea3a4/0e0eee74-3244-4781-867a-24e3a194ade2/deneme.csv?table=block&id=0e0e282b-f5f6-4a66-8adb-0b45a4c82d4e&spaceId=0e0e18de-293e-4f2a-8292-b63833aea3a4&expirationTimestamp=x&signature=x&download=true&downloadName=deneme.csv",
+        "https://file.notion.com/f/f/0e0e18de-293e-4f2a-8292-b63833aea3a4/0e0ec453-18df-49cd-8cca-d0235f7417fc/deneme_resim_.png?table=block&id=0e0e3c08-ae1f-4475-8a10-835e53174b47&spaceId=0e0e18de-293e-4f2a-8292-b63833aea3a4&expirationTimestamp=x&signature=x&download=true&downloadName=deneme_resim_.png"
+      ]
+    },
+    "shape": {
+      "signedUrls": [
+        "string"
+      ]
+    }
+  }
+}

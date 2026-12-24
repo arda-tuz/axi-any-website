@@ -1,0 +1,125 @@
+{
+  "fixture_version": 1,
+  "id": "import-clip",
+  "feature": "import: import web",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/addWebClipperURLs",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie",
+      "x-notion-space-id"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "type": "string",
+        "blockId": "string",
+        "property": "string",
+        "items": [
+          {
+            "url": "string",
+            "title": "string"
+          }
+        ],
+        "from": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "parentBlock": {
+        "record": {
+          "table": "block",
+          "type": "page",
+          "id": "0e0e005b-1a0c-4a76-8418-676dd95c74ab",
+          "role": "editor",
+          "name": "deneme F takvim",
+          "created_time": 1767296381155,
+          "last_edited_time": 1767297356659,
+          "ownership": "shared"
+        },
+        "ancestors": [
+          {
+            "table": "block",
+            "type": "page",
+            "id": "0e0ee10f-8f9f-4b66-8422-1107ca90b343",
+            "role": "editor",
+            "name": "deneme",
+            "created_time": 1767295243672,
+            "last_edited_time": 1767297089832,
+            "ownership": "private"
+          }
+        ]
+      },
+      "createdBlockIds": [
+        "0e0ecbad-2a1a-40c1-82c9-8ee47d444f76"
+      ],
+      "childrenBlockIds": [
+        [
+          "0e0e8107-fe06-47a0-8a82-66aef787ea7d",
+          "0e0edbde-ae5c-4bc9-8788-e4e7ccd5f0bd"
+        ]
+      ],
+      "extractContentTaskOutputs": [
+        {
+          "blockId": "0e0ecbad-2a1a-40c1-82c9-8ee47d444f76",
+          "outputKey": "0e0ea834-0fdb-496b-809e-168e7ecd5e56",
+          "cellId": "prod-main-usw2-0001"
+        }
+      ]
+    },
+    "shape": {
+      "parentBlock": {
+        "record": {
+          "table": "string",
+          "type": "string",
+          "id": "string",
+          "role": "string",
+          "name": "string",
+          "created_time": "number",
+          "last_edited_time": "number",
+          "ownership": "string"
+        },
+        "ancestors": [
+          {
+            "table": "string",
+            "type": "string",
+            "id": "string",
+            "role": "string",
+            "name": "string",
+            "created_time": "number",
+            "last_edited_time": "number",
+            "ownership": "string"
+          }
+        ]
+      },
+      "createdBlockIds": [
+        "string"
+      ],
+      "childrenBlockIds": [
+        [
+          "string"
+        ]
+      ],
+      "extractContentTaskOutputs": [
+        {
+          "blockId": "string",
+          "outputKey": "string",
+          "cellId": "string"
+        }
+      ]
+    }
+  }
+}

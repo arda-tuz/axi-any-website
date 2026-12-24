@@ -1,0 +1,34 @@
+{
+  "live_check_version": 1,
+  "row": "context-self",
+  "command": [
+    "notion-axi",
+    "context",
+    "--self"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 0,
+  "hosts": [
+    "mcp"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 511,
+    "lines": 8,
+    "sha256": "d989fc7fe8ee9bac647be8908ffe4277dabb3fca1ebcf051872c4132e46e9b14",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "as_of": "string",
+      "user": "string",
+      "workspace": "string",
+      "tools": {
+        "plan_required": "string",
+        "available_with_limit": "string"
+      }
+    }
+  }
+}

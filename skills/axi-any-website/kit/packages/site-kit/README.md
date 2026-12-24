@@ -192,8 +192,10 @@ tokens: {
 
 `send` is `{ header, prefix? }`, `{ query }` or `{ body }`; `on` is `"all"` (default) or `"writes"`; `hosts` lists
 the host aliases that get it (default: the main origin only); `refresh.from` is `"cookie"` (the value of a
-cookie; `make: (value) => string` works the token out from it, anew for each request, where the page's own program does the same), `"page"` (a pattern on a page), `"operation"` (a member of an operation's answer) or `"import"` (only
-`auth import` can supply it); `ttlSeconds` renews it by age. When the `tokenRejected` hook names a token, it is
+cookie; `make: (value) => string` works the token out from it, anew for each request, where the page's own program does the same), `"page"` (a pattern on a page), `"operation"` (a member of an operation's answer), `"import"` (only
+`auth import` can supply it) or `"program"` (`value: ({ site, force }) => Promise<string>`, the site's own code: for an official API
+beside the page, with a key store or an OAuth grant of its own; it renews a grant that changes with each use under `withLock(site, name, work)`);
+`ttlSeconds` renews it by age. When the `tokenRejected` hook names a token, it is
 fetched again and the request is sent once more.
 
 A session is taken from a signed-in browser, so nobody types a password. Some sites exchange the cookies in the browser every few
@@ -210,6 +212,11 @@ minutes, and the copy dies. When the site refuses a session that came from a bro
 The browser's database is opened read-only where it lies and never copied; Chromium values are decrypted
 with the key the desktop keyring holds for that browser (`secret-tool`, else `kwallet-query`). A value whose
 encryption this version does not know is left out. No cookie value or key is printed.
+
+An official API or an MCP server on another host is one more entry in `hosts` with a token of its own (`hosts: ["mcp"]` in the token). A JSON-RPC
+operation puts the caller's values below another member with a dotted `paramsKey` (`rpc("/mcp", "tools/call", { paramsKey: "params.arguments",
+fixed: { body: { params: { name: "search" } } }, discriminator: { in: "body", key: "params.name", value: "search" } })`), and an answer sent as
+`text/event-stream` is read as the last JSON event in it. `{+name}` in a path takes a path of several segments as it is.
 
 ## Feature groups and rows
 

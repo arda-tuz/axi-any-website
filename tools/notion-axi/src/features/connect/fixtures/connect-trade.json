@@ -1,0 +1,48 @@
+{
+  "fixture_version": 1,
+  "id": "connect-trade",
+  "feature": "connect: connect-trade",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://mcp.notion.com",
+    "path": "/token",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "form",
+      "shape": {
+        "grant_type": "string",
+        "code": "string",
+        "redirect_uri": "string",
+        "client_id": "string",
+        "code_verifier": "string",
+        "resource": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "access_token": "example-access",
+      "refresh_token": "example-refresh",
+      "token_type": "bearer",
+      "expires_in": 28800
+    },
+    "shape": {
+      "access_token": "string",
+      "refresh_token": "string",
+      "token_type": "string",
+      "expires_in": "number"
+    }
+  }
+}

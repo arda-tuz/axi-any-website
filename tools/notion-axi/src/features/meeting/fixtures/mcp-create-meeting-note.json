@@ -1,0 +1,96 @@
+{
+  "fixture_version": 1,
+  "id": "mcp-create-meeting-note",
+  "feature": "meeting: meeting create",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://mcp.notion.com",
+    "path": "/mcp",
+    "query": {},
+    "discriminator": {
+      "in": "body",
+      "key": "params.name",
+      "value": "notion-create-meeting-note"
+    },
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "jsonrpc": "string",
+        "id": "number",
+        "params": {
+          "name": "string",
+          "arguments": {
+            "parent?": {
+              "type": "string",
+              "url": "string"
+            },
+            "title?": "string",
+            "content?": "string",
+            "calendarEvent?": {
+              "calendar": {
+                "accountId": "string",
+                "calendarId": "string"
+              },
+              "eventId": "string"
+            }
+          }
+        },
+        "method": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"status\":\"created\",\"url\":\"https://app.notion.com/p/0e0e26db55c944db819f989cd23dcfa3\",\"parent\":{\"type\":\"page\",\"url\":\"https://app.notion.com/p/0e0e005b1a0c4a768418676dd95c74ab\"}}"
+          }
+        ],
+        "structuredContent": {
+          "status": "created",
+          "url": "https://app.notion.com/p/0e0e26db55c944db819f989cd23dcfa3",
+          "parent": {
+            "type": "page",
+            "url": "https://app.notion.com/p/0e0e005b1a0c4a768418676dd95c74ab"
+          }
+        }
+      },
+      "jsonrpc": "2.0",
+      "id": 1
+    },
+    "shape": {
+      "result": {
+        "content": [
+          {
+            "type": "string",
+            "text": "string"
+          }
+        ],
+        "structuredContent": {
+          "status": "string",
+          "url": "string",
+          "parent": {
+            "type": "string",
+            "url": "string"
+          }
+        }
+      },
+      "jsonrpc": "string",
+      "id": "number"
+    }
+  }
+}

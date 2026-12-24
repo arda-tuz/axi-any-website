@@ -1,0 +1,40 @@
+{
+  "live_check_version": 1,
+  "row": "history-times",
+  "command": [
+    "notion-axi",
+    "history",
+    "times",
+    "<page>"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 3,
+  "writes": 0,
+  "hosts": [
+    "main",
+    "mcp"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 993,
+    "lines": 24,
+    "sha256": "f0076a1252fb30bc9d359b5aaa4d6fbd149d47405fcb3b8e7c4117e9014f0c55",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "as_of": "string",
+      "count": "string",
+      "showing": "string",
+      "open": "string",
+      "versions": [
+        {
+          "time": "string",
+          "by": "string",
+          "blocks": "number"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "fixture_version": 1,
+  "id": "rest-upload",
+  "feature": "file: file show",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "GET",
+    "origin": "https://api.notion.com",
+    "path": "/v1/file_uploads/{id}",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "authorization",
+      "notion-version"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "none",
+      "shape": null
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "object": "file_upload",
+      "id": "0e0e161d-fd29-4d2e-8a28-d550721e12a2",
+      "created_time": "2026-12-24T20:17:00.000Z",
+      "created_by": {
+        "id": "0e0ea59a-70b7-47cf-852d-cc039f361b66",
+        "type": "bot"
+      },
+      "last_edited_time": "2026-12-24T20:17:00.000Z",
+      "expiry_time": null,
+      "in_trash": false,
+      "status": "uploaded",
+      "filename": "deneme_resim_.png",
+      "content_type": "image/png",
+      "content_length": 100,
+      "request_id": "0e0eec29-9d89-4336-8571-34d44df53e67"
+    },
+    "shape": {
+      "object": "string",
+      "id": "string",
+      "created_time": "string",
+      "created_by": {
+        "id": "string",
+        "type": "string"
+      },
+      "last_edited_time": "string",
+      "expiry_time": "null",
+      "in_trash": "boolean",
+      "status": "string",
+      "filename": "string",
+      "content_type": "string",
+      "content_length": "number",
+      "request_id": "string"
+    }
+  }
+}

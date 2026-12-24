@@ -1,0 +1,100 @@
+{
+  "fixture_version": 1,
+  "id": "task-output",
+  "feature": "page: page export",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/syncRecordValuesMain",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie",
+      "x-notion-space-id"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "requests": [
+          {
+            "pointer": {
+              "table": "string",
+              "id": "string",
+              "spaceId": "string"
+            },
+            "version": "number"
+          }
+        ]
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "recordMap": {
+        "__version__": 3,
+        "task_output": {
+          "0e0e4630-4b62-4432-8490-5b5180da86f8": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "createdAt": 1767298349754,
+                "created_by_id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                "created_by_table": "notion_user",
+                "eventName": "Örnek 1",
+                "expireAt": 1798747949,
+                "id": "0e0e4630-4b62-4432-8490-5b5180da86f8",
+                "lifecycle": "in_progress",
+                "owner_space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                "updatedAt": 1767298349959,
+                "version": 2,
+                "value": {
+                  "exportedCount": 1,
+                  "type": "progress"
+                }
+              },
+              "role": "reader"
+            }
+          }
+        }
+      }
+    },
+    "shape": {
+      "recordMap": {
+        "__version__": "number",
+        "task_output": {
+          "*": {
+            "spaceId": "string",
+            "value": {
+              "value": {
+                "createdAt": "number",
+                "created_by_id": "string",
+                "created_by_table": "string",
+                "eventName": "string",
+                "expireAt": "number",
+                "id": "string",
+                "lifecycle": "string",
+                "owner_space_id": "string",
+                "updatedAt": "number",
+                "version": "number",
+                "value": {
+                  "exportedCount": "number",
+                  "type": "string"
+                }
+              },
+              "role": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

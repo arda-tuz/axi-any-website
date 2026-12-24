@@ -1,0 +1,12 @@
+{
+  "allow": [
+    {
+      "fixture": "notifications",
+      "key": "body.filterTypes",
+      "kind": "extra",
+      "reason": "The filter of the inbox (mentions, comments); in the code of the page and tried live. The fixture was recorded without it."
+    }
+  ],
+  "unused": [],
+  "unbacked": []
+}

@@ -44,7 +44,7 @@ export const SAFETY: readonly string[] = [
 const cell = (text: string): string => text.replace(/\|/g, "\\|").replace(/\n/g, " ");
 
 // The left-out flags are said once for all commands, above or below each table.
-const usageWithFlags = (bin: string, command: IndexedCommand): string => fullUsage(bin, command.spec, command.builtin ? [] : ["dry-run", "diff", "script"]);
+const usageWithFlags = (bin: string, command: IndexedCommand): string => fullUsage(bin, command.spec, command.builtin ? [] : ["dry-run", "diff", "script", "chrome"]);
 
 /** Where the usage skill lists a command: by its kind, and the ones that always hand over to a browser in a table of their own. */
 type Section = "read" | "write" | "setup" | "hands over";
@@ -71,6 +71,8 @@ function names(bin: string, index: CommandIndex, kind: Section): string {
 function exceptions(bin: string, index: CommandIndex): string {
   const said = ["dry-run", "diff"].flatMap((flag) => {
     const lacking = index.leaves.filter((c) => c.kind === "write" && !c.spec.handsOver && !c.spec.flags?.some((f) => f.name === flag)).map((c) => `\`${bin} ${c.path}\``);
+    // A long list of names is in the way of the text around it, and `--help` of each command says the same.
+    if (lacking.length > 12) return [`${lacking.length} of them have no \`--${flag}\`, and their \`--help\` does not name it`];
     return lacking.length ? [`${lacking.join(", ")} ${lacking.length === 1 ? "has" : "have"} no \`--${flag}\``] : [];
   });
   return said.length ? `; ${said.join("; ")}` : "";
@@ -198,7 +200,7 @@ ${handsOver ? `## Commands that hand over to a browser
 ${site.name} takes these from its own page only. Each checks the input, ${preparing.length ? "" : "changes nothing, "}and ends with exit code 1 and \`code: NEEDS_BROWSER\`. ${preparing.length ? `They change nothing, except: ${preparing.map((c) => `\`${bin} ${c.path}\` ${c.spec.prepares}`).join("; ")}. Those change state before they hand over, so run them only when the user asked; \`--dry-run\` prints that request and does not send it. ` : ""}The way through is two calls:
 
 1. The command. It prints \`page\`, \`steps\` and, when it has one, \`batch\`.
-2. \`batch\`, word for word, as the \`actions\` of ONE \`browser_batch\` call, in the browser that is signed in to ${site.name}. It waits for each control by itself, so do not look at the page before or in between. Without \`batch\`, or without such a tool: do \`steps\` by hand, or run the command with \`--script\`.
+2. \`batch\`, word for word, as the \`actions\` of ONE \`browser_batch\` call, in the browser that is signed in to ${site.name}: the desktop app's built-in browser (\`mcp__Claude_Browser__browser_batch\`) or Claude in Chrome (\`mcp__claude-in-chrome__browser_batch\`, after \`tabs_context_mcp\` with \`createIfEmpty: true\`; run the command with \`--chrome\`). It waits for each control by itself, so do not look at the page before or in between. Without \`batch\`, or without such a tool: do \`steps\` by hand, or run the command with \`--script\`.
 
 ${reads ? `A command of the kind "shows" gives what the page shows: the last answer of the batch IS the content, and \`rows\` names what stands in a line of it. Nothing is read back.
 

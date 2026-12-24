@@ -1,0 +1,59 @@
+{
+  "fixture_version": 1,
+  "id": "share-invite",
+  "feature": "share: share-invite",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/inviteGuestsToSpace",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "action": "string",
+        "spaceId": "string",
+        "target": {
+          "table": "string",
+          "id": "string"
+        },
+        "invitees": [
+          {
+            "userId": "string",
+            "role": "string"
+          }
+        ],
+        "flowId": "string",
+        "message": "string",
+        "origin": "string",
+        "disableInviteEmail": "boolean",
+        "notifySharer": "boolean",
+        "useSudoMode": "boolean"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "inviteIds": [
+        "0e0e0001-0000-4000-8000-000000000001"
+      ]
+    },
+    "shape": {
+      "inviteIds": [
+        "string"
+      ]
+    }
+  }
+}

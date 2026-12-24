@@ -1,0 +1,43 @@
+{
+  "fixture_version": 1,
+  "id": "rest-meeting-uploaded",
+  "feature": "meeting: /v1/file_uploads/{id}/complete (from the published schema or the client's code, not captured)",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://api.notion.com",
+    "path": "/v1/file_uploads/{id}/complete",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "authorization",
+      "notion-version",
+      "content-type"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {}
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "object": "file_upload",
+      "id": "0e0e4771-cf5b-4a0a-8742-c69f1ead36b1",
+      "status": "uploaded",
+      "filename": "deneme.mp3"
+    },
+    "shape": {
+      "object": "string",
+      "id": "string",
+      "status": "string",
+      "filename": "string"
+    }
+  }
+}

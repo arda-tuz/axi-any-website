@@ -1,0 +1,171 @@
+{
+  "fixture_version": 1,
+  "id": "comment-records",
+  "feature": "comment: comment add",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/syncRecordValues",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie",
+      "x-notion-space-id"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "requests": [
+          {
+            "pointer": {
+              "table": "string",
+              "id": "string",
+              "spaceId": "string"
+            },
+            "version": "number"
+          }
+        ]
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "recordMap": {
+        "__version__": 3,
+        "block": {
+          "0e0e53e5-7149-4fff-8b5a-4a5ec8a792dd": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "id": "0e0e53e5-7149-4fff-8b5a-4a5ec8a792dd",
+                "version": 51,
+                "type": "page",
+                "properties": {
+                  "title": [
+                    [
+                      "deneme fixture"
+                    ]
+                  ]
+                },
+                "content": [
+                  "0e0ec868-5506-4789-8dbf-963c873991d5",
+                  "0e0e4359-3d4a-4502-86f5-327d5c1991bf",
+                  "0e0e1fae-5d95-4ffa-8bbd-8e3d4f4aa72b",
+                  "0e0eeb76-741f-4438-8c13-e721e16b2b54",
+                  "0e0e7b7c-459d-400a-8459-bbeaf40ac65e",
+                  "0e0eed39-8008-421b-8d98-32d81ea2dc6a",
+                  "0e0e613d-fd99-47b2-874c-5d2c68be9f45",
+                  "0e0ef145-b3f0-4e00-83d7-f70b3be23c19",
+                  "0e0ebc95-aa3c-4f00-8108-5e7adb6e9636",
+                  "0e0e77dc-dcd8-4387-810d-912bf8377462",
+                  "0e0e7f67-50f1-4603-8884-44d1474b8e09",
+                  "0e0ed71a-5678-40bb-86ef-ed0948e585bf",
+                  "0e0e0562-3a47-41fc-8a3b-defd84531797",
+                  "0e0e0135-fe57-40ce-8458-ab92472ef5fb",
+                  "0e0e878a-0d05-460d-8221-2585ca0d7ee2",
+                  "0e0ebc27-fa55-4f09-81c1-dca45c1d1491",
+                  "0e0e833f-8033-47b1-8474-016b15bc4fb0"
+                ],
+                "discussions": [
+                  "0e0e5251-374e-4c6a-82b8-607812edc467",
+                  "0e0ef29e-9aa6-4fde-8acf-17e78565c467"
+                ],
+                "format": {
+                  "created_attribution": {
+                    "source": {
+                      "kind": "mcp",
+                      "mcpClientType": "other"
+                    },
+                    "triggeredBy": {
+                      "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                      "table": "notion_user"
+                    }
+                  }
+                },
+                "created_time": 1767298507180,
+                "last_edited_time": 1767298622079,
+                "parent_id": "0e0edc8b-6da9-4a95-8515-d225a6a6b119",
+                "parent_table": "block",
+                "alive": true,
+                "created_by_table": "notion_user",
+                "created_by_id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                "last_edited_by_table": "bot",
+                "last_edited_by_id": "0e0ea59a-70b7-47cf-852d-cc039f361b66",
+                "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                "crdt_format_version": 1,
+                "nav_parent_table": "block",
+                "nav_parent_id": "0e0edc8b-6da9-4a95-8515-d225a6a6b119"
+              },
+              "role": "editor"
+            }
+          }
+        }
+      }
+    },
+    "shape": {
+      "recordMap": {
+        "__version__": "number",
+        "block": {
+          "*": {
+            "spaceId": "string",
+            "value": {
+              "value": {
+                "id": "string",
+                "version": "number",
+                "type": "string",
+                "properties": {
+                  "*": [
+                    [
+                      "string"
+                    ]
+                  ]
+                },
+                "content": [
+                  "string"
+                ],
+                "discussions": [
+                  "string"
+                ],
+                "format": {
+                  "created_attribution": {
+                    "source": {
+                      "kind": "string",
+                      "mcpClientType": "string"
+                    },
+                    "triggeredBy": {
+                      "id": "string",
+                      "table": "string"
+                    }
+                  }
+                },
+                "created_time": "number",
+                "last_edited_time": "number",
+                "parent_id": "string",
+                "parent_table": "string",
+                "alive": "boolean",
+                "created_by_table": "string",
+                "created_by_id": "string",
+                "last_edited_by_table": "string",
+                "last_edited_by_id": "string",
+                "space_id": "string",
+                "crdt_format_version": "number",
+                "nav_parent_table": "string",
+                "nav_parent_id": "string"
+              },
+              "role": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

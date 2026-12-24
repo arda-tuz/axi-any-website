@@ -1,0 +1,161 @@
+{
+  "fixture_version": 1,
+  "id": "mcp-calendar-create-events",
+  "feature": "calendar: calendar-create-events (from the published schema or the client's code, not captured)",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://mcp.notion.com",
+    "path": "/mcp",
+    "query": {},
+    "discriminator": {
+      "in": "body",
+      "key": "params.name",
+      "value": "notion-calendar-create-events"
+    },
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "jsonrpc": "string",
+        "id": "number",
+        "params": {
+          "name": "string",
+          "arguments": {
+            "timeZone": "string",
+            "events": [
+              {
+                "summary": "string",
+                "period": {
+                  "type": "string",
+                  "start": {
+                    "dateTime?": "string",
+                    "timeZone?": "string",
+                    "date?": "string"
+                  },
+                  "end": {
+                    "dateTime?": "string",
+                    "timeZone?": "string",
+                    "date?": "string"
+                  }
+                },
+                "description?": "string",
+                "location?": "string",
+                "recurrenceRules?": [
+                  "string"
+                ],
+                "attendees?": [
+                  {
+                    "email": "string",
+                    "displayName?": "string",
+                    "isOptional?": "boolean"
+                  }
+                ],
+                "resources?": [
+                  {
+                    "email": "string",
+                    "isOptional": "boolean"
+                  }
+                ],
+                "calendar?": {
+                  "accountId": "string",
+                  "calendarId": "string"
+                },
+                "disableConferencing?": "boolean"
+              }
+            ]
+          }
+        },
+        "method": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"events\": [{\"calendar\": {\"accountId\": \"acc-1\", \"calendarId\": \"cal-1\"}, \"eventId\": \"evt1\", \"summary\": \"deneme\", \"provider\": \"google\", \"webUrl\": \"https://calendar.notion.so/event/x\", \"period\": {\"type\": \"DATE_TIME\", \"start\": {\"dateTime\": \"2026-12-28T14:00:00.000+03:00\", \"timeZone\": \"Europe/Lisbon\"}, \"end\": {\"dateTime\": \"2026-12-28T14:45:00.000+03:00\", \"timeZone\": \"Europe/Lisbon\"}}}], \"errors\": []}"
+          }
+        ],
+        "structuredContent": {
+          "events": [
+            {
+              "calendar": {
+                "accountId": "acc-1",
+                "calendarId": "cal-1"
+              },
+              "eventId": "evt1",
+              "summary": "deneme",
+              "provider": "google",
+              "webUrl": "https://calendar.notion.so/event/x",
+              "period": {
+                "type": "DATE_TIME",
+                "start": {
+                  "dateTime": "2026-12-28T14:00:00.000+03:00",
+                  "timeZone": "Europe/Lisbon"
+                },
+                "end": {
+                  "dateTime": "2026-12-28T14:45:00.000+03:00",
+                  "timeZone": "Europe/Lisbon"
+                }
+              }
+            }
+          ],
+          "errors": []
+        }
+      },
+      "jsonrpc": "2.0",
+      "id": 1
+    },
+    "shape": {
+      "result": {
+        "content": [
+          {
+            "type": "string",
+            "text": "string"
+          }
+        ],
+        "structuredContent": {
+          "events": [
+            {
+              "calendar": {
+                "accountId": "string",
+                "calendarId": "string"
+              },
+              "eventId": "string",
+              "summary": "string",
+              "provider": "string",
+              "webUrl": "string",
+              "period": {
+                "type": "string",
+                "start": {
+                  "dateTime": "string",
+                  "timeZone": "string"
+                },
+                "end": {
+                  "dateTime": "string",
+                  "timeZone": "string"
+                }
+              }
+            }
+          ],
+          "errors": []
+        }
+      },
+      "jsonrpc": "string",
+      "id": "number"
+    }
+  }
+}

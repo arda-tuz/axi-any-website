@@ -1,0 +1,82 @@
+{
+  "fixture_version": 1,
+  "id": "mcp-skill-download",
+  "feature": "skill: skill show",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://mcp.notion.com",
+    "path": "/mcp",
+    "query": {},
+    "discriminator": {
+      "in": "body",
+      "key": "params.name",
+      "value": "notion-download-skill"
+    },
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "jsonrpc": "string",
+        "id": "number",
+        "params": {
+          "name": "string",
+          "arguments": {
+            "id": "string"
+          }
+        },
+        "method": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"id\":\"0e0e3ebc-199c-41d8-865b-ff81fb691871\",\"version_id\":\"xxxxxxxxxxxxxxxxxxxxxxxx\",\"markdown\":\"---\\nname: |-\\n  deneme-import\\ndescription: |-\\n  Use for deneme import only.\\nnotion_page_id: 0e0e3ebc-199c-41d8-865b-ff81fb691871\\n---\\n\\ndeneme body\\n\",\"files\":[],\"directories\":[]}"
+          }
+        ],
+        "structuredContent": {
+          "id": "0e0e3ebc-199c-41d8-865b-ff81fb691871",
+          "version_id": "xxxxxxxxxxxxxxxxxxxxxxxx",
+          "markdown": "---\nname: |-\n  deneme-import\ndescription: |-\n  Use for deneme import only.\nnotion_page_id: 0e0e3ebc-199c-41d8-865b-ff81fb691871\n---\n\ndeneme body\n",
+          "files": [],
+          "directories": []
+        }
+      },
+      "jsonrpc": "2.0",
+      "id": 1
+    },
+    "shape": {
+      "result": {
+        "content": [
+          {
+            "type": "string",
+            "text": "string"
+          }
+        ],
+        "structuredContent": {
+          "id": "string",
+          "version_id": "string",
+          "markdown": "string",
+          "files": [],
+          "directories": []
+        }
+      },
+      "jsonrpc": "string",
+      "id": "number"
+    }
+  }
+}

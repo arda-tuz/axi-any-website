@@ -1,0 +1,45 @@
+{
+  "fixture_version": 1,
+  "id": "space-emoji-delete",
+  "feature": "workspace: space-emoji-delete",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/deleteCustomEmoji",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "spaceId": "string",
+        "customEmojiId": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "customEmojiId": "0e0e0000-0000-4000-8000-000000000031",
+      "recordMap": {
+        "__version__": 3
+      }
+    },
+    "shape": {
+      "customEmojiId": "string",
+      "recordMap": {
+        "__version__": "number"
+      }
+    }
+  }
+}

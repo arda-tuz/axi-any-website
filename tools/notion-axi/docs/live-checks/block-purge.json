@@ -1,0 +1,29 @@
+{
+  "live_check_version": 1,
+  "row": "block-purge",
+  "command": [
+    "notion-axi",
+    "block",
+    "purge",
+    "<block>"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 1,
+  "requests": 2,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 175,
+    "lines": 3,
+    "sha256": "30c7482824af38d58f4da8e5a163966be91579e9c50db05cd47a7e88f1cc3237",
+    "shape": {
+      "error": "string",
+      "code": "string",
+      "retry": "string"
+    }
+  }
+}

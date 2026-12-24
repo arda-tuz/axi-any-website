@@ -1,0 +1,52 @@
+{
+  "fixture_version": 1,
+  "id": "history-rename",
+  "feature": "history: history name",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/setRecordHistoryBookmarkName",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie",
+      "x-notion-space-id"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "groupingKey": "string",
+        "spaceId": "string",
+        "timestampMs": "number",
+        "name": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "success": true,
+      "bookmark": {
+        "timestampMs": 1767298346329,
+        "createdAtMs": 1767298369663,
+        "name": "deneme ad 2"
+      }
+    },
+    "shape": {
+      "success": "boolean",
+      "bookmark": {
+        "timestampMs": "number",
+        "createdAtMs": "number",
+        "name": "string"
+      }
+    }
+  }
+}

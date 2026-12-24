@@ -1,0 +1,84 @@
+{
+  "fixture_version": 1,
+  "id": "memory-fetch",
+  "feature": "memory: memory list",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://mcp.notion.com",
+    "path": "/mcp",
+    "query": {},
+    "discriminator": {
+      "in": "body",
+      "key": "params.name",
+      "value": "notion-fetch"
+    },
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "jsonrpc": "string",
+        "id": "number",
+        "params": {
+          "name": "string",
+          "arguments": {
+            "id": "string"
+          }
+        },
+        "method": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"metadata\": {\"type\": \"memory\"}, \"title\": \"Notion Memory\", \"url\": \"https://app.notion.com/p/0e0e0a8558ed44e186084288aaa3254e\", \"text\": \"The user's About page, then their Memories database.\\n\\n<page url=\\\"https://app.notion.com/p/0e0eab0000000000800000000000ab01\\\" icon=\\\"x\\\">\\n<properties>\\n{\\\"title\\\":\\\"About Sample Reader\\\"}\\n</properties>\\n<content>\\ndeneme likes tea\\n</content>\\n</page>\\n\\n<database url=\\\"https://app.notion.com/p/0e0e0a8558ed44e186084288aaa3254e\\\" inline=\\\"false\\\">\\n<data-source url=\\\"collection://0e0eab00-0000-4000-8000-00000000ab02\\\">\\n</data-source>\\n</database>\"}"
+          }
+        ],
+        "structuredContent": {
+          "metadata": {
+            "type": "memory"
+          },
+          "title": "Notion Memory",
+          "url": "https://app.notion.com/p/0e0e0a8558ed44e186084288aaa3254e",
+          "text": "The user's About page, then their Memories database.\n\n<page url=\"https://app.notion.com/p/0e0eab0000000000800000000000ab01\" icon=\"x\">\n<properties>\n{\"title\":\"About Sample Reader\"}\n</properties>\n<content>\ndeneme likes tea\n</content>\n</page>\n\n<database url=\"https://app.notion.com/p/0e0e0a8558ed44e186084288aaa3254e\" inline=\"false\">\n<data-source url=\"collection://0e0eab00-0000-4000-8000-00000000ab02\">\n</data-source>\n</database>"
+        }
+      },
+      "jsonrpc": "2.0",
+      "id": 1
+    },
+    "shape": {
+      "result": {
+        "content": [
+          {
+            "type": "string",
+            "text": "string"
+          }
+        ],
+        "structuredContent": {
+          "metadata": {
+            "type": "string"
+          },
+          "title": "string",
+          "url": "string",
+          "text": "string"
+        }
+      },
+      "jsonrpc": "string",
+      "id": "number"
+    }
+  }
+}

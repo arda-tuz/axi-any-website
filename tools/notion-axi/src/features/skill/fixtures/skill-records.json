@@ -1,0 +1,113 @@
+{
+  "fixture_version": 1,
+  "id": "skill-records",
+  "feature": "skill: skill list",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/syncRecordValues",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie",
+      "x-notion-space-id"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "requests": [
+          {
+            "pointer": {
+              "table": "string",
+              "id": "string",
+              "spaceId": "string"
+            },
+            "version": "number"
+          }
+        ]
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "recordMap": {
+        "__version__": 3,
+        "space_view": {
+          "0e0e1284-8d3a-4251-8b03-20de4433d4c5": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "id": "0e0e1284-8d3a-4251-8b03-20de4433d4c5",
+                "version": 187,
+                "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                "parent_id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                "parent_table": "user_root",
+                "alive": true,
+                "settings": {
+                  "ai_prompts": {
+                    "rich_text_skills": [
+                      "0e0e3ebc-199c-41d8-865b-ff81fb691871"
+                    ],
+                    "installed_skill_page_ids": [
+                      "0e0e4578-a66e-4b30-882d-e47bfcbf66cc",
+                      "0e0eab60-6bbd-47c9-8a08-f3dccc043d28",
+                      "0e0e7eb4-713a-438f-827e-c543b2d2cc53",
+                      "0e0e3ebc-199c-41d8-865b-ff81fb691871"
+                    ],
+                    "automatic_use_disabled_by_skill": {
+                      "0e0e7eb4-713a-438f-827e-c543b2d2cc53": true
+                    }
+                  }
+                }
+              },
+              "role": "editor"
+            }
+          }
+        }
+      }
+    },
+    "shape": {
+      "recordMap": {
+        "__version__": "number",
+        "space_view": {
+          "*": {
+            "spaceId": "string",
+            "value": {
+              "value": {
+                "id": "string",
+                "version": "number",
+                "space_id": "string",
+                "parent_id": "string",
+                "parent_table": "string",
+                "alive": "boolean",
+                "settings": {
+                  "ai_prompts": {
+                    "rich_text_skills": [
+                      "string"
+                    ],
+                    "installed_skill_page_ids": [
+                      "string"
+                    ],
+                    "automatic_use_disabled_by_skill": {
+                      "*": "boolean"
+                    }
+                  }
+                }
+              },
+              "role": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

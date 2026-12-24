@@ -1,0 +1,52 @@
+{
+  "fixture_version": 1,
+  "id": "rest-agent-batch",
+  "feature": "agent: /v1/agents/batch (from the published schema or the client's code, not captured)",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://api.notion.com",
+    "path": "/v1/agents/batch",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "authorization",
+      "notion-version",
+      "content-type"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "operations": [
+          {
+            "action": "string",
+            "agent_id": "string",
+            "fields?": {
+              "status?": "string",
+              "credit_limit?": "null|number"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "object": "async_task",
+      "id": "task-7",
+      "status": "queued"
+    },
+    "shape": {
+      "object": "string",
+      "id": "string",
+      "status": "string"
+    }
+  }
+}

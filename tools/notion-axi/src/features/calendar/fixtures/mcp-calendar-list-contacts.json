@@ -1,0 +1,106 @@
+{
+  "fixture_version": 1,
+  "id": "mcp-calendar-list-contacts",
+  "feature": "calendar: calendar contacts",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://mcp.notion.com",
+    "path": "/mcp",
+    "query": {},
+    "discriminator": {
+      "in": "body",
+      "key": "params.name",
+      "value": "notion-calendar-list-contacts"
+    },
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "jsonrpc": "string",
+        "id": "number",
+        "params": {
+          "name": "string",
+          "arguments": {
+            "queries": [
+              "string"
+            ]
+          }
+        },
+        "method": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"accounts\":[{\"accountId\":\"0e0ea556-549a-4add-82c2-6f9778da7c38\",\"providerName\":\"google\",\"email\":\"reader@example.com\",\"category\":\"personal\",\"capabilities\":{\"readCalendars\":true,\"readEvents\":true,\"writeEvents\":true,\"searchEvents\":true,\"readContacts\":true},\"contacts\":[]}]}"
+          }
+        ],
+        "structuredContent": {
+          "accounts": [
+            {
+              "accountId": "0e0ea556-549a-4add-82c2-6f9778da7c38",
+              "providerName": "google",
+              "email": "reader@example.com",
+              "category": "personal",
+              "capabilities": {
+                "readCalendars": true,
+                "readEvents": true,
+                "writeEvents": true,
+                "searchEvents": true,
+                "readContacts": true
+              },
+              "contacts": []
+            }
+          ]
+        }
+      },
+      "jsonrpc": "2.0",
+      "id": 1
+    },
+    "shape": {
+      "result": {
+        "content": [
+          {
+            "type": "string",
+            "text": "string"
+          }
+        ],
+        "structuredContent": {
+          "accounts": [
+            {
+              "accountId": "string",
+              "providerName": "string",
+              "email": "string",
+              "category": "string",
+              "capabilities": {
+                "readCalendars": "boolean",
+                "readEvents": "boolean",
+                "writeEvents": "boolean",
+                "searchEvents": "boolean",
+                "readContacts": "boolean"
+              },
+              "contacts": []
+            }
+          ]
+        }
+      },
+      "jsonrpc": "string",
+      "id": "number"
+    }
+  }
+}

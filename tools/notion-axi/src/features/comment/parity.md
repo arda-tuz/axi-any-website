@@ -1,0 +1,11 @@
+# comment: Comments of a page
+
+| ID | Feature | Where on the page | Command | Status | Evidence |
+|---|---|---|---|---|---|
+| comment-list | Read the threads of a page with what they stand on, reactions and files | the comments of a page, Open and Resolved; MCP get-comments; REST GET /v1/comments; REST GET /v1/comments/{comment_id} | `notion-axi comment <page>` | covered | fixtures: comment-subtree; test: "the open threads of a page: what they stand on, who said what, reactions and files; the resolved ones on request"; live: 2026-12-24 |
+| comment-add | Comment on a page, a block or some words, and reply | Add a comment, Comment on selected text, Reply; MCP create-comment; REST POST /v1/comments | `notion-axi comment add <page>` | covered | fixtures: rest-comment-create, mcp-comment-create; test: "comment on a page, a block and some words, and reply, in one request each"; live: 2026-12-24 |
+| comment-attach | Send a file with a comment | the paper clip of a comment; MCP create-comment; REST POST /v1/comments | `notion-axi comment add <page> --attach <file>` | covered | fixtures: comment-upload-create, comment-upload-send, rest-comment-create; test: "a comment with a file"; live: 2026-12-24 |
+| comment-edit | Change the words of a comment | the menu of a comment, Edit; MCP update-comment; REST PATCH /v1/comments/{comment_id} | `notion-axi comment edit <comment>` | covered | fixtures: rest-comment-update; test: "edit, react to and delete a comment"; live: 2026-12-24 |
+| comment-react | React to a comment | the smiley of a comment; MCP set-comment-reaction | `notion-axi comment react <comment> <emoji>` | covered | fixtures: comment-records, transact; test: "edit, react to and delete a comment"; live: 2026-12-24 |
+| comment-delete | Delete comments | the menu of a comment, Delete; MCP delete-comment; REST DELETE /v1/comments/{comment_id} | `notion-axi comment delete <comment>` | covered | fixtures: rest-comment-delete, comment-records; test: "edit, react to and delete a comment"; live: 2026-12-24 |
+| comment-resolve | Resolve threads and open them again | the tick of a thread, Re-open; MCP set-discussion-resolved | `notion-axi comment resolve <thread>`, `notion-axi comment reopen <thread>` | covered | fixtures: comment-records, transact; test: "resolve threads and open them again"; live: 2026-12-24 |

@@ -1,0 +1,62 @@
+{
+  "fixture_version": 1,
+  "id": "rest-plugins",
+  "feature": "skill: skill plugins",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "GET",
+    "origin": "https://api.notion.com",
+    "path": "/v1/ai/plugins",
+    "query": {
+      "page_size": "string"
+    },
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "authorization",
+      "notion-version"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "none",
+      "shape": null
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "object": "list",
+      "results": [
+        {
+          "id": "0e0e23a2-db2e-49a0-8365-db92c0fccc07",
+          "name": "notion-skills-updater",
+          "description": "Örnek 1",
+          "version_id": "xxxxxxxxxxxxxxxxxxxxxxxx"
+        }
+      ],
+      "next_cursor": null,
+      "has_more": false,
+      "type": "plugin",
+      "request_id": "0e0e9229-0bff-4e57-833e-c423ffc3db43"
+    },
+    "shape": {
+      "object": "string",
+      "results": [
+        {
+          "id": "string",
+          "name": "string",
+          "description": "string",
+          "version_id": "string"
+        }
+      ],
+      "next_cursor": "null",
+      "has_more": "boolean",
+      "type": "string",
+      "request_id": "string"
+    }
+  }
+}

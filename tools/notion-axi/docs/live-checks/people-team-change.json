@@ -1,0 +1,40 @@
+{
+  "live_check_version": 1,
+  "row": "people-team-change",
+  "command": [
+    "notion-axi",
+    "people",
+    "team-archive",
+    "<team>"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 3,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 295,
+    "lines": 7,
+    "sha256": "4193a837950f26c3b6124ec99b95ae9c523c76de945f250bf2f49876d2c9c0b9",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "before": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "live_check_version": 1,
+  "row": "raw-mcp",
+  "command": [
+    "notion-axi",
+    "raw",
+    "mcp",
+    "<tool>"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 1,
+  "hosts": [
+    "mcp"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 209,
+    "lines": 9,
+    "sha256": "762718919c43865624e73e0ad59f2fd5df4ff3d99bf7fc3ec6281019ea020af5",
+    "shape": {
+      "answer": {
+        "workspace": {
+          "id": "string",
+          "name": "string"
+        },
+        "user": {
+          "type": "string",
+          "id": "string",
+          "name": "string",
+          "email": "string"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "fixture_version": 1,
+  "id": "mcp-search-people",
+  "feature": "search: search arda",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://mcp.notion.com",
+    "path": "/mcp",
+    "query": {},
+    "discriminator": {
+      "in": "body",
+      "key": "params.name",
+      "value": "notion-search"
+    },
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "jsonrpc": "string",
+        "id": "number",
+        "params": {
+          "name": "string",
+          "arguments": {
+            "query": "string",
+            "query_type": "string"
+          }
+        },
+        "method": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"type\": \"user_search\", \"results\": [{\"text\": \"<users-search-results>\\n<user id=\\\"{{user://0e0e70ff-6bc8-48e0-8cd0-6c882077435f}}\\\" name=\\\"Sample Reader\\\" email=\\\"reader@example.com\\\"/>\\n</users-search-results>\"}]}"
+          }
+        ],
+        "structuredContent": {
+          "type": "user_search",
+          "results": [
+            {
+              "text": "<users-search-results>\n<user id=\"{{user://0e0e70ff-6bc8-48e0-8cd0-6c882077435f}}\" name=\"Sample Reader\" email=\"reader@example.com\"/>\n</users-search-results>"
+            }
+          ]
+        }
+      },
+      "jsonrpc": "2.0",
+      "id": 1
+    },
+    "shape": {
+      "result": {
+        "content": [
+          {
+            "type": "string",
+            "text": "string"
+          }
+        ],
+        "structuredContent": {
+          "type": "string",
+          "results": [
+            {
+              "text": "string"
+            }
+          ]
+        }
+      },
+      "jsonrpc": "string",
+      "id": "number"
+    }
+  }
+}

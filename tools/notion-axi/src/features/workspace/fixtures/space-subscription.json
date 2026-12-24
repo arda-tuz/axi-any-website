@@ -1,0 +1,52 @@
+{
+  "fixture_version": 1,
+  "id": "space-subscription",
+  "feature": "workspace: space-subscription",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/getSubscriptionData",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "spaceId": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "type": "subscribed_admin",
+      "users": [],
+      "members": [],
+      "spaceUsers": [],
+      "joinedMemberIds": [],
+      "hasPaidNonzero": false,
+      "subscriptionTier": "free",
+      "addOns": []
+    },
+    "shape": {
+      "type": "string",
+      "users": [],
+      "members": [],
+      "spaceUsers": [],
+      "joinedMemberIds": [],
+      "hasPaidNonzero": "boolean",
+      "subscriptionTier": "string",
+      "addOns": []
+    }
+  }
+}

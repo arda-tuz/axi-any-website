@@ -1,0 +1,48 @@
+{
+  "fixture_version": 1,
+  "id": "rest-custom-emojis",
+  "feature": "page: page set",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "GET",
+    "origin": "https://api.notion.com",
+    "path": "/v1/custom_emojis",
+    "query": {
+      "page_size": "string"
+    },
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "authorization",
+      "notion-version"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "none",
+      "shape": null
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "object": "list",
+      "type": "custom_emoji",
+      "results": [],
+      "has_more": false,
+      "next_cursor": null,
+      "request_id": "0e0ea236-f24b-4c0f-89a3-0c04d7ab4ba0"
+    },
+    "shape": {
+      "object": "string",
+      "type": "string",
+      "results": [],
+      "has_more": "boolean",
+      "next_cursor": "null",
+      "request_id": "string"
+    }
+  }
+}

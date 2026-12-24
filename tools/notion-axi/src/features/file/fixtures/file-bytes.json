@@ -1,0 +1,39 @@
+{
+  "fixture_version": 1,
+  "id": "file-bytes",
+  "feature": "file: the bytes of a file",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "GET",
+    "origin": "https://file.notion.com",
+    "path": "/f/f/{space}/{file}/{name}",
+    "query": {
+      "table?": "string",
+      "id?": "string",
+      "spaceId?": "string",
+      "expirationTimestamp?": "string",
+      "signature?": "string",
+      "download?": "string",
+      "downloadName?": "string"
+    },
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "cookie"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "none",
+      "shape": null
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/octet-stream"
+    },
+    "body_kind": "base64",
+    "shape": null,
+    "body": "YSxiCjEsMgo="
+  }
+}

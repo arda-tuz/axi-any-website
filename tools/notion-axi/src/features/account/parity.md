@@ -1,0 +1,15 @@
+# account: Your own account
+
+| ID | Feature | Where on the page | Command | Status | Evidence |
+|---|---|---|---|---|---|
+| account-show | See name, picture, addresses, language, password, passkeys, second step, access for the support | Settings, the account | `notion-axi account show` | covered | fixtures: account-record, account-emails, account-login, account-support; test: "the account: addresses, language, how it signs in"; live: 2026-12-24 |
+| account-settings | See language, time zone, week, numbers, privacy, start page, notifications | Settings, Preferences and Notifications | `notion-axi account settings` | covered | fixtures: account-record; test: "settings are listed and changed, those of the account and those of the workspace"; live: 2026-12-24 |
+| account-set | Change them | the same places | `notion-axi account set <setting=value>` | covered | fixtures: account-record; test: "settings are listed and changed, those of the account and those of the workspace"; live: 2026-12-24 |
+| account-profile | Change name or picture | Settings, the account, Preferred name and Add photo | `notion-axi account profile` | built: account-change | fixtures: account-profile; test: "name and picture"; never live: others see it |
+| account-devices | See where the account is signed in | Settings, the account, Devices | `notion-axi account devices` | covered | fixtures: account-devices; test: "devices: list, sign one out, sign the others out"; live: 2026-12-24 |
+| account-sign-out | Sign one device out, or all others | Settings, the account, Devices, Log out | `notion-axi account sign-out <device>` | built: account-change | fixtures: account-device-out, account-devices-out; test: "devices: list, sign one out, sign the others out"; never live: the sessions are in use |
+| account-emails | Make another address the main one, remove an address | Settings, the account, Manage emails | `notion-axi account email-main <email>`, `notion-axi account email-remove <email>` | built: account-change | fixtures: account-email-main, account-email-remove; test: "addresses: another main one, one removed" |
+| account-cookies | Choose the cookies | Settings, Preferences, Cookie settings | `notion-axi account cookies` | built: account-change | fixtures: account-cookies; test: "cookies and access for the support" |
+| account-support | Let Notion's support look into the account | Settings, the account, Support access | `notion-axi account support <days>` | built: account-change | fixtures: account-support-set, account-support; test: "cookies and access for the support" |
+| account-delete | Delete the account | Settings, the account, Delete my account | `notion-axi account delete` | built: account-change | fixtures: account-delete; test: "the account is deleted"; never live: nothing brings it back |
+| account-theme | Theme, contrast, links in the desktop app | Settings, Preferences | `notion-axi account theme` | needs-browser | each browser keeps them in its own storage; section account-theme; steps followed: 2026-12-24 (Claude in Chrome) |

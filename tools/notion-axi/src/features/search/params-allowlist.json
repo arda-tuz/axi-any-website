@@ -1,0 +1,18 @@
+{
+  "allow": [
+    {
+      "fixture": "mcp-search",
+      "key": "body.params.arguments.page_url",
+      "kind": "missing",
+      "reason": "An optional argument of the tool, in its input schema; one of page_url and data_source_url, or none, goes with a search."
+    },
+    {
+      "fixture": "mcp-search",
+      "key": "body.params.arguments.filters",
+      "kind": "extra",
+      "reason": "An optional argument of the tool, in its input schema; one of page_url and data_source_url, or none, goes with a search."
+    }
+  ],
+  "unused": [],
+  "unbacked": []
+}

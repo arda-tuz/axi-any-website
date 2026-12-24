@@ -1,0 +1,40 @@
+{
+  "fixture_version": 1,
+  "id": "rest-agent-delete",
+  "feature": "agent: /v1/agents/{id} (from the published schema or the client's code, not captured)",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "DELETE",
+    "origin": "https://api.notion.com",
+    "path": "/v1/agents/{id}",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "authorization",
+      "notion-version"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "none",
+      "shape": null
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "object": "agent",
+      "id": "0e0e5555-aaaa-4aaa-8aaa-000000000003",
+      "deleted": true
+    },
+    "shape": {
+      "object": "string",
+      "id": "string",
+      "deleted": "boolean"
+    }
+  }
+}

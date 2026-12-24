@@ -1,0 +1,98 @@
+{
+  "fixture_version": 1,
+  "id": "account-devices",
+  "feature": "account: account-devices",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/getUserDevices",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {}
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "devices": [
+        {
+          "id": "0e0e0000-0000-4000-8000-000000000051",
+          "user_id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+          "created_at": 1767225600000,
+          "last_login_at": 1767225600001,
+          "last_login_ip_address": "192.0.2.2",
+          "last_login_geographic_location": "Lisbon",
+          "revoked": false,
+          "last_seen_time": 1767225660000,
+          "device_name": "Example phone",
+          "isCurrentDevice": false
+        },
+        {
+          "id": "0e0e0000-0000-4000-8000-000000000052",
+          "user_id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+          "created_at": 1767225600000,
+          "last_login_at": 1767225600002,
+          "last_login_ip_address": "192.0.2.3",
+          "last_login_geographic_location": "Lisbon",
+          "revoked": false,
+          "last_seen_time": 1767225720000,
+          "device_name": "Example laptop",
+          "isCurrentDevice": false
+        }
+      ],
+      "currentDevice": {
+        "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+        "user_id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+        "created_at": 1767225600000,
+        "last_login_at": 1767225600003,
+        "last_login_ip_address": "192.0.2.4",
+        "last_login_geographic_location": "Lisbon",
+        "revoked": false,
+        "last_seen_time": 1767225780000,
+        "device_name": "This one",
+        "isCurrentDevice": true
+      }
+    },
+    "shape": {
+      "devices": [
+        {
+          "id": "string",
+          "user_id": "string",
+          "created_at": "number",
+          "last_login_at": "number",
+          "last_login_ip_address": "string",
+          "last_login_geographic_location": "string",
+          "revoked": "boolean",
+          "last_seen_time": "number",
+          "device_name": "string",
+          "isCurrentDevice": "boolean"
+        }
+      ],
+      "currentDevice": {
+        "id": "string",
+        "user_id": "string",
+        "created_at": "number",
+        "last_login_at": "number",
+        "last_login_ip_address": "string",
+        "last_login_geographic_location": "string",
+        "revoked": "boolean",
+        "last_seen_time": "number",
+        "device_name": "string",
+        "isCurrentDevice": "boolean"
+      }
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "fixture_version": 1,
+  "id": "people-invites",
+  "feature": "people: people-invites",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/getInvitesForInvitees",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "spaceId": "string",
+        "inviteeIds": [
+          "string"
+        ]
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "invites": [
+        {
+          "id": "0e0e0000-0000-4000-8000-000000000001",
+          "version": 1,
+          "flow_id": "0e0e0000-0000-4000-8000-000000000001",
+          "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+          "target_id": "0e0e0000-0000-4000-8000-000000000001",
+          "target_table": "block",
+          "inviter_id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+          "inviter_table": "notion_user",
+          "invitee_id": "0e0e0000-0000-4000-8000-000000000001",
+          "invitee_table_or_group": "notion_user",
+          "message": "",
+          "created_time": 1767225600000,
+          "attributes": {
+            "permission": {
+              "role": "editor",
+              "type": "user_permission",
+              "user_id": "0e0e0000-0000-4000-8000-000000000001",
+              "invite_id": "0e0e0000-0000-4000-8000-000000000001"
+            },
+            "origin_type": "share_menu"
+          }
+        }
+      ]
+    },
+    "shape": {
+      "invites": [
+        {
+          "id": "string",
+          "version": "number",
+          "flow_id": "string",
+          "space_id": "string",
+          "target_id": "string",
+          "target_table": "string",
+          "inviter_id": "string",
+          "inviter_table": "string",
+          "invitee_id": "string",
+          "invitee_table_or_group": "string",
+          "message": "string",
+          "created_time": "number",
+          "attributes": {
+            "permission": {
+              "role": "string",
+              "type": "string",
+              "user_id": "string",
+              "invite_id": "string"
+            },
+            "origin_type": "string"
+          }
+        }
+      ]
+    }
+  }
+}

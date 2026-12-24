@@ -1,0 +1,44 @@
+{
+  "live_check_version": 1,
+  "row": "db-filter",
+  "command": [
+    "notion-axi",
+    "db",
+    "query",
+    "<database>",
+    "--where",
+    "<filter>",
+    "--columns",
+    "<names>"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 4,
+  "writes": 0,
+  "hosts": [
+    "api",
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 456,
+    "lines": 10,
+    "sha256": "287cac74b943b7d4225d08472f9a2f3e15443a8cdf4c87138e2d566cf1cee965",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "as_of": "string",
+      "count": "string",
+      "showing": "string",
+      "open": "string",
+      "rows": [
+        {
+          "id": "string",
+          "deneme Ad": "string",
+          "deneme Durum": "string"
+        }
+      ]
+    }
+  }
+}

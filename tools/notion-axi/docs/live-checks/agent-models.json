@@ -1,0 +1,41 @@
+{
+  "live_check_version": 1,
+  "row": "agent-models",
+  "command": [
+    "notion-axi",
+    "agent",
+    "models"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 1751,
+    "lines": 31,
+    "sha256": "71cbf28696bc7a15beff847945b560eb9706dd11ff1c5834ee75eba6366873ee",
+    "shape": {
+      "view": "string",
+      "as_of": "string",
+      "count": "string",
+      "showing": "string",
+      "need_a_higher_plan": "string",
+      "models": [
+        {
+          "name": "string",
+          "by": "string",
+          "effort": "string",
+          "id": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "live_check_version": 1,
+  "row": "calendar-calendars",
+  "command": [
+    "notion-axi",
+    "calendar",
+    "calendars"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "mcp"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 346,
+    "lines": 8,
+    "sha256": "90efee27632d5ef075c7a353a9ce87df3aa7ecdf659bb64c0b3b2512e21faa02",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "as_of": "string",
+      "count": "string",
+      "showing": "string",
+      "open": "string",
+      "calendars": [
+        {
+          "name": "string",
+          "account": "string",
+          "from": "string",
+          "is": "string",
+          "id": "string"
+        }
+      ]
+    }
+  }
+}

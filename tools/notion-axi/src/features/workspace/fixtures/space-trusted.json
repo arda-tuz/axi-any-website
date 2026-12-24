@@ -1,0 +1,39 @@
+{
+  "fixture_version": 1,
+  "id": "space-trusted",
+  "feature": "workspace: space-trusted",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/getTrustedDomainsForSpace",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "spaceId": "string",
+        "clientVersion": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "results": []
+    },
+    "shape": {
+      "results": []
+    }
+  }
+}

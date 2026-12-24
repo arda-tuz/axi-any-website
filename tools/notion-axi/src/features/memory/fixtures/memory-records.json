@@ -1,0 +1,292 @@
+{
+  "fixture_version": 1,
+  "id": "memory-records",
+  "feature": "memory: memory list",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/syncRecordValues",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie",
+      "x-notion-space-id"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "requests": [
+          {
+            "pointer": {
+              "table": "string",
+              "id": "string",
+              "spaceId": "string"
+            },
+            "version": "number"
+          }
+        ]
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "recordMap": {
+        "__version__": 3,
+        "block": {
+          "0e0e64f3-8248-41ba-87c3-bce75d967fee": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "id": "0e0e64f3-8248-41ba-87c3-bce75d967fee",
+                "version": 6,
+                "type": "page",
+                "properties": {
+                  "type": [
+                    [
+                      "Notes"
+                    ]
+                  ],
+                  "title": [
+                    [
+                      "deneme second memory"
+                    ]
+                  ]
+                },
+                "format": {
+                  "created_attribution": {
+                    "source": {
+                      "kind": "mcp",
+                      "mcpClientType": "other"
+                    },
+                    "triggeredBy": {
+                      "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                      "table": "notion_user"
+                    }
+                  },
+                  "last_edited_attribution": {
+                    "source": {
+                      "kind": "mcp",
+                      "mcpClientType": "other"
+                    },
+                    "triggeredBy": {
+                      "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                      "table": "notion_user"
+                    }
+                  }
+                },
+                "created_time": 1767298661086,
+                "last_edited_time": 1767298661087,
+                "parent_id": "0e0ea7ea-8759-43d2-8aa6-a849a4a89435",
+                "parent_table": "collection",
+                "alive": true,
+                "created_by_table": "notion_user",
+                "created_by_id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                "last_edited_by_table": "notion_user",
+                "last_edited_by_id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                "crdt_format_version": 1,
+                "nav_parent_table": "collection",
+                "nav_parent_id": "0e0ea7ea-8759-43d2-8aa6-a849a4a89435"
+              },
+              "role": "read_and_write"
+            }
+          },
+          "0e0e342b-f725-488b-80d0-eac1e018b9eb": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "id": "0e0e342b-f725-488b-80d0-eac1e018b9eb",
+                "version": 7,
+                "type": "page",
+                "properties": {
+                  "type": [
+                    [
+                      "Work"
+                    ]
+                  ],
+                  "title": [
+                    [
+                      "deneme capture memory"
+                    ]
+                  ]
+                },
+                "content": [
+                  "0e0ec7df-cc1f-4d01-83cb-b8d769c25b04"
+                ],
+                "format": {
+                  "created_attribution": {
+                    "source": {
+                      "kind": "mcp",
+                      "mcpClientType": "other"
+                    },
+                    "triggeredBy": {
+                      "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                      "table": "notion_user"
+                    }
+                  },
+                  "last_edited_attribution": {
+                    "source": {
+                      "kind": "mcp",
+                      "mcpClientType": "other"
+                    },
+                    "triggeredBy": {
+                      "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                      "table": "notion_user"
+                    }
+                  }
+                },
+                "created_time": 1767298660255,
+                "last_edited_time": 1767298660256,
+                "parent_id": "0e0ea7ea-8759-43d2-8aa6-a849a4a89435",
+                "parent_table": "collection",
+                "alive": true,
+                "created_by_table": "notion_user",
+                "created_by_id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                "last_edited_by_table": "notion_user",
+                "last_edited_by_id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                "crdt_format_version": 1,
+                "nav_parent_table": "collection",
+                "nav_parent_id": "0e0ea7ea-8759-43d2-8aa6-a849a4a89435"
+              },
+              "role": "read_and_write"
+            }
+          },
+          "0e0e9e9a-5d6b-4315-816c-4890ead0f5ea": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "id": "0e0e9e9a-5d6b-4315-816c-4890ead0f5ea",
+                "version": 7,
+                "type": "page",
+                "properties": {
+                  "type": [
+                    [
+                      "Preference"
+                    ]
+                  ],
+                  "title": [
+                    [
+                      "deneme prefers short mails"
+                    ]
+                  ]
+                },
+                "content": [
+                  "0e0e2c6d-162d-458a-8ea0-0a10d7794e96"
+                ],
+                "format": {
+                  "created_attribution": {
+                    "source": {
+                      "kind": "mcp",
+                      "mcpClientType": "other"
+                    },
+                    "triggeredBy": {
+                      "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                      "table": "notion_user"
+                    }
+                  },
+                  "last_edited_attribution": {
+                    "source": {
+                      "kind": "mcp",
+                      "mcpClientType": "other"
+                    },
+                    "triggeredBy": {
+                      "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                      "table": "notion_user"
+                    }
+                  }
+                },
+                "created_time": 1767298438276,
+                "last_edited_time": 1767298438277,
+                "parent_id": "0e0ea7ea-8759-43d2-8aa6-a849a4a89435",
+                "parent_table": "collection",
+                "alive": true,
+                "created_by_table": "notion_user",
+                "created_by_id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                "last_edited_by_table": "notion_user",
+                "last_edited_by_id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                "crdt_format_version": 1,
+                "nav_parent_table": "collection",
+                "nav_parent_id": "0e0ea7ea-8759-43d2-8aa6-a849a4a89435"
+              },
+              "role": "read_and_write"
+            }
+          }
+        }
+      }
+    },
+    "shape": {
+      "recordMap": {
+        "__version__": "number",
+        "block": {
+          "*": {
+            "spaceId": "string",
+            "value": {
+              "value": {
+                "id": "string",
+                "version": "number",
+                "type": "string",
+                "properties": {
+                  "*": [
+                    [
+                      "string"
+                    ]
+                  ]
+                },
+                "format": {
+                  "created_attribution": {
+                    "source": {
+                      "kind": "string",
+                      "mcpClientType": "string"
+                    },
+                    "triggeredBy": {
+                      "id": "string",
+                      "table": "string"
+                    }
+                  },
+                  "last_edited_attribution": {
+                    "source": {
+                      "kind": "string",
+                      "mcpClientType": "string"
+                    },
+                    "triggeredBy": {
+                      "id": "string",
+                      "table": "string"
+                    }
+                  }
+                },
+                "created_time": "number",
+                "last_edited_time": "number",
+                "parent_id": "string",
+                "parent_table": "string",
+                "alive": "boolean",
+                "created_by_table": "string",
+                "created_by_id": "string",
+                "last_edited_by_table": "string",
+                "last_edited_by_id": "string",
+                "space_id": "string",
+                "crdt_format_version": "number",
+                "nav_parent_table": "string",
+                "nav_parent_id": "string",
+                "content?": [
+                  "string"
+                ]
+              },
+              "role": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

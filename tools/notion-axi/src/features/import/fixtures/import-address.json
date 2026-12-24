@@ -1,0 +1,70 @@
+{
+  "fixture_version": 1,
+  "id": "import-address",
+  "feature": "import: import /tmp/claude-1000/s/431138562245/scratchpad/imp/deneme-md.md",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/getUploadSpaceFileUrl",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie",
+      "x-notion-space-id"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "bucket": "string",
+        "name": "string",
+        "contentType": "string",
+        "supportExtraHeaders": "boolean",
+        "contentLength": "number",
+        "spaceId": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "type": "PUT",
+      "url": "https://s3-us-west-2.amazonaws.com/temporary.notion-static.com/0e0e18de-293e-4f2a-8292-b63833aea3a4/0e0e399b-846e-4bdd-85e4-cb971f83e155/deneme.csv",
+      "signedGetUrl": "https://s3.us-west-2.amazonaws.com/temporary.notion-static.com/0e0e18de-293e-4f2a-8292-b63833aea3a4/0e0e399b-846e-4bdd-85e4-cb971f83e155/deneme.csv?X-Amz-Algorithm=x&X-Amz-Content-Sha256=x&X-Amz-Credential=x&X-Amz-Date=x&X-Amz-Expires=x&X-Amz-Security-Token=x&X-Amz-Signature=x&X-Amz-SignedHeaders=x&x-amz-checksum-mode=x&x-id=GetObject&x-notion-signing-id=53dba3a6f0e39f55&x-notion-source=app",
+      "signedPutUrl": "https://s3.us-west-2.amazonaws.com/temporary.notion-static.com/0e0e18de-293e-4f2a-8292-b63833aea3a4/0e0e399b-846e-4bdd-85e4-cb971f83e155/deneme.csv?X-Amz-Algorithm=x&X-Amz-Content-Sha256=x&X-Amz-Credential=x&X-Amz-Date=x&X-Amz-Expires=x&X-Amz-Security-Token=x&X-Amz-Signature=x&X-Amz-SignedHeaders=x&x-amz-checksum-crc32=x&x-amz-sdk-checksum-algorithm=x&x-id=PutObject",
+      "putHeaders": [
+        {
+          "name": "Content-Length",
+          "value": "24"
+        },
+        {
+          "name": "x-amz-tagging",
+          "value": "source=UserUpload&creator=notion_user%3A0e0e70ff-6bc8-48e0-8cd0-6c882077435f%3A%3A"
+        }
+      ],
+      "signedToken": "xxxxxxxxxxxxxxxxxxxxxxxx",
+      "customerKeyApplied": false
+    },
+    "shape": {
+      "type": "string",
+      "url": "string",
+      "signedGetUrl": "string",
+      "signedPutUrl": "string",
+      "putHeaders": [
+        {
+          "name": "string",
+          "value": "string"
+        }
+      ],
+      "signedToken": "string",
+      "customerKeyApplied": "boolean"
+    }
+  }
+}

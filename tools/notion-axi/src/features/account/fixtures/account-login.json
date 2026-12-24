@@ -1,0 +1,48 @@
+{
+  "fixture_version": 1,
+  "id": "account-login",
+  "feature": "account: account-login",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/authGetLoginConfiguration",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {}
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "hasAccount": true,
+      "samlSignIn": "unavailable",
+      "passwordSignIn": true,
+      "passwordStatus": "disabled",
+      "userId": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+      "mfaOptions": [],
+      "passkeys": []
+    },
+    "shape": {
+      "hasAccount": "boolean",
+      "samlSignIn": "string",
+      "passwordSignIn": "boolean",
+      "passwordStatus": "string",
+      "userId": "string",
+      "mfaOptions": [],
+      "passkeys": []
+    }
+  }
+}

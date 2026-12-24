@@ -1,0 +1,37 @@
+{
+  "live_check_version": 1,
+  "row": "suggest-accept",
+  "command": [
+    "notion-axi",
+    "suggest",
+    "accept",
+    "<suggestion>"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 5,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 442,
+    "lines": 7,
+    "sha256": "76d6411634bb0cc217d5e37bf3524b74c53252615d2f556db2e4faa4d061e31b",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "before": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string"
+    }
+  }
+}

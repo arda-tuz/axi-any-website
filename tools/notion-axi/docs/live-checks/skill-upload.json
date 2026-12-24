@@ -1,0 +1,38 @@
+{
+  "live_check_version": 1,
+  "row": "skill-upload",
+  "command": [
+    "notion-axi",
+    "skill",
+    "upload",
+    "<path>",
+    "--to",
+    "<skill>"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 1,
+  "hosts": [
+    "api"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 399,
+    "lines": 10,
+    "sha256": "54f28d6919c156cc7679e3c2147b2d5c5e6e6382dec82b65482008f07fb69381",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string"
+    }
+  }
+}

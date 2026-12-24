@@ -1,0 +1,54 @@
+{
+  "fixture_version": 1,
+  "id": "page-visitors",
+  "feature": "page: page analytics",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/getPageVisitors",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie",
+      "x-notion-space-id"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "block": {
+          "id": "string",
+          "spaceId": "string"
+        },
+        "limit": "number",
+        "includeTotalCount": "boolean"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "recordMap": {
+        "__version__": 3
+      },
+      "pageVisits": [],
+      "totalCount": 0,
+      "hasMore": false
+    },
+    "shape": {
+      "recordMap": {
+        "__version__": "number"
+      },
+      "pageVisits": [],
+      "totalCount": "number",
+      "hasMore": "boolean"
+    }
+  }
+}

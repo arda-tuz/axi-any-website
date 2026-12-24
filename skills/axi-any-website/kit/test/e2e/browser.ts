@@ -107,7 +107,7 @@ export async function openBrowser(site: string, local: string): Promise<Browser>
         run(async (said) => {
           for (const { name, input } of calls) {
             if (name === "navigate") await open(input.url);
-            else if (name === "javascript_tool") said.push(String(await evaluate(input.text)));
+            else if (name === "javascript_tool") said.push([].concat((await evaluate(input.text)) as never).join("\n"));
             else if (name !== "computer") throw new Error(`this test browser has no tool ${name}`);
             else if (input.action === "wait") await sleep(input.duration * 1000);
             else if (input.action === "type") await type(input.text);

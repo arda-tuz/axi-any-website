@@ -79,11 +79,16 @@ export async function featureRegistry(features: Features): Promise<Registry> {
   return registry;
 }
 
+/** Above so many commands the map gives their names alone. */
+const NAMES_ABOVE = 200;
+
 /** Every command of the groups in a few words, for the home view and for a command that does not exist: the way to the right one in a single call. */
 export async function commandMap(features: Features): Promise<Record<string, string>> {
   const groups = commandGroups(features);
   const loaded = await Promise.all(groups.map((group) => loadCommands(features, group)));
-  return Object.fromEntries(groups.map((group, i) => [group, inBrief(loaded[i] as Command | Group)]));
+  // With hundreds of commands the map says their names; `<bin> <group> --help` has the rest.
+  const many = loaded.reduce((sum, one) => sum + (isGroup(one as Command | Group) ? Object.keys((one as Group).subcommands).length : 1), 0) > NAMES_ABOVE;
+  return Object.fromEntries(groups.map((group, i) => [group, inBrief(loaded[i] as Command | Group, many)]));
 }
 
 /** The groups' parts of the home view (`home` modules, default export), each run in parallel with the others. */

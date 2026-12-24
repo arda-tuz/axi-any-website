@@ -1,0 +1,146 @@
+{
+  "fixture_version": 1,
+  "id": "mcp-resources",
+  "feature": "raw: raw guide",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://mcp.notion.com",
+    "path": "/mcp",
+    "query": {},
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "resources/list"
+    },
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "jsonrpc": "string",
+        "id": "number",
+        "method": "string",
+        "params": {}
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "result": {
+        "resources": [
+          {
+            "uri": "ui://notion/page",
+            "name": "Örnek 1",
+            "title": "Örnek 1",
+            "description": "Örnek 2",
+            "mimeType": "Örnek 3"
+          },
+          {
+            "uri": "notion://docs/skills",
+            "name": "Örnek 4",
+            "title": "Örnek 4",
+            "description": "Örnek 5",
+            "mimeType": "text/markdown"
+          },
+          {
+            "uri": "notion://docs/notion-flavored-markdown-spec",
+            "name": "Örnek 6",
+            "title": "Örnek 6",
+            "description": "Örnek 7",
+            "mimeType": "text/plain"
+          },
+          {
+            "uri": "notion://docs/view-dsl-spec",
+            "name": "Örnek 8",
+            "title": "Örnek 8",
+            "description": "Örnek 9",
+            "mimeType": "text/plain"
+          },
+          {
+            "uri": "notion://docs/database-page-layouts",
+            "name": "Örnek 10",
+            "title": "Örnek 10",
+            "description": "Örnek 11",
+            "mimeType": "text/plain"
+          },
+          {
+            "uri": "notion://docs/query-data-sources",
+            "name": "Örnek 12",
+            "title": "Örnek 12",
+            "description": "Örnek 13",
+            "mimeType": "text/plain"
+          },
+          {
+            "uri": "notion://docs/query-data-sources-filter-schema",
+            "name": "Örnek 14",
+            "title": "Örnek 14",
+            "description": "Örnek 15",
+            "mimeType": "text/plain"
+          },
+          {
+            "uri": "notion://docs/query-meeting-notes-filter-schema",
+            "name": "Örnek 16",
+            "title": "Örnek 16",
+            "description": "Örnek 17",
+            "mimeType": "text/plain"
+          },
+          {
+            "uri": "notion://docs/memory",
+            "name": "Örnek 18",
+            "title": "Örnek 18",
+            "description": "Örnek 19",
+            "mimeType": "text/markdown"
+          },
+          {
+            "uri": "notion://docs/workflows",
+            "name": "Örnek 20",
+            "title": "Örnek 20",
+            "description": "Örnek 21",
+            "mimeType": "text/markdown"
+          },
+          {
+            "uri": "notion://docs/workflows/meeting-prep",
+            "name": "Örnek 22",
+            "title": "Örnek 22",
+            "description": "Örnek 23",
+            "mimeType": "text/markdown"
+          },
+          {
+            "uri": "notion://docs/workflows/research",
+            "name": "Örnek 24",
+            "title": "Örnek 24",
+            "description": "Örnek 25",
+            "mimeType": "text/markdown"
+          }
+        ]
+      },
+      "jsonrpc": "2.0",
+      "id": 1
+    },
+    "shape": {
+      "result": {
+        "resources": [
+          {
+            "uri": "string",
+            "name": "string",
+            "title": "string",
+            "description": "string",
+            "mimeType": "string"
+          }
+        ]
+      },
+      "jsonrpc": "string",
+      "id": "number"
+    }
+  }
+}

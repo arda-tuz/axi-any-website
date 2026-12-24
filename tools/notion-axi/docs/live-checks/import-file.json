@@ -1,0 +1,41 @@
+{
+  "live_check_version": 1,
+  "row": "import-file",
+  "command": [
+    "notion-axi",
+    "import",
+    "file",
+    "<file>",
+    "<file>",
+    "<file>",
+    "--to",
+    "<page>"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 18,
+  "writes": 9,
+  "hosts": [
+    "main",
+    "storage"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 518,
+    "lines": 8,
+    "sha256": "1b238d4b2d5ab4f3511d1c808801cb225b61a43cac85ff37914fd67f8d3d2d4c",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "fixture_version": 1,
+  "id": "rest-skill",
+  "feature": "skill: skill download",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "GET",
+    "origin": "https://api.notion.com",
+    "path": "/v1/ai/skills/{id}",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "authorization",
+      "notion-version"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "none",
+      "shape": null
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "id": "0e0e3ebc-199c-41d8-865b-ff81fb691871",
+      "version_id": "xxxxxxxxxxxxxxxxxxxxxxxx",
+      "url": "https://s3.us-west-2.amazonaws.com/temporary.notion-static.com/public-api/skill-directories/0e0e3ebc-199c-41d8-865b-ff81fb691871/aaf9f50dc539799d36a0bd65f635968d17960cd15aa235cb256c40a15ab910ac/0e0ebc1d-1a0b-497e-8587-ec192aba6af4/deneme-import.tar.gz?X-Amz-Algorithm=x&X-Amz-Content-Sha256=x&X-Amz-Credential=x&X-Amz-Date=x&X-Amz-Expires=x&X-Amz-Security-Token=x&X-Amz-Signature=x&X-Amz-SignedHeaders=x&response-content-disposition=attachment%3B%20filename%3D%22deneme-import.tar.gz%22&x-amz-checksum-mode=x&x-id=GetObject&x-notion-signing-id=b3c200ae2ad4500b&x-notion-source=api"
+    },
+    "shape": {
+      "id": "string",
+      "version_id": "string",
+      "url": "string"
+    }
+  }
+}

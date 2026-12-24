@@ -1,0 +1,30 @@
+{
+  "fixture_version": 1,
+  "id": "file-store",
+  "feature": "file: the bytes of a file, by the address of the official API",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "GET",
+    "origin": "https://prod-files-secure.s3.us-west-2.amazonaws.com",
+    "path": "/{space}/{file}/{name}",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "none",
+      "shape": null
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/octet-stream"
+    },
+    "body_kind": "base64",
+    "shape": null,
+    "body": "YSxiCjEsMgo="
+  }
+}

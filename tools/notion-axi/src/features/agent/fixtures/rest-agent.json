@@ -1,0 +1,66 @@
+{
+  "fixture_version": 1,
+  "id": "rest-agent",
+  "feature": "agent: /v1/agents/{id} (from the published schema or the client's code, not captured)",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "GET",
+    "origin": "https://api.notion.com",
+    "path": "/v1/agents/{id}",
+    "query": {
+      "verbose": "string"
+    },
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "authorization",
+      "notion-version"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "none",
+      "shape": null
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "object": "agent",
+      "id": "0e0e5555-aaaa-4aaa-8aaa-000000000003",
+      "agent_type": "custom_agent",
+      "name": "Triage | <bot>",
+      "description": "Sorts, \"new\" tasks",
+      "instructions_page_id": "0e0e5555-aaaa-4aaa-8aaa-000000000004",
+      "model": {
+        "mode": "auto"
+      },
+      "connections": [],
+      "status": "active",
+      "pause_reason": null,
+      "last_run_at": "2026-12-20T10:00:00.000Z",
+      "credit_limit": null,
+      "triggers": []
+    },
+    "shape": {
+      "object": "string",
+      "id": "string",
+      "agent_type": "string",
+      "name": "string",
+      "description": "string",
+      "instructions_page_id": "string",
+      "model": {
+        "mode": "string"
+      },
+      "connections": [],
+      "status": "string",
+      "pause_reason": "null",
+      "last_run_at": "string",
+      "credit_limit": "null",
+      "triggers": []
+    }
+  }
+}

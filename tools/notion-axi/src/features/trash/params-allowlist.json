@@ -1,0 +1,12 @@
+{
+  "allow": [
+    {
+      "fixture": "restore-record",
+      "key": "body.deletedFromTrashRestorationOption",
+      "kind": "extra",
+      "reason": "A row or database goes back with fields of its own, as in the code of the trash window."
+    }
+  ],
+  "unused": [],
+  "unbacked": []
+}

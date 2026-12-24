@@ -1,0 +1,76 @@
+{
+  "fixture_version": 1,
+  "id": "mcp-duplicate-page",
+  "feature": "page: page duplicate",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://mcp.notion.com",
+    "path": "/mcp",
+    "query": {},
+    "discriminator": {
+      "in": "body",
+      "key": "params.name",
+      "value": "notion-duplicate-page"
+    },
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "jsonrpc": "string",
+        "id": "number",
+        "params": {
+          "name": "string",
+          "arguments": {
+            "page_id": "string"
+          }
+        },
+        "method": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"page_id\":\"0e0ed0f6-d67c-44bb-81cb-c2b9b93f56ea\",\"page_url\":\"https://app.notion.com/p/0e0ed0f6d67c44bb81cbc2b9b93f56ea?pvs=204\"}"
+          }
+        ],
+        "structuredContent": {
+          "page_id": "0e0ed0f6-d67c-44bb-81cb-c2b9b93f56ea",
+          "page_url": "https://app.notion.com/p/0e0ed0f6d67c44bb81cbc2b9b93f56ea?pvs=204"
+        }
+      },
+      "jsonrpc": "2.0",
+      "id": 1
+    },
+    "shape": {
+      "result": {
+        "content": [
+          {
+            "type": "string",
+            "text": "string"
+          }
+        ],
+        "structuredContent": {
+          "page_id": "string",
+          "page_url": "string"
+        }
+      },
+      "jsonrpc": "string",
+      "id": "number"
+    }
+  }
+}

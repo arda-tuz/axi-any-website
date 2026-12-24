@@ -1,0 +1,737 @@
+{
+  "fixture_version": 1,
+  "id": "notifications",
+  "feature": "inbox: inbox --limit",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/getNotificationsForInbox",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "spaceId": "string",
+        "size": "number",
+        "type": "string",
+        "locale": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "notifications": [
+        {
+          "type": "fallback",
+          "body": [
+            [
+              "deneme.csv was successfully imported into Notion"
+            ]
+          ],
+          "notificationId": "0e0e5510-c0ea-44d0-8e5d-4ce4a439d899",
+          "end_time": 1767297361976,
+          "activity": {
+            "id": "0e0e1824-5191-4541-8ca2-164fccfae407",
+            "type": "import-completed"
+          },
+          "actors": [
+            {
+              "name": "",
+              "avatar": {
+                "sfProGlyphName": "square.and.arrow.down",
+                "imageUrl": "Örnek 1"
+              }
+            }
+          ],
+          "title": [
+            [
+              "Örnek 2"
+            ]
+          ],
+          "primaryAction": {
+            "type": "url",
+            "url": "https://app.notion.com/p/0e0e5c2ac89945d389755a82273e45d5?pvs=22"
+          }
+        },
+        {
+          "type": "fallback",
+          "body": [
+            [
+              "deneme.csv was successfully imported into Notion"
+            ]
+          ],
+          "notificationId": "0e0e0853-ee5b-43f7-8dc2-1f2547c3fffe",
+          "end_time": 1767297346479,
+          "activity": {
+            "id": "0e0e6c42-b073-4a89-8d9b-ad816086aeac",
+            "type": "import-completed"
+          },
+          "actors": [
+            {
+              "name": "",
+              "avatar": {
+                "sfProGlyphName": "square.and.arrow.down",
+                "imageUrl": "Örnek 1"
+              }
+            }
+          ],
+          "title": [
+            [
+              "Örnek 2"
+            ]
+          ],
+          "primaryAction": {
+            "type": "url",
+            "url": "https://app.notion.com/p/0e0ea001fd9d4e4882ccb9082a66fc3d?pvs=22"
+          }
+        },
+        {
+          "type": "fallback",
+          "body": [
+            [
+              "deneme-html.html was successfully imported into Notion"
+            ]
+          ],
+          "notificationId": "0e0eb989-66fc-4533-8ea5-97576b4533df",
+          "end_time": 1767297341820,
+          "activity": {
+            "id": "0e0ed399-9c52-4334-8a11-17f37adbdb3b",
+            "type": "import-completed"
+          },
+          "actors": [
+            {
+              "name": "",
+              "avatar": {
+                "sfProGlyphName": "square.and.arrow.down",
+                "imageUrl": "Örnek 1"
+              }
+            }
+          ],
+          "title": [
+            [
+              "Örnek 2"
+            ]
+          ],
+          "primaryAction": {
+            "type": "url",
+            "url": "https://app.notion.com/p/0e0efb7f8dbd4c478d6294994b29a806?pvs=22"
+          }
+        },
+        {
+          "type": "fallback",
+          "body": [
+            [
+              "deneme-xlsx.xlsx was successfully imported into Notion"
+            ]
+          ],
+          "notificationId": "0e0e9a42-0c22-4413-8e3a-52156ff94c84",
+          "end_time": 1767297341778,
+          "activity": {
+            "id": "0e0e2a57-b8c1-4194-8989-56b1624e3b94",
+            "type": "import-completed"
+          },
+          "actors": [
+            {
+              "name": "",
+              "avatar": {
+                "sfProGlyphName": "square.and.arrow.down",
+                "imageUrl": "Örnek 1"
+              }
+            }
+          ],
+          "title": [
+            [
+              "Örnek 2"
+            ]
+          ],
+          "primaryAction": {
+            "type": "url",
+            "url": "https://app.notion.com/p/0e0eb6ecf8bb4d618799f59742363656?pvs=22"
+          }
+        },
+        {
+          "type": "fallback",
+          "body": [
+            [
+              "deneme-docx.docx was successfully imported into Notion"
+            ]
+          ],
+          "notificationId": "0e0ea2cb-4a2e-434d-8232-c58ea3a98804",
+          "end_time": 1767297341347,
+          "activity": {
+            "id": "0e0e3333-92ea-46ba-8160-98e60920f722",
+            "type": "import-completed"
+          },
+          "actors": [
+            {
+              "name": "",
+              "avatar": {
+                "sfProGlyphName": "square.and.arrow.down",
+                "imageUrl": "Örnek 1"
+              }
+            }
+          ],
+          "title": [
+            [
+              "Örnek 2"
+            ]
+          ],
+          "primaryAction": {
+            "type": "url",
+            "url": "https://app.notion.com/p/0e0e69f46aa44205817525c92799ae66?pvs=22"
+          }
+        },
+        {
+          "type": "fallback",
+          "body": [
+            [
+              "deneme-zip.zip was successfully imported into Notion"
+            ]
+          ],
+          "notificationId": "0e0e7daa-7be2-4476-87ea-7c2488f03743",
+          "end_time": 1767297323328,
+          "activity": {
+            "id": "0e0e6add-f75f-4c06-891c-9a42f0f9f4af",
+            "type": "import-completed"
+          },
+          "actors": [
+            {
+              "name": "",
+              "avatar": {
+                "sfProGlyphName": "square.and.arrow.down",
+                "imageUrl": "Örnek 1"
+              }
+            }
+          ],
+          "title": [
+            [
+              "Örnek 3"
+            ]
+          ],
+          "primaryAction": {
+            "type": "url",
+            "url": "https://app.notion.com/p/0e0eb7de8ac6465d8a0679610dc7e034?pvs=22"
+          }
+        }
+      ],
+      "cursor": {
+        "type": "flag",
+        "hasMore": true,
+        "nextCursor": {
+          "endTime": "1798142123328",
+          "notificationId": "0e0e7daa-7be2-4476-87ea-7c2488f03743"
+        }
+      },
+      "recordMap": {
+        "__version__": 3,
+        "activity": {
+          "0e0e1824-5191-4541-8ca2-164fccfae407": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "id": "0e0e1824-5191-4541-8ca2-164fccfae407",
+                "version": 1,
+                "index": 0,
+                "type": "import-completed",
+                "parent_table": "space",
+                "parent_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                "start_time": "1798142161976",
+                "end_time": "1798142161976",
+                "invalid": false,
+                "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                "edits": [
+                  {
+                    "type": "import-completed",
+                    "version": "deneme.csv",
+                    "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                    "timestamp": 1767297361889,
+                    "logger_page": "0e0e5c2a-c899-45d3-8975-5a82273e45d5",
+                    "landing_page": "0e0e5c2a-c899-45d3-8975-5a82273e45d5",
+                    "teamspace_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                    "import_source": "Örnek 4",
+                    "import_status": "successful",
+                    "total_entity_count": 1
+                  }
+                ],
+                "shard_id": 316891,
+                "context_id": "0e0e1ec8-d637-42f8-8059-f41de553fd39"
+              },
+              "role": "reader"
+            }
+          },
+          "0e0e6c42-b073-4a89-8d9b-ad816086aeac": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "id": "0e0e6c42-b073-4a89-8d9b-ad816086aeac",
+                "version": 1,
+                "index": 0,
+                "type": "import-completed",
+                "parent_table": "space",
+                "parent_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                "start_time": "1798142146479",
+                "end_time": "1798142146479",
+                "invalid": false,
+                "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                "edits": [
+                  {
+                    "type": "import-completed",
+                    "version": "deneme.csv",
+                    "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                    "timestamp": 1767297346343,
+                    "logger_page": "0e0ea001-fd9d-4e48-82cc-b9082a66fc3d",
+                    "landing_page": "0e0ea001-fd9d-4e48-82cc-b9082a66fc3d",
+                    "teamspace_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                    "import_source": "Örnek 4",
+                    "import_status": "successful",
+                    "total_entity_count": 1
+                  }
+                ],
+                "shard_id": 316891,
+                "context_id": "0e0e1ec8-d637-42f8-8059-f41de553fd39"
+              },
+              "role": "reader"
+            }
+          },
+          "0e0ed399-9c52-4334-8a11-17f37adbdb3b": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "id": "0e0ed399-9c52-4334-8a11-17f37adbdb3b",
+                "version": 1,
+                "index": 0,
+                "type": "import-completed",
+                "parent_table": "space",
+                "parent_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                "start_time": "1798142141820",
+                "end_time": "1798142141820",
+                "invalid": false,
+                "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                "edits": [
+                  {
+                    "type": "import-completed",
+                    "version": "deneme-html.html",
+                    "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                    "timestamp": 1767297341699,
+                    "logger_page": "0e0efb7f-8dbd-4c47-8d62-94994b29a806",
+                    "landing_page": "0e0efb7f-8dbd-4c47-8d62-94994b29a806",
+                    "teamspace_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                    "import_source": "Örnek 4",
+                    "import_status": "successful",
+                    "total_entity_count": 1
+                  }
+                ],
+                "shard_id": 316891,
+                "context_id": "0e0e1ec8-d637-42f8-8059-f41de553fd39"
+              },
+              "role": "reader"
+            }
+          },
+          "0e0e2a57-b8c1-4194-8989-56b1624e3b94": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "id": "0e0e2a57-b8c1-4194-8989-56b1624e3b94",
+                "version": 1,
+                "index": 0,
+                "type": "import-completed",
+                "parent_table": "space",
+                "parent_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                "start_time": "1798142141778",
+                "end_time": "1798142141778",
+                "invalid": false,
+                "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                "edits": [
+                  {
+                    "type": "import-completed",
+                    "version": "deneme-xlsx.xlsx",
+                    "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                    "timestamp": 1767297341700,
+                    "logger_page": "0e0eb6ec-f8bb-4d61-8799-f59742363656",
+                    "landing_page": "0e0eb6ec-f8bb-4d61-8799-f59742363656",
+                    "teamspace_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                    "import_source": "Örnek 4",
+                    "import_status": "successful",
+                    "total_entity_count": 1
+                  }
+                ],
+                "shard_id": 316891,
+                "context_id": "0e0e1ec8-d637-42f8-8059-f41de553fd39"
+              },
+              "role": "reader"
+            }
+          },
+          "0e0e3333-92ea-46ba-8160-98e60920f722": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "id": "0e0e3333-92ea-46ba-8160-98e60920f722",
+                "version": 1,
+                "index": 0,
+                "type": "import-completed",
+                "parent_table": "space",
+                "parent_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                "start_time": "1798142141347",
+                "end_time": "1798142141347",
+                "invalid": false,
+                "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                "edits": [
+                  {
+                    "type": "import-completed",
+                    "version": "deneme-docx.docx",
+                    "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                    "timestamp": 1767297341261,
+                    "logger_page": "0e0e69f4-6aa4-4205-8175-25c92799ae66",
+                    "landing_page": "0e0e69f4-6aa4-4205-8175-25c92799ae66",
+                    "teamspace_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                    "import_source": "Örnek 4",
+                    "import_status": "successful",
+                    "total_entity_count": 1
+                  }
+                ],
+                "shard_id": 316891,
+                "context_id": "0e0e1ec8-d637-42f8-8059-f41de553fd39"
+              },
+              "role": "reader"
+            }
+          },
+          "0e0e6add-f75f-4c06-891c-9a42f0f9f4af": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "id": "0e0e6add-f75f-4c06-891c-9a42f0f9f4af",
+                "version": 1,
+                "index": 0,
+                "type": "import-completed",
+                "parent_table": "space",
+                "parent_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                "start_time": "1798142123328",
+                "end_time": "1798142123328",
+                "invalid": false,
+                "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                "edits": [
+                  {
+                    "type": "import-completed",
+                    "version": "deneme-zip.zip",
+                    "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                    "timestamp": 1767297323328,
+                    "logger_page": "0e0eb7de-8ac6-465d-8a06-79610dc7e034",
+                    "landing_page": "0e0eb7de-8ac6-465d-8a06-79610dc7e034",
+                    "teamspace_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                    "import_source": "Örnek 5",
+                    "import_status": "successful",
+                    "total_entity_count": 2
+                  }
+                ],
+                "shard_id": 316891,
+                "context_id": "0e0e1ec8-d637-42f8-8059-f41de553fd39"
+              },
+              "role": "reader"
+            }
+          },
+          "0e0e0ebc-fedf-4cc8-81e3-fbbeeb03b825": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "id": "0e0e0ebc-fedf-4cc8-81e3-fbbeeb03b825",
+                "version": 1,
+                "index": 0,
+                "type": "import-completed",
+                "parent_table": "space",
+                "parent_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                "start_time": "1798142114429",
+                "end_time": "1798142114429",
+                "invalid": false,
+                "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                "edits": [
+                  {
+                    "type": "import-completed",
+                    "version": "deneme-zip.zip",
+                    "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                    "timestamp": 1767297314429,
+                    "logger_page": "0e0ef838-5cdd-489a-8fe0-214aaf873942",
+                    "landing_page": "0e0ef838-5cdd-489a-8fe0-214aaf873942",
+                    "teamspace_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                    "import_source": "Örnek 5",
+                    "import_status": "successful",
+                    "total_entity_count": 4
+                  }
+                ],
+                "shard_id": 316891,
+                "context_id": "0e0e1ec8-d637-42f8-8059-f41de553fd39"
+              },
+              "role": "reader"
+            }
+          }
+        },
+        "notification": {
+          "0e0e5510-c0ea-44d0-8e5d-4ce4a439d899": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "id": "0e0e5510-c0ea-44d0-8e5d-4ce4a439d899",
+                "version": 5,
+                "user_id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                "activity_id": "0e0e1824-5191-4541-8ca2-164fccfae407",
+                "received": true,
+                "read": false,
+                "emailed": false,
+                "invalid": false,
+                "visited": false,
+                "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                "end_time": "1798142161976",
+                "type": "import-completed",
+                "channel": "mentions"
+              },
+              "role": "editor"
+            }
+          },
+          "0e0e0853-ee5b-43f7-8dc2-1f2547c3fffe": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "id": "0e0e0853-ee5b-43f7-8dc2-1f2547c3fffe",
+                "version": 1,
+                "user_id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                "activity_id": "0e0e6c42-b073-4a89-8d9b-ad816086aeac",
+                "received": true,
+                "read": false,
+                "emailed": false,
+                "invalid": false,
+                "visited": false,
+                "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                "end_time": "1798142146479",
+                "type": "import-completed",
+                "channel": "mentions"
+              },
+              "role": "editor"
+            }
+          },
+          "0e0eb989-66fc-4533-8ea5-97576b4533df": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "id": "0e0eb989-66fc-4533-8ea5-97576b4533df",
+                "version": 1,
+                "user_id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                "activity_id": "0e0ed399-9c52-4334-8a11-17f37adbdb3b",
+                "received": true,
+                "read": false,
+                "emailed": false,
+                "invalid": false,
+                "visited": false,
+                "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                "end_time": "1798142141820",
+                "type": "import-completed",
+                "channel": "mentions"
+              },
+              "role": "editor"
+            }
+          },
+          "0e0e9a42-0c22-4413-8e3a-52156ff94c84": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "id": "0e0e9a42-0c22-4413-8e3a-52156ff94c84",
+                "version": 1,
+                "user_id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                "activity_id": "0e0e2a57-b8c1-4194-8989-56b1624e3b94",
+                "received": true,
+                "read": false,
+                "emailed": false,
+                "invalid": false,
+                "visited": false,
+                "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                "end_time": "1798142141778",
+                "type": "import-completed",
+                "channel": "mentions"
+              },
+              "role": "editor"
+            }
+          },
+          "0e0ea2cb-4a2e-434d-8232-c58ea3a98804": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "id": "0e0ea2cb-4a2e-434d-8232-c58ea3a98804",
+                "version": 1,
+                "user_id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                "activity_id": "0e0e3333-92ea-46ba-8160-98e60920f722",
+                "received": true,
+                "read": false,
+                "emailed": false,
+                "invalid": false,
+                "visited": false,
+                "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                "end_time": "1798142141347",
+                "type": "import-completed",
+                "channel": "mentions"
+              },
+              "role": "editor"
+            }
+          },
+          "0e0e7daa-7be2-4476-87ea-7c2488f03743": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "id": "0e0e7daa-7be2-4476-87ea-7c2488f03743",
+                "version": 1,
+                "user_id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                "activity_id": "0e0e6add-f75f-4c06-891c-9a42f0f9f4af",
+                "received": true,
+                "read": false,
+                "emailed": false,
+                "invalid": false,
+                "visited": false,
+                "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                "end_time": "1798142123328",
+                "type": "import-completed",
+                "channel": "mentions"
+              },
+              "role": "editor"
+            }
+          },
+          "0e0e3407-0e8b-45a9-8d95-4448c71f9527": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "id": "0e0e3407-0e8b-45a9-8d95-4448c71f9527",
+                "version": 1,
+                "user_id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                "activity_id": "0e0e0ebc-fedf-4cc8-81e3-fbbeeb03b825",
+                "received": true,
+                "read": false,
+                "emailed": false,
+                "invalid": false,
+                "visited": false,
+                "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                "end_time": "1798142114429",
+                "type": "import-completed",
+                "channel": "mentions"
+              },
+              "role": "editor"
+            }
+          }
+        }
+      }
+    },
+    "shape": {
+      "notifications": [
+        {
+          "type": "string",
+          "body": [
+            [
+              "string"
+            ]
+          ],
+          "notificationId": "string",
+          "end_time": "number",
+          "activity": {
+            "id": "string",
+            "type": "string"
+          },
+          "actors": [
+            {
+              "name": "string",
+              "avatar": {
+                "sfProGlyphName": "string",
+                "imageUrl": "string"
+              }
+            }
+          ],
+          "title": [
+            [
+              "string"
+            ]
+          ],
+          "primaryAction": {
+            "type": "string",
+            "url": "string"
+          }
+        }
+      ],
+      "cursor": {
+        "type": "string",
+        "hasMore": "boolean",
+        "nextCursor": {
+          "endTime": "string",
+          "notificationId": "string"
+        }
+      },
+      "recordMap": {
+        "__version__": "number",
+        "activity": {
+          "*": {
+            "spaceId": "string",
+            "value": {
+              "value": {
+                "id": "string",
+                "version": "number",
+                "index": "number",
+                "type": "string",
+                "parent_table": "string",
+                "parent_id": "string",
+                "start_time": "string",
+                "end_time": "string",
+                "invalid": "boolean",
+                "space_id": "string",
+                "edits": [
+                  {
+                    "type": "string",
+                    "version": "string",
+                    "space_id": "string",
+                    "timestamp": "number",
+                    "logger_page": "string",
+                    "landing_page": "string",
+                    "teamspace_id": "string",
+                    "import_source": "string",
+                    "import_status": "string",
+                    "total_entity_count": "number"
+                  }
+                ],
+                "shard_id": "number",
+                "context_id": "string"
+              },
+              "role": "string"
+            }
+          }
+        },
+        "notification": {
+          "*": {
+            "spaceId": "string",
+            "value": {
+              "value": {
+                "id": "string",
+                "version": "number",
+                "user_id": "string",
+                "activity_id": "string",
+                "received": "boolean",
+                "read": "boolean",
+                "emailed": "boolean",
+                "invalid": "boolean",
+                "visited": "boolean",
+                "space_id": "string",
+                "end_time": "string",
+                "type": "string",
+                "channel": "string"
+              },
+              "role": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

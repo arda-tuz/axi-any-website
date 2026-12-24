@@ -1,0 +1,102 @@
+{
+  "fixture_version": 1,
+  "id": "translate-view",
+  "feature": "page: page translate",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/translatePage",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie",
+      "x-notion-space-id"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "pagePointer": {
+          "table": "string",
+          "id": "string",
+          "spaceId": "string"
+        },
+        "targetLanguage": "string",
+        "sourceLanguage": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "translatedBlockMap": {
+        "0e0e7ede-1520-47e5-8020-ab233f7aec01": {
+          "mapping": "title",
+          "value": [
+            [
+              "Hallo "
+            ],
+            [
+              "Welt",
+              [
+                [
+                  "b"
+                ]
+              ]
+            ]
+          ]
+        },
+        "0e0e7ede-1520-47e5-8020-ab233f7aec02": {
+          "mapping": "properties",
+          "properties": {
+            "a1": {
+              "value": [
+                [
+                  "Zelle"
+                ]
+              ]
+            },
+            "b2": {
+              "value": [
+                [
+                  "Zwei"
+                ]
+              ]
+            }
+          }
+        },
+        "0e0e7ede-1520-47e5-8020-ab233f7aec03": {
+          "mapping": "unmapped"
+        }
+      }
+    },
+    "shape": {
+      "translatedBlockMap": {
+        "*": {
+          "mapping": "string",
+          "value?": [
+            [
+              "array|string"
+            ]
+          ],
+          "properties?": {
+            "*": {
+              "value": [
+                [
+                  "string"
+                ]
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

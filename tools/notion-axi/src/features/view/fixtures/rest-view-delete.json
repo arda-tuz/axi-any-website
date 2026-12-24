@@ -1,0 +1,50 @@
+{
+  "fixture_version": 1,
+  "id": "rest-view-delete",
+  "feature": "view: view delete",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "DELETE",
+    "origin": "https://api.notion.com",
+    "path": "/v1/views/{id}",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "authorization",
+      "notion-version"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "none",
+      "shape": null
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "object": "view",
+      "id": "0e0ee8dc-b14e-4020-8946-575d6112d11d",
+      "parent": {
+        "type": "database_id",
+        "database_id": "0e0e7d60-97ce-4509-86ed-2fe745635520"
+      },
+      "type": "board",
+      "request_id": "0e0e0f14-aacc-4632-8812-ea0d8ad2edfa"
+    },
+    "shape": {
+      "object": "string",
+      "id": "string",
+      "parent": {
+        "type": "string",
+        "database_id": "string"
+      },
+      "type": "string",
+      "request_id": "string"
+    }
+  }
+}

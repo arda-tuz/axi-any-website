@@ -1,0 +1,185 @@
+{
+  "fixture_version": 1,
+  "id": "import-done",
+  "feature": "import: import list",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/getCompletedImports",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie",
+      "x-notion-space-id"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "spaceId": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "items": [
+        {
+          "taskId": "wf_gaqwhkja2f9k8agdj",
+          "importSource": "File",
+          "importStatus": "successful",
+          "displayName": "deneme.csv",
+          "landingPageId": "0e0e5c2a-c899-45d3-8975-5a82273e45d5",
+          "loggerPageId": "0e0e5c2a-c899-45d3-8975-5a82273e45d5",
+          "importerEntity": "pages",
+          "totalEntityCount": 1,
+          "startedAt": 1767297358899,
+          "completedAt": 1767297361889
+        },
+        {
+          "taskId": "wf_gbaetbbvbqyrnb440",
+          "importSource": "File",
+          "importStatus": "successful",
+          "displayName": "deneme.csv",
+          "landingPageId": "0e0ea001-fd9d-4e48-82cc-b9082a66fc3d",
+          "loggerPageId": "0e0ea001-fd9d-4e48-82cc-b9082a66fc3d",
+          "importerEntity": "pages",
+          "totalEntityCount": 1,
+          "startedAt": 1767297336917,
+          "completedAt": 1767297346343
+        },
+        {
+          "taskId": "wf_g9fgd6w99bmpqmzqv",
+          "importSource": "File",
+          "importStatus": "successful",
+          "displayName": "deneme-xlsx.xlsx",
+          "landingPageId": "0e0eb6ec-f8bb-4d61-8799-f59742363656",
+          "loggerPageId": "0e0eb6ec-f8bb-4d61-8799-f59742363656",
+          "importerEntity": "pages",
+          "totalEntityCount": 1,
+          "startedAt": 1767297340066,
+          "completedAt": 1767297341700
+        },
+        {
+          "taskId": "wf_g97z1gmm14et03yex",
+          "importSource": "File",
+          "importStatus": "successful",
+          "displayName": "deneme-html.html",
+          "landingPageId": "0e0efb7f-8dbd-4c47-8d62-94994b29a806",
+          "loggerPageId": "0e0efb7f-8dbd-4c47-8d62-94994b29a806",
+          "importerEntity": "pages",
+          "totalEntityCount": 1,
+          "startedAt": 1767297339162,
+          "completedAt": 1767297341699
+        },
+        {
+          "taskId": "wf_gbrtr055dmhnkt2k2",
+          "importSource": "File",
+          "importStatus": "successful",
+          "displayName": "deneme-docx.docx",
+          "landingPageId": "0e0e69f4-6aa4-4205-8175-25c92799ae66",
+          "loggerPageId": "0e0e69f4-6aa4-4205-8175-25c92799ae66",
+          "importerEntity": "pages",
+          "totalEntityCount": 1,
+          "startedAt": 1767297338107,
+          "completedAt": 1767297341261
+        },
+        {
+          "taskId": "wf_gbs6m5esa5dp5s9as",
+          "importSource": "Zip",
+          "importStatus": "successful",
+          "displayName": "deneme-zip.zip",
+          "landingPageId": "0e0eb7de-8ac6-465d-8a06-79610dc7e034",
+          "loggerPageId": "0e0eb7de-8ac6-465d-8a06-79610dc7e034",
+          "importerEntity": "pages",
+          "entitySuccessCount": 2,
+          "entityFailedCount": 0,
+          "totalEntityCount": 5,
+          "startedAt": 1767297317757,
+          "completedAt": 1767297323442
+        },
+        {
+          "taskId": "wf_ga24c33cjjpscyz7b",
+          "importSource": "Zip",
+          "importStatus": "successful",
+          "displayName": "deneme-zip.zip",
+          "landingPageId": "0e0ef838-5cdd-489a-8fe0-214aaf873942",
+          "loggerPageId": "0e0ef838-5cdd-489a-8fe0-214aaf873942",
+          "importerEntity": "pages",
+          "entitySuccessCount": 4,
+          "entityFailedCount": 0,
+          "totalEntityCount": 6,
+          "startedAt": 1767297309136,
+          "completedAt": 1767297314552
+        },
+        {
+          "taskId": "wf_g97q82at6eep8d7bq",
+          "importSource": "File",
+          "importStatus": "successful",
+          "displayName": "deneme.csv",
+          "landingPageId": "0e0ecb3f-c387-4330-8b51-fbef6780fe8e",
+          "loggerPageId": "0e0ecb3f-c387-4330-8b51-fbef6780fe8e",
+          "importerEntity": "pages",
+          "totalEntityCount": 1,
+          "startedAt": 1767297292106,
+          "completedAt": 1767297294562
+        },
+        {
+          "taskId": "wf_g8z9tt463s8t0esvb",
+          "importSource": "File",
+          "importStatus": "successful",
+          "displayName": "deneme.csv",
+          "landingPageId": "0e0e9249-34a7-44fa-86e4-aa635bafcaa0",
+          "loggerPageId": "0e0e9249-34a7-44fa-86e4-aa635bafcaa0",
+          "importerEntity": "pages",
+          "totalEntityCount": 1,
+          "startedAt": 1767296963996,
+          "completedAt": 1767296966910
+        },
+        {
+          "taskId": "wf_g9jbhpcdpgwadws7d",
+          "importSource": "File",
+          "importStatus": "failed",
+          "displayName": "Örnek 3",
+          "landingPageId": "0e0e05a9-3dae-4ab2-872b-1695b6eab079",
+          "loggerPageId": "0e0e05a9-3dae-4ab2-872b-1695b6eab079",
+          "importerEntity": "pages",
+          "entitySuccessCount": 2,
+          "entityFailedCount": 1,
+          "totalEntityCount": 3,
+          "startedAt": 1767296955554,
+          "completedAt": 1767296958386
+        }
+      ],
+      "nextPageKey": "xxxxxxxxxxxxxxxxxxxxxxxx",
+      "totalItemsInPage": 10
+    },
+    "shape": {
+      "items": [
+        {
+          "taskId": "string",
+          "importSource": "string",
+          "importStatus": "string",
+          "displayName": "string",
+          "landingPageId": "string",
+          "loggerPageId": "string",
+          "importerEntity": "string",
+          "totalEntityCount": "number",
+          "startedAt": "number",
+          "completedAt": "number",
+          "entitySuccessCount?": "number",
+          "entityFailedCount?": "number"
+        }
+      ],
+      "nextPageKey": "string",
+      "totalItemsInPage": "number"
+    }
+  }
+}

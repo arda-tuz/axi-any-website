@@ -1,0 +1,192 @@
+{
+  "fixture_version": 1,
+  "id": "mcp-search",
+  "feature": "search: search deneme",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://mcp.notion.com",
+    "path": "/mcp",
+    "query": {},
+    "discriminator": {
+      "in": "body",
+      "key": "params.name",
+      "value": "notion-search"
+    },
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "jsonrpc": "string",
+        "id": "number",
+        "params": {
+          "name": "string",
+          "arguments": {
+            "query": "string",
+            "query_type": "string",
+            "page_size": "number",
+            "max_highlight_length": "number",
+            "page_url": "string"
+          }
+        },
+        "method": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"results\":[{\"id\":\"0e0ebba4-7278-4c87-891a-06ee6aa9c7f6\",\"title\":\"deneme C liste\",\"url\":\"https://app.notion.com/p/0e0ebba472784c87891a06ee6aa9c7f6?pvs=204\",\"type\":\"database\",\"highlight\":\"**deneme** C liste\",\"timestamp\":\"2026-12-24T19:58:00.000Z\",\"path\":\"deneme / deneme C arama\",\"verification\":{\"state\":\"unverified\"},\"database_preview\":{\"view_url\":\"view://0e0e9afb-c474-451e-816b-e7239213e21e\",\"data_source_url\":\"collection://0e0eb923-b3bc-4c36-876e-b70552708f25\",\"properties\":[{\"name\":\"Örnek 1\",\"type\":\"title\"},{\"name\":\"Örnek 2\",\"type\":\"text\"}],\"rows\":[{\"Ad\":\"deneme C satır\",\"Not\":\"nehir\"}]}},{\"id\":\"0e0edda7-13ac-4977-8e78-58f0056adece\",\"title\":\"deneme C nehir\",\"url\":\"https://app.notion.com/p/0e0edda713ac49778e7858f0056adece?pvs=204\",\"type\":\"page\",\"highlight\":\"**deneme** metni: nehir kenarında bir ev --- **deneme** ikinci satır\",\"timestamp\":\"2026-12-24T19:58:00.000Z\",\"path\":\"deneme / deneme C arama\",\"verification\":{\"state\":\"unverified\"}},{\"id\":\"0e0ef29d-9805-4d26-8bee-d76b02f6a11f\",\"title\":\"deneme C dağ\",\"url\":\"https://app.notion.com/p/0e0ef29d98054d268beed76b02f6a11f?pvs=204\",\"type\":\"page\",\"highlight\":\"**deneme** dağ yolu, nehir de var\",\"timestamp\":\"2026-12-24T19:58:00.000Z\",\"path\":\"deneme / deneme C arama\",\"verification\":{\"state\":\"unverified\"}},{\"id\":\"0e0ecf28-b268-4cb1-8c3f-31ec6d00ab1b\",\"title\":\"deneme C satır\",\"url\":\"https://app.notion.com/p/0e0ecf28b2684cb18c3f31ec6d00ab1b?pvs=204\",\"type\":\"page\",\"highlight\":\"**deneme** C satır\",\"timestamp\":\"2026-12-24T19:58:00.000Z\",\"path\":\"deneme / deneme C arama / deneme C liste\",\"verification\":{\"state\":\"unverified\"},\"parent_data_source_url\":\"collection://0e0eb923-b3bc-4c36-876e-b70552708f25\"},{\"id\":\"0e0eb3f0-d311-4242-816a-a909d84340b6\",\"title\":\"deneme C arama\",\"url\":\"https://app.notion.com/p/0e0eb3f0d3114242816aa909d84340b6?pvs=204\",\"type\":\"page\",\"highlight\":\"**deneme** C nehir --- **deneme** C dağ --- **deneme** C liste\",\"timestamp\":\"2026-12-24T19:39:00.000Z\",\"path\":\"deneme\",\"verification\":{\"state\":\"unverified\"}}],\"type\":\"workspace_search\"}"
+          }
+        ],
+        "structuredContent": {
+          "results": [
+            {
+              "id": "0e0ebba4-7278-4c87-891a-06ee6aa9c7f6",
+              "title": "deneme C liste",
+              "url": "https://app.notion.com/p/0e0ebba472784c87891a06ee6aa9c7f6?pvs=204",
+              "type": "database",
+              "highlight": "**deneme** C liste",
+              "timestamp": "2026-12-24T19:58:00.000Z",
+              "path": "deneme / deneme C arama",
+              "verification": {
+                "state": "unverified"
+              },
+              "database_preview": {
+                "view_url": "view://0e0e9afb-c474-451e-816b-e7239213e21e",
+                "data_source_url": "collection://0e0eb923-b3bc-4c36-876e-b70552708f25",
+                "properties": [
+                  {
+                    "name": "Örnek 1",
+                    "type": "title"
+                  },
+                  {
+                    "name": "Örnek 2",
+                    "type": "text"
+                  }
+                ],
+                "rows": [
+                  {
+                    "Ad": "deneme C satır",
+                    "Not": "nehir"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "0e0edda7-13ac-4977-8e78-58f0056adece",
+              "title": "deneme C nehir",
+              "url": "https://app.notion.com/p/0e0edda713ac49778e7858f0056adece?pvs=204",
+              "type": "page",
+              "highlight": "**deneme** metni: nehir kenarında bir ev --- **deneme** ikinci satır",
+              "timestamp": "2026-12-24T19:58:00.000Z",
+              "path": "deneme / deneme C arama",
+              "verification": {
+                "state": "unverified"
+              }
+            },
+            {
+              "id": "0e0ef29d-9805-4d26-8bee-d76b02f6a11f",
+              "title": "deneme C dağ",
+              "url": "https://app.notion.com/p/0e0ef29d98054d268beed76b02f6a11f?pvs=204",
+              "type": "page",
+              "highlight": "**deneme** dağ yolu, nehir de var",
+              "timestamp": "2026-12-24T19:58:00.000Z",
+              "path": "deneme / deneme C arama",
+              "verification": {
+                "state": "unverified"
+              }
+            },
+            {
+              "id": "0e0ecf28-b268-4cb1-8c3f-31ec6d00ab1b",
+              "title": "deneme C satır",
+              "url": "https://app.notion.com/p/0e0ecf28b2684cb18c3f31ec6d00ab1b?pvs=204",
+              "type": "page",
+              "highlight": "**deneme** C satır",
+              "timestamp": "2026-12-24T19:58:00.000Z",
+              "path": "deneme / deneme C arama / deneme C liste",
+              "verification": {
+                "state": "unverified"
+              },
+              "parent_data_source_url": "collection://0e0eb923-b3bc-4c36-876e-b70552708f25"
+            },
+            {
+              "id": "0e0eb3f0-d311-4242-816a-a909d84340b6",
+              "title": "deneme C arama",
+              "url": "https://app.notion.com/p/0e0eb3f0d3114242816aa909d84340b6?pvs=204",
+              "type": "page",
+              "highlight": "**deneme** C nehir --- **deneme** C dağ --- **deneme** C liste",
+              "timestamp": "2026-12-24T19:39:00.000Z",
+              "path": "deneme",
+              "verification": {
+                "state": "unverified"
+              }
+            }
+          ],
+          "type": "workspace_search"
+        }
+      },
+      "jsonrpc": "2.0",
+      "id": 1
+    },
+    "shape": {
+      "result": {
+        "content": [
+          {
+            "type": "string",
+            "text": "string"
+          }
+        ],
+        "structuredContent": {
+          "results": [
+            {
+              "id": "string",
+              "title": "string",
+              "url": "string",
+              "type": "string",
+              "highlight": "string",
+              "timestamp": "string",
+              "path": "string",
+              "verification": {
+                "state": "string"
+              },
+              "database_preview?": {
+                "view_url": "string",
+                "data_source_url": "string",
+                "properties": [
+                  {
+                    "name": "string",
+                    "type": "string"
+                  }
+                ],
+                "rows": [
+                  {
+                    "Ad": "string",
+                    "Not": "string"
+                  }
+                ]
+              },
+              "parent_data_source_url?": "string"
+            }
+          ],
+          "type": "string"
+        }
+      },
+      "jsonrpc": "string",
+      "id": "number"
+    }
+  }
+}

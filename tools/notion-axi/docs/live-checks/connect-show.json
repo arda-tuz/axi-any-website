@@ -1,0 +1,48 @@
+{
+  "live_check_version": 1,
+  "row": "connect-show",
+  "command": [
+    "notion-axi",
+    "connect",
+    "show"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 4,
+  "writes": 0,
+  "hosts": [
+    "api",
+    "main",
+    "mcp"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 665,
+    "lines": 10,
+    "sha256": "f95cd2f0d3fed37dafd6580a841aeea0c63f2f508aa8fd94927d60d588050ad8",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "as_of": "string",
+      "workspace_in_use": "string",
+      "connections": [
+        {
+          "way": "string",
+          "is": "string",
+          "state": "string",
+          "workspace": "string",
+          "as": "string",
+          "lasts": "string",
+          "from": "string"
+        }
+      ],
+      "actions": [
+        {
+          "action": "string",
+          "command": "string"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "fixture_version": 1,
+  "id": "ai-chats",
+  "feature": "agent: agent chats",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/getInferenceTranscriptsForUser",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie",
+      "x-notion-space-id"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "threadParentPointer": {
+          "table": "string",
+          "id": "string",
+          "spaceId": "string"
+        },
+        "limit": "number",
+        "includeWriterChats": "boolean",
+        "archived?": "boolean",
+        "includeWorkflowThreads?": "boolean",
+        "cursor?": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "transcripts": [
+        {
+          "id": "0e0e5555-aaaa-4aaa-8aaa-000000000001",
+          "title": "Plan | <taşıma>, \"3\"",
+          "created_at": 1767225599000,
+          "updated_at": 1767225600000,
+          "created_by_display_name": "Ada",
+          "type": "workflow"
+        },
+        {
+          "id": "0e0e5555-aaaa-4aaa-8aaa-000000000002",
+          "title": "Soru",
+          "created_at": 1767125599000,
+          "updated_at": 1767125600000,
+          "created_by_display_name": "Ada",
+          "type": "workflow"
+        }
+      ],
+      "threadIds": [
+        "0e0e5555-aaaa-4aaa-8aaa-000000000001",
+        "0e0e5555-aaaa-4aaa-8aaa-000000000002"
+      ],
+      "unreadThreadIds": [
+        "0e0e5555-aaaa-4aaa-8aaa-000000000002"
+      ],
+      "hasMore": false,
+      "recordMap": {
+        "__version__": 3
+      }
+    },
+    "shape": {
+      "transcripts": [
+        {
+          "id": "string",
+          "title": "string",
+          "created_at": "number",
+          "updated_at": "number",
+          "created_by_display_name": "string",
+          "type": "string"
+        }
+      ],
+      "threadIds": [
+        "string"
+      ],
+      "unreadThreadIds": [
+        "string"
+      ],
+      "hasMore": "boolean",
+      "recordMap": {
+        "__version__": "number"
+      }
+    }
+  }
+}

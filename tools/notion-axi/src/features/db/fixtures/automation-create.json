@@ -1,0 +1,84 @@
+{
+  "fixture_version": 1,
+  "id": "automation-create",
+  "feature": "db: db automation",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/createDatabaseAutomation",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "collectionId": "string",
+        "spaceId": "string",
+        "name": "string",
+        "status": "string",
+        "trigger": {
+          "id": "string",
+          "type": "string",
+          "event": {
+            "source": {
+              "type": "string",
+              "pointer": {
+                "table": "string",
+                "id": "string",
+                "spaceId": "string"
+              }
+            },
+            "pagesAdded": "boolean",
+            "pagePropertiesEdited": {
+              "type?": "string",
+              "some?": "null"
+            }
+          }
+        },
+        "actions": [
+          {
+            "type": "string",
+            "config": {
+              "target": {
+                "type": "string",
+                "id": "string"
+              },
+              "properties": [
+                "string"
+              ],
+              "values": {
+                "*": "null"
+              }
+            },
+            "sourceActionId": "string"
+          }
+        ]
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "actionIds": [
+        "0e0e6330-b8aa-4a0b-8269-3d40ee0a0a26"
+      ],
+      "automationId": "0e0e4f3c-2ee1-4134-89f9-59bf4bd5e414"
+    },
+    "shape": {
+      "actionIds": [
+        "string"
+      ],
+      "automationId": "string"
+    }
+  }
+}

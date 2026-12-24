@@ -1,0 +1,741 @@
+{
+  "fixture_version": 1,
+  "id": "activity-log",
+  "feature": "activity: activity --limit",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/getActivityLog",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "spaceId": "string",
+        "limit": "number",
+        "navigableBlock": {
+          "id": "string",
+          "spaceId": "string"
+        }
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "activityIds": [
+        "0e0e3679-8b77-48d4-88fc-4f7e9d5f5c57",
+        "0e0ee096-6a92-4814-88b2-0bb33381921b"
+      ],
+      "recordMap": {
+        "__version__": 3,
+        "block": {
+          "0e0eb3f0-d311-4242-816a-a909d84340b6": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "id": "0e0eb3f0-d311-4242-816a-a909d84340b6",
+                "version": 6,
+                "type": "page",
+                "properties": {
+                  "title": [
+                    [
+                      "deneme C arama"
+                    ]
+                  ]
+                },
+                "content": [
+                  "0e0edda7-13ac-4977-8e78-58f0056adece",
+                  "0e0ef29d-9805-4d26-8bee-d76b02f6a11f",
+                  "0e0ebba4-7278-4c87-891a-06ee6aa9c7f6"
+                ],
+                "created_time": 1767296380018,
+                "last_edited_time": 1767296380019,
+                "parent_id": "0e0ee10f-8f9f-4b66-8422-1107ca90b343",
+                "parent_table": "block",
+                "alive": true,
+                "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4"
+              },
+              "role": "editor"
+            }
+          },
+          "0e0edda7-13ac-4977-8e78-58f0056adece": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "id": "0e0edda7-13ac-4977-8e78-58f0056adece",
+                "version": 6,
+                "type": "page",
+                "properties": {
+                  "title": [
+                    [
+                      "deneme C nehir"
+                    ]
+                  ]
+                },
+                "content": [
+                  "0e0e7749-d7df-49b0-81c3-4c8686a94ea8",
+                  "0e0e1ed4-af4d-4e3d-8635-c6552fae9989"
+                ],
+                "created_time": 1767297518366,
+                "last_edited_time": 1767297518367,
+                "parent_id": "0e0eb3f0-d311-4242-816a-a909d84340b6",
+                "parent_table": "block",
+                "alive": true,
+                "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4"
+              },
+              "role": "editor"
+            }
+          },
+          "0e0ef29d-9805-4d26-8bee-d76b02f6a11f": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "id": "0e0ef29d-9805-4d26-8bee-d76b02f6a11f",
+                "version": 6,
+                "type": "page",
+                "properties": {
+                  "title": [
+                    [
+                      "deneme C dağ"
+                    ]
+                  ]
+                },
+                "content": [
+                  "0e0ef93c-a323-4d6e-8496-4c545ba43806"
+                ],
+                "created_time": 1767297518366,
+                "last_edited_time": 1767297518368,
+                "parent_id": "0e0eb3f0-d311-4242-816a-a909d84340b6",
+                "parent_table": "block",
+                "alive": true,
+                "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4"
+              },
+              "role": "editor"
+            }
+          },
+          "0e0ebba4-7278-4c87-891a-06ee6aa9c7f6": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "id": "0e0ebba4-7278-4c87-891a-06ee6aa9c7f6",
+                "version": 3,
+                "type": "collection_view_page",
+                "properties": {
+                  "title": [
+                    [
+                      "deneme C liste"
+                    ]
+                  ]
+                },
+                "collection_id": "0e0eb923-b3bc-4c36-876e-b70552708f25",
+                "created_time": 1767297523320,
+                "last_edited_time": 1767297523321,
+                "parent_id": "0e0eb3f0-d311-4242-816a-a909d84340b6",
+                "parent_table": "block",
+                "alive": true,
+                "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4"
+              },
+              "role": "editor"
+            }
+          },
+          "0e0ee10f-8f9f-4b66-8422-1107ca90b343": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "id": "0e0ee10f-8f9f-4b66-8422-1107ca90b343",
+                "version": 49,
+                "type": "page",
+                "properties": {
+                  "title": [
+                    [
+                      "deneme"
+                    ]
+                  ]
+                },
+                "content": [
+                  "0e0e2fd1-808b-4415-8f41-56ae7967bad1",
+                  "0e0e62d0-997e-47b1-807d-bbc24b11646b",
+                  "0e0e4387-2ac2-4889-82ad-bbc894b1f10e",
+                  "0e0ecc9c-f917-42c7-88e5-7d9708cb43b8"
+                ],
+                "created_time": 1767295243672,
+                "last_edited_time": 1767297089832,
+                "parent_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                "parent_table": "space",
+                "alive": true,
+                "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4"
+              },
+              "role": "editor"
+            }
+          }
+        },
+        "notion_user": {
+          "0e0e70ff-6bc8-48e0-8cd0-6c882077435f": {
+            "value": {
+              "value": {
+                "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                "version": 253,
+                "name": "Örnek 17"
+              },
+              "role": "editor"
+            }
+          }
+        },
+        "collection": {
+          "0e0eb923-b3bc-4c36-876e-b70552708f25": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "id": "0e0eb923-b3bc-4c36-876e-b70552708f25",
+                "version": 3,
+                "name": [
+                  [
+                    "deneme C liste"
+                  ]
+                ],
+                "parent_id": "0e0ebba4-7278-4c87-891a-06ee6aa9c7f6",
+                "parent_table": "block",
+                "alive": true,
+                "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4"
+              },
+              "role": "editor"
+            }
+          }
+        },
+        "activity": {
+          "0e0e3679-8b77-48d4-88fc-4f7e9d5f5c57": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "id": "0e0e3679-8b77-48d4-88fc-4f7e9d5f5c57",
+                "version": 1,
+                "index": 1,
+                "type": "block-edited",
+                "parent_table": "block",
+                "parent_id": "0e0eb3f0-d311-4242-816a-a909d84340b6",
+                "start_time": "1798142318440",
+                "end_time": "1798142323371",
+                "invalid": false,
+                "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                "navigable_block_id": "0e0eb3f0-d311-4242-816a-a909d84340b6",
+                "edits": [
+                  {
+                    "type": "block-created",
+                    "authors": [
+                      {
+                        "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                        "table": "notion_user"
+                      }
+                    ],
+                    "block_id": "0e0edda7-13ac-4977-8e78-58f0056adece",
+                    "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                    "timestamp": 1767297518440,
+                    "block_data": {
+                      "block_value": {
+                        "id": "0e0edda7-13ac-4977-8e78-58f0056adece",
+                        "type": "page",
+                        "alive": true,
+                        "format": {
+                          "created_attribution": {
+                            "source": {
+                              "kind": "mcp",
+                              "mcpClientType": "other"
+                            },
+                            "triggeredBy": {
+                              "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                              "table": "notion_user"
+                            }
+                          },
+                          "last_edited_attribution": {
+                            "source": {
+                              "kind": "mcp",
+                              "mcpClientType": "other"
+                            },
+                            "triggeredBy": {
+                              "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                              "table": "notion_user"
+                            }
+                          }
+                        },
+                        "content": [
+                          "0e0e7749-d7df-49b0-81c3-4c8686a94ea8",
+                          "0e0e1ed4-af4d-4e3d-8635-c6552fae9989"
+                        ],
+                        "version": 6,
+                        "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                        "parent_id": "0e0eb3f0-d311-4242-816a-a909d84340b6",
+                        "properties": {
+                          "title": [
+                            [
+                              "deneme C nehir"
+                            ]
+                          ]
+                        },
+                        "created_time": 1767297518366,
+                        "parent_table": "block",
+                        "created_by_id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                        "nav_parent_id": "0e0eb3f0-d311-4242-816a-a909d84340b6",
+                        "created_by_table": "notion_user",
+                        "last_edited_time": 1767297518369,
+                        "nav_parent_table": "block",
+                        "last_edited_by_id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                        "last_edited_by_table": "notion_user"
+                      }
+                    },
+                    "navigable_block_id": "0e0eb3f0-d311-4242-816a-a909d84340b6"
+                  },
+                  {
+                    "type": "block-created",
+                    "authors": [
+                      {
+                        "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                        "table": "notion_user"
+                      }
+                    ],
+                    "block_id": "0e0ef29d-9805-4d26-8bee-d76b02f6a11f",
+                    "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                    "timestamp": 1767297518440,
+                    "block_data": {
+                      "block_value": {
+                        "id": "0e0ef29d-9805-4d26-8bee-d76b02f6a11f",
+                        "type": "page",
+                        "alive": true,
+                        "format": {
+                          "created_attribution": {
+                            "source": {
+                              "kind": "mcp",
+                              "mcpClientType": "other"
+                            },
+                            "triggeredBy": {
+                              "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                              "table": "notion_user"
+                            }
+                          },
+                          "last_edited_attribution": {
+                            "source": {
+                              "kind": "mcp",
+                              "mcpClientType": "other"
+                            },
+                            "triggeredBy": {
+                              "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                              "table": "notion_user"
+                            }
+                          }
+                        },
+                        "content": [
+                          "0e0ef93c-a323-4d6e-8496-4c545ba43806"
+                        ],
+                        "version": 6,
+                        "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                        "parent_id": "0e0eb3f0-d311-4242-816a-a909d84340b6",
+                        "properties": {
+                          "title": [
+                            [
+                              "deneme C dağ"
+                            ]
+                          ]
+                        },
+                        "created_time": 1767297518366,
+                        "parent_table": "block",
+                        "created_by_id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                        "nav_parent_id": "0e0eb3f0-d311-4242-816a-a909d84340b6",
+                        "created_by_table": "notion_user",
+                        "last_edited_time": 1767297518370,
+                        "nav_parent_table": "block",
+                        "last_edited_by_id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                        "last_edited_by_table": "notion_user"
+                      }
+                    },
+                    "navigable_block_id": "0e0eb3f0-d311-4242-816a-a909d84340b6"
+                  },
+                  {
+                    "type": "block-created",
+                    "authors": [
+                      {
+                        "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                        "table": "notion_user"
+                      }
+                    ],
+                    "block_id": "0e0ebba4-7278-4c87-891a-06ee6aa9c7f6",
+                    "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                    "timestamp": 1767297523371,
+                    "block_data": {
+                      "block_value": {
+                        "id": "0e0ebba4-7278-4c87-891a-06ee6aa9c7f6",
+                        "type": "collection_view_page",
+                        "alive": true,
+                        "format": {
+                          "collection_pointer": {
+                            "id": "0e0eb923-b3bc-4c36-876e-b70552708f25",
+                            "table": "collection",
+                            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4"
+                          },
+                          "created_attribution": {
+                            "source": {
+                              "kind": "mcp",
+                              "mcpClientType": "other"
+                            },
+                            "triggeredBy": {
+                              "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                              "table": "notion_user"
+                            }
+                          },
+                          "last_edited_attribution": {
+                            "source": {
+                              "kind": "mcp",
+                              "mcpClientType": "other"
+                            },
+                            "triggeredBy": {
+                              "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                              "table": "notion_user"
+                            }
+                          }
+                        },
+                        "version": 3,
+                        "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                        "view_ids": [
+                          "0e0e9afb-c474-451e-816b-e7239213e21e"
+                        ],
+                        "parent_id": "0e0eb3f0-d311-4242-816a-a909d84340b6",
+                        "properties": {
+                          "title": [
+                            [
+                              "deneme C liste"
+                            ]
+                          ]
+                        },
+                        "created_time": 1767297523320,
+                        "parent_table": "block",
+                        "collection_id": "0e0eb923-b3bc-4c36-876e-b70552708f25",
+                        "created_by_id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                        "nav_parent_id": "0e0eb3f0-d311-4242-816a-a909d84340b6",
+                        "created_by_table": "notion_user",
+                        "last_edited_time": 1767297523322,
+                        "nav_parent_table": "block",
+                        "last_edited_by_id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                        "last_edited_by_table": "notion_user"
+                      }
+                    },
+                    "navigable_block_id": "0e0eb3f0-d311-4242-816a-a909d84340b6"
+                  }
+                ],
+                "shard_id": 316891,
+                "context_id": "0e0e7b1e-eca2-4530-8884-52905c5460b6"
+              },
+              "role": "reader"
+            }
+          },
+          "0e0ee096-6a92-4814-88b2-0bb33381921b": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "id": "0e0ee096-6a92-4814-88b2-0bb33381921b",
+                "version": 1,
+                "index": 0,
+                "type": "block-edited",
+                "parent_table": "block",
+                "parent_id": "0e0eb3f0-d311-4242-816a-a909d84340b6",
+                "start_time": "1798141180053",
+                "end_time": "1798141180053",
+                "invalid": false,
+                "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                "navigable_block_id": "0e0eb3f0-d311-4242-816a-a909d84340b6",
+                "edits": [
+                  {
+                    "type": "block-changed",
+                    "authors": [
+                      {
+                        "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                        "table": "notion_user"
+                      }
+                    ],
+                    "block_id": "0e0eb3f0-d311-4242-816a-a909d84340b6",
+                    "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                    "timestamp": 1767296380053,
+                    "block_data": {
+                      "after": {
+                        "block_value": {
+                          "id": "0e0eb3f0-d311-4242-816a-a909d84340b6",
+                          "type": "page",
+                          "alive": true,
+                          "version": 3,
+                          "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                          "parent_id": "0e0ee10f-8f9f-4b66-8422-1107ca90b343",
+                          "properties": {
+                            "title": [
+                              [
+                                "deneme C arama"
+                              ]
+                            ]
+                          },
+                          "created_time": 1767296380018,
+                          "parent_table": "block",
+                          "created_by_id": "0e0ea59a-70b7-47cf-852d-cc039f361b66",
+                          "nav_parent_id": "0e0ee10f-8f9f-4b66-8422-1107ca90b343",
+                          "created_by_table": "bot",
+                          "last_edited_time": 1767296380020,
+                          "nav_parent_table": "block",
+                          "last_edited_by_id": "0e0ea59a-70b7-47cf-852d-cc039f361b66",
+                          "last_edited_by_table": "bot"
+                        }
+                      },
+                      "before": {
+                        "block_value": {
+                          "id": "0e0eb3f0-d311-4242-816a-a909d84340b6",
+                          "type": "page",
+                          "alive": true,
+                          "version": 3,
+                          "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                          "parent_id": "0e0ee10f-8f9f-4b66-8422-1107ca90b343",
+                          "created_time": 1767296380018,
+                          "parent_table": "block",
+                          "created_by_id": "0e0ea59a-70b7-47cf-852d-cc039f361b66",
+                          "nav_parent_id": "0e0ee10f-8f9f-4b66-8422-1107ca90b343",
+                          "created_by_table": "bot",
+                          "last_edited_time": 1767296380021,
+                          "nav_parent_table": "block",
+                          "last_edited_by_id": "0e0ea59a-70b7-47cf-852d-cc039f361b66",
+                          "last_edited_by_table": "bot"
+                        }
+                      }
+                    },
+                    "navigable_block_id": "0e0eb3f0-d311-4242-816a-a909d84340b6"
+                  }
+                ],
+                "shard_id": 316891,
+                "context_id": "0e0e7b1e-eca2-4530-8884-52905c5460b6"
+              },
+              "role": "reader"
+            }
+          }
+        }
+      }
+    },
+    "shape": {
+      "activityIds": [
+        "string"
+      ],
+      "recordMap": {
+        "__version__": "number",
+        "block": {
+          "*": {
+            "spaceId": "string",
+            "value": {
+              "value": {
+                "id": "string",
+                "version": "number",
+                "type": "string",
+                "properties": {
+                  "*": [
+                    [
+                      "string"
+                    ]
+                  ]
+                },
+                "content?": [
+                  "string"
+                ],
+                "created_time": "number",
+                "last_edited_time": "number",
+                "parent_id": "string",
+                "parent_table": "string",
+                "alive": "boolean",
+                "space_id": "string",
+                "collection_id?": "string"
+              },
+              "role": "string"
+            }
+          }
+        },
+        "notion_user": {
+          "*": {
+            "value": {
+              "value": {
+                "id": "string",
+                "version": "number",
+                "name": "string"
+              },
+              "role": "string"
+            }
+          }
+        },
+        "collection": {
+          "*": {
+            "spaceId": "string",
+            "value": {
+              "value": {
+                "id": "string",
+                "version": "number",
+                "name": [
+                  [
+                    "string"
+                  ]
+                ],
+                "parent_id": "string",
+                "parent_table": "string",
+                "alive": "boolean",
+                "space_id": "string"
+              },
+              "role": "string"
+            }
+          }
+        },
+        "activity": {
+          "*": {
+            "spaceId": "string",
+            "value": {
+              "value": {
+                "id": "string",
+                "version": "number",
+                "index": "number",
+                "type": "string",
+                "parent_table": "string",
+                "parent_id": "string",
+                "start_time": "string",
+                "end_time": "string",
+                "invalid": "boolean",
+                "space_id": "string",
+                "navigable_block_id": "string",
+                "edits": [
+                  {
+                    "type": "string",
+                    "authors": [
+                      {
+                        "id": "string",
+                        "table": "string"
+                      }
+                    ],
+                    "block_id": "string",
+                    "space_id": "string",
+                    "timestamp": "number",
+                    "block_data": {
+                      "block_value?": {
+                        "id": "string",
+                        "type": "string",
+                        "alive": "boolean",
+                        "format": {
+                          "created_attribution": {
+                            "source": {
+                              "kind": "string",
+                              "mcpClientType": "string"
+                            },
+                            "triggeredBy": {
+                              "id": "string",
+                              "table": "string"
+                            }
+                          },
+                          "last_edited_attribution": {
+                            "source": {
+                              "kind": "string",
+                              "mcpClientType": "string"
+                            },
+                            "triggeredBy": {
+                              "id": "string",
+                              "table": "string"
+                            }
+                          },
+                          "collection_pointer?": {
+                            "id": "string",
+                            "table": "string",
+                            "spaceId": "string"
+                          }
+                        },
+                        "content?": [
+                          "string"
+                        ],
+                        "version": "number",
+                        "space_id": "string",
+                        "parent_id": "string",
+                        "properties": {
+                          "*": [
+                            [
+                              "string"
+                            ]
+                          ]
+                        },
+                        "created_time": "number",
+                        "parent_table": "string",
+                        "created_by_id": "string",
+                        "nav_parent_id": "string",
+                        "created_by_table": "string",
+                        "last_edited_time": "number",
+                        "nav_parent_table": "string",
+                        "last_edited_by_id": "string",
+                        "last_edited_by_table": "string",
+                        "view_ids?": [
+                          "string"
+                        ],
+                        "collection_id?": "string"
+                      },
+                      "after?": {
+                        "block_value": {
+                          "id": "string",
+                          "type": "string",
+                          "alive": "boolean",
+                          "version": "number",
+                          "space_id": "string",
+                          "parent_id": "string",
+                          "properties": {
+                            "*": [
+                              [
+                                "string"
+                              ]
+                            ]
+                          },
+                          "created_time": "number",
+                          "parent_table": "string",
+                          "created_by_id": "string",
+                          "nav_parent_id": "string",
+                          "created_by_table": "string",
+                          "last_edited_time": "number",
+                          "nav_parent_table": "string",
+                          "last_edited_by_id": "string",
+                          "last_edited_by_table": "string"
+                        }
+                      },
+                      "before?": {
+                        "block_value": {
+                          "id": "string",
+                          "type": "string",
+                          "alive": "boolean",
+                          "version": "number",
+                          "space_id": "string",
+                          "parent_id": "string",
+                          "created_time": "number",
+                          "parent_table": "string",
+                          "created_by_id": "string",
+                          "nav_parent_id": "string",
+                          "created_by_table": "string",
+                          "last_edited_time": "number",
+                          "nav_parent_table": "string",
+                          "last_edited_by_id": "string",
+                          "last_edited_by_table": "string"
+                        }
+                      }
+                    },
+                    "navigable_block_id": "string"
+                  }
+                ],
+                "shard_id": "number",
+                "context_id": "string"
+              },
+              "role": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

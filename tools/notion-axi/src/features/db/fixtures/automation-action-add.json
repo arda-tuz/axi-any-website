@@ -1,0 +1,54 @@
+{
+  "fixture_version": 1,
+  "id": "automation-action-add",
+  "feature": "db: db automation",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/createAutomationAction",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "action": {
+          "type": "string",
+          "config": {
+            "target": {
+              "type": "string",
+              "id": "string"
+            },
+            "properties": [
+              "string"
+            ],
+            "values": {
+              "*": "null"
+            }
+          }
+        },
+        "automationId": "string",
+        "spaceId": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "actionId": "0e0edc6d-a31a-4b60-8798-507d115b2129"
+    },
+    "shape": {
+      "actionId": "string"
+    }
+  }
+}

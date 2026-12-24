@@ -1,0 +1,46 @@
+{
+  "live_check_version": 1,
+  "row": "file-uploads",
+  "command": [
+    "notion-axi",
+    "file",
+    "list",
+    "--limit",
+    "<value>"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "api"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 596,
+    "lines": 10,
+    "sha256": "de7f1068a5917a36553a002ba6c91421de6f10f69e5d0888bb0c49ad17fa3543",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "as_of": "string",
+      "count": "string",
+      "showing": "string",
+      "open": "string",
+      "uploads": [
+        {
+          "id": "string",
+          "name": "string",
+          "type": "string",
+          "size": "string",
+          "status": "string",
+          "when": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

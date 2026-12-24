@@ -1,0 +1,40 @@
+{
+  "fixture_version": 1,
+  "id": "automation-button",
+  "feature": "db: db property",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/createButtonPropertyAutomation",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "collectionId": "string",
+        "propertyId": "string",
+        "spaceId": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "automationId": "0e0e0550-097b-439f-86df-9a1fd8f037b9"
+    },
+    "shape": {
+      "automationId": "string"
+    }
+  }
+}

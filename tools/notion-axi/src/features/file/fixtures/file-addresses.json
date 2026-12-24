@@ -1,0 +1,58 @@
+{
+  "fixture_version": 1,
+  "id": "file-addresses",
+  "feature": "file: file get",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/getSignedFileUrls",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie",
+      "x-notion-space-id"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "urls": [
+          {
+            "url": "string",
+            "download": "boolean",
+            "downloadName": "string",
+            "permissionRecord": {
+              "table": "string",
+              "id": "string",
+              "spaceId": "string"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "signedUrls": [
+        "https://file.notion.com/f/f/0e0e18de-293e-4f2a-8292-b63833aea3a4/0e0eda1b-c146-43a4-87ca-415d31d3d220/deneme_resim_.png?table=block&id=0e0e53e5-7149-4fff-8b5a-4a5ec8a792dd&spaceId=0e0e18de-293e-4f2a-8292-b63833aea3a4&expirationTimestamp=x&signature=x&download=true&downloadName=deneme_resim_.png",
+        "https://file.notion.com/f/f/0e0e18de-293e-4f2a-8292-b63833aea3a4/0e0e88dd-89a9-41fe-87d3-e1bbb655e2ac/deneme_resim_.png?table=block&id=0e0e0135-fe57-40ce-8458-ab92472ef5fb&spaceId=0e0e18de-293e-4f2a-8292-b63833aea3a4&expirationTimestamp=x&signature=x&download=true&downloadName=deneme_resim_.png",
+        "https://file.notion.com/f/f/0e0e18de-293e-4f2a-8292-b63833aea3a4/0e0e887a-3af8-4ba3-8fb5-5a278f55d313/deneme.pdf?table=block&id=0e0e878a-0d05-460d-8221-2585ca0d7ee2&spaceId=0e0e18de-293e-4f2a-8292-b63833aea3a4&expirationTimestamp=x&signature=x&download=true&downloadName=deneme.pdf",
+        "https://file.notion.com/f/f/0e0e18de-293e-4f2a-8292-b63833aea3a4/0e0e331c-dbd1-4122-80ef-f9aae4372ec3/deneme.csv?table=block&id=0e0ebc27-fa55-4f09-81c1-dca45c1d1491&spaceId=0e0e18de-293e-4f2a-8292-b63833aea3a4&expirationTimestamp=x&signature=x&download=true&downloadName=deneme.csv",
+        "https://file.notion.com/f/f/0e0e18de-293e-4f2a-8292-b63833aea3a4/0e0ea0dd-00ee-4a6c-8ada-47512c6abffe/deneme.csv?table=block&id=0e0ef750-4949-44bd-89bf-287e20238ee7&spaceId=0e0e18de-293e-4f2a-8292-b63833aea3a4&expirationTimestamp=x&signature=x&download=true&downloadName=deneme.csv"
+      ]
+    },
+    "shape": {
+      "signedUrls": [
+        "string"
+      ]
+    }
+  }
+}

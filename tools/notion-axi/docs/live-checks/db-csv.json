@@ -1,0 +1,36 @@
+{
+  "live_check_version": 1,
+  "row": "db-csv",
+  "command": [
+    "notion-axi",
+    "db",
+    "query",
+    "<database>",
+    "--all",
+    "--csv",
+    "<file>"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 3,
+  "writes": 0,
+  "hosts": [
+    "api",
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 291,
+    "lines": 6,
+    "sha256": "793e16d4f61ef36b7c33bd5af6f541a20f833c8d8c409f9832eda38f295262ef",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "as_of": "string",
+      "saved": "string",
+      "rows": "string",
+      "columns": "string"
+    }
+  }
+}

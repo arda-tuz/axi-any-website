@@ -1,0 +1,54 @@
+{
+  "allow": [
+    {
+      "fixture": "history-snapshots",
+      "key": "body.createdBeforeTimeMs",
+      "kind": "extra",
+      "reason": "The window sends it for the older copies; in its code and tried live."
+    },
+    {
+      "fixture": "history-times",
+      "key": "body.cursor",
+      "kind": "extra",
+      "reason": "The window sends it for the older versions; in its code and tried live."
+    },
+    {
+      "fixture": "mcp-get-version-changes",
+      "key": "body.params.arguments.start_time",
+      "kind": "extra",
+      "reason": "Time, person and source: optional filters of the tool's own schema, tried live."
+    },
+    {
+      "fixture": "mcp-get-version-changes",
+      "key": "body.params.arguments.end_time",
+      "kind": "extra",
+      "reason": "Time, person and source: optional filters of the tool's own schema, tried live."
+    },
+    {
+      "fixture": "mcp-get-version-changes",
+      "key": "body.params.arguments.authors",
+      "kind": "extra",
+      "reason": "Time, person and source: optional filters of the tool's own schema, tried live."
+    },
+    {
+      "fixture": "mcp-get-version-changes",
+      "key": "body.params.arguments.sources",
+      "kind": "extra",
+      "reason": "Time, person and source: optional filters of the tool's own schema, tried live."
+    },
+    {
+      "fixture": "mcp-view-version",
+      "key": "body.params.arguments.cursor",
+      "kind": "extra",
+      "reason": "The next part of a database's rows: an optional field of the tool's own schema."
+    },
+    {
+      "fixture": "page-activity",
+      "key": "body.startingAfterId",
+      "kind": "extra",
+      "reason": "The Activity tab sends it for the older entries and for one person; in its code and tried live."
+    }
+  ],
+  "unused": [],
+  "unbacked": []
+}

@@ -3,7 +3,7 @@ import { runAxiCli } from "axi-sdk-js";
 import { isGroup, runCommand, runGroup, type Command, type Group, type Output, type Registry } from "./command.ts";
 import { exitCodeFor, isAxiError, KitError, retryHint, ImpossibleOutput } from "./errors.ts";
 import { commandGroups, commandMap, featureHomes, featureRegistry, findFeatures, loadAllApis, loadCommands } from "./features.ts";
-import { isAuthRequired, type Api } from "./http.ts";
+import { isAuthRequired, isSessionLost, type Api } from "./http.ts";
 import { askFresh, getInvocation, setSite } from "./invocation.ts";
 import { loginHelp } from "./site.ts";
 import { restamp } from "./snapshot.ts";
@@ -150,21 +150,27 @@ export async function runCli<Id extends string>(options: CliOptions<Id>, argv: s
     if (!session) return { session: "not signed in", help: loginHelp(site) };
     try {
       // The requests first: the map is made while they are under way.
-      const asked = Promise.all([options.home(), ...featureHomes(features).map((part) => part())]);
+      // A group whose own connection is gone says so in its place; the rest of the view stands.
+      const cut = (error: unknown): Output => {
+        if (!isAxiError(error) || !isAuthRequired(error) || isSessionLost(site, error)) throw error;
+        return { not_shown: error.message, help: error.suggestions };
+      };
+      const asked = Promise.all([options.home(), ...featureHomes(features).map((part) => part().catch(cut))]);
       asked.catch(() => undefined);
       const map = await commandMap(features);
       const [own, ...parts] = await asked;
       const out: Output = { ...own };
       const help: unknown[] = [];
       for (const part of parts) {
-        const { help: lines, ...rest } = part;
+        const { help: lines, not_shown: gone, ...rest } = part;
         Object.assign(out, rest);
+        if (gone !== undefined && !String(out.not_shown ?? "").includes(String(gone))) out.not_shown = [out.not_shown, gone].filter(Boolean).join("; ");
         if (Array.isArray(lines)) help.push(...lines);
       }
       const ownHelp = Array.isArray(out.help) ? (out.help as unknown[]) : [];
       delete out.help;
       if (Object.keys(map).length) out.commands = map;
-      if (help.length || ownHelp.length) out.help = [...help, ...ownHelp];
+      if (help.length || ownHelp.length) out.help = [...new Set([...help, ...ownHelp])];
       return withAge(out);
     } catch (error) {
       if (isAuthRequired(error)) return { session: "expired", user: session.user?.name ?? "unknown", help: loginHelp(site) };

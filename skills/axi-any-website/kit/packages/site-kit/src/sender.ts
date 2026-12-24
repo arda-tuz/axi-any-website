@@ -108,7 +108,7 @@ export async function send(url: URL, { method, headers, body, timeoutMs }: Send)
   const { request } = url.protocol === "https:" ? await import("node:https") : await import("node:http");
 
   return new Promise<Answer>((resolve, reject) => {
-    const outgoing = request(url, { method, headers });
+    const outgoing = request(url, { method, headers, maxHeaderSize: 65_536 });
     let incoming: IncomingMessage | undefined;
     const end = (why: Error): unknown => (incoming ?? outgoing).destroy(why);
     const late = setTimeout(() => end(Object.assign(new Error("no answer in time"), { name: "TimeoutError" })), timeoutMs);

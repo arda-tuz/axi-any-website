@@ -1,0 +1,22 @@
+{
+  "allow": [
+    {
+      "fixture": "account-profile",
+      "key": "body.name",
+      "kind": "missing",
+      "reason": "only what was asked for is sent"
+    },
+    {
+      "fixture": "account-profile",
+      "key": "body.profilePhoto",
+      "kind": "missing",
+      "reason": "only what was asked for is sent"
+    },
+    {
+      "fixture": "account-profile",
+      "key": "body.removeProfilePhoto",
+      "kind": "missing",
+      "reason": "only what was asked for is sent"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "fixture_version": 1,
+  "id": "mcp-resource",
+  "feature": "raw: raw guide",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://mcp.notion.com",
+    "path": "/mcp",
+    "query": {},
+    "discriminator": {
+      "in": "body",
+      "key": "method",
+      "value": "resources/read"
+    },
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "jsonrpc": "string",
+        "id": "number",
+        "method": "string",
+        "params": {
+          "uri": "string"
+        }
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "result": {
+        "contents": [
+          {
+            "uri": "notion://docs/view-dsl-spec",
+            "mimeType": "text/plain",
+            "text": "Örnek 26"
+          }
+        ]
+      },
+      "jsonrpc": "2.0",
+      "id": 1
+    },
+    "shape": {
+      "result": {
+        "contents": [
+          {
+            "uri": "string",
+            "mimeType": "string",
+            "text": "string"
+          }
+        ]
+      },
+      "jsonrpc": "string",
+      "id": "number"
+    }
+  }
+}

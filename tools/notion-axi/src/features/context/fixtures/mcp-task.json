@@ -1,0 +1,82 @@
+{
+  "fixture_version": 1,
+  "id": "mcp-task",
+  "feature": "context: made by hand from the output schema of the tool, as this account gets no brief",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://mcp.notion.com",
+    "path": "/mcp",
+    "query": {},
+    "discriminator": {
+      "in": "body",
+      "key": "params.name",
+      "value": "notion-get-async-task"
+    },
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "jsonrpc": "string",
+        "id": "number",
+        "params": {
+          "name": "string",
+          "arguments": {
+            "task_id": "string"
+          }
+        },
+        "method": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"id\": \"task-1\", \"status\": \"completed\", \"result\": {\"context\": \"deneme\"}}"
+          }
+        ],
+        "structuredContent": {
+          "id": "task-1",
+          "status": "completed",
+          "result": {
+            "context": "deneme"
+          }
+        }
+      },
+      "jsonrpc": "2.0",
+      "id": 1
+    },
+    "shape": {
+      "result": {
+        "content": [
+          {
+            "type": "string",
+            "text": "string"
+          }
+        ],
+        "structuredContent": {
+          "id": "string",
+          "status": "string",
+          "result": {
+            "context": "string"
+          }
+        }
+      },
+      "jsonrpc": "string",
+      "id": "number"
+    }
+  }
+}

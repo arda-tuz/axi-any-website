@@ -1,0 +1,38 @@
+{
+  "fixture_version": 1,
+  "id": "space-patch",
+  "feature": "workspace: space-patch",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/updateSpaceSettings",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "spaceId": "string",
+        "settingsPatch": {
+          "enable_mcp_tool_feedback": "boolean"
+        },
+        "unsetSettingKeys": []
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {},
+    "shape": {}
+  }
+}

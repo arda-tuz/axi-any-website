@@ -1,0 +1,47 @@
+{
+  "live_check_version": 1,
+  "row": "meeting-list",
+  "command": [
+    "notion-axi",
+    "meeting",
+    "list",
+    "<words>",
+    "--since",
+    "<day>",
+    "--by",
+    "<people>"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "mcp"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 691,
+    "lines": 14,
+    "sha256": "22d22f84b95bf3226636557dde28bcee57910f67811bdb9ff9f5751fecaa2a97",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "as_of": "string",
+      "count": "string",
+      "showing": "string",
+      "times": "string",
+      "open": "string",
+      "meetings": [
+        {
+          "made": "string",
+          "title": "string",
+          "id": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "fixture_version": 1,
+  "id": "rest-page-markdown-insert",
+  "feature": "block: block add",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "PATCH",
+    "origin": "https://api.notion.com",
+    "path": "/v1/pages/{id}/markdown",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type",
+      "notion-version"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "type": "string",
+        "insert_content": {
+          "content": "string",
+          "position": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "object": "page_markdown",
+      "id": "0e0e53e5-7149-4fff-8b5a-4a5ec8a792dd",
+      "markdown": "<h2 color=\"green\">\ndeneme heading\n</h2>\n\ndeneme paragraph with <b>bold</b>, <code>a < b & c</code>, [link](https://example.com/deneme?a=1&b=2) and a long tail so that <span discussion-urls=\"discussion://0e0e53e5-7149-4fff-8b5a-4a5ec8a792dd/0e0e4359-3d4a-4502-86f5-327d5c1991bf/0e0e9c58-31a1-476c-8192-0fce2d301ef9\">something can be quoted</span> from it.\n\n- [x] deneme call the bank\n- [ ] deneme buy milk\n- [x] deneme buy bread\n- [ ] deneme twice\n- [ ] deneme twice\n\n<toggle>\ndeneme toggle\n\n- [ ] deneme inside the toggle\n\n- deneme bullet\n  - deneme nested bullet\n</toggle>\n\n```py\nif a < b & c: print(\"deneme\")\n```\n\n> deneme quote\n\n<callout icon=\"💡\" color=\"red_bg\">\ndeneme callout\n</callout>\n\n| deneme item | deneme count |\n| --- | --- |\n| deneme milk | 2 |\n| deneme bread | 7 |\n\n---\n\n<image source=\"https://prod-files-secure.s3.us-west-2.amazonaws.com/0e0e18de-293e-4f2a-8292-b63833aea3a4/0e0e88dd-89a9-41fe-87d3-e1bbb655e2ac/deneme_resim_.png?X-Amz-Algorithm=x&X-Amz-Content-Sha256=x&X-Amz-Credential=x&X-Amz-Date=x&X-Amz-Expires=x&X-Amz-Security-Token=x&X-Amz-Signature=x&X-Amz-SignedHeaders=x&x-amz-checksum-mode=x&x-id=GetObject&x-notion-signing-id=097d058ae19739b3&x-notion-source=api#notion_record=block.0e0e0135-fe57-40ce-8458-ab92472ef5fb.0e0e18de-293e-4f2a-8292-b63833aea3a4\">\ndeneme caption\n</image>\n\n<pdf source=\"https://prod-files-secure.s3.us-west-2.amazonaws.xxxxxxxxxxxxxxxxxxxxxxxx.pdf?X-Amz-Algorithm=x&X-Amz-Content-Sha256=x&X-Amz-Credential=x&X-Amz-Date=x&X-Amz-Expires=x&X-Amz-Security-Token=x&X-Amz-Signature=x&X-Amz-SignedHeaders=x&x-amz-checksum-mode=x&x-id=GetObject&x-notion-signing-id=3be240c74961af72&x-notion-source=api#notion_record=block.0e0e878a-0d05-460d-8221-2585ca0d7ee2.0e0e18de-293e-4f2a-8292-b63833aea3a4\">\ndeneme caption\n</pdf>\n\n<file source=\"https://prod-files-secure.s3.us-west-2.amazonaws.com/0e0e18de-293e-4f2a-8292-b63833aea3a4/0e0e331c-dbd1-4122-80ef-f9aae4372ec3/deneme.csv?X-Amz-Algorithm=x&X-Amz-Content-Sha256=x&X-Amz-Credential=x&X-Amz-Date=x&X-Amz-Expires=x&X-Amz-Security-Token=x&X-Amz-Signature=x&X-Amz-SignedHeaders=x&x-amz-checksum-mode=x&x-id=GetObject&x-notion-signing-id=8c49edfcdd990a39&x-notion-source=api#notion_record=block.0e0ebc27-fa55-4f09-81c1-dca45c1d1491.0e0e18de-293e-4f2a-8292-b63833aea3a4\">\ndeneme caption\n</file>\n\n<columns>\n<column>\ndeneme left\n</column>\n<column>\ndeneme right\n</column>\n</columns>\n\n- deneme added\n\n<columns>\n<column>\ndeneme left\n</column>\n<column>\ndeneme right\n</column>\n</columns>\n\n- deneme added\n- deneme added\n\n<columns>\n<column>\ndeneme left\n</column>\n<column>\ndeneme right\n</column>\n</columns>",
+      "truncated": false,
+      "unknown_block_ids": [],
+      "request_id": "0e0ef420-798e-4e2d-81e2-fb46e8e73dd5"
+    },
+    "shape": {
+      "object": "string",
+      "id": "string",
+      "markdown": "string",
+      "truncated": "boolean",
+      "unknown_block_ids": [],
+      "request_id": "string"
+    }
+  }
+}

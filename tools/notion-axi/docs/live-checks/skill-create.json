@@ -1,0 +1,45 @@
+{
+  "live_check_version": 1,
+  "row": "skill-create",
+  "command": [
+    "notion-axi",
+    "skill",
+    "create",
+    "<name>",
+    "--description",
+    "<words>",
+    "--text",
+    "<markdown>",
+    "--in",
+    "<page>"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 2,
+  "hosts": [
+    "mcp"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 471,
+    "lines": 10,
+    "sha256": "caff2142748cab73012f008e9f71ee91ecee3d46e2142e9f9ff878764f460f2d",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

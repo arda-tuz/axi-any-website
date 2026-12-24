@@ -1,0 +1,78 @@
+{
+  "fixture_version": 1,
+  "id": "share-teams",
+  "feature": "share: share add",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://mcp.notion.com",
+    "path": "/mcp",
+    "query": {},
+    "discriminator": {
+      "in": "body",
+      "key": "params.name",
+      "value": "notion-get-teams"
+    },
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "jsonrpc": "string",
+        "id": "number",
+        "params": {
+          "name": "string",
+          "arguments": {
+            "query": "string"
+          }
+        },
+        "method": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"joinedTeams\":[],\"otherTeams\":[],\"hasMore\":false}"
+          }
+        ],
+        "structuredContent": {
+          "joinedTeams": [],
+          "otherTeams": [],
+          "hasMore": false
+        }
+      },
+      "jsonrpc": "2.0",
+      "id": 1
+    },
+    "shape": {
+      "result": {
+        "content": [
+          {
+            "type": "string",
+            "text": "string"
+          }
+        ],
+        "structuredContent": {
+          "joinedTeams": [],
+          "otherTeams": [],
+          "hasMore": "boolean"
+        }
+      },
+      "jsonrpc": "string",
+      "id": "number"
+    }
+  }
+}

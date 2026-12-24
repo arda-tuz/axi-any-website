@@ -1,0 +1,55 @@
+{
+  "fixture_version": 1,
+  "id": "block-purge",
+  "feature": "block: block purge",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/purgeRecordTree",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie",
+      "x-notion-space-id"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "pointer": {
+          "table": "string",
+          "id": "string",
+          "spaceId": "string"
+        }
+      }
+    }
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "errorId": "0e0e0000-0000-4000-8000-0000000000ee",
+      "name": "ValidationError",
+      "debugMessage": "The feature is not available on your current plan type.",
+      "message": "The feature is not available on your current plan type.",
+      "clientData": {
+        "type": "generic_insufficient_plan_type"
+      }
+    },
+    "shape": {
+      "errorId": "string",
+      "name": "string",
+      "debugMessage": "string",
+      "message": "string",
+      "clientData": {
+        "type": "string"
+      }
+    }
+  }
+}

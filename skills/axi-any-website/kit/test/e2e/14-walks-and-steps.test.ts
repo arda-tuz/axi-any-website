@@ -449,7 +449,7 @@ function open() {
     at(200, () => { row.querySelector("i").outerHTML = '<a href="/reviews/8">8</a>'; list.insertAdjacentHTML("beforebegin", '<a role="status">Thank you</a> for the review'); });
   };
 }
-(async () => { try { return ${script.replace(/<\//g, "<\\/")} } catch (error) { return "stopped: " + error.message } })().then((said) => { document.getElementById("out").textContent = said; });
+(async () => { try { return ${script.replace(/<\//g, "<\\/")} } catch (error) { return "stopped: " + error.message } })().then((said) => { document.getElementById("out").textContent = [].concat(said).join("\\n"); });
 </script>`;
 const CHROME = ["/usr/bin/google-chrome", "/usr/bin/chromium", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"].find((path) => existsSync(path));
 
@@ -485,8 +485,8 @@ test("a hand-over that reads: the last answer of the batch is the content, scrol
   assert.ok(script.length < 1100, `${script.length} characters`);
   const text = await json("books", "wall", "--text");
   assert.deepEqual(text.batch.map((call: { name: string }) => call.name), ["navigate", "javascript_tool"]);
-  assert.match(text.batch[1].input.text, /return t\.slice\(0,900\)/);
-  assert.match(readFileSync(/< (.+)$/.exec((await json("books", "wall", "--text", "--script")).script)?.[1] as string, "utf8"), /return t\.slice\(0,900\)/);
+  assert.match(text.batch[1].input.text, /return t\.slice\(0,900\)\.split/);
+  assert.match(readFileSync(/< (.+)$/.exec((await json("books", "wall", "--text", "--script")).script)?.[1] as string, "utf8"), /return t\.slice\(0,900\)\.split/);
   // The help and the skills tell a list that is read from a change that is made.
   assert.match((await run("books", "wall", "--help")).stdout, /the last answer of the batch is the content/);
   assert.match(readFileSync(file("skills", "bookshop-axi", "SKILL.md"), "utf8"), /the last answer of the batch IS the content/);
@@ -496,7 +496,7 @@ test("a hand-over that reads: the last answer of the batch is the content, scrol
 const list = document.querySelector("ul"); let n = 0;
 const add = () => { for (let i = 0; i < 2 && n < ${rows}; i++) { n++; list.insertAdjacentHTML("beforeend", "<li><a href='/wall/reader-abc" + n + "?from=list'>Reader " + n + "</a><p>·</p><p>Words  " + n + "</p><span><svg><desc>likes</desc></svg><b style='display:none'>" + n + "0</b></span></li>" + (n === 1 ? "<li>Advertisement</li>" : "")); } };
 setTimeout(add, 300); document.querySelector("button").onclick = () => setTimeout(add, 100);
-(async () => { try { return ${wanted.replace(/<\//g, "<\\/")} } catch (error) { return "stopped: " + error.message } })().then((said) => { document.getElementById("out").textContent = said; });
+(async () => { try { return ${wanted.replace(/<\//g, "<\\/")} } catch (error) { return "stopped: " + error.message } })().then((said) => { document.getElementById("out").textContent = [].concat(said).join("\\n"); });
 </script>`;
   const dir = mkdtempSync(join(tmpdir(), "site-kit-e2e-wall-"));
   const read = (rows: number): string => {

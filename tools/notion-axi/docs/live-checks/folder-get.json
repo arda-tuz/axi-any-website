@@ -1,0 +1,39 @@
+{
+  "live_check_version": 1,
+  "row": "folder-get",
+  "command": [
+    "notion-axi",
+    "folder",
+    "get",
+    "<folder>",
+    "--out",
+    "<folder>"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 3,
+  "writes": 0,
+  "hosts": [
+    "files",
+    "main"
+  ],
+  "downloads": 1,
+  "output": {
+    "bytes": 242,
+    "lines": 5,
+    "sha256": "e5f4fe118bd082e99c58e4251ef75bfc7444f2d31f8ef756e8249b91977e483e",
+    "shape": {
+      "as_of": "string",
+      "saved": "string",
+      "files": [
+        {
+          "path": "string",
+          "size": "string",
+          "status": "string"
+        }
+      ],
+      "manifest": "string"
+    }
+  }
+}

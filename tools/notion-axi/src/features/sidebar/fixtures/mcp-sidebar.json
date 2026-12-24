@@ -1,0 +1,352 @@
+{
+  "fixture_version": 1,
+  "id": "mcp-sidebar",
+  "feature": "sidebar: sidebar",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://mcp.notion.com",
+    "path": "/mcp",
+    "query": {},
+    "discriminator": {
+      "in": "body",
+      "key": "params.name",
+      "value": "notion-get-sidebar-tabs"
+    },
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "jsonrpc": "string",
+        "id": "number",
+        "params": {
+          "name": "string",
+          "arguments": {}
+        },
+        "method": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"config\":{\"version\":1,\"tabs\":[{\"id\":\"default-home\",\"name\":\"Örnek 1\",\"icon\":\"home\",\"isIconOutlined\":true,\"shortcuts\":[\"new_page\",\"new_chat\",\"library\",{\"type\":\"chat_dashboard\",\"id\":\"home-chat-dashboard\"}],\"sections\":[\"meetings_today\",\"recents\",\"favorites\",\"teamspaces\",\"shared\",\"private\"]},{\"id\":\"default-chats\",\"name\":\"Örnek 2\",\"icon\":\"chat\",\"isIconOutlined\":true,\"shortcuts\":[\"new_chat\"],\"sections\":[{\"type\":\"chats\",\"itemLimit\":50},{\"type\":\"agents\",\"itemLimit\":5}]},{\"id\":\"default-meetings\",\"name\":\"Örnek 3\",\"icon\":\"calendar\",\"isIconOutlined\":true,\"shortcuts\":[\"new_meeting_note\",\"meeting_notes\"],\"sections\":[\"meetings_today\",\"Örnek 4\"]}]},\"shortcutCatalog\":[{\"id\":\"new_page\",\"description\":\"Örnek 5\",\"examples\":[\"new_page\",{\"type\":\"new_page\",\"dataSourceUrl\":\"Örnek 6\",\"templateUrl\":\"Örnek 7\",\"label\":\"Örnek 8\"},{\"type\":\"new_page\",\"pageUrl\":\"Örnek 9\",\"openIn\":\"side_peek\"}]},{\"id\":\"agent_companion\",\"description\":\"Örnek 10\",\"examples\":[\"agent_companion\"]},{\"id\":\"new_chat\",\"description\":\"Örnek 11\",\"examples\":[\"new_chat\"]},{\"id\":\"new_meeting_note\",\"description\":\"Örnek 12\",\"examples\":[\"new_meeting_note\"]},{\"id\":\"new_database\",\"description\":\"Örnek 13\",\"examples\":[\"new_database\"]},{\"id\":\"library\",\"description\":\"Örnek 14\",\"examples\":[\"library\"]},{\"id\":\"calendar\",\"description\":\"Örnek 15\",\"examples\":[\"calendar\"]},{\"id\":\"agents\",\"description\":\"Örnek 16\",\"examples\":[\"agents\"]},{\"id\":\"skills\",\"description\":\"Örnek 17\",\"examples\":[\"skills\"]},{\"id\":\"meeting_notes\",\"description\":\"Örnek 18\",\"examples\":[\"meeting_notes\"]},{\"id\":\"tasks\",\"description\":\"Örnek 19\",\"examples\":[\"tasks\"]},{\"id\":\"marketplace\",\"description\":\"Örnek 20\",\"examples\":[\"marketplace\"]}],\"sectionCatalog\":[{\"id\":\"favorites\",\"description\":\"Örnek 21\",\"examples\":[\"favorites\"]},{\"id\":\"teamspaces\",\"description\":\"Örnek 22\",\"examples\":[\"teamspaces\"]},{\"id\":\"teamspace\",\"description\":\"Örnek 23\",\"examples\":[{\"type\":\"teamspace\",\"teamspaceUrl\":\"Örnek 24\"}]},{\"id\":\"shared\",\"description\":\"Örnek 25\",\"examples\":[\"shared\"]},{\"id\":\"private\",\"description\":\"Örnek 26\",\"examples\":[\"private\"]},{\"id\":\"workspace\",\"description\":\"Örnek 27\",\"examples\":[\"workspace\"]},{\"id\":\"agents\",\"description\":\"Örnek 28\",\"examples\":[\"agents\"]},{\"id\":\"chats\",\"description\":\"Örnek 29\",\"examples\":[\"chats\"]},{\"id\":\"pinned_chats\",\"description\":\"Örnek 30\",\"examples\":[\"pinned_chats\"]},{\"id\":\"meetings_today\",\"description\":\"Örnek 31\",\"examples\":[\"meetings_today\"]},{\"id\":\"recents\",\"description\":\"Örnek 32\",\"examples\":[\"recents\"]},{\"id\":\"Örnek 4\",\"description\":\"Örnek 33\",\"examples\":[\"Örnek 4\"]}]}"
+          }
+        ],
+        "structuredContent": {
+          "config": {
+            "version": 1,
+            "tabs": [
+              {
+                "id": "default-home",
+                "name": "Örnek 1",
+                "icon": "home",
+                "isIconOutlined": true,
+                "shortcuts": [
+                  "new_page",
+                  "new_chat",
+                  "library",
+                  {
+                    "type": "chat_dashboard",
+                    "id": "home-chat-dashboard"
+                  }
+                ],
+                "sections": [
+                  "meetings_today",
+                  "recents",
+                  "favorites",
+                  "teamspaces",
+                  "shared",
+                  "private"
+                ]
+              },
+              {
+                "id": "default-chats",
+                "name": "Örnek 2",
+                "icon": "chat",
+                "isIconOutlined": true,
+                "shortcuts": [
+                  "new_chat"
+                ],
+                "sections": [
+                  {
+                    "type": "chats",
+                    "itemLimit": 50
+                  },
+                  {
+                    "type": "agents",
+                    "itemLimit": 5
+                  }
+                ]
+              },
+              {
+                "id": "default-meetings",
+                "name": "Örnek 3",
+                "icon": "calendar",
+                "isIconOutlined": true,
+                "shortcuts": [
+                  "new_meeting_note",
+                  "meeting_notes"
+                ],
+                "sections": [
+                  "meetings_today",
+                  "Örnek 4"
+                ]
+              }
+            ]
+          },
+          "shortcutCatalog": [
+            {
+              "id": "new_page",
+              "description": "Örnek 5",
+              "examples": [
+                "new_page",
+                {
+                  "type": "new_page",
+                  "dataSourceUrl": "Örnek 6",
+                  "templateUrl": "Örnek 7",
+                  "label": "Örnek 8"
+                },
+                {
+                  "type": "new_page",
+                  "pageUrl": "Örnek 9",
+                  "openIn": "side_peek"
+                }
+              ]
+            },
+            {
+              "id": "agent_companion",
+              "description": "Örnek 10",
+              "examples": [
+                "agent_companion"
+              ]
+            },
+            {
+              "id": "new_chat",
+              "description": "Örnek 11",
+              "examples": [
+                "new_chat"
+              ]
+            },
+            {
+              "id": "new_meeting_note",
+              "description": "Örnek 12",
+              "examples": [
+                "new_meeting_note"
+              ]
+            },
+            {
+              "id": "new_database",
+              "description": "Örnek 13",
+              "examples": [
+                "new_database"
+              ]
+            },
+            {
+              "id": "library",
+              "description": "Örnek 14",
+              "examples": [
+                "library"
+              ]
+            },
+            {
+              "id": "calendar",
+              "description": "Örnek 15",
+              "examples": [
+                "calendar"
+              ]
+            },
+            {
+              "id": "agents",
+              "description": "Örnek 16",
+              "examples": [
+                "agents"
+              ]
+            },
+            {
+              "id": "skills",
+              "description": "Örnek 17",
+              "examples": [
+                "skills"
+              ]
+            },
+            {
+              "id": "meeting_notes",
+              "description": "Örnek 18",
+              "examples": [
+                "meeting_notes"
+              ]
+            },
+            {
+              "id": "tasks",
+              "description": "Örnek 19",
+              "examples": [
+                "tasks"
+              ]
+            },
+            {
+              "id": "marketplace",
+              "description": "Örnek 20",
+              "examples": [
+                "marketplace"
+              ]
+            }
+          ],
+          "sectionCatalog": [
+            {
+              "id": "favorites",
+              "description": "Örnek 21",
+              "examples": [
+                "favorites"
+              ]
+            },
+            {
+              "id": "teamspaces",
+              "description": "Örnek 22",
+              "examples": [
+                "teamspaces"
+              ]
+            },
+            {
+              "id": "teamspace",
+              "description": "Örnek 23",
+              "examples": [
+                {
+                  "type": "teamspace",
+                  "teamspaceUrl": "Örnek 24"
+                }
+              ]
+            },
+            {
+              "id": "shared",
+              "description": "Örnek 25",
+              "examples": [
+                "shared"
+              ]
+            },
+            {
+              "id": "private",
+              "description": "Örnek 26",
+              "examples": [
+                "private"
+              ]
+            },
+            {
+              "id": "workspace",
+              "description": "Örnek 27",
+              "examples": [
+                "workspace"
+              ]
+            },
+            {
+              "id": "agents",
+              "description": "Örnek 28",
+              "examples": [
+                "agents"
+              ]
+            },
+            {
+              "id": "chats",
+              "description": "Örnek 29",
+              "examples": [
+                "chats"
+              ]
+            },
+            {
+              "id": "pinned_chats",
+              "description": "Örnek 30",
+              "examples": [
+                "pinned_chats"
+              ]
+            },
+            {
+              "id": "meetings_today",
+              "description": "Örnek 31",
+              "examples": [
+                "meetings_today"
+              ]
+            },
+            {
+              "id": "recents",
+              "description": "Örnek 32",
+              "examples": [
+                "recents"
+              ]
+            },
+            {
+              "id": "Örnek 4",
+              "description": "Örnek 33",
+              "examples": [
+                "Örnek 4"
+              ]
+            }
+          ]
+        }
+      },
+      "jsonrpc": "2.0",
+      "id": 1
+    },
+    "shape": {
+      "result": {
+        "content": [
+          {
+            "type": "string",
+            "text": "string"
+          }
+        ],
+        "structuredContent": {
+          "config": {
+            "version": "number",
+            "tabs": [
+              {
+                "id": "string",
+                "name": "string",
+                "icon": "string",
+                "isIconOutlined": "boolean",
+                "shortcuts": [
+                  "object|string"
+                ],
+                "sections": [
+                  "object|string"
+                ]
+              }
+            ]
+          },
+          "shortcutCatalog": [
+            {
+              "id": "string",
+              "description": "string",
+              "examples": [
+                "object|string"
+              ]
+            }
+          ],
+          "sectionCatalog": [
+            {
+              "id": "string",
+              "description": "string",
+              "examples": [
+                "object|string"
+              ]
+            }
+          ]
+        }
+      },
+      "jsonrpc": "string",
+      "id": "number"
+    }
+  }
+}

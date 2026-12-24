@@ -1,0 +1,80 @@
+{
+  "live_check_version": 1,
+  "row": "raw-rest",
+  "command": [
+    "notion-axi",
+    "raw",
+    "rest",
+    "<method>",
+    "<path>",
+    "--param",
+    "<key=value>"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 1,
+  "hosts": [
+    "api"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 990,
+    "lines": 40,
+    "sha256": "fd6b8e7fa37fd1b390957b99bda02e94567403eb08c620b8ac0a2cbf76ca21f3",
+    "shape": {
+      "answer": {
+        "object": "string",
+        "id": "string",
+        "created_time": "string",
+        "last_edited_time": "string",
+        "created_by": {
+          "object": "string",
+          "id": "string"
+        },
+        "last_edited_by": {
+          "object": "string",
+          "id": "string"
+        },
+        "cover": "null",
+        "icon": "null",
+        "parent": {
+          "type": "string",
+          "workspace": "boolean"
+        },
+        "in_trash": "boolean",
+        "is_archived": "boolean",
+        "is_locked": "boolean",
+        "properties": {
+          "title": {
+            "id": "string",
+            "type": "string",
+            "title": [
+              {
+                "type": "string",
+                "text": {
+                  "content": "string",
+                  "link": "null"
+                },
+                "annotations": {
+                  "bold": "boolean",
+                  "italic": "boolean",
+                  "strikethrough": "boolean",
+                  "underline": "boolean",
+                  "code": "boolean",
+                  "color": "string"
+                },
+                "plain_text": "string",
+                "href": "null"
+              }
+            ]
+          }
+        },
+        "url": "string",
+        "public_url": "null",
+        "request_id": "string"
+      }
+    }
+  }
+}

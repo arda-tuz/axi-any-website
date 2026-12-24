@@ -2,7 +2,7 @@
 
 # overleaf-axi, group by group
 
-Read the group you need: `grep -n "^## "` of this file lists them. Every command that changes state also takes `--dry-run` (print the target and the exact request, without sending it) and `--diff` (read the item before and after); `overleaf-axi compile stop`, `overleaf-axi compile clear`, `overleaf-axi files write`, `overleaf-axi files upload`, `overleaf-axi files link`, `overleaf-axi files refresh`, `overleaf-axi history label`, `overleaf-axi history restore-file`, `overleaf-axi history restore-project`, `overleaf-axi library add`, `overleaf-axi projects create`, `overleaf-axi projects upload`, `overleaf-axi projects import`, `overleaf-axi projects copy`, `overleaf-axi refs add`, `overleaf-axi share invite`, `overleaf-axi share resend`, `overleaf-axi share ask`, `overleaf-axi share accept`, `overleaf-axi sync push`, `overleaf-axi sync both`, `overleaf-axi templates use`, `overleaf-axi api` have no `--diff`. `overleaf-axi <command> --help` prints what each flag takes, with examples.
+Read the group you need: `grep -n "^## "` of this file lists them. Every command that changes state also takes `--dry-run` (print the target and the exact request, without sending it) and `--diff` (read the item before and after); 23 of them have no `--diff`, and their `--help` does not name it. `overleaf-axi <command> --help` prints what each flag takes, with examples.
 
 ## account
 

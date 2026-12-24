@@ -1,0 +1,110 @@
+{
+  "fixture_version": 1,
+  "id": "mcp-context",
+  "feature": "context: context deneme arama",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://mcp.notion.com",
+    "path": "/mcp",
+    "query": {},
+    "discriminator": {
+      "in": "body",
+      "key": "params.name",
+      "value": "notion-get-context"
+    },
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "jsonrpc": "string",
+        "id": "number",
+        "params": {
+          "name": "string",
+          "arguments": {
+            "intent": "string"
+          }
+        },
+        "method": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"instructions\":[],\"skills\":[],\"related_pages\":[{\"title\":\"deneme A 0e0eb8d8c24e440685362b977b812710\",\"url\":\"https://app.notion.com/p/0e0e73661d074d42879bc70e94cc7961\",\"snippet\":\"deneme A\"},{\"title\":\"deneme A 0e0eb8d8c24e440685362b977b812710\",\"url\":\"https://app.notion.com/p/0e0e1c9aab784ae688b3094d282537dc\",\"snippet\":\"deneme A\"},{\"title\":\"deneme C satır\",\"url\":\"https://app.notion.com/p/0e0ecf28b2684cb18c3f31ec6d00ab1b\",\"snippet\":\"deneme C satır\"},{\"title\":\"deneme B 0e0e2fe2591d4f598ea60d30eda873f8\",\"url\":\"https://app.notion.com/p/0e0e78cf5bf841048e9d6a7c39c54298\",\"snippet\":\"deneme B\"},{\"title\":\"deneme B 0e0e2fe2591d4f598ea60d30eda873f8\",\"url\":\"https://app.notion.com/p/0e0e50140f174e17820e8f848b50e83f\",\"snippet\":\"deneme B\"}]}"
+          }
+        ],
+        "structuredContent": {
+          "instructions": [],
+          "skills": [],
+          "related_pages": [
+            {
+              "title": "deneme A 0e0eb8d8c24e440685362b977b812710",
+              "url": "https://app.notion.com/p/0e0e73661d074d42879bc70e94cc7961",
+              "snippet": "deneme A"
+            },
+            {
+              "title": "deneme A 0e0eb8d8c24e440685362b977b812710",
+              "url": "https://app.notion.com/p/0e0e1c9aab784ae688b3094d282537dc",
+              "snippet": "deneme A"
+            },
+            {
+              "title": "deneme C satır",
+              "url": "https://app.notion.com/p/0e0ecf28b2684cb18c3f31ec6d00ab1b",
+              "snippet": "deneme C satır"
+            },
+            {
+              "title": "deneme B 0e0e2fe2591d4f598ea60d30eda873f8",
+              "url": "https://app.notion.com/p/0e0e78cf5bf841048e9d6a7c39c54298",
+              "snippet": "deneme B"
+            },
+            {
+              "title": "deneme B 0e0e2fe2591d4f598ea60d30eda873f8",
+              "url": "https://app.notion.com/p/0e0e50140f174e17820e8f848b50e83f",
+              "snippet": "deneme B"
+            }
+          ]
+        }
+      },
+      "jsonrpc": "2.0",
+      "id": 1
+    },
+    "shape": {
+      "result": {
+        "content": [
+          {
+            "type": "string",
+            "text": "string"
+          }
+        ],
+        "structuredContent": {
+          "instructions": [],
+          "skills": [],
+          "related_pages": [
+            {
+              "title": "string",
+              "url": "string",
+              "snippet": "string"
+            }
+          ]
+        }
+      },
+      "jsonrpc": "string",
+      "id": "number"
+    }
+  }
+}

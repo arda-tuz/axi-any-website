@@ -1,0 +1,46 @@
+{
+  "live_check_version": 1,
+  "row": "view-create",
+  "command": [
+    "notion-axi",
+    "view",
+    "create",
+    "<database>",
+    "--type",
+    "board",
+    "--name",
+    "<text>",
+    "--group-by",
+    "<property>",
+    "--where",
+    "<filter|none>"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 5,
+  "writes": 2,
+  "hosts": [
+    "api",
+    "main",
+    "mcp"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 634,
+    "lines": 16,
+    "sha256": "47b11f5cb66e61a08131c1d8aeba8ce768b05211c65ed37d34d94913d4431d8d",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string"
+    }
+  }
+}

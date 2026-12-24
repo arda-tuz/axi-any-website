@@ -1,0 +1,37 @@
+{
+  "live_check_version": 1,
+  "row": "workspace-emoji-change",
+  "command": [
+    "notion-axi",
+    "workspace",
+    "emoji-delete",
+    "<emoji>"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 3,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 194,
+    "lines": 6,
+    "sha256": "2ad1c3f4a69d3c6041e3ffd95c6a163eee94b1834add83c72532512a23c4238c",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "before": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string"
+    }
+  }
+}

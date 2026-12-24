@@ -1,0 +1,10 @@
+{
+  "allow": [
+    { "fixture": "groups-change", "key": "body.operation.userIds", "kind": "missing", "reason": "making somebody an owner of the group names the people in `updates`, as the page does" },
+    { "fixture": "groups-change", "key": "body.operation.updates", "kind": "extra", "reason": "making somebody an owner of the group names the people in `updates`, as the page does" },
+    { "fixture": "groups-create", "key": "body.icon", "kind": "missing", "reason": "a group without --icon has none" },
+    { "fixture": "people-add", "key": "body.expirationTime", "kind": "missing", "reason": "a membership without --until has no end" },
+    { "fixture": "teams-members", "key": "body.operations[].target", "kind": "extra", "reason": "taking somebody out names them in `target`, adding in `member`, as the page does" },
+    { "fixture": "teams-members", "key": "body.operations[].member", "kind": "missing", "reason": "taking somebody out names them in `target`, adding in `member`, as the page does" }
+  ]
+}

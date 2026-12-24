@@ -1,0 +1,108 @@
+{
+  "fixture_version": 1,
+  "id": "page-mcp-restore-pages",
+  "feature": "page: page restore",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://mcp.notion.com",
+    "path": "/mcp",
+    "query": {},
+    "discriminator": {
+      "in": "body",
+      "key": "params.name",
+      "value": "notion-restore-pages"
+    },
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "jsonrpc": "string",
+        "id": "number",
+        "params": {
+          "name": "string",
+          "arguments": {
+            "page_ids": [
+              "string"
+            ]
+          }
+        },
+        "method": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"results\":[{\"id\":\"0e0ecf22-a2b2-4bd2-8b80-320133d6e0e5\",\"url\":\"https://app.notion.com/p/0e0ecf22a2b24bd28b80320133d6e0e5\",\"type\":\"page\",\"title\":\"deneme A f1\"},{\"id\":\"0e0ec399-265e-422f-8542-b76e6dbb2b7b\",\"url\":\"https://app.notion.com/p/0e0ec399265e422f8542b76e6dbb2b7b\",\"type\":\"page\",\"title\":\"deneme A f2\"},{\"id\":\"0e0e850e-73f1-4bbd-857b-b19d420d9f00\",\"url\":\"https://app.notion.com/p/0e0e850e73f14bbd857bb19d420d9f00\",\"type\":\"page\",\"title\":\"deneme A f1\"},{\"id\":\"0e0e43ee-f535-4e9d-8b0b-f4ff14d67dc7\",\"url\":\"https://app.notion.com/p/0e0e43eef5354e9d8b0bf4ff14d67dc7\",\"type\":\"page\",\"title\":\"deneme A f2\"}]}"
+          }
+        ],
+        "structuredContent": {
+          "results": [
+            {
+              "id": "0e0ecf22-a2b2-4bd2-8b80-320133d6e0e5",
+              "url": "https://app.notion.com/p/0e0ecf22a2b24bd28b80320133d6e0e5",
+              "type": "page",
+              "title": "deneme A f1"
+            },
+            {
+              "id": "0e0ec399-265e-422f-8542-b76e6dbb2b7b",
+              "url": "https://app.notion.com/p/0e0ec399265e422f8542b76e6dbb2b7b",
+              "type": "page",
+              "title": "deneme A f2"
+            },
+            {
+              "id": "0e0e850e-73f1-4bbd-857b-b19d420d9f00",
+              "url": "https://app.notion.com/p/0e0e850e73f14bbd857bb19d420d9f00",
+              "type": "page",
+              "title": "deneme A f1"
+            },
+            {
+              "id": "0e0e43ee-f535-4e9d-8b0b-f4ff14d67dc7",
+              "url": "https://app.notion.com/p/0e0e43eef5354e9d8b0bf4ff14d67dc7",
+              "type": "page",
+              "title": "deneme A f2"
+            }
+          ]
+        }
+      },
+      "jsonrpc": "2.0",
+      "id": 1
+    },
+    "shape": {
+      "result": {
+        "content": [
+          {
+            "type": "string",
+            "text": "string"
+          }
+        ],
+        "structuredContent": {
+          "results": [
+            {
+              "id": "string",
+              "url": "string",
+              "type": "string",
+              "title": "string"
+            }
+          ]
+        }
+      },
+      "jsonrpc": "string",
+      "id": "number"
+    }
+  }
+}

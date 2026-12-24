@@ -1,0 +1,11 @@
+# history: Versions of a page
+
+| ID | Feature | Where on the page | Command | Status | Evidence |
+|---|---|---|---|---|---|
+| history-changes | What changed since a time, by whom, through what | a page, the menu ..., Version history; MCP get-version-changes | `notion-axi history <page> --since <time>` | covered | fixtures: mcp-get-version-changes; test: "what changed, before and after, and through what"; live: 2026-12-24 |
+| history-times | The versions and their names | Version history, the list on the right | `notion-axi history times <page>`, `notion-axi history times <page> --named` | covered | fixtures: history-times, history-names; test: "the versions with their names, and those below"; live: 2026-12-24 |
+| history-show | A page or database as it was | Version history, a version; MCP view-version; internal getSnapshotContents | `notion-axi history show <page> --at <time>` | covered | fixtures: mcp-view-version; test: "a page and a database as they were"; live: 2026-12-24 |
+| history-restore | Put a page or database back | Version history, Restore; MCP restore-version; internal restoreSnapshot | `notion-axi history restore <page> --at <time>`, `notion-axi history restore <database> --at <time> --parts values` | covered | fixtures: history-restore, history-restore-state; test: "put a page and a database back, and wait until it is done"; live: 2026-12-24 |
+| history-name | Name a version | Version history, a version, Name this version | `notion-axi history name <page> <name> --at <time>`, `notion-axi history name <page> --off` | covered | fixtures: history-name, history-rename, history-unname; test: "a version gets a name, another one, and loses it"; live: 2026-12-24 |
+| history-snapshots | The copies Notion made from time to time | Version history of older pages; internal getSnapshotsList | `notion-axi history snapshots <page>` | covered | fixtures: history-snapshots; test: "the copies Notion keeps, over two answers"; live: 2026-12-24 |
+| history-activity | The edit activity of one page | the menu ..., Updates & analytics, Updates; internal getActivityLog | `notion-axi history activity <page>` | covered | fixtures: page-activity; test: "the activity of a page"; live: 2026-12-24 |

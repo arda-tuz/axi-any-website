@@ -1,0 +1,44 @@
+{
+  "live_check_version": 1,
+  "row": "list-teamspaces",
+  "command": [
+    "notion-axi",
+    "list",
+    "teamspaces"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 699,
+    "lines": 11,
+    "sha256": "a79b01b03918c8c9f37ba2644fb09f2ca55b39164c9eba6912a1b64bb4e839e7",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "tabs": "string",
+      "as_of": "string",
+      "count": "string",
+      "showing": "string",
+      "open": "string",
+      "teamspaces": [
+        {
+          "name": "string",
+          "joined": "string",
+          "role": "string",
+          "access": "string",
+          "pages": "number",
+          "about": "string",
+          "edited": "string",
+          "id": "string"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "fixture_version": 1,
+  "id": "mcp-file-content",
+  "feature": "file: file text",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://mcp.notion.com",
+    "path": "/mcp",
+    "query": {},
+    "discriminator": {
+      "in": "body",
+      "key": "params.name",
+      "value": "notion-get-file-content"
+    },
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "jsonrpc": "string",
+        "id": "number",
+        "params": {
+          "name": "string",
+          "arguments": {
+            "file": "string"
+          }
+        },
+        "method": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "result": {
+        "content": [
+          {
+            "type": "resource",
+            "resource": {
+              "uri": "notion-file-block://0e0ebc27-fa55-4f09-81c1-dca45c1d1491/0e0e331c-dbd1-4122-80ef-f9aae4372ec3?space_id=0e0e18de-293e-4f2a-8292-b63833aea3a4&name=deneme.csv",
+              "mimeType": "text/csv",
+              "text": "a,b\n1,2\n"
+            }
+          }
+        ]
+      },
+      "jsonrpc": "2.0",
+      "id": 1
+    },
+    "shape": {
+      "result": {
+        "content": [
+          {
+            "type": "string",
+            "resource": {
+              "uri": "string",
+              "mimeType": "string",
+              "text": "string"
+            }
+          }
+        ]
+      },
+      "jsonrpc": "string",
+      "id": "number"
+    }
+  }
+}

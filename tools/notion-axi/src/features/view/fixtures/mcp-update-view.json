@@ -1,0 +1,76 @@
+{
+  "fixture_version": 1,
+  "id": "mcp-update-view",
+  "feature": "view: view set",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://mcp.notion.com",
+    "path": "/mcp",
+    "query": {},
+    "discriminator": {
+      "in": "body",
+      "key": "params.name",
+      "value": "notion-update-view"
+    },
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "jsonrpc": "string",
+        "id": "number",
+        "params": {
+          "name": "string",
+          "arguments": {
+            "view_id": "string",
+            "configure?": "null",
+            "name?": "string"
+          }
+        },
+        "method": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"result\":\"Updated view \\\"deneme pano 2\\\" — view://0e0e38b9-479e-4a14-86ac-2862fa4d3ef3\\n\\n<view url=\\\"view://0e0e38b9-479e-4a14-86ac-2862fa4d3ef3\\\">\\n{\\\"type\\\":\\\"board\\\",\\\"name\\\":\\\"deneme pano 2\\\",\\\"dataSourceUrl\\\":\\\"collection://0e0e14fb-59e0-46ef-839b-a755b4de544d\\\",\\\"groupBy\\\":{\\\"property\\\":\\\"deneme Durum\\\",\\\"hideEmptyGroups\\\":false,\\\"propertyType\\\":\\\"status\\\",\\\"groupBy\\\":\\\"option\\\",\\\"sort\\\":{\\\"type\\\":\\\"ascending\\\"}},\\\"displayProperties\\\":[\\\"deneme Ad\\\"],\\\"fullWidthProperties\\\":[],\\\"advancedFilter\\\":{\\\"type\\\":\\\"group\\\",\\\"operator\\\":\\\"and\\\",\\\"filters\\\":[{\\\"type\\\":\\\"property\\\",\\\"property\\\":\\\"deneme Sayı\\\",\\\"propertyType\\\":\\\"number\\\",\\\"operator\\\":\\\"number_greater_than\\\",\\\"value\\\":{\\\"type\\\":\\\"exact\\\",\\\"value\\\":1}}]},\\\"cardLayoutMode\\\":\\\"default\\\"}\\n</view>\"}"
+          }
+        ],
+        "structuredContent": {
+          "result": "Updated view \"deneme pano 2\" — view://0e0e38b9-479e-4a14-86ac-2862fa4d3ef3\n\n<view url=\"view://0e0e38b9-479e-4a14-86ac-2862fa4d3ef3\">\n{\"type\":\"board\",\"name\":\"deneme pano 2\",\"dataSourceUrl\":\"collection://0e0e14fb-59e0-46ef-839b-a755b4de544d\",\"groupBy\":{\"property\":\"deneme Durum\",\"hideEmptyGroups\":false,\"propertyType\":\"status\",\"groupBy\":\"option\",\"sort\":{\"type\":\"ascending\"}},\"displayProperties\":[\"deneme Ad\"],\"fullWidthProperties\":[],\"advancedFilter\":{\"type\":\"group\",\"operator\":\"and\",\"filters\":[{\"type\":\"property\",\"property\":\"deneme Sayı\",\"propertyType\":\"number\",\"operator\":\"number_greater_than\",\"value\":{\"type\":\"exact\",\"value\":1}}]},\"cardLayoutMode\":\"default\"}\n</view>"
+        }
+      },
+      "jsonrpc": "2.0",
+      "id": 1
+    },
+    "shape": {
+      "result": {
+        "content": [
+          {
+            "type": "string",
+            "text": "string"
+          }
+        ],
+        "structuredContent": {
+          "result": "string"
+        }
+      },
+      "jsonrpc": "string",
+      "id": "number"
+    }
+  }
+}

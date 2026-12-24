@@ -1,0 +1,41 @@
+{
+  "live_check_version": 1,
+  "row": "meeting-create",
+  "command": [
+    "notion-axi",
+    "meeting",
+    "create",
+    "<title>",
+    "--to",
+    "<page>",
+    "--text",
+    "<markdown>"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 1,
+  "hosts": [
+    "main",
+    "mcp"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 296,
+    "lines": 6,
+    "sha256": "ca90e558acf536e908a2cedb6aeaa5961232a9da2750646433f65a781192f39a",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string"
+    }
+  }
+}

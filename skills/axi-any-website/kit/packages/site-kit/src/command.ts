@@ -48,14 +48,14 @@ export function groupHelp(bin: string, group: Group): Output {
     summary: group.summary,
     subcommands: Object.fromEntries(Object.entries(group.subcommands).map(([name, cmd]) => [`${group.name} ${name}`, cmd.spec.summary])),
     // Every flag as well, so that the next call can be the command itself.
-    usage: Object.values(group.subcommands).map((cmd) => fullUsage(bin, cmd.spec, ["dry-run", "diff", "script"])),
+    usage: Object.values(group.subcommands).map((cmd) => fullUsage(bin, cmd.spec, ["dry-run", "diff", "script", "chrome"])),
     help: [`Run \`${bin} ${group.name} <subcommand> --help\` for what a flag takes and for examples`],
   };
 }
 
-/** One line per top-level command: its subcommands with what each needs. */
-export const inBrief = (loaded: Command | Group): string =>
-  isGroup(loaded) ? Object.entries(loaded.subcommands).map(([sub, cmd]) => `${shortUse(sub, cmd.spec)}${sub === loaded.fallback ? " (default)" : ""}`).join(", ") : loaded.spec.summary;
+/** One line per top-level command: its subcommands with what each needs, or their names alone. */
+export const inBrief = (loaded: Command | Group, names = false): string =>
+  isGroup(loaded) ? names ? Object.keys(loaded.subcommands).join(", ") : Object.entries(loaded.subcommands).map(([sub, cmd]) => `${shortUse(sub, cmd.spec)}${sub === loaded.fallback ? " (default)" : ""}`).join(", ") : loaded.spec.summary;
 
 export async function runGroup(bin: string, group: Group, argv: string[]): Promise<Output> {
   const first = argv[0];
@@ -69,7 +69,7 @@ export async function runGroup(bin: string, group: Group, argv: string[]): Promi
   const names = Object.keys(group.subcommands).map((n) => `${group.name} ${n}`);
   usage(first === undefined ? `\`${group.name}\` needs a subcommand` : `\`${group.name}\` has no such subcommand: ${first}`, [
     `subcommands: ${names.join(", ")}`,
-    ...Object.values(group.subcommands).map((cmd) => fullUsage(bin, cmd.spec, ["dry-run", "diff", "script"])),
+    ...Object.values(group.subcommands).map((cmd) => fullUsage(bin, cmd.spec, ["dry-run", "diff", "script", "chrome"])),
   ]);
 }
 

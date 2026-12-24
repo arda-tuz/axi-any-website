@@ -1,0 +1,33 @@
+{
+  "live_check_version": 1,
+  "row": "meeting-status",
+  "command": [
+    "notion-axi",
+    "meeting",
+    "status",
+    "<note>"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "api"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 268,
+    "lines": 5,
+    "sha256": "5f9ff7bc1539146d694ac1b6d95e884af0ae71ab3bc48f0a5e83d14e04de5090",
+    "shape": {
+      "note": "string",
+      "title": "string",
+      "state": "string",
+      "last_change": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

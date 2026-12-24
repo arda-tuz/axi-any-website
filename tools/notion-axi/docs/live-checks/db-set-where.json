@@ -1,0 +1,42 @@
+{
+  "live_check_version": 1,
+  "row": "db-set-where",
+  "command": [
+    "notion-axi",
+    "db",
+    "set",
+    "<row>",
+    "--where",
+    "<filter>",
+    "--set",
+    "<property=value>"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 4,
+  "writes": 1,
+  "hosts": [
+    "api",
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 321,
+    "lines": 6,
+    "sha256": "8222b64da1f897177d461c309ffd689d74670de27e8734b7b31cb97791560b58",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "id": "string",
+          "title": "string",
+          "deneme Durum": "string"
+        }
+      ],
+      "as_of": "string"
+    }
+  }
+}

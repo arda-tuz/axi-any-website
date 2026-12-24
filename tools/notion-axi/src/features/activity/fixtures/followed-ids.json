@@ -1,0 +1,159 @@
+{
+  "fixture_version": 1,
+  "id": "followed-ids",
+  "feature": "activity: followed-ids",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/getUnvisitedNotificationIds",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "spaceId": "string",
+        "timestamp": "number",
+        "type": "string",
+        "size": "number",
+        "readFilter": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "notificationIds": [
+        "0e0ea939-29c0-4c97-8e8d-e0e5288bc93d",
+        "0e0edf5f-79a4-4c4f-80e3-992e9d8d24f6",
+        "0e0edd65-d1ff-4bc4-89f6-6dbb746de92d"
+      ],
+      "recordMap": {
+        "__version__": 3,
+        "notification": {
+          "0e0ea939-29c0-4c97-8e8d-e0e5288bc93d": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "id": "0e0ea939-29c0-4c97-8e8d-e0e5288bc93d",
+                "version": 2,
+                "user_id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                "activity_id": "0e0e9687-7a0d-43f0-8452-b7c2be966294",
+                "received": true,
+                "read": false,
+                "emailed": true,
+                "invalid": false,
+                "visited": false,
+                "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                "navigable_block_id": "0e0e9598-aa8a-490a-8007-1e313b03613d",
+                "end_time": "1777486285780",
+                "type": "commented",
+                "channel": "mentions",
+                "discussion_id": "0e0e6ca5-9d67-462f-84d1-64502f6a3ba2",
+                "parent_notification_id": "0e0edd65-d1ff-4bc4-89f6-6dbb746de92d"
+              },
+              "role": "editor"
+            }
+          },
+          "0e0edf5f-79a4-4c4f-80e3-992e9d8d24f6": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "id": "0e0edf5f-79a4-4c4f-80e3-992e9d8d24f6",
+                "version": 2,
+                "user_id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                "activity_id": "0e0e9944-6ab5-4a1f-864a-8f08bd0384fe",
+                "received": true,
+                "read": false,
+                "emailed": true,
+                "invalid": false,
+                "visited": false,
+                "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                "navigable_block_id": "0e0e9598-aa8a-490a-8007-1e313b03613d",
+                "end_time": "1777486335321",
+                "type": "commented",
+                "channel": "mentions",
+                "discussion_id": "0e0ed726-3842-4b31-8f6c-3fa3c23014ea",
+                "parent_notification_id": "0e0edd65-d1ff-4bc4-89f6-6dbb746de92d"
+              },
+              "role": "editor"
+            }
+          },
+          "0e0edd65-d1ff-4bc4-89f6-6dbb746de92d": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "id": "0e0edd65-d1ff-4bc4-89f6-6dbb746de92d",
+                "version": 3,
+                "user_id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+                "received": true,
+                "read": false,
+                "emailed": false,
+                "invalid": false,
+                "visited": false,
+                "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                "navigable_block_id": "0e0e9598-aa8a-490a-8007-1e313b03613d",
+                "end_time": "1777486336870",
+                "type": "grouped-commented",
+                "channel": "mentions",
+                "child_notification_ids": [
+                  "0e0ea939-29c0-4c97-8e8d-e0e5288bc93d",
+                  "0e0e1d02-beb1-482f-876c-c75161e51244",
+                  "0e0edf5f-79a4-4c4f-80e3-992e9d8d24f6"
+                ]
+              },
+              "role": "editor"
+            }
+          }
+        }
+      }
+    },
+    "shape": {
+      "notificationIds": [
+        "string"
+      ],
+      "recordMap": {
+        "__version__": "number",
+        "notification": {
+          "*": {
+            "spaceId": "string",
+            "value": {
+              "value": {
+                "id": "string",
+                "version": "number",
+                "user_id": "string",
+                "activity_id?": "string",
+                "received": "boolean",
+                "read": "boolean",
+                "emailed": "boolean",
+                "invalid": "boolean",
+                "visited": "boolean",
+                "space_id": "string",
+                "navigable_block_id": "string",
+                "end_time": "string",
+                "type": "string",
+                "channel": "string",
+                "discussion_id?": "string",
+                "parent_notification_id?": "string",
+                "child_notification_ids?": [
+                  "string"
+                ]
+              },
+              "role": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

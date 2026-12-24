@@ -1,0 +1,54 @@
+{
+  "fixture_version": 1,
+  "id": "space-create",
+  "feature": "workspace: space-create",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/createSpace",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "name": "string",
+        "icon": "string",
+        "planType": "string",
+        "shouldCreateUserPersonaTeam": "boolean",
+        "createSpaceView": "boolean"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "spaceId": "0e0e0000-0000-4000-8000-000000000031",
+      "inviteLinkCode": "example-code",
+      "spaceViewPointer": {
+        "id": "0e0e0000-0000-4000-8000-000000000031",
+        "table": "space_view",
+        "spaceId": "0e0e0000-0000-4000-8000-000000000031"
+      }
+    },
+    "shape": {
+      "spaceId": "string",
+      "inviteLinkCode": "string",
+      "spaceViewPointer": {
+        "id": "string",
+        "table": "string",
+        "spaceId": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "live_check_version": 1,
+  "row": "folder-change",
+  "command": [
+    "notion-axi",
+    "folder",
+    "delete",
+    "<folder>"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 4,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 355,
+    "lines": 7,
+    "sha256": "4c70a652b56bb06998600bdac4fb86979a9a3752a24b26c2cf64e7884d5716c5",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

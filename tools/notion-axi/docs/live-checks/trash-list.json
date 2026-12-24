@@ -1,0 +1,48 @@
+{
+  "live_check_version": 1,
+  "row": "trash-list",
+  "command": [
+    "notion-axi",
+    "trash",
+    "list",
+    "<words>",
+    "--in",
+    "<page>"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 0,
+  "hosts": [
+    "main",
+    "mcp"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 553,
+    "lines": 10,
+    "sha256": "20101fe79f20a262ca8a8af0c85d7db098ee137f7d2f5a32df56419e9a5879af",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "as_of": "string",
+      "count": "string",
+      "showing": "string",
+      "open": "string",
+      "items": [
+        {
+          "id": "string",
+          "title": "string",
+          "type": "string",
+          "deleted": "string",
+          "by": "string",
+          "was_in": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

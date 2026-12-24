@@ -1,0 +1,185 @@
+{
+  "fixture_version": 1,
+  "id": "mcp-meeting-events",
+  "feature": "meeting: the events a note can belong to",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://mcp.notion.com",
+    "path": "/mcp",
+    "query": {},
+    "discriminator": {
+      "in": "body",
+      "key": "params.name",
+      "value": "notion-calendar-list-events"
+    },
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "jsonrpc": "string",
+        "id": "number",
+        "params": {
+          "name": "string",
+          "arguments": {
+            "timeMin": "string",
+            "timeMax": "string",
+            "timeZone": "string",
+            "includeDeclinedInvites?": "boolean"
+          }
+        },
+        "method": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"accounts\":[{\"accountId\":\"0e0e5c9c-54bb-40c9-864a-ad565cc99d99\",\"providerName\":\"notion\",\"email\":\"reader@example.com\",\"capabilities\":{\"readCalendars\":true,\"readEvents\":true,\"writeEvents\":true,\"searchEvents\":false,\"readContacts\":false},\"calendars\":[{\"accountId\":\"0e0e5c9c-54bb-40c9-864a-ad565cc99d99\",\"calendarId\":\"0e0e0497-190d-491f-81b5-b14ff965897f\",\"name\":\"Örnek 1\",\"description\":\"Örnek 2\",\"isPrimary\":false,\"isReadOnly\":false,\"isSelected\":true,\"isHidden\":false,\"events\":[{\"calendar\":{\"accountId\":\"0e0e5c9c-54bb-40c9-864a-ad565cc99d99\",\"calendarId\":\"0e0e0497-190d-491f-81b5-b14ff965897f\"},\"eventId\":\"0e0e246dfdea4c0381eb474044100109\",\"summary\":\"Örnek 3\",\"provider\":\"notion\",\"webUrl\":\"https://calendar.notion.xxxxxxxxxxxxxxxxxxxxxxxx\",\"period\":{\"type\":\"Örnek 4\",\"start\":{\"dateTime\":\"2026-12-24T02:44:00.000+03:00\",\"timeZone\":\"Örnek 5\"},\"end\":{\"dateTime\":\"2026-12-24T02:44:00.000+03:00\",\"timeZone\":\"Örnek 5\"}},\"isRecurring\":false,\"isTransparent\":false,\"isAutoBlock\":false,\"isMeeting\":false}]}]}],\"userPreferences\":{},\"errors\":[]}"
+          }
+        ],
+        "structuredContent": {
+          "accounts": [
+            {
+              "accountId": "0e0e5c9c-54bb-40c9-864a-ad565cc99d99",
+              "providerName": "notion",
+              "email": "reader@example.com",
+              "capabilities": {
+                "readCalendars": true,
+                "readEvents": true,
+                "writeEvents": true,
+                "searchEvents": false,
+                "readContacts": false
+              },
+              "calendars": [
+                {
+                  "accountId": "0e0e5c9c-54bb-40c9-864a-ad565cc99d99",
+                  "calendarId": "0e0e0497-190d-491f-81b5-b14ff965897f",
+                  "name": "Örnek 1",
+                  "description": "Örnek 2",
+                  "isPrimary": false,
+                  "isReadOnly": false,
+                  "isSelected": true,
+                  "isHidden": false,
+                  "events": [
+                    {
+                      "calendar": {
+                        "accountId": "0e0e5c9c-54bb-40c9-864a-ad565cc99d99",
+                        "calendarId": "0e0e0497-190d-491f-81b5-b14ff965897f"
+                      },
+                      "eventId": "0e0e246dfdea4c0381eb474044100109",
+                      "summary": "Örnek 3",
+                      "provider": "notion",
+                      "webUrl": "https://calendar.notion.xxxxxxxxxxxxxxxxxxxxxxxx",
+                      "period": {
+                        "type": "Örnek 4",
+                        "start": {
+                          "dateTime": "2026-12-24T02:44:00.000+03:00",
+                          "timeZone": "Örnek 5"
+                        },
+                        "end": {
+                          "dateTime": "2026-12-24T02:44:00.000+03:00",
+                          "timeZone": "Örnek 5"
+                        }
+                      },
+                      "isRecurring": false,
+                      "isTransparent": false,
+                      "isAutoBlock": false,
+                      "isMeeting": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "userPreferences": {},
+          "errors": []
+        }
+      },
+      "jsonrpc": "2.0",
+      "id": 1
+    },
+    "shape": {
+      "result": {
+        "content": [
+          {
+            "type": "string",
+            "text": "string"
+          }
+        ],
+        "structuredContent": {
+          "accounts": [
+            {
+              "accountId": "string",
+              "providerName": "string",
+              "email": "string",
+              "capabilities": {
+                "readCalendars": "boolean",
+                "readEvents": "boolean",
+                "writeEvents": "boolean",
+                "searchEvents": "boolean",
+                "readContacts": "boolean"
+              },
+              "calendars": [
+                {
+                  "accountId": "string",
+                  "calendarId": "string",
+                  "name": "string",
+                  "description": "string",
+                  "isPrimary": "boolean",
+                  "isReadOnly": "boolean",
+                  "isSelected": "boolean",
+                  "isHidden": "boolean",
+                  "events": [
+                    {
+                      "calendar": {
+                        "accountId": "string",
+                        "calendarId": "string"
+                      },
+                      "eventId": "string",
+                      "summary": "string",
+                      "provider": "string",
+                      "webUrl": "string",
+                      "period": {
+                        "type": "string",
+                        "start": {
+                          "dateTime": "string",
+                          "timeZone": "string"
+                        },
+                        "end": {
+                          "dateTime": "string",
+                          "timeZone": "string"
+                        }
+                      },
+                      "isRecurring": "boolean",
+                      "isTransparent": "boolean",
+                      "isAutoBlock": "boolean",
+                      "isMeeting": "boolean"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "userPreferences": {},
+          "errors": []
+        }
+      },
+      "jsonrpc": "string",
+      "id": "number"
+    }
+  }
+}

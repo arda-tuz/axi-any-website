@@ -1,0 +1,118 @@
+{
+  "fixture_version": 1,
+  "id": "rest-block-delete",
+  "feature": "block: block delete",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "DELETE",
+    "origin": "https://api.notion.com",
+    "path": "/v1/blocks/{id}",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "authorization",
+      "notion-version"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "none",
+      "shape": null
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "object": "block",
+      "id": "0e0ee329-c1e0-455c-839e-497d0e6d09a9",
+      "parent": {
+        "type": "page_id",
+        "page_id": "0e0e53e5-7149-4fff-8b5a-4a5ec8a792dd"
+      },
+      "created_time": "2026-12-24T20:16:00.000Z",
+      "last_edited_time": "2026-12-24T20:16:00.000Z",
+      "created_by": {
+        "object": "user",
+        "id": "0e0ea59a-70b7-47cf-852d-cc039f361b66"
+      },
+      "last_edited_by": {
+        "object": "user",
+        "id": "0e0ea59a-70b7-47cf-852d-cc039f361b66"
+      },
+      "has_children": false,
+      "in_trash": true,
+      "type": "bulleted_list_item",
+      "bulleted_list_item": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "deneme added",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "deneme added",
+            "href": null
+          }
+        ],
+        "color": "default"
+      },
+      "request_id": "0e0e5790-cb5f-4480-805c-e36f37965e5a"
+    },
+    "shape": {
+      "object": "string",
+      "id": "string",
+      "parent": {
+        "type": "string",
+        "page_id": "string"
+      },
+      "created_time": "string",
+      "last_edited_time": "string",
+      "created_by": {
+        "object": "string",
+        "id": "string"
+      },
+      "last_edited_by": {
+        "object": "string",
+        "id": "string"
+      },
+      "has_children": "boolean",
+      "in_trash": "boolean",
+      "type": "string",
+      "bulleted_list_item": {
+        "rich_text": [
+          {
+            "type": "string",
+            "text": {
+              "content": "string",
+              "link": "null"
+            },
+            "annotations": {
+              "bold": "boolean",
+              "italic": "boolean",
+              "strikethrough": "boolean",
+              "underline": "boolean",
+              "code": "boolean",
+              "color": "string"
+            },
+            "plain_text": "string",
+            "href": "null"
+          }
+        ],
+        "color": "string"
+      },
+      "request_id": "string"
+    }
+  }
+}

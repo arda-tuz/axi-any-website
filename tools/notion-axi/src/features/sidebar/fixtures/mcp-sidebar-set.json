@@ -1,0 +1,163 @@
+{
+  "fixture_version": 1,
+  "id": "mcp-sidebar-set",
+  "feature": "sidebar: made by hand from mcp-sidebar and the output schema of the tool",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://mcp.notion.com",
+    "path": "/mcp",
+    "query": {},
+    "discriminator": {
+      "in": "body",
+      "key": "params.name",
+      "value": "notion-update-sidebar-tabs"
+    },
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "jsonrpc": "string",
+        "id": "number",
+        "params": {
+          "name": "string",
+          "arguments": {
+            "tabs": [
+              {
+                "id": "string",
+                "name": "string",
+                "icon": "string",
+                "isIconOutlined": "boolean",
+                "shortcuts": [
+                  "string"
+                ],
+                "sections": [
+                  "string"
+                ]
+              }
+            ]
+          }
+        },
+        "method": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"config\": {\"version\": 1, \"tabs\": [{\"id\": \"default-home\", \"name\": \"Örnek 1\", \"icon\": \"home\", \"isIconOutlined\": true, \"shortcuts\": [\"new_page\", \"new_chat\", \"library\", {\"type\": \"chat_dashboard\", \"id\": \"home-chat-dashboard\"}], \"sections\": [\"meetings_today\", \"recents\", \"favorites\", \"teamspaces\", \"shared\", \"private\"]}, {\"id\": \"default-chats\", \"name\": \"Örnek 2\", \"icon\": \"chat\", \"isIconOutlined\": true, \"shortcuts\": [\"new_chat\"], \"sections\": [{\"type\": \"chats\", \"itemLimit\": 50}, {\"type\": \"agents\", \"itemLimit\": 5}]}, {\"id\": \"default-meetings\", \"name\": \"Örnek 3\", \"icon\": \"calendar\", \"isIconOutlined\": true, \"shortcuts\": [\"new_meeting_note\", \"meeting_notes\"], \"sections\": [\"meetings_today\", \"Örnek 4\"]}]}}"
+          }
+        ],
+        "structuredContent": {
+          "config": {
+            "version": 1,
+            "tabs": [
+              {
+                "id": "default-home",
+                "name": "Örnek 1",
+                "icon": "home",
+                "isIconOutlined": true,
+                "shortcuts": [
+                  "new_page",
+                  "new_chat",
+                  "library",
+                  {
+                    "type": "chat_dashboard",
+                    "id": "home-chat-dashboard"
+                  }
+                ],
+                "sections": [
+                  "meetings_today",
+                  "recents",
+                  "favorites",
+                  "teamspaces",
+                  "shared",
+                  "private"
+                ]
+              },
+              {
+                "id": "default-chats",
+                "name": "Örnek 2",
+                "icon": "chat",
+                "isIconOutlined": true,
+                "shortcuts": [
+                  "new_chat"
+                ],
+                "sections": [
+                  {
+                    "type": "chats",
+                    "itemLimit": 50
+                  },
+                  {
+                    "type": "agents",
+                    "itemLimit": 5
+                  }
+                ]
+              },
+              {
+                "id": "default-meetings",
+                "name": "Örnek 3",
+                "icon": "calendar",
+                "isIconOutlined": true,
+                "shortcuts": [
+                  "new_meeting_note",
+                  "meeting_notes"
+                ],
+                "sections": [
+                  "meetings_today",
+                  "Örnek 4"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "jsonrpc": "2.0",
+      "id": 1
+    },
+    "shape": {
+      "result": {
+        "content": [
+          {
+            "type": "string",
+            "text": "string"
+          }
+        ],
+        "structuredContent": {
+          "config": {
+            "version": "number",
+            "tabs": [
+              {
+                "id": "string",
+                "name": "string",
+                "icon": "string",
+                "isIconOutlined": "boolean",
+                "shortcuts": [
+                  "object|string"
+                ],
+                "sections": [
+                  "object|string"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "jsonrpc": "string",
+      "id": "number"
+    }
+  }
+}

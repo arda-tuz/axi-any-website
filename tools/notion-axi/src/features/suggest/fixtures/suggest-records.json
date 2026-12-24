@@ -1,0 +1,110 @@
+{
+  "fixture_version": 1,
+  "id": "suggest-records",
+  "feature": "suggest: suggest show",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/syncRecordValues",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie",
+      "x-notion-space-id"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "requests": [
+          {
+            "pointer": {
+              "table": "string",
+              "id": "string",
+              "spaceId": "string"
+            },
+            "version": "number"
+          }
+        ]
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "recordMap": {
+        "__version__": 3,
+        "discussion": {
+          "0e0e456c-0a2e-4683-8599-c42802784e36": {
+            "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+            "value": {
+              "value": {
+                "id": "0e0e456c-0a2e-4683-8599-c42802784e36",
+                "version": 2,
+                "parent_id": "0e0e77dc-dcd8-4387-810d-912bf8377462",
+                "parent_table": "block",
+                "context": {
+                  "rejected": false,
+                  "latestSessionId": "0e0ea7b8-78a1-4275-86a2-f7a083bb2cb2",
+                  "modifiedBlockIds": [
+                    "0e0e77dc-dcd8-4387-810d-912bf8377462"
+                  ]
+                },
+                "resolved": false,
+                "comments": [
+                  "0e0e1cf4-ef00-4d6f-8a64-a2ed35b1e553"
+                ],
+                "space_id": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+                "type": "suggestion",
+                "nav_parent_table": "block",
+                "nav_parent_id": "0e0e53e5-7149-4fff-8b5a-4a5ec8a792dd"
+              },
+              "role": "editor"
+            }
+          }
+        }
+      }
+    },
+    "shape": {
+      "recordMap": {
+        "__version__": "number",
+        "discussion": {
+          "*": {
+            "spaceId": "string",
+            "value": {
+              "value": {
+                "id": "string",
+                "version": "number",
+                "parent_id": "string",
+                "parent_table": "string",
+                "context": {
+                  "rejected": "boolean",
+                  "latestSessionId": "string",
+                  "modifiedBlockIds": [
+                    "string"
+                  ]
+                },
+                "resolved": "boolean",
+                "comments": [
+                  "string"
+                ],
+                "space_id": "string",
+                "type": "string",
+                "nav_parent_table": "string",
+                "nav_parent_id": "string"
+              },
+              "role": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

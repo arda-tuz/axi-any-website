@@ -1,0 +1,46 @@
+{
+  "fixture_version": 1,
+  "id": "rest-page-markdown",
+  "feature": "page: page get",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "GET",
+    "origin": "https://api.notion.com",
+    "path": "/v1/pages/{id}/markdown",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "authorization",
+      "notion-version"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "none",
+      "shape": null
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "object": "page_markdown",
+      "id": "0e0e9001-b0f0-4e28-8e35-0714513f01a8",
+      "markdown": "Örnek 1",
+      "truncated": false,
+      "unknown_block_ids": [],
+      "request_id": "0e0e9346-a998-45a7-80df-e932024f94ea"
+    },
+    "shape": {
+      "object": "string",
+      "id": "string",
+      "markdown": "string",
+      "truncated": "boolean",
+      "unknown_block_ids": [],
+      "request_id": "string"
+    }
+  }
+}

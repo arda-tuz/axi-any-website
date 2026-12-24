@@ -1,0 +1,24 @@
+{
+  "allow": [
+    {
+      "fixture": "activity-log",
+      "key": "body.navigableBlock",
+      "kind": "missing",
+      "reason": "Only the updates of one page have it, and the fixture is of one page."
+    },
+    {
+      "fixture": "activity-log",
+      "key": "body.startingAfterId",
+      "kind": "extra",
+      "reason": "The page sends it for the older changes; in its code and tried live."
+    },
+    {
+      "fixture": "activity-log",
+      "key": "body.authorId",
+      "kind": "extra",
+      "reason": "The filter by person of the updates page; in its code and tried live."
+    }
+  ],
+  "unused": [],
+  "unbacked": []
+}

@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import type { Shape } from "../contract.ts";
-import { fixtureBacks, loadFixtures, spotShape, type Fixture } from "../fixtures.ts";
+import { fixtureBacks, loadFixtures, normalizeTemplate, spotShape, type Fixture } from "../fixtures.ts";
 import { locatorText } from "../page-data.ts";
 import type { Operation } from "../http.ts";
 import { isDict } from "../json.ts";
@@ -214,7 +214,10 @@ export function verifyParams(root: string, project: SkillProject, group?: string
   const disagreements: Array<{ operation: string; request: string; declared: string; capture: string }> = [];
   for (const [id, op] of Object.entries<Operation>(project.api.operations)) {
     if (own && !own.has(id)) continue;
-    const backing = all.filter((fixture) => fixtureBacks(site, op, fixture));
+    const fitting = all.filter((fixture) => fixtureBacks(site, op, fixture));
+    // A command that sends any request of the site (`/api/{method}`) has a fixture that fits every operation: the one of the same address speaks for it.
+    const same = fitting.filter((fixture) => normalizeTemplate(fixture.request.path) === normalizeTemplate(op.path));
+    const backing = same.length ? same : fitting;
     const backed = backing.length > 0;
     if (!op.auth) {
       const declared = op.write ? "write" : "read";

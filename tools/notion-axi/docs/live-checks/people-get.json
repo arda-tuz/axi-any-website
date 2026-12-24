@@ -1,0 +1,47 @@
+{
+  "live_check_version": 1,
+  "row": "people-get",
+  "command": [
+    "notion-axi",
+    "people",
+    "get",
+    "<who>"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 7,
+  "writes": 0,
+  "hosts": [
+    "main",
+    "mcp"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 615,
+    "lines": 17,
+    "sha256": "8de9d343aac0875293a1df6ca37560bd791c28ed465ccad4974b403ef3a06f3a",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "as_of": "string",
+      "person": {
+        "id": "string",
+        "name": "string",
+        "email": "string",
+        "role": "string",
+        "last_seen": "string",
+        "joined": "string",
+        "time_zone": "string",
+        "groups": "string",
+        "teamspaces": "string"
+      },
+      "actions": [
+        {
+          "action": "string",
+          "command": "string"
+        }
+      ]
+    }
+  }
+}

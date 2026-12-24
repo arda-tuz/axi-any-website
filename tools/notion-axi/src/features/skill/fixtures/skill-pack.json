@@ -1,0 +1,30 @@
+{
+  "fixture_version": 1,
+  "id": "skill-pack",
+  "feature": "skill: a packed skill",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "GET",
+    "origin": "https://s3.us-west-2.amazonaws.com",
+    "path": "/temporary.notion-static.com/public-api/{kind}/{id}/{version}/{upload}/{name}",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "none",
+      "shape": null
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/gzip"
+    },
+    "body_kind": "base64",
+    "shape": null,
+    "body": "H4sIAAAAAAAAA+3VQYrCMBgF4KxzilwgnaQxCXiDYdwNHiCaiIVpI0ldOKfXYgUrigjVQeZ9myzy07S89tWHJtSBV/UmpvaDPIU4sFZ3q7RanK8nRGolVWmNMIoIqYxVhOnn3M7QNrcuMUZc8o63299bc/f235Qf5P/99TmbFbUf94wuYGMmN/OXZXmRvz7MEybGvY3r/nn+nHPauDpM2eBNoD7kZao2bRWbKZvnwFYx9SPsOMJi87MraHcB2m8sot/Rv34ieMTw+z9mnkf+Dzze/1qZEv3/Ctfzd0Vej3fGvf4XcnKRv5FKov9fISzXse91NDcAAAAAAAAAAAAAAAAAwBvbA772svgAKAAA"
+  }
+}

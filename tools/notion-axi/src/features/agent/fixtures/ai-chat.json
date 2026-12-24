@@ -1,0 +1,155 @@
+{
+  "fixture_version": 1,
+  "id": "ai-chat",
+  "feature": "agent: getThreadTranscript (from the published schema or the client's code, not captured)",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/getThreadTranscript",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie",
+      "x-notion-space-id"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "spaceId": "string",
+        "threadId": "string",
+        "direction": "string",
+        "limit": "number",
+        "cursor?": "object|string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "type": "agent_service_transcript_page",
+      "patches": [
+        {
+          "op": "put",
+          "entity": {
+            "id": "e1",
+            "created_at": "2026-01-01T00:00:01.000Z",
+            "source": "committed",
+            "sequence": 1,
+            "kind": "user_message",
+            "text": [
+              [
+                "Ne zaman "
+              ],
+              [
+                "taşınıyoruz?",
+                [
+                  [
+                    "b"
+                  ]
+                ]
+              ]
+            ]
+          }
+        },
+        {
+          "op": "put",
+          "entity": {
+            "id": "e2",
+            "created_at": "2026-01-01T00:00:02.000Z",
+            "source": "committed",
+            "sequence": 2,
+            "kind": "thinking",
+            "content_text": "hmm"
+          }
+        },
+        {
+          "op": "put",
+          "entity": {
+            "id": "e3",
+            "created_at": "2026-01-01T00:00:03.000Z",
+            "source": "committed",
+            "sequence": 3,
+            "kind": "tool",
+            "name": "search",
+            "text": {
+              "running": [
+                [
+                  "Searching"
+                ]
+              ],
+              "finished": [
+                [
+                  "Searched"
+                ]
+              ]
+            },
+            "result": {
+              "is_error": false
+            }
+          }
+        },
+        {
+          "op": "put",
+          "entity": {
+            "id": "e4",
+            "created_at": "2026-01-01T00:00:04.000Z",
+            "source": "committed",
+            "sequence": 4,
+            "kind": "assistant_message",
+            "content": [
+              {
+                "type": "text",
+                "text": "15 Mart | <kesin>\nuzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun uzun "
+              }
+            ]
+          }
+        },
+        {
+          "op": "committed",
+          "sequence": 4
+        }
+      ],
+      "session": {
+        "status": "idle",
+        "sequence": 4
+      },
+      "forward_cursor": "c1",
+      "backward_cursor": "c0",
+      "has_more_forward": false,
+      "has_more_backward": false,
+      "recordMap": {
+        "__version__": 3,
+        "thread": {
+          "0e0e5555-aaaa-4aaa-8aaa-000000000001": {
+            "spaceId": "s",
+            "value": {
+              "role": "editor",
+              "value": {
+                "id": "0e0e5555-aaaa-4aaa-8aaa-000000000001",
+                "alive": true,
+                "data": {
+                  "title": "Plan"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "shape": {
+      "patches": "array",
+      "session": {
+        "status": "string"
+      },
+      "has_more_forward": "boolean"
+    }
+  }
+}

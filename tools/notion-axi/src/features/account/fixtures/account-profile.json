@@ -1,0 +1,44 @@
+{
+  "fixture_version": 1,
+  "id": "account-profile",
+  "feature": "account: account-profile",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/updateCurrentUserProfile",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "name": "string",
+        "profilePhoto": "string",
+        "removeProfilePhoto": "boolean"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "recordMap": {
+        "__version__": 3
+      }
+    },
+    "shape": {
+      "recordMap": {
+        "__version__": "number"
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "fixture_version": 1,
+  "id": "rest-agent-insights",
+  "feature": "agent: /v1/agents/{id}/insights (from the published schema or the client's code, not captured)",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "GET",
+    "origin": "https://api.notion.com",
+    "path": "/v1/agents/{id}/insights",
+    "query": {
+      "start_time?": "string",
+      "end_time?": "string"
+    },
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "authorization",
+      "notion-version"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "none",
+      "shape": null
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "object": "agent_insights",
+      "id": "0e0e5555-aaaa-4aaa-8aaa-000000000003",
+      "name": "Triage",
+      "runs_completed": 12,
+      "total_credits_used": 34,
+      "credit_limit": 100
+    },
+    "shape": {
+      "object": "string",
+      "id": "string",
+      "name": "string",
+      "runs_completed": "number",
+      "total_credits_used": "number",
+      "credit_limit": "number"
+    }
+  }
+}

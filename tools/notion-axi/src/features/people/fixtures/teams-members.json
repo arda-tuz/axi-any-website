@@ -1,0 +1,46 @@
+{
+  "fixture_version": 1,
+  "id": "teams-members",
+  "feature": "people: teams-members",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/updateTeamMembers",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "spaceId": "string",
+        "teamId": "string",
+        "operations": [
+          {
+            "op": "string",
+            "member": {
+              "type": "string",
+              "entity_type": "string",
+              "user_id": "string"
+            }
+          }
+        ],
+        "addNewMembersToSpace": "boolean"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {},
+    "shape": {}
+  }
+}

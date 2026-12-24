@@ -1,0 +1,34 @@
+{
+  "live_check_version": 1,
+  "row": "workspace-export",
+  "command": [
+    "notion-axi",
+    "workspace",
+    "export"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 150,
+    "lines": 5,
+    "sha256": "92ad0120487c6f58b8dae61e6a1ea7004fa5417f279d526a0efc3bd5227137a5",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "sent": "string"
+        }
+      ]
+    }
+  }
+}

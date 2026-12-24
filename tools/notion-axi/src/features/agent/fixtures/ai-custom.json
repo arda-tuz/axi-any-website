@@ -1,0 +1,58 @@
+{
+  "fixture_version": 1,
+  "id": "ai-custom",
+  "feature": "agent: agent list",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/getCustomAgents",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie",
+      "x-notion-space-id"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "spaceId": "string",
+        "filter": "string",
+        "searchQuery?": "string",
+        "includeDeleted?": "boolean"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "agentIds": [],
+      "mostRecentTranscripts": [],
+      "activityScores": [],
+      "dependencies": [
+        {
+          "key": "update_all_agents/0e0e18de-293e-4f2a-8292-b63833aea3a4",
+          "version": -1
+        }
+      ]
+    },
+    "shape": {
+      "agentIds": [],
+      "mostRecentTranscripts": [],
+      "activityScores": [],
+      "dependencies": [
+        {
+          "key": "string",
+          "version": "number"
+        }
+      ]
+    }
+  }
+}

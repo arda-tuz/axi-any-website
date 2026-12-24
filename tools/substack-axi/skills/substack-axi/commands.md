@@ -2,7 +2,7 @@
 
 # substack-axi, group by group
 
-Read the group you need: `grep -n "^## "` of this file lists them. Every command that changes state also takes `--dry-run` (print the target and the exact request, without sending it) and `--diff` (read the item before and after); `substack-axi chat reply`, `substack-axi chat delete`, `substack-axi chat mute`, `substack-axi chat unmute`, `substack-axi chat pin`, `substack-axi chat unpin`, `substack-axi drafts save`, `substack-axi drafts delete`, `substack-axi feed hide`, `substack-axi feed unhide`, `substack-axi messages delete`, `substack-axi messages unreact`, `substack-axi messages unmute`, `substack-axi messages leave`, `substack-axi note delete`, `substack-axi note save`, `substack-axi note unsave`, `substack-axi note mute`, `substack-axi note unmute`, `substack-axi post comment`, `substack-axi api` have no `--diff`. `substack-axi <command> --help` prints what each flag takes, with examples.
+Read the group you need: `grep -n "^## "` of this file lists them. Every command that changes state also takes `--dry-run` (print the target and the exact request, without sending it) and `--diff` (read the item before and after); 21 of them have no `--diff`, and their `--help` does not name it. `substack-axi <command> --help` prints what each flag takes, with examples.
 
 ## activity
 

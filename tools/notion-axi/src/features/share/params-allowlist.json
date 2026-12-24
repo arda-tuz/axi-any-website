@@ -1,0 +1,7 @@
+{
+  "allow": [
+    { "fixture": "share-groups", "key": "body.params.arguments.query", "kind": "missing", "reason": "without a word the server lists every group, for the error that names them" },
+    { "fixture": "share-invite", "key": "body.message", "kind": "missing", "reason": "an invitation without --message has none" },
+    { "fixture": "share-resolve", "key": "body.permissionRole", "kind": "missing", "reason": "without --can the person gets what they asked for, and a rejection names no role" }
+  ]
+}

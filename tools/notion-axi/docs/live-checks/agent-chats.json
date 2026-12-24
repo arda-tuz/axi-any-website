@@ -1,0 +1,42 @@
+{
+  "live_check_version": 1,
+  "row": "agent-chats",
+  "command": [
+    "notion-axi",
+    "agent",
+    "chats"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 498,
+    "lines": 11,
+    "sha256": "de4476dcec6b96df2ac43a674d265abeacd9b3d5fd9477082f28378ff444c40a",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "as_of": "string",
+      "count": "string",
+      "showing": "string",
+      "times": "string",
+      "open": "string",
+      "chats": [
+        {
+          "changed": "string",
+          "title": "string",
+          "id": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

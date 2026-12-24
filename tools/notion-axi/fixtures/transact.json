@@ -1,0 +1,56 @@
+{
+  "fixture_version": 1,
+  "id": "transact",
+  "feature": "site: api transact",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/saveTransactionsFanout",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "requestId": "string",
+        "transactions": [
+          {
+            "id": "string",
+            "spaceId": "string",
+            "operations": [
+              {
+                "pointer": {
+                  "table": "string",
+                  "id": "string",
+                  "spaceId": "string"
+                },
+                "path": [
+                  "string"
+                ],
+                "command": "string",
+                "args": "null"
+              }
+            ],
+            "debug?": "null",
+            "isUndoTransaction?": "boolean"
+          }
+        ]
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {},
+    "shape": {}
+  }
+}

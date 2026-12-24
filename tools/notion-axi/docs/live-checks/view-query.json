@@ -1,0 +1,49 @@
+{
+  "live_check_version": 1,
+  "row": "view-query",
+  "command": [
+    "notion-axi",
+    "view",
+    "query",
+    "<view>",
+    "<name>"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 8,
+  "writes": 0,
+  "hosts": [
+    "api",
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 964,
+    "lines": 15,
+    "sha256": "855d91001086bcdeede27d2be3f3b6f230684e0f200c288d733576553be38ea0",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "as_of": "string",
+      "count": "string",
+      "showing": "string",
+      "other_columns": "string",
+      "open": "string",
+      "rows": [
+        {
+          "id": "string",
+          "deneme Ad": "string",
+          "deneme Durum": "string",
+          "deneme Gün": "string",
+          "deneme Seç": "string",
+          "deneme Sayı": "number",
+          "deneme Üst": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

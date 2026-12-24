@@ -1,0 +1,38 @@
+{
+  "live_check_version": 1,
+  "row": "people-group",
+  "command": [
+    "notion-axi",
+    "people",
+    "group-create",
+    "<name>",
+    "--add",
+    "<who,...>"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://app.notion.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 235,
+    "lines": 8,
+    "sha256": "db1ad05701364874cb890736006325acd50606d585422da4c07d7598a6eee719",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string"
+    }
+  }
+}

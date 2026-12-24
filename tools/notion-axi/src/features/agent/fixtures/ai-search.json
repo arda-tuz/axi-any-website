@@ -1,0 +1,72 @@
+{
+  "fixture_version": 1,
+  "id": "ai-search",
+  "feature": "agent: agent chats",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/searchThreads",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie",
+      "x-notion-space-id"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "query": "string",
+        "spaceId": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "results": [
+        {
+          "threadId": "0e0e5555-aaaa-4aaa-8aaa-000000000001",
+          "titleHighlight": {
+            "text": "Plan"
+          },
+          "textHighlight": {
+            "text": "ne zaman <taşınıyoruz>?"
+          }
+        }
+      ],
+      "threadIds": [
+        "0e0e5555-aaaa-4aaa-8aaa-000000000001"
+      ],
+      "recordMap": {
+        "__version__": 3
+      }
+    },
+    "shape": {
+      "results": [
+        {
+          "threadId": "string",
+          "titleHighlight": {
+            "text": "string"
+          },
+          "textHighlight": {
+            "text": "string"
+          }
+        }
+      ],
+      "threadIds": [
+        "string"
+      ],
+      "recordMap": {
+        "__version__": "number"
+      }
+    }
+  }
+}

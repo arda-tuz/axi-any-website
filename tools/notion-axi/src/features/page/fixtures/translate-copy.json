@@ -1,0 +1,65 @@
+{
+  "fixture_version": 1,
+  "id": "translate-copy",
+  "feature": "page: page duplicate",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/translateSubtree",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie",
+      "x-notion-space-id"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "request": {
+          "source": {
+            "table": "string",
+            "id": "string",
+            "spaceId": "string"
+          },
+          "destination": {
+            "type": "string",
+            "parent": {
+              "table": "string",
+              "id": "string",
+              "spaceId": "string"
+            }
+          },
+          "options": {
+            "sourceLanguage": "string",
+            "targetLanguage": "string",
+            "allowRedundancy": "boolean",
+            "excludeNavigableBlockChildren": "boolean"
+          },
+          "userAction": "string"
+        },
+        "forceMainCell": "boolean"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "outputKey": "0e0e5898-6f1a-45da-86e0-5e65620952e2",
+      "jobId": "0e0ee950-02c0-428f-8697-4afc5557f938",
+      "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4"
+    },
+    "shape": {
+      "outputKey": "string",
+      "jobId": "string",
+      "spaceId": "string"
+    }
+  }
+}

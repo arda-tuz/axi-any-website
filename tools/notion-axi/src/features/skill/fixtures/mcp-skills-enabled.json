@@ -1,0 +1,94 @@
+{
+  "fixture_version": 1,
+  "id": "mcp-skills-enabled",
+  "feature": "skill: skill list",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://mcp.notion.com",
+    "path": "/mcp",
+    "query": {},
+    "discriminator": {
+      "in": "body",
+      "key": "params.name",
+      "value": "notion-get-enabled-skills"
+    },
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "jsonrpc": "string",
+        "id": "number",
+        "params": {
+          "name": "string",
+          "arguments": {}
+        },
+        "method": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"skills\":[{\"id\":\"0e0e4578-a66e-4b30-882d-e47bfcbf66cc\",\"name\":\"deneme-import\",\"description\":\"Use for deneme import only.\"},{\"id\":\"0e0eab60-6bbd-47c9-8a08-f3dccc043d28\",\"name\":\"deneme made\",\"description\":\"Use for deneme three.\"},{\"id\":\"0e0e3ebc-199c-41d8-865b-ff81fb691871\",\"name\":\"deneme-import\",\"description\":\"Use for deneme import only.\"}]}"
+          }
+        ],
+        "structuredContent": {
+          "skills": [
+            {
+              "id": "0e0e4578-a66e-4b30-882d-e47bfcbf66cc",
+              "name": "deneme-import",
+              "description": "Use for deneme import only."
+            },
+            {
+              "id": "0e0eab60-6bbd-47c9-8a08-f3dccc043d28",
+              "name": "deneme made",
+              "description": "Use for deneme three."
+            },
+            {
+              "id": "0e0e3ebc-199c-41d8-865b-ff81fb691871",
+              "name": "deneme-import",
+              "description": "Use for deneme import only."
+            }
+          ]
+        }
+      },
+      "jsonrpc": "2.0",
+      "id": 1
+    },
+    "shape": {
+      "result": {
+        "content": [
+          {
+            "type": "string",
+            "text": "string"
+          }
+        ],
+        "structuredContent": {
+          "skills": [
+            {
+              "id": "string",
+              "name": "string",
+              "description": "string"
+            }
+          ]
+        }
+      },
+      "jsonrpc": "string",
+      "id": "number"
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "fixture_version": 1,
+  "id": "rest-view-create",
+  "feature": "view: view duplicate",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://api.notion.com",
+    "path": "/v1/views",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type",
+      "notion-version"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "database_id": "string",
+        "data_source_id": "string",
+        "name": "string",
+        "type": "string",
+        "filter?": "null",
+        "configuration?": "null",
+        "sorts?": "null",
+        "quick_filters?": "null"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "object": "view",
+      "id": "0e0ee8dc-b14e-4020-8946-575d6112d11d",
+      "parent": {
+        "type": "database_id",
+        "database_id": "0e0e7d60-97ce-4509-86ed-2fe745635520"
+      },
+      "data_source_id": "0e0e14fb-59e0-46ef-839b-a755b4de544d",
+      "name": "deneme pano 2 (1)",
+      "type": "board",
+      "created_time": "2026-12-24T20:26:13.998+00:00",
+      "created_by": {
+        "object": "user",
+        "id": "0e0ea59a-70b7-47cf-852d-cc039f361b66"
+      },
+      "last_edited_time": "2026-12-24T20:26:13.998+00:00",
+      "last_edited_by": {
+        "object": "user",
+        "id": "0e0ea59a-70b7-47cf-852d-cc039f361b66"
+      },
+      "url": "https://app.notion.com/p/0e0e7d6097ce450986ed2fe745635520?v=0e0ee8dcb14e40208946575d6112d11d",
+      "filter": {
+        "property": "Örnek 1",
+        "number": {
+          "greater_than": 1
+        }
+      },
+      "sorts": null,
+      "quick_filters": null,
+      "configuration": {
+        "type": "board",
+        "group_by": {
+          "type": "status",
+          "property_id": "Örnek 2",
+          "group_by": "option",
+          "sort": {
+            "type": "ascending"
+          },
+          "property_name": "deneme Durum",
+          "hide_empty_groups": false
+        }
+      },
+      "request_id": "0e0eb2c2-7631-4d05-8984-556faf490d49"
+    },
+    "shape": {
+      "object": "string",
+      "id": "string",
+      "parent": {
+        "type": "string",
+        "database_id": "string"
+      },
+      "data_source_id": "string",
+      "name": "string",
+      "type": "string",
+      "created_time": "string",
+      "created_by": {
+        "object": "string",
+        "id": "string"
+      },
+      "last_edited_time": "string",
+      "last_edited_by": {
+        "object": "string",
+        "id": "string"
+      },
+      "url": "string",
+      "filter": {
+        "property": "string",
+        "number": {
+          "greater_than": "number"
+        }
+      },
+      "sorts": "null",
+      "quick_filters": "null",
+      "configuration": {
+        "type": "string",
+        "group_by": {
+          "type": "string",
+          "property_id": "string",
+          "group_by": "string",
+          "sort": {
+            "type": "string"
+          },
+          "property_name": "string",
+          "hide_empty_groups": "boolean"
+        }
+      },
+      "request_id": "string"
+    }
+  }
+}

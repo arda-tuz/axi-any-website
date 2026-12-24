@@ -1,0 +1,48 @@
+{
+  "fixture_version": 1,
+  "id": "space-transcription",
+  "feature": "workspace: space-transcription",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://app.notion.com",
+    "path": "/api/v3/getTranscriptionUsage",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "content-type",
+      "cookie"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "spaceId": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "type": "eligibility",
+      "spaceId": "0e0e18de-293e-4f2a-8292-b63833aea3a4",
+      "usage": 600,
+      "unit": "seconds",
+      "eligibility": "available",
+      "limit": 7200
+    },
+    "shape": {
+      "type": "string",
+      "spaceId": "string",
+      "usage": "number",
+      "unit": "string",
+      "eligibility": "string",
+      "limit": "number"
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "fixture_version": 1,
+  "id": "mcp-users",
+  "feature": "site: api mcp-users",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://mcp.notion.com",
+    "path": "/mcp",
+    "query": {},
+    "discriminator": {
+      "in": "body",
+      "key": "params.name",
+      "value": "notion-get-users"
+    },
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "jsonrpc": "string",
+        "id": "number",
+        "params": {
+          "name": "string",
+          "arguments": {
+            "page_size": "number"
+          }
+        },
+        "method": "string"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "{\"results\":[{\"type\":\"person\",\"id\":\"0e0e70ff-6bc8-48e0-8cd0-6c882077435f\",\"name\":\"Örnek 1\",\"email\":\"reader@example.com\"},{\"type\":\"bot\",\"id\":\"0e0ea781-5984-4c9d-822f-a2a0479c8285\",\"name\":\"Örnek 2\"}],\"has_more\":false}"
+          }
+        ],
+        "structuredContent": {
+          "results": [
+            {
+              "type": "person",
+              "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+              "name": "Örnek 1",
+              "email": "reader@example.com"
+            },
+            {
+              "type": "bot",
+              "id": "0e0ea781-5984-4c9d-822f-a2a0479c8285",
+              "name": "Örnek 2"
+            }
+          ],
+          "has_more": false
+        }
+      },
+      "jsonrpc": "2.0",
+      "id": 1
+    },
+    "shape": {
+      "result": {
+        "content": [
+          {
+            "type": "string",
+            "text": "string"
+          }
+        ],
+        "structuredContent": {
+          "results": [
+            {
+              "type": "string",
+              "id": "string",
+              "name": "string",
+              "email?": "string"
+            }
+          ],
+          "has_more": "boolean"
+        }
+      },
+      "jsonrpc": "string",
+      "id": "number"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "fixture_version": 1,
+  "id": "rest-templates",
+  "feature": "db: db add",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "GET",
+    "origin": "https://api.notion.com",
+    "path": "/v1/data_sources/{id}/templates",
+    "query": {
+      "page_size": "string"
+    },
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "authorization",
+      "notion-version"
+    ],
+    "effect": "read",
+    "body": {
+      "kind": "none",
+      "shape": null
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "templates": [
+        {
+          "id": "0e0ec449-a660-4488-8218-dd2b0cfe3252",
+          "name": "deneme Şablon",
+          "is_default": false
+        }
+      ],
+      "has_more": false,
+      "next_cursor": null
+    },
+    "shape": {
+      "templates": [
+        {
+          "id": "string",
+          "name": "string",
+          "is_default": "boolean"
+        }
+      ],
+      "has_more": "boolean",
+      "next_cursor": "null"
+    }
+  }
+}

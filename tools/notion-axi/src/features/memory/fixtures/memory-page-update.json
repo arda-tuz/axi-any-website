@@ -1,0 +1,203 @@
+{
+  "fixture_version": 1,
+  "id": "memory-page-update",
+  "feature": "memory: memory forget",
+  "captured_at": "2026-12-24T00:00:00Z",
+  "request": {
+    "method": "PATCH",
+    "origin": "https://api.notion.com",
+    "path": "/v1/pages/{id}",
+    "query": {},
+    "discriminator": null,
+    "headers": [
+      "accept",
+      "authorization",
+      "content-type",
+      "notion-version"
+    ],
+    "effect": "write",
+    "body": {
+      "kind": "json",
+      "shape": {
+        "in_trash": "boolean"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body_kind": "json",
+    "body": {
+      "object": "page",
+      "id": "0e0e342b-f725-488b-80d0-eac1e018b9eb",
+      "created_time": "2026-12-24T20:17:00.000Z",
+      "last_edited_time": "2026-12-24T20:17:00.000Z",
+      "created_by": {
+        "object": "user",
+        "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f"
+      },
+      "last_edited_by": {
+        "object": "user",
+        "id": "0e0ea59a-70b7-47cf-852d-cc039f361b66"
+      },
+      "cover": null,
+      "icon": null,
+      "parent": {
+        "type": "data_source_id",
+        "data_source_id": "0e0ea7ea-8759-43d2-8aa6-a849a4a89435",
+        "database_id": "0e0e0a85-58ed-44e1-8608-4288aaa3254e"
+      },
+      "in_trash": true,
+      "is_archived": false,
+      "is_locked": false,
+      "properties": {
+        "Type": {
+          "id": "type",
+          "type": "select",
+          "select": {
+            "id": "work",
+            "name": "Work",
+            "color": "green"
+          }
+        },
+        "Title": {
+          "id": "title",
+          "type": "title",
+          "title": [
+            {
+              "type": "text",
+              "text": {
+                "content": "deneme capture memory",
+                "link": null
+              },
+              "annotations": {
+                "bold": false,
+                "italic": false,
+                "strikethrough": false,
+                "underline": false,
+                "code": false,
+                "color": "default"
+              },
+              "plain_text": "deneme capture memory",
+              "href": null
+            }
+          ]
+        },
+        "Örnek 2": {
+          "id": "created_by",
+          "type": "created_by",
+          "created_by": {
+            "object": "user",
+            "id": "0e0e70ff-6bc8-48e0-8cd0-6c882077435f",
+            "name": "Örnek 3",
+            "avatar_url": null,
+            "type": "person",
+            "person": {
+              "email": "reader@example.com",
+              "email_verified": true
+            }
+          }
+        },
+        "Örnek 4": {
+          "id": "last_edited_by",
+          "type": "last_edited_by",
+          "last_edited_by": {
+            "object": "user",
+            "id": "0e0ea59a-70b7-47cf-852d-cc039f361b66",
+            "name": "Örnek 5",
+            "avatar_url": null,
+            "type": "bot",
+            "bot": {}
+          }
+        },
+        "Örnek 6": {
+          "id": "last_edited_time",
+          "type": "last_edited_time",
+          "last_edited_time": "2026-12-24T20:17:00.000Z"
+        }
+      },
+      "url": "https://app.notion.com/p/deneme-0e0e53e571494fff8b5a4a5ec8a792dd",
+      "public_url": null,
+      "request_id": "0e0e98b3-91d0-4e51-8e41-846957ee9c38"
+    },
+    "shape": {
+      "object": "string",
+      "id": "string",
+      "created_time": "string",
+      "last_edited_time": "string",
+      "created_by": {
+        "object": "string",
+        "id": "string"
+      },
+      "last_edited_by": {
+        "object": "string",
+        "id": "string"
+      },
+      "cover": "null",
+      "icon": "null",
+      "parent": {
+        "type": "string",
+        "data_source_id": "string",
+        "database_id": "string"
+      },
+      "in_trash": "boolean",
+      "is_archived": "boolean",
+      "is_locked": "boolean",
+      "properties": {
+        "*": {
+          "id": "string",
+          "type": "string",
+          "select?": {
+            "id": "string",
+            "name": "string",
+            "color": "string"
+          },
+          "title?": [
+            {
+              "type": "string",
+              "text": {
+                "content": "string",
+                "link": "null"
+              },
+              "annotations": {
+                "bold": "boolean",
+                "italic": "boolean",
+                "strikethrough": "boolean",
+                "underline": "boolean",
+                "code": "boolean",
+                "color": "string"
+              },
+              "plain_text": "string",
+              "href": "null"
+            }
+          ],
+          "created_by?": {
+            "object": "string",
+            "id": "string",
+            "name": "string",
+            "avatar_url": "null",
+            "type": "string",
+            "person": {
+              "email": "string",
+              "email_verified": "boolean"
+            }
+          },
+          "last_edited_by?": {
+            "object": "string",
+            "id": "string",
+            "name": "string",
+            "avatar_url": "null",
+            "type": "string",
+            "bot": {}
+          },
+          "last_edited_time?": "string"
+        }
+      },
+      "url": "string",
+      "public_url": "null",
+      "request_id": "string"
+    }
+  }
+}
