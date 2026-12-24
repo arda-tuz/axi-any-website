@@ -1,0 +1,36 @@
+{
+  "live_check_version": 1,
+  "row": "notifications-count",
+  "command": [
+    "youtube-axi",
+    "notifications",
+    "count"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://www.youtube.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 611,
+    "lines": 7,
+    "sha256": "30074e1e37f47080d7ac25651f1efa1123313340fd864eb4d50485c5a9eef49a",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "tabs": "string",
+      "as_of": "string",
+      "unseen": "number",
+      "actions": [
+        {
+          "action": "string",
+          "command": "string"
+        }
+      ]
+    }
+  }
+}

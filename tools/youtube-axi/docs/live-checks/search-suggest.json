@@ -1,0 +1,37 @@
+{
+  "live_check_version": 1,
+  "row": "search-suggest",
+  "command": [
+    "youtube-axi",
+    "search",
+    "suggest",
+    "<words>"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://www.youtube.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "suggestions"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 634,
+    "lines": 21,
+    "sha256": "2ebb8bb05a7002fc08bd971047f2435f1f72a6fe340ef19f45ba4a135b823a23",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "as_of": "string",
+      "count": "string",
+      "showing": "string",
+      "open": "string",
+      "suggestions": [
+        {
+          "id": "string"
+        }
+      ]
+    }
+  }
+}

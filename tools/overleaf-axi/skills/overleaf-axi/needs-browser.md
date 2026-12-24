@@ -4,4 +4,4 @@
 
 What Overleaf offers and overleaf-axi cannot do over plain HTTP. Each section is one feature: where it is on the page, why the tool cannot do it, the steps in a browser, what to supply, how to see that it worked, and which overleaf-axi commands help. `overleaf-axi coverage --json` returns the same sections as data.
 
-Nothing: every feature of Overleaf that this account can use is a command of overleaf-axi.
+Nothing: every feature that overleaf-axi covers is a command. What it leaves out of Overleaf altogether stands in its docs/scope.md, and in the usage skill where it matters.

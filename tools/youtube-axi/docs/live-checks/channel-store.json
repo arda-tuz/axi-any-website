@@ -1,0 +1,46 @@
+{
+  "live_check_version": 1,
+  "row": "channel-store",
+  "command": [
+    "youtube-axi",
+    "channel",
+    "store",
+    "<channel>",
+    "--limit",
+    "<value>"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://www.youtube.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 1992,
+    "lines": 11,
+    "sha256": "27404d888b484e3319a28b353ef0cd411bc16a32c7d95cac2f9321b633b9fd04",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "tabs": "string",
+      "as_of": "string",
+      "count": "string",
+      "showing": "string",
+      "open": "string",
+      "products": [
+        {
+          "id": "string",
+          "title": "string",
+          "price": "string",
+          "shop": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

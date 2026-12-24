@@ -1,6 +1,6 @@
 {
   "name": "axi-site-kit",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "What every website AXI shares: strict flags, the error taxonomy, session and state, one HTTP client with request templates, contract checks, the snapshot vocabulary, safe writes, auth, doctor, discover, setup, and the checks that keep a generated CLI honest",
   "type": "module",
   "exports": {

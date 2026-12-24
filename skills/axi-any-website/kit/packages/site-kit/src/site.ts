@@ -12,13 +12,14 @@ export interface TokenSpec {
   hosts?: string[];
   /**
    * The declared way to get a fresh value:
-   * - `cookie`: copy the value of a cookie of the session;
+   * - `cookie`: copy the value of a cookie of the session, or with `make` work the value out from it anew for each request
+   *   (a signature with the time in it, by which the account proves that it holds the cookie);
    * - `page`: GET a page with the session and take the first capture group of `pattern`;
    * - `operation`: call a declared operation and take the value at the dot path `at`;
    * - `import`: only the user can renew it (it came with `auth import` or `auth login`).
    */
   refresh:
-    | { from: "cookie"; cookie: string }
+    | { from: "cookie"; cookie: string; make?: (value: string) => string }
     | { from: "page"; path: string; pattern: RegExp }
     | { from: "operation"; operation: string; at: string }
     | { from: "import" };

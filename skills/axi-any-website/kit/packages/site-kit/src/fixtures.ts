@@ -239,6 +239,7 @@ export const isSuccess = (fixture: Fixture): boolean => fixture.response.status 
 export function matchFixture(fixtures: Fixture[], request: IncomingRequest, selected: ReadonlySet<string> = new Set(), home?: (fixture: Fixture) => "own" | "site" | "other"): Fixture | undefined {
   let best: { fixture: Fixture; score: number[] } | undefined;
   const keys = new Set(Object.keys(request.query));
+  const sent = keysOf(isDict(request.body) || Array.isArray(request.body) ? shapeOf(request.body) : null);
   for (const fixture of fixtures) {
     const chosen = selected.has(fixture.id);
     if (!chosen && !isSuccess(fixture)) continue;
@@ -254,11 +255,25 @@ export function matchFixture(fixtures: Fixture[], request: IncomingRequest, sele
     const shared = fixtureKeys.filter((k) => keys.has(k)).length;
     const closeness = shared * 2 - fixtureKeys.length - requestKeys.length;
     const place = home?.(fixture);
-    const score = [chosen ? 1 : 0, place === "other" ? 0 : 1, literal, r.discriminator ? 1 : 0, closeness, place === "own" ? 1 : 0];
+    const score = [chosen ? 1 : 0, place === "other" ? 0 : 1, literal, r.discriminator ? 1 : 0, closeness, near(sent, keysOf(r.body.shape)), place === "own" ? 1 : 0];
     if (!best || compare(score, best.score) > 0) best = { fixture, score };
   }
   return best?.fixture;
 }
+
+/** Every key of a body with the way to it, lists as `[]`; a key that may be absent counts like any other. */
+function keysOf(shape: Shape | null, at = "", into = new Set<string>()): Set<string> {
+  if (Array.isArray(shape)) for (const one of shape) keysOf(one as Shape, `${at}[]`, into);
+  else if (isDict(shape))
+    for (const [key, below] of Object.entries(shape)) {
+      const path = `${at}.${key.endsWith("?") ? key.slice(0, -1) : key}`;
+      into.add(path);
+      keysOf(below as Shape, path, into);
+    }
+  return into;
+}
+/** How much two sets of keys have in common, less what only one of them has. */
+const near = (a: ReadonlySet<string>, b: ReadonlySet<string>): number => [...a].filter((key) => b.has(key)).length * 2 - a.size - b.size;
 
 function compare(a: number[], b: number[]): number {
   for (let i = 0; i < a.length; i++) {

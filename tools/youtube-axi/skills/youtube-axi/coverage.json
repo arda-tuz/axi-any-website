@@ -1,0 +1,269 @@
+{
+  "coverage_version": 1,
+  "site": "YouTube",
+  "bin": "youtube-axi",
+  "counts": {
+    "covered": 39,
+    "built": 2,
+    "needs-role": 0,
+    "needs-browser": 0,
+    "open": 0
+  },
+  "rows": [
+    {
+      "id": "channel-view",
+      "feature": "See who a channel is",
+      "status": "covered",
+      "command": "youtube-axi channel view <channel>"
+    },
+    {
+      "id": "channel-tabs",
+      "feature": "Go through what a channel published",
+      "status": "covered",
+      "command": "youtube-axi channel videos <channel>, youtube-axi channel shorts <channel>, youtube-axi channel live <channel>, youtube-axi channel playlists <channel>, youtube-axi channel posts <channel>"
+    },
+    {
+      "id": "channel-lists",
+      "feature": "See its courses, podcasts and releases",
+      "status": "covered",
+      "command": "youtube-axi channel courses <channel>, youtube-axi channel podcasts <channel>, youtube-axi channel releases <channel>"
+    },
+    {
+      "id": "channel-store",
+      "feature": "See what a channel sells",
+      "status": "covered",
+      "command": "youtube-axi channel store <channel>"
+    },
+    {
+      "id": "channel-search",
+      "feature": "Search inside a channel",
+      "status": "covered",
+      "command": "youtube-axi channel search <channel> <words>"
+    },
+    {
+      "id": "channel-subscribed",
+      "feature": "See the followed channels",
+      "status": "covered",
+      "command": "youtube-axi channel subscribed"
+    },
+    {
+      "id": "channel-subscribe",
+      "feature": "Subscribe and leave",
+      "status": "covered",
+      "command": "youtube-axi channel subscribe <channels>, youtube-axi channel unsubscribe <channels>"
+    },
+    {
+      "id": "channel-bell",
+      "feature": "Set the bell of a followed channel",
+      "status": "covered",
+      "command": "youtube-axi channel bell <channel> <level>"
+    },
+    {
+      "id": "comments-read",
+      "feature": "Read the comments of a video with their replies",
+      "status": "covered",
+      "command": "youtube-axi comments list <video>, youtube-axi comments replies <video> <comment>, youtube-axi comments view <video> <comment>"
+    },
+    {
+      "id": "comments-post",
+      "feature": "Read the comments of a post",
+      "status": "covered",
+      "command": "youtube-axi comments list <post>"
+    },
+    {
+      "id": "comments-write",
+      "feature": "Write, answer, change, delete",
+      "status": "covered",
+      "command": "youtube-axi comments add <video> --text <words>, youtube-axi comments reply <video> <comment> --text <words>, youtube-axi comments edit <video> <comment> --text <words>, youtube-axi comments delete <video> <comment>"
+    },
+    {
+      "id": "comments-like",
+      "feature": "Like, dislike and take back on a comment",
+      "status": "covered",
+      "command": "youtube-axi comments like <video> <comment>, youtube-axi comments dislike <video> <comment>, youtube-axi comments unlike <video> <comment>"
+    },
+    {
+      "id": "feed-home",
+      "feature": "Read the home page, whole or one of its topics",
+      "status": "covered",
+      "command": "youtube-axi feed home, youtube-axi feed home --topic <name>"
+    },
+    {
+      "id": "feed-subscriptions",
+      "feature": "See what the followed channels published",
+      "status": "covered",
+      "command": "youtube-axi feed subscriptions"
+    },
+    {
+      "id": "feed-not-interested",
+      "feature": "Say that a video does not interest, and take it back",
+      "status": "covered",
+      "command": "youtube-axi feed not-interested <video>, youtube-axi feed undo <video>"
+    },
+    {
+      "id": "feed-hide-channel",
+      "feature": "Say that a channel is not to be recommended",
+      "status": "covered",
+      "command": "youtube-axi feed hide-channel <video>"
+    },
+    {
+      "id": "history-read",
+      "feature": "Read the watch history by days",
+      "status": "covered",
+      "command": "youtube-axi history list"
+    },
+    {
+      "id": "history-search",
+      "feature": "Search the watch history",
+      "status": "covered",
+      "command": "youtube-axi history search <words>"
+    },
+    {
+      "id": "history-remove",
+      "feature": "Take a video out of the history",
+      "status": "covered",
+      "command": "youtube-axi history remove <video>"
+    },
+    {
+      "id": "history-keep",
+      "feature": "Stop and go on keeping what is watched",
+      "status": "covered",
+      "command": "youtube-axi history pause, youtube-axi history resume"
+    },
+    {
+      "id": "history-clear",
+      "feature": "Delete the whole history",
+      "status": "built",
+      "command": "youtube-axi history clear",
+      "reason": "account-change: it deletes all that the owner ever watched, and nothing brings it back"
+    },
+    {
+      "id": "notifications-count",
+      "feature": "See the number on the bell",
+      "status": "covered",
+      "command": "youtube-axi notifications count"
+    },
+    {
+      "id": "notifications-list",
+      "feature": "Read what the bell says",
+      "status": "built",
+      "command": "youtube-axi notifications list",
+      "reason": "no-live-instance: the bell of this account answers with an empty list and YouTube's words for it; the rows were read from the page's program"
+    },
+    {
+      "id": "playlist-list",
+      "feature": "See the own and the kept playlists",
+      "status": "covered",
+      "command": "youtube-axi playlist list"
+    },
+    {
+      "id": "playlist-view",
+      "feature": "Read a playlist, watch later and liked videos among them",
+      "status": "covered",
+      "command": "youtube-axi playlist view <playlist>"
+    },
+    {
+      "id": "playlist-mix",
+      "feature": "Read a mix that YouTube makes for the reader",
+      "status": "covered",
+      "command": "youtube-axi playlist view RD<video>"
+    },
+    {
+      "id": "playlist-with",
+      "feature": "See which own playlists hold a video",
+      "status": "covered",
+      "command": "youtube-axi playlist with <video>"
+    },
+    {
+      "id": "playlist-make",
+      "feature": "Make, change and delete a playlist",
+      "status": "covered",
+      "command": "youtube-axi playlist create <title>, youtube-axi playlist edit <playlist>, youtube-axi playlist delete <playlist>"
+    },
+    {
+      "id": "playlist-fill",
+      "feature": "Put videos in, take them out, order them",
+      "status": "covered",
+      "command": "youtube-axi playlist add <playlist> <videos>, youtube-axi playlist remove <playlist> <videos>, youtube-axi playlist move <playlist> <video>"
+    },
+    {
+      "id": "playlist-keep",
+      "feature": "Keep somebody's playlist",
+      "status": "covered",
+      "command": "youtube-axi playlist save <playlist>, youtube-axi playlist unsave <playlist>"
+    },
+    {
+      "id": "post-view",
+      "feature": "A post whole: words, pictures, video, poll, numbers",
+      "status": "covered",
+      "command": "youtube-axi post view <post>"
+    },
+    {
+      "id": "post-like",
+      "feature": "Like, dislike and take back on a post",
+      "status": "covered",
+      "command": "youtube-axi post like <post>, youtube-axi post dislike <post>, youtube-axi post unlike <post>"
+    },
+    {
+      "id": "search-all",
+      "feature": "Search with every filter and order",
+      "status": "covered",
+      "command": "youtube-axi search all <words>, youtube-axi search all <words> --type <kind>, youtube-axi search all <words> --when <span>, youtube-axi search all <words> --length <span>, youtube-axi search all <words> --features <list>, youtube-axi search all <words> --sort <order>"
+    },
+    {
+      "id": "search-suggest",
+      "feature": "See what the search box offers",
+      "status": "covered",
+      "command": "youtube-axi search suggest <beginning>"
+    },
+    {
+      "id": "video-view",
+      "feature": "See all that the page says about a video",
+      "status": "covered",
+      "command": "youtube-axi video view <videos>"
+    },
+    {
+      "id": "video-transcript",
+      "feature": "Read what is said",
+      "status": "covered",
+      "command": "youtube-axi video transcript <video>, youtube-axi video transcript <video> --search <words>"
+    },
+    {
+      "id": "video-listen",
+      "feature": "Write down what is said in a video without subtitles",
+      "status": "covered",
+      "command": "youtube-axi video transcript <video> --listen"
+    },
+    {
+      "id": "video-look",
+      "feature": "See a video without playing it",
+      "status": "covered",
+      "command": "youtube-axi video look <video>"
+    },
+    {
+      "id": "video-related",
+      "feature": "See what stands beside a video",
+      "status": "covered",
+      "command": "youtube-axi video related <video>"
+    },
+    {
+      "id": "video-download",
+      "feature": "Save a video, a piece of it or its sound",
+      "status": "covered",
+      "command": "youtube-axi video download <videos>"
+    },
+    {
+      "id": "video-like",
+      "feature": "Like, dislike, take back",
+      "status": "covered",
+      "command": "youtube-axi video like <video>, youtube-axi video dislike <video>, youtube-axi video unlike <video>"
+    }
+  ],
+  "needs_role": [],
+  "needs_browser": [],
+  "built_reasons": {
+    "no-live-instance": "the site has no instance of it that this account can reach (nothing to compare with)",
+    "account-change": "it would change the account itself: name, email address, password, membership",
+    "reaches-people": "it would notify or affect real people outside the test area"
+  }
+}

@@ -568,6 +568,27 @@ test("the fake answers with an error fixture only when a test selects it, howeve
   }
 });
 
+test("two changes sent to one address are told apart by the keys of their bodies, at every depth and however the files sort", async () => {
+  // The same address takes a cover text, too: another body, and the name of its fixture sorts first.
+  const rename = JSON.parse(readFileSync(file(BOOKS, "fixtures", "book-rename.json"), "utf8"));
+  const blurb = { ...rename, id: "book-blurb", request: { ...rename.request, body: { kind: "json", shape: { target: { blurb: "string" }, "lang?": "string" } } } };
+  writeFileSync(file(BOOKS, "fixtures", "book-blurb.json"), JSON.stringify(blurb, null, 2));
+  const world = await openWorld(copy.root);
+  try {
+    await world.signIn();
+    const renamed = await world.run(["books", "rename", "b-104", "--title", "Two bodies"]);
+    assert.equal(renamed.code, 0, renamed.stdout);
+    assert.equal(world.fake.sent("book-rename").length, 1);
+    assert.equal(world.fake.sent("book-blurb").length, 0, "the fixture with another body answered");
+    const other = await fetch(`${Object.values(world.fake.urls)[0]}/api/books/b-104`, { method: "PATCH", headers: { "content-type": "application/json", cookie: world.fake.sent("book-rename")[0]?.headers.cookie ?? "", "x-csrf-token": world.fake.sent("book-rename")[0]?.headers["x-csrf-token"] ?? "" }, body: JSON.stringify({ target: { blurb: "A new text" } }) });
+    await other.arrayBuffer();
+    assert.equal(world.fake.sent("book-blurb").length, 1, "the nested key did not decide");
+  } finally {
+    await world.close();
+    rmSync(file(BOOKS, "fixtures", "book-blurb.json"));
+  }
+});
+
 test("verify-params fails for a fixture no command sends, unless it is kept on purpose with a reason", async () => {
   const extra = file(BOOKS, "fixtures", "wishlist-get.json");
   const fixture = JSON.parse(readFileSync(file("fixtures", "me.json"), "utf8"));

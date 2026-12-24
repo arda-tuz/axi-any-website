@@ -44,12 +44,14 @@ An agent with an AXI should know as much as a person who looks at the page: wher
 <a href="tools/substack-axi"><img src="assets/substack-axi.png" alt="substack-axi: Substack for agents. Inbox, posts, notes, chats and newsletters. 95 features." width="49%"></a>
 <a href="tools/threads-axi"><img src="assets/threads-axi.png" alt="threads-axi: Threads for agents. Feed, saved posts, people, drafts and replies. 77 features." width="49%"></a>
 <a href="tools/medium-axi"><img src="assets/medium-axi.png" alt="medium-axi: Medium for agents. Stories, writers, topics, your library and drafts. 52 features, most through your own browser." width="49%"></a>
+<a href="tools/youtube-axi"><img src="assets/youtube-axi.png" alt="youtube-axi: YouTube for agents. What is said and shown in a video, comments, playlists, history and your feed. 41 features." width="49%"></a>
 <a href="tools/pz-axi"><img src="assets/pz-axi.png" alt="pz-axi: Piazza for agents. Class feeds, answers, files and whole courses. 242 features for students and instructors." width="49%"></a>
 </p>
 
 | Tool | Site | What an agent does with it |
 |---|---|---|
 | [**x‑axi**](tools/x-axi) | X (Twitter) | Scroll the feed, read posts with their media and comments, sort bookmarks into folders, follow, like, search |
+| [**youtube‑axi**](tools/youtube-axi) | YouTube | Read and search what is said in a video, look at its frames, read comments, keep playlists and watch later, search your history |
 | [**overleaf‑axi**](tools/overleaf-axi) | Overleaf | Edit LaTeX while others type, compile and fix errors, look at the pages, answer comments, keep a folder in step |
 | [**substack‑axi**](tools/substack-axi) | Substack | Read the inbox and the comments, follow newsletters, like, save and restack, write notes |
 | [**threads‑axi**](tools/threads-axi) | Threads | Scroll the feed, read whole threads, sort saved posts into folders, publish, schedule, reply |

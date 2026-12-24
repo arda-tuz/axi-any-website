@@ -240,6 +240,51 @@ test("firefox: plain values, the expiry in either unit, and a container is a ses
   assert.equal(older.json().imported, "2 cookies of bookshop.example from firefox, profile efgh5678.default");
 });
 
+test("a session that the browser has renewed by itself is taken from the same profile again, for the same person only, and the request goes out once more", async () => {
+  const home = newHome();
+  const cookies = join(home, ".config", "google-chrome", "Default", "Cookies");
+  const ended = (): void => {
+    // As it is after the browser got new cookies: the tool's copy is refused, the profile holds the live session.
+    const file = join(world.state, "session.json");
+    const session = JSON.parse(readFileSync(file, "utf8")) as { cookies: Record<string, string> };
+    writeFileSync(file, JSON.stringify({ ...session, cookies: { ...session.cookies, sid: STALE } }));
+    world.fake.clear();
+  };
+  chromiumStore(cookies, 24, KEYS.chrome, good());
+  assert.equal((await runAs(home, ["auth", "import", "--browser", "chrome"])).code, 0);
+
+  ended();
+  const read = await runAs(home, ["books", "--json"]);
+  assert.equal(read.code, 0, read.stdout);
+  silent(read);
+  assert.equal(world.fake.sent("books-list").length, 2, "one refused request and one with the new cookies");
+  assert.equal(stored()?.cookies.sid, session.sid, "the new cookies are not kept");
+  assert.equal(stored()?.source, "chrome, profile Default");
+
+  // A change is refused before anything happens for somebody who is not signed in: it arrives once, not twice.
+  ended();
+  const write = await runAs(home, ["books", "rename", "b-102", "--title", "Renewed", "--json"]);
+  assert.equal(write.code, 0, write.stdout);
+  assert.equal(world.fake.sent("book-rename").filter((request) => request.headers.cookie?.includes(session.sid)).length, 1);
+
+  // Another person is signed in to that profile by now: nothing goes out in that name.
+  ended();
+  world.fake.override("me", { body: { name: "Somebody Else", id: "u-2" } });
+  const other = await runAs(home, ["books"]);
+  assert.equal(other.code, 1);
+  assert.match(other.stdout, /code: AUTH_REQUIRED/);
+  assert.equal(stored()?.cookies.sid, STALE);
+  assert.equal(world.fake.sent("books-list").length, 1);
+  world.fake.clear();
+
+  // The browser is signed out too: the error is the usual one.
+  rmSync(cookies);
+  chromiumStore(cookies, 24, KEYS.chrome, [{ host: HOST, name: "csrf", value: session.csrf }]);
+  const out = await runAs(home, ["books"]);
+  assert.match(out.stdout, /code: AUTH_REQUIRED/);
+  assert.match(out.stdout, /auth import --browser any/);
+});
+
 test("claude: the browser pane of the Claude desktop app keeps its sign-ins in partitions of the app's folder, and only those are read", async () => {
   const home = newHome();
   const app = join(home, ".config", "Claude");

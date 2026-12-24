@@ -1,0 +1,11 @@
+# playlist: Playlists, watch later, liked videos
+
+| ID | Feature | Where on the page | Command | Status | Evidence |
+|---|---|---|---|---|---|
+| playlist-list | See the own and the kept playlists | `/feed/playlists` | `youtube-axi playlist list` | covered | fixtures: browse; test: "the own playlists, and which of them hold a video"; live: 2026-12-23 |
+| playlist-view | Read a playlist, watch later and liked videos among them | `/playlist?list=` | `youtube-axi playlist view <playlist>` | covered | fixtures: browse; test: "a playlist in its order: the same video twice, told apart by its entry, and no suggestion from below it"; live: 2026-12-24 |
+| playlist-mix | Read a mix that YouTube makes for the reader | `/watch?v=&list=RD...`, the list beside the video | `youtube-axi playlist view RD<video>` | covered | fixtures: next; test: "a mix: YouTube makes it for the reader, and it goes on around its last video"; live: 2026-12-24 |
+| playlist-with | See which own playlists hold a video | below a video, Save | `youtube-axi playlist with <video>` | covered | fixtures: panel; test: "the own playlists, and which of them hold a video"; live: 2026-12-24 |
+| playlist-make | Make, change and delete a playlist | Save, New playlist; `/playlist?list=`, Edit, Delete playlist | `youtube-axi playlist create <title>`, `youtube-axi playlist edit <playlist>`, `youtube-axi playlist delete <playlist>` | covered | fixtures: playlist-create, playlist-edit, playlist-delete, browse; test: "make a playlist, fill it, order it, change it, delete it"; live: 2026-12-24 |
+| playlist-fill | Put videos in, take them out, order them | Save; `/playlist?list=`, the menu of a video, dragging | `youtube-axi playlist add <playlist> <videos>`, `youtube-axi playlist remove <playlist> <videos>`, `youtube-axi playlist move <playlist> <video>` | covered | fixtures: playlist-edit, browse; test: "make a playlist, fill it, order it, change it, delete it"; live: 2026-12-24 |
+| playlist-keep | Keep somebody's playlist | `/playlist?list=`, Save playlist | `youtube-axi playlist save <playlist>`, `youtube-axi playlist unsave <playlist>` | covered | fixtures: playlist-save, playlist-unsave, browse; test: "somebody's playlist is kept among the own, and leaves them"; live: 2026-12-23 |

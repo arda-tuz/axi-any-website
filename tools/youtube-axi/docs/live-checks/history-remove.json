@@ -1,0 +1,36 @@
+{
+  "live_check_version": 1,
+  "row": "history-remove",
+  "command": [
+    "youtube-axi",
+    "history",
+    "remove",
+    "<video>"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://www.youtube.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 207,
+    "lines": 6,
+    "sha256": "2d7d4108eaf94306de4ee79fcabd51395dffe0b409e83494424f62e7f7d79736",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string"
+    }
+  }
+}

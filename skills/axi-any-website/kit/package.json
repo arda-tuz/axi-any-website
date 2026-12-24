@@ -1,6 +1,6 @@
 {
   "name": "axi-any-website-kit",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "private": true,
   "description": "The reusable foundation of every website AXI: the axi-site-kit library, its honesty checks, a project template and its scaffolder",
   "type": "module",
@@ -25,6 +25,6 @@
   },
   "dependencies": {
     "@toon-format/toon": "2.3.1",
-    "axi-site-kit": "0.8.0"
+    "axi-site-kit": "0.9.0"
   }
 }

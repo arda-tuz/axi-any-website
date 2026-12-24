@@ -391,3 +391,18 @@ export async function readStore(store: CookieStore, hosts: string[]): Promise<Fo
   const found = spec.kind === "firefox" ? await readFirefox(store, hosts) : [await readChromium(store, spec, hosts)];
   return found.filter((find) => Object.keys(find.cookies).length > 0 || find.undecrypted > 0);
 }
+
+/** The site's cookies as one named profile holds them now; nothing when the browser, the profile or its key is not there. */
+export async function readProfile(browser: string, profile: string, hosts: string[]): Promise<Array<Record<string, string>>> {
+  const name = BROWSER_NAMES.find((one) => one === browser);
+  if (!name) return [];
+  const found: Array<Record<string, string>> = [];
+  for (const store of storesOf(name).filter((one) => one.profile === profile)) {
+    try {
+      for (const find of await readStore(store, [...new Set(hosts)])) if (Object.keys(find.cookies).length) found.push(find.cookies);
+    } catch (error) {
+      if (!(error instanceof BrowserCookieError)) throw error;
+    }
+  }
+  return found;
+}

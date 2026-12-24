@@ -1,0 +1,39 @@
+{
+  "live_check_version": 1,
+  "row": "playlist-keep",
+  "command": [
+    "youtube-axi",
+    "playlist",
+    "save",
+    "<playlist>"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://www.youtube.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 268,
+    "lines": 7,
+    "sha256": "2515d7dcc6d1b8ca019445791f5e9fe2e36c8844ab9bbad0b2047d12c47ae90d",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

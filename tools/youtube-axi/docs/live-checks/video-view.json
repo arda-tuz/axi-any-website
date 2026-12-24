@@ -1,0 +1,67 @@
+{
+  "live_check_version": 1,
+  "row": "video-view",
+  "command": [
+    "youtube-axi",
+    "video",
+    "view",
+    "<video>"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://www.youtube.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 1956,
+    "lines": 40,
+    "sha256": "1a5450b95b8d998f675c39541f23ecf8ab1d959fc3c6aed6c68244e80864182b",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "tabs": "string",
+      "as_of": "string",
+      "video": {
+        "id": "string",
+        "title": "string",
+        "by": "string",
+        "channel": "string",
+        "subscribers": "string",
+        "kind": "string",
+        "length": "string",
+        "published": "string",
+        "views": "string",
+        "likes": "string",
+        "comments": "string",
+        "category": "string",
+        "you": "string",
+        "subtitles": "string",
+        "keywords": "string",
+        "description": "string",
+        "chapters": [
+          {
+            "at": "string",
+            "title": "string"
+          }
+        ],
+        "cover": "string"
+      },
+      "place": {
+        "in": "string",
+        "row": "string",
+        "above": "string",
+        "below": "string"
+      },
+      "actions": [
+        {
+          "action": "string",
+          "command": "string"
+        }
+      ]
+    }
+  }
+}

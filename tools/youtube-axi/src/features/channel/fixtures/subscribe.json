@@ -1,0 +1,152 @@
+{
+  "fixture_version": 1,
+  "id": "subscribe",
+  "feature": "subscribe channels",
+  "captured_at": "2026-12-24T12:00:00.000Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://www.youtube.com",
+    "path": "/youtubei/v1/subscription/subscribe",
+    "query": {
+      "prettyPrint": "string"
+    },
+    "discriminator": null,
+    "headers": [
+      "content-type",
+      "cookie",
+      "authorization",
+      "x-goog-authuser",
+      "x-origin"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "context": {
+          "client": {
+            "clientName": "string",
+            "clientVersion": "string",
+            "hl": "string",
+            "gl": "string",
+            "timeZone": "string",
+            "utcOffsetMinutes": "number"
+          },
+          "request?": {
+            "consistencyTokenJars": [
+              {
+                "encryptedTokenJarContents": "string"
+              }
+            ]
+          }
+        },
+        "channelIds": [
+          "string"
+        ],
+        "params": "string"
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=UTF-8"
+    },
+    "body_kind": "json",
+    "shape": {
+      "responseContext": {
+        "serviceTrackingParams?": [
+          {
+            "service?": "string",
+            "params?": [
+              {
+                "key": "string",
+                "value": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "actions?": "array",
+      "frameworkUpdates?": "object",
+      "newNotificationButton?": "object"
+    },
+    "body": {
+      "responseContext": {
+        "serviceTrackingParams": [
+          {
+            "service": "GFEEDBACK",
+            "params": [
+              {
+                "key": "logged_in",
+                "value": "1"
+              }
+            ]
+          }
+        ]
+      },
+      "actions": [
+        {
+          "addToGuideSectionAction": {
+            "handlerData": "GUIDE_ACTION_ADD_TO_SUBSCRIPTIONS",
+            "items": [
+              {
+                "guideEntryRenderer": {
+                  "navigationEndpoint": {
+                    "commandMetadata": {
+                      "webCommandMetadata": {
+                        "url": "/@name8",
+                        "webPageType": "WEB_PAGE_TYPE_CHANNEL",
+                        "rootVe": 19,
+                        "apiUrl": "https://example.com/10"
+                      }
+                    },
+                    "browseEndpoint": {
+                      "browseId": "UCchan000000000000000011",
+                      "canonicalBaseUrl": "/@name8"
+                    }
+                  },
+                  "formattedTitle": {
+                    "simpleText": "text 12"
+                  },
+                  "entryData": {
+                    "guideEntryData": {
+                      "guideEntryId": "UCchan000000000000000011"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "openPopupAction": {
+            "popup": {
+              "notificationActionRenderer": {
+                "responseText": {
+                  "runs": [
+                    {
+                      "text": "text 13"
+                    }
+                  ]
+                }
+              }
+            },
+            "popupType": "TOAST"
+          }
+        },
+        {
+          "runAttestationCommand": {
+            "engagementType": "ENGAGEMENT_TYPE_SUBSCRIBE",
+            "entityTrackingInfo": "text 14"
+          }
+        },
+        {
+          "updateSubscribeButtonAction": {
+            "subscribed": true,
+            "channelId": "UCchan000000000000000011"
+          }
+        }
+      ]
+    }
+  }
+}

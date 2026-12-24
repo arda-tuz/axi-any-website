@@ -99,7 +99,7 @@ export function renderNeedsBrowser(bin: string, siteName: string, entries: Brows
 
 What ${siteName} offers and ${bin} cannot do over plain HTTP. Each section is one feature: where it is on the page, why the tool cannot do it, the steps in a browser, what to supply, how to see that it worked, and which ${bin} commands help. \`${bin} coverage --json\` returns the same sections as data.
 `;
-  if (entries.length === 0) return `${head}\nNothing: every feature of ${siteName} that this account can use is a command of ${bin}.\n`;
+  if (entries.length === 0) return `${head}\nNothing: every feature that ${bin} covers is a command. What it leaves out of ${siteName} altogether stands in its docs/scope.md, and in the usage skill where it matters.\n`;
   const section = (e: BrowserEntry): string =>
     [`## ${e.id}: ${e.feature}`, "", `where: ${e.where}`, `why: ${e.why}`, "steps:", ...e.steps.map((step, i) => `${i + 1}. ${step}`), `inputs: ${e.inputs}`, `verify: ${e.verify}`, `axi_help: ${e.axi_help}`].join("\n");
   return `${head}\n${entries.map(section).join("\n\n")}\n`;

@@ -1,0 +1,90 @@
+{
+  "fixture_version": 1,
+  "id": "unseen",
+  "feature": "the number on the bell",
+  "captured_at": "2026-12-24T12:00:00.000Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://www.youtube.com",
+    "path": "/youtubei/v1/notification/get_unseen_count",
+    "query": {
+      "prettyPrint": "string"
+    },
+    "discriminator": null,
+    "headers": [
+      "content-type",
+      "cookie",
+      "authorization",
+      "x-goog-authuser",
+      "x-origin"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "context": {
+          "client": {
+            "clientName": "string",
+            "clientVersion": "string",
+            "hl": "string",
+            "gl": "string",
+            "timeZone": "string",
+            "utcOffsetMinutes": "number"
+          },
+          "request?": {
+            "consistencyTokenJars": [
+              {
+                "encryptedTokenJarContents": "string"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "effect": "read"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=UTF-8"
+    },
+    "body_kind": "json",
+    "shape": {
+      "responseContext": {
+        "serviceTrackingParams?": [
+          {
+            "service?": "string",
+            "params?": [
+              {
+                "key": "string",
+                "value": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "actions?": "array"
+    },
+    "body": {
+      "responseContext": {
+        "serviceTrackingParams": [
+          {
+            "service": "GFEEDBACK",
+            "params": [
+              {
+                "key": "logged_in",
+                "value": "1"
+              }
+            ]
+          }
+        ]
+      },
+      "actions": [
+        {
+          "updateNotificationsUnseenCountAction": {
+            "unseenCount": 3
+          }
+        }
+      ]
+    }
+  }
+}

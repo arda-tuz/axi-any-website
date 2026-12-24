@@ -1,0 +1,46 @@
+{
+  "live_check_version": 1,
+  "row": "channel-lists",
+  "command": [
+    "youtube-axi",
+    "channel",
+    "releases",
+    "<channel>",
+    "--limit",
+    "<value>"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://www.youtube.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 1159,
+    "lines": 11,
+    "sha256": "1b4a2db117e6a84ac471ece4f8186fe7896ab2befcfe551487fbff42dc05cf88",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "tabs": "string",
+      "as_of": "string",
+      "count": "string",
+      "showing": "string",
+      "open": "string",
+      "playlists": [
+        {
+          "id": "string",
+          "title": "string",
+          "when": "string",
+          "note": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "live_check_version": 1,
+  "row": "channel-view",
+  "command": [
+    "youtube-axi",
+    "channel",
+    "view",
+    "<channel>"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://www.youtube.com",
+  "exit_code": 0,
+  "requests": 3,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 1076,
+    "lines": 20,
+    "sha256": "fd69a571b21ec5f60e299c96253383070d849eab4a488419cc49bb04427c976a",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "tabs": "string",
+      "as_of": "string",
+      "channel": {
+        "id": "string",
+        "name": "string",
+        "address": "string",
+        "subscribers": "string",
+        "videos": "string",
+        "views": "string",
+        "since": "string",
+        "country": "string",
+        "you": "string",
+        "has": "string",
+        "description": "string"
+      },
+      "actions": [
+        {
+          "action": "string",
+          "command": "string"
+        }
+      ]
+    }
+  }
+}

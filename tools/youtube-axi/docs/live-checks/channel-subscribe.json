@@ -1,0 +1,39 @@
+{
+  "live_check_version": 1,
+  "row": "channel-subscribe",
+  "command": [
+    "youtube-axi",
+    "channel",
+    "unsubscribe",
+    "<channel>"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://www.youtube.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 267,
+    "lines": 7,
+    "sha256": "d388a85dd64bd2692911bb9aef58a3c1b845c1ea895dc3b55e3c89910c0f9849",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

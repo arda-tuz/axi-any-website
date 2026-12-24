@@ -1,0 +1,101 @@
+{
+  "fixture_version": 1,
+  "id": "resolve",
+  "feature": "what an address of the page leads to",
+  "captured_at": "2026-12-24T12:00:00.000Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://www.youtube.com",
+    "path": "/youtubei/v1/navigation/resolve_url",
+    "query": {
+      "prettyPrint": "string"
+    },
+    "discriminator": null,
+    "headers": [
+      "content-type",
+      "cookie",
+      "authorization",
+      "x-goog-authuser",
+      "x-origin"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "context": {
+          "client": {
+            "clientName": "string",
+            "clientVersion": "string",
+            "hl": "string",
+            "gl": "string",
+            "timeZone": "string",
+            "utcOffsetMinutes": "number"
+          },
+          "request?": {
+            "consistencyTokenJars": [
+              {
+                "encryptedTokenJarContents": "string"
+              }
+            ]
+          }
+        },
+        "url": "string"
+      }
+    },
+    "effect": "read"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=UTF-8"
+    },
+    "body_kind": "json",
+    "shape": {
+      "responseContext": {
+        "serviceTrackingParams?": [
+          {
+            "service?": "string",
+            "params?": [
+              {
+                "key": "string",
+                "value": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "endpoint?": "object"
+    },
+    "body": {
+      "responseContext": {
+        "serviceTrackingParams": [
+          {
+            "service": "GFEEDBACK",
+            "params": [
+              {
+                "key": "logged_in",
+                "value": "1"
+              }
+            ]
+          }
+        ]
+      },
+      "endpoint": {
+        "commandMetadata": {
+          "webCommandMetadata": {
+            "url": "https://example.com/4",
+            "webPageType": "WEB_PAGE_TYPE_CHANNEL",
+            "rootVe": 15,
+            "apiUrl": "https://example.com/6"
+          },
+          "resolveUrlCommandMetadata": {
+            "isVanityUrl": true
+          }
+        },
+        "browseEndpoint": {
+          "browseId": "UCchan000000000000000007",
+          "params": "text 8"
+        }
+      }
+    }
+  }
+}

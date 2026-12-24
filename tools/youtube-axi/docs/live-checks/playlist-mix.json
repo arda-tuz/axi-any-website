@@ -1,0 +1,50 @@
+{
+  "live_check_version": 1,
+  "row": "playlist-mix",
+  "command": [
+    "youtube-axi",
+    "playlist",
+    "view",
+    "<playlist>",
+    "--limit",
+    "<value>"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://www.youtube.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 1422,
+    "lines": 12,
+    "sha256": "0647b47ab184c077ece32c3d3cd3c265d280d50892709f952a0fea7ac6cf96dd",
+    "shape": {
+      "view": "string",
+      "page": "string",
+      "tabs": "string",
+      "as_of": "string",
+      "count": "string",
+      "showing": "string",
+      "open": "string",
+      "videos": [
+        {
+          "id": "string",
+          "title": "string",
+          "by": "string",
+          "channel": "string",
+          "length": "string",
+          "views": "string",
+          "when": "string",
+          "watched": "string"
+        }
+      ],
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

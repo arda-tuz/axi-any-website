@@ -2,7 +2,7 @@
 name: axi-any-website
 description: Build an agent-facing CLI (an AXI) for any website by working through the whole site in a real browser, capturing the page's own API calls, and re-creating every feature over plain HTTP, with sub-agents building in parallel, a blind adversarial review, drift checks and one generated usage skill that also drives the browser for what HTTP cannot do. Use whenever the user wants a website turned into a CLI or tool for agents, wants "the AXI version" of a site, wants to automate a site that has no official API, or wants to extend or repair a CLI made this way, even if they only say "bu siteyi axi yap", "bu site için CLI çıkar" or "make a tool for this site".
 metadata:
-  version: "0.8.0"
+  version: "0.9.0"
 ---
 
 # axi-any-website
@@ -178,7 +178,9 @@ For each feature, in the page:
    first: undoing a follow that was there before loses its date, and a block can take a follow away for good.
    When a feature exists in no place the account can reach, look in the client
    code and record that it has no live instance.
-   Read every write back twice, a few seconds apart: a site can answer 200 and keep nothing. Test content others can
+   Read every write back twice, a few seconds apart: a site can answer 200 and keep nothing. When a read shows now the new state and
+   now the old one, compare the page's next request with the one before: a large site hands out a token with the answer to a change,
+   and the page sends it along so that only an up-to-date copy answers. Send it too, instead of waiting or remembering own changes. Test content others can
    see lives for minutes: prepare all its tests first, delete it before anything long and before you stop.
 6. Loading a page can write too (a page that renews a code, a visit that clears a badge): check it like a click.
 7. Read one short list to its end and compare with the site's own count: what is too much or missing (ads, suggestions
@@ -304,7 +306,8 @@ parity check with no row `open`, no example left, evidence that exists. Walk the
 tasks and fix every moment where you needed a second call to learn what the page shows at a glance. Then test the
 output against something the builders did not write: a small separate script that takes the raw answers of many real
 items and reports each word that the output lacks, and each time, count and name that differs. A fake made by the
-builder of a command confirms the builder's assumption. Keep one end-to-end test for this too: it answers with the captured fixtures
+builder of a command confirms the builder's assumption. So give the commands the site's own captured answers in a test too, the answers to
+changes among them, and make the fake behave as badly as the site was measured to: late, out of order, refusing without a reason. Keep one end-to-end test for this too: it answers with the captured fixtures
 as they are, no handler in between, and compares what the commands print with values written down by hand from those files.
 
 ### 5. Blind adversarial review, once

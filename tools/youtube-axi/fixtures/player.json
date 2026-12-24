@@ -1,0 +1,144 @@
+{
+  "fixture_version": 1,
+  "id": "player",
+  "feature": "the facts of a video",
+  "captured_at": "2026-12-24T12:00:00.000Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://www.youtube.com",
+    "path": "/youtubei/v1/player",
+    "query": {
+      "prettyPrint": "string"
+    },
+    "discriminator": null,
+    "headers": [
+      "content-type",
+      "cookie",
+      "authorization",
+      "x-goog-authuser",
+      "x-origin"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "context": {
+          "client": {
+            "clientName": "string",
+            "clientVersion": "string",
+            "hl": "string",
+            "gl": "string",
+            "timeZone": "string",
+            "utcOffsetMinutes": "number"
+          },
+          "request?": {
+            "consistencyTokenJars": [
+              {
+                "encryptedTokenJarContents": "string"
+              }
+            ]
+          }
+        },
+        "videoId": "string",
+        "contentCheckOk": "boolean",
+        "racyCheckOk": "boolean"
+      }
+    },
+    "effect": "read"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=UTF-8"
+    },
+    "body_kind": "json",
+    "shape": {
+      "responseContext": {
+        "serviceTrackingParams?": [
+          {
+            "service?": "string",
+            "params?": [
+              {
+                "key": "string",
+                "value": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "playabilityStatus?": {
+        "status": "string",
+        "reason?": "string"
+      },
+      "videoDetails?": {
+        "videoId": "string",
+        "title": "string",
+        "lengthSeconds": "string",
+        "channelId": "string",
+        "shortDescription": "string",
+        "viewCount?": "string",
+        "author": "string",
+        "keywords?": [
+          "string"
+        ]
+      },
+      "captions?": "object",
+      "microformat?": "object",
+      "storyboards?": "object"
+    },
+    "body": {
+      "responseContext": {
+        "serviceTrackingParams": [
+          {
+            "service": "GFEEDBACK",
+            "params": [
+              {
+                "key": "logged_in",
+                "value": "1"
+              }
+            ]
+          }
+        ]
+      },
+      "playabilityStatus": {
+        "status": "OK",
+        "playableInEmbed": true,
+        "miniplayer": {
+          "miniplayerRenderer": {
+            "playbackMode": "PLAYBACK_MODE_ALLOW"
+          }
+        },
+        "contextParams": "text 10",
+        "paygatedQualitiesMetadata": {
+          "qualityDetails": [
+            {
+              "key": "text 11",
+              "value": {
+                "paygatedIndicatorText": "text 12"
+              }
+            }
+          ]
+        }
+      },
+      "videoDetails": {
+        "videoId": "vid00000020",
+        "title": "text 21",
+        "lengthSeconds": "2201",
+        "keywords": [
+          "text 23",
+          "text 24"
+        ],
+        "channelId": "UCchan000000000000000025",
+        "isOwnerViewing": false,
+        "shortDescription": "text 26",
+        "isCrawlable": true,
+        "allowRatings": true,
+        "viewCount": "43302113",
+        "author": "text 28",
+        "isPrivate": false,
+        "isUnpluggedCorpus": false,
+        "isLiveContent": false,
+        "isTvfilmVideo": false
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "live_check_version": 1,
+  "row": "comments-like",
+  "command": [
+    "youtube-axi",
+    "comments",
+    "like",
+    "<video>",
+    "<comment>"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://www.youtube.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 310,
+    "lines": 7,
+    "sha256": "e110cc2c9287550f535b19a258b19ad924c2e2c8e0a101f204021a635d6a1f3e",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "before": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

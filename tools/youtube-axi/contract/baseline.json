@@ -1,0 +1,750 @@
+{
+  "baseline_version": 1,
+  "site": "YouTube",
+  "operations": {
+    "account-menu": {
+      "identity": "POST https://www.youtube.com /youtubei/v1/account/account_menu",
+      "response": {
+        "responseContext": {
+          "serviceTrackingParams?": [
+            {
+              "service?": "string",
+              "params?": [
+                {
+                  "key": "string",
+                  "value": "string"
+                }
+              ]
+            }
+          ]
+        },
+        "actions?": "array"
+      },
+      "fixtures": [
+        "account-menu"
+      ]
+    },
+    "page-home": {
+      "identity": "GET https://www.youtube.com /",
+      "response": null,
+      "fixtures": [
+        "page-home"
+      ]
+    },
+    "browse": {
+      "identity": "POST https://www.youtube.com /youtubei/v1/browse",
+      "response": {
+        "responseContext": {
+          "serviceTrackingParams?": [
+            {
+              "service?": "string",
+              "params?": [
+                {
+                  "key": "string",
+                  "value": "string"
+                }
+              ]
+            }
+          ]
+        },
+        "contents?": "object",
+        "header?": "object",
+        "metadata?": "object",
+        "microformat?": "object",
+        "frameworkUpdates?": "object",
+        "onResponseReceivedActions?": "array",
+        "onResponseReceivedEndpoints?": "array",
+        "onResponseReceivedCommands?": "array",
+        "continuationContents?": "object",
+        "alerts?": "array"
+      },
+      "fixtures": [
+        "browse"
+      ]
+    },
+    "next": {
+      "identity": "POST https://www.youtube.com /youtubei/v1/next",
+      "response": {
+        "responseContext": {
+          "serviceTrackingParams?": [
+            {
+              "service?": "string",
+              "params?": [
+                {
+                  "key": "string",
+                  "value": "string"
+                }
+              ]
+            }
+          ]
+        },
+        "contents?": "object",
+        "header?": "object",
+        "metadata?": "object",
+        "microformat?": "object",
+        "frameworkUpdates?": "object",
+        "onResponseReceivedActions?": "array",
+        "onResponseReceivedEndpoints?": "array",
+        "onResponseReceivedCommands?": "array",
+        "continuationContents?": "object",
+        "alerts?": "array",
+        "engagementPanels?": "array"
+      },
+      "fixtures": [
+        "next"
+      ]
+    },
+    "player": {
+      "identity": "POST https://www.youtube.com /youtubei/v1/player",
+      "response": {
+        "responseContext": {
+          "serviceTrackingParams?": [
+            {
+              "service?": "string",
+              "params?": [
+                {
+                  "key": "string",
+                  "value": "string"
+                }
+              ]
+            }
+          ]
+        },
+        "playabilityStatus?": {
+          "status": "string",
+          "reason?": "string"
+        },
+        "videoDetails?": {
+          "videoId": "string",
+          "title": "string",
+          "lengthSeconds": "string",
+          "channelId": "string",
+          "shortDescription": "string",
+          "viewCount?": "string",
+          "author": "string",
+          "keywords?": [
+            "string"
+          ]
+        },
+        "captions?": "object",
+        "microformat?": "object",
+        "storyboards?": "object"
+      },
+      "fixtures": [
+        "player"
+      ]
+    },
+    "panel": {
+      "identity": "POST https://www.youtube.com /youtubei/v1/get_panel",
+      "response": {
+        "responseContext": {
+          "serviceTrackingParams?": [
+            {
+              "service?": "string",
+              "params?": [
+                {
+                  "key": "string",
+                  "value": "string"
+                }
+              ]
+            }
+          ]
+        },
+        "content?": "object"
+      },
+      "fixtures": [
+        "panel"
+      ]
+    },
+    "resolve": {
+      "identity": "POST https://www.youtube.com /youtubei/v1/navigation/resolve_url",
+      "response": {
+        "responseContext": {
+          "serviceTrackingParams?": [
+            {
+              "service?": "string",
+              "params?": [
+                {
+                  "key": "string",
+                  "value": "string"
+                }
+              ]
+            }
+          ]
+        },
+        "endpoint?": "object"
+      },
+      "fixtures": [
+        "resolve"
+      ]
+    },
+    "subscribe": {
+      "identity": "POST https://www.youtube.com /youtubei/v1/subscription/subscribe",
+      "response": {
+        "responseContext": {
+          "serviceTrackingParams?": [
+            {
+              "service?": "string",
+              "params?": [
+                {
+                  "key": "string",
+                  "value": "string"
+                }
+              ]
+            }
+          ]
+        },
+        "actions?": "array",
+        "frameworkUpdates?": "object",
+        "newNotificationButton?": "object"
+      },
+      "fixtures": [
+        "subscribe"
+      ]
+    },
+    "unsubscribe": {
+      "identity": "POST https://www.youtube.com /youtubei/v1/subscription/unsubscribe",
+      "response": {
+        "responseContext": {
+          "serviceTrackingParams?": [
+            {
+              "service?": "string",
+              "params?": [
+                {
+                  "key": "string",
+                  "value": "string"
+                }
+              ]
+            }
+          ]
+        },
+        "actions?": "array",
+        "frameworkUpdates?": "object",
+        "newNotificationButton?": "object"
+      },
+      "fixtures": [
+        "unsubscribe"
+      ]
+    },
+    "bell": {
+      "identity": "POST https://www.youtube.com /youtubei/v1/notification/modify_channel_preference",
+      "response": {
+        "responseContext": {
+          "serviceTrackingParams?": [
+            {
+              "service?": "string",
+              "params?": [
+                {
+                  "key": "string",
+                  "value": "string"
+                }
+              ]
+            }
+          ]
+        },
+        "actions?": "array",
+        "frameworkUpdates?": "object"
+      },
+      "fixtures": [
+        "bell"
+      ]
+    },
+    "comment-write": {
+      "identity": "POST https://www.youtube.com /youtubei/v1/comment/create_comment",
+      "response": {
+        "responseContext": {
+          "serviceTrackingParams?": [
+            {
+              "service?": "string",
+              "params?": [
+                {
+                  "key": "string",
+                  "value": "string"
+                }
+              ]
+            }
+          ]
+        },
+        "actions?": "array",
+        "actionResult?": {
+          "status": "string"
+        },
+        "frameworkUpdates?": "object",
+        "actionResults?": "array"
+      },
+      "fixtures": [
+        "comment-write"
+      ]
+    },
+    "comment-reply": {
+      "identity": "POST https://www.youtube.com /youtubei/v1/comment/create_comment_reply",
+      "response": {
+        "responseContext": {
+          "serviceTrackingParams?": [
+            {
+              "service?": "string",
+              "params?": [
+                {
+                  "key": "string",
+                  "value": "string"
+                }
+              ]
+            }
+          ]
+        },
+        "actions?": "array",
+        "actionResult?": {
+          "status": "string"
+        },
+        "frameworkUpdates?": "object",
+        "actionResults?": "array"
+      },
+      "fixtures": [
+        "comment-reply"
+      ]
+    },
+    "comment-act": {
+      "identity": "POST https://www.youtube.com /youtubei/v1/comment/perform_comment_action",
+      "response": {
+        "responseContext": {
+          "serviceTrackingParams?": [
+            {
+              "service?": "string",
+              "params?": [
+                {
+                  "key": "string",
+                  "value": "string"
+                }
+              ]
+            }
+          ]
+        },
+        "actions?": "array",
+        "actionResult?": {
+          "status": "string"
+        },
+        "frameworkUpdates?": "object",
+        "actionResults?": "array"
+      },
+      "fixtures": [
+        "comment-act"
+      ]
+    },
+    "comment-edit": {
+      "identity": "POST https://www.youtube.com /youtubei/v1/comment/update_comment",
+      "response": {
+        "responseContext": {
+          "serviceTrackingParams?": [
+            {
+              "service?": "string",
+              "params?": [
+                {
+                  "key": "string",
+                  "value": "string"
+                }
+              ]
+            }
+          ]
+        },
+        "actions?": "array",
+        "actionResult?": {
+          "status": "string"
+        },
+        "frameworkUpdates?": "object",
+        "actionResults?": "array"
+      },
+      "fixtures": [
+        "comment-edit"
+      ]
+    },
+    "reply-edit": {
+      "identity": "POST https://www.youtube.com /youtubei/v1/comment/update_comment_reply",
+      "response": {
+        "responseContext": {
+          "serviceTrackingParams?": [
+            {
+              "service?": "string",
+              "params?": [
+                {
+                  "key": "string",
+                  "value": "string"
+                }
+              ]
+            }
+          ]
+        },
+        "actions?": "array",
+        "actionResult?": {
+          "status": "string"
+        },
+        "frameworkUpdates?": "object",
+        "actionResults?": "array"
+      },
+      "fixtures": [
+        "reply-edit"
+      ]
+    },
+    "feedback": {
+      "identity": "POST https://www.youtube.com /youtubei/v1/feedback",
+      "response": {
+        "responseContext": {
+          "serviceTrackingParams?": [
+            {
+              "service?": "string",
+              "params?": [
+                {
+                  "key": "string",
+                  "value": "string"
+                }
+              ]
+            }
+          ]
+        },
+        "feedbackResponses?": [
+          {
+            "isProcessed": "boolean"
+          }
+        ]
+      },
+      "fixtures": [
+        "feedback",
+        "history-change"
+      ]
+    },
+    "history-change": {
+      "identity": "POST https://www.youtube.com /youtubei/v1/feedback",
+      "response": {
+        "responseContext": {
+          "serviceTrackingParams?": [
+            {
+              "service?": "string",
+              "params?": [
+                {
+                  "key": "string",
+                  "value": "string"
+                }
+              ]
+            }
+          ]
+        },
+        "feedbackResponses?": [
+          {
+            "isProcessed": "boolean"
+          }
+        ]
+      },
+      "fixtures": [
+        "feedback",
+        "history-change"
+      ]
+    },
+    "notifications": {
+      "identity": "POST https://www.youtube.com /youtubei/v1/notification/get_notification_menu",
+      "response": {
+        "responseContext": {
+          "serviceTrackingParams?": [
+            {
+              "service?": "string",
+              "params?": [
+                {
+                  "key": "string",
+                  "value": "string"
+                }
+              ]
+            }
+          ]
+        },
+        "actions?": "array"
+      },
+      "fixtures": [
+        "notifications"
+      ]
+    },
+    "unseen": {
+      "identity": "POST https://www.youtube.com /youtubei/v1/notification/get_unseen_count",
+      "response": {
+        "responseContext": {
+          "serviceTrackingParams?": [
+            {
+              "service?": "string",
+              "params?": [
+                {
+                  "key": "string",
+                  "value": "string"
+                }
+              ]
+            }
+          ]
+        },
+        "actions?": "array"
+      },
+      "fixtures": [
+        "unseen"
+      ]
+    },
+    "playlist-create": {
+      "identity": "POST https://www.youtube.com /youtubei/v1/playlist/create",
+      "response": {
+        "responseContext": {
+          "serviceTrackingParams?": [
+            {
+              "service?": "string",
+              "params?": [
+                {
+                  "key": "string",
+                  "value": "string"
+                }
+              ]
+            }
+          ]
+        },
+        "playlistId?": "string",
+        "actions?": "array"
+      },
+      "fixtures": [
+        "playlist-create"
+      ]
+    },
+    "playlist-edit": {
+      "identity": "POST https://www.youtube.com /youtubei/v1/browse/edit_playlist",
+      "response": {
+        "responseContext": {
+          "serviceTrackingParams?": [
+            {
+              "service?": "string",
+              "params?": [
+                {
+                  "key": "string",
+                  "value": "string"
+                }
+              ]
+            }
+          ]
+        },
+        "status?": "string",
+        "playlistEditResults?": "array",
+        "actions?": "array"
+      },
+      "fixtures": [
+        "playlist-edit"
+      ]
+    },
+    "playlist-delete": {
+      "identity": "POST https://www.youtube.com /youtubei/v1/playlist/delete",
+      "response": {
+        "responseContext": {
+          "serviceTrackingParams?": [
+            {
+              "service?": "string",
+              "params?": [
+                {
+                  "key": "string",
+                  "value": "string"
+                }
+              ]
+            }
+          ]
+        },
+        "command?": "object"
+      },
+      "fixtures": [
+        "playlist-delete"
+      ]
+    },
+    "playlist-save": {
+      "identity": "POST https://www.youtube.com /youtubei/v1/like/like",
+      "response": {
+        "responseContext": {
+          "serviceTrackingParams?": [
+            {
+              "service?": "string",
+              "params?": [
+                {
+                  "key": "string",
+                  "value": "string"
+                }
+              ]
+            }
+          ]
+        },
+        "actions?": "array",
+        "frameworkUpdates?": "object"
+      },
+      "fixtures": [
+        "playlist-save",
+        "like"
+      ]
+    },
+    "playlist-unsave": {
+      "identity": "POST https://www.youtube.com /youtubei/v1/like/removelike",
+      "response": {
+        "responseContext": {
+          "serviceTrackingParams?": [
+            {
+              "service?": "string",
+              "params?": [
+                {
+                  "key": "string",
+                  "value": "string"
+                }
+              ]
+            }
+          ]
+        },
+        "actions?": "array",
+        "frameworkUpdates?": "object"
+      },
+      "fixtures": [
+        "playlist-unsave",
+        "unlike"
+      ]
+    },
+    "search": {
+      "identity": "POST https://www.youtube.com /youtubei/v1/search",
+      "response": {
+        "responseContext": {
+          "serviceTrackingParams?": [
+            {
+              "service?": "string",
+              "params?": [
+                {
+                  "key": "string",
+                  "value": "string"
+                }
+              ]
+            }
+          ]
+        },
+        "contents?": "object",
+        "header?": "object",
+        "metadata?": "object",
+        "microformat?": "object",
+        "frameworkUpdates?": "object",
+        "onResponseReceivedActions?": "array",
+        "onResponseReceivedEndpoints?": "array",
+        "onResponseReceivedCommands?": "array",
+        "continuationContents?": "object",
+        "alerts?": "array",
+        "estimatedResults?": "string"
+      },
+      "fixtures": [
+        "search"
+      ]
+    },
+    "suggest": {
+      "identity": "GET https://suggestqueries-clients6.youtube.com /complete/search",
+      "response": [
+        "string|array|object"
+      ],
+      "fixtures": [
+        "suggest"
+      ]
+    },
+    "like": {
+      "identity": "POST https://www.youtube.com /youtubei/v1/like/like",
+      "response": {
+        "responseContext": {
+          "serviceTrackingParams?": [
+            {
+              "service?": "string",
+              "params?": [
+                {
+                  "key": "string",
+                  "value": "string"
+                }
+              ]
+            }
+          ]
+        },
+        "actions?": "array",
+        "frameworkUpdates?": "object"
+      },
+      "fixtures": [
+        "playlist-save",
+        "like"
+      ]
+    },
+    "dislike": {
+      "identity": "POST https://www.youtube.com /youtubei/v1/like/dislike",
+      "response": {
+        "responseContext": {
+          "serviceTrackingParams?": [
+            {
+              "service?": "string",
+              "params?": [
+                {
+                  "key": "string",
+                  "value": "string"
+                }
+              ]
+            }
+          ]
+        },
+        "actions?": "array",
+        "frameworkUpdates?": "object"
+      },
+      "fixtures": [
+        "dislike"
+      ]
+    },
+    "unlike": {
+      "identity": "POST https://www.youtube.com /youtubei/v1/like/removelike",
+      "response": {
+        "responseContext": {
+          "serviceTrackingParams?": [
+            {
+              "service?": "string",
+              "params?": [
+                {
+                  "key": "string",
+                  "value": "string"
+                }
+              ]
+            }
+          ]
+        },
+        "actions?": "array",
+        "frameworkUpdates?": "object"
+      },
+      "fixtures": [
+        "playlist-unsave",
+        "unlike"
+      ]
+    }
+  },
+  "surface": {
+    "bundles": {
+      "program": "k=ytmainappweb.base_module_set.en_US.ezO2zNYZiOI.es5.O/am=AAAAAAAIAAAABEBq/d=1/br=1/rs=AGKMywGaJzmoCWPZY-gFdfD8j7JPIvYDhg/m=base"
+    },
+    "endpoints": {
+      "/youtubei/v1/account/account_menu": [],
+      "/youtubei/v1/account/set_setting": [],
+      "/youtubei/v1/browse": [],
+      "/youtubei/v1/browse/edit_playlist": [],
+      "/youtubei/v1/comment/create_comment": [],
+      "/youtubei/v1/comment/create_comment_reply": [],
+      "/youtubei/v1/comment/perform_comment_action": [],
+      "/youtubei/v1/feedback": [],
+      "/youtubei/v1/flag/get_form": [],
+      "/youtubei/v1/get_survey": [],
+      "/youtubei/v1/get_transcript": [],
+      "/youtubei/v1/like/dislike": [],
+      "/youtubei/v1/like/like": [],
+      "/youtubei/v1/like/removelike": [],
+      "/youtubei/v1/next": [],
+      "/youtubei/v1/notification/get_unseen_count": [],
+      "/youtubei/v1/notification/modify_channel_preference": [],
+      "/youtubei/v1/pdg/get_pdg_buy_flow": [],
+      "/youtubei/v1/playlist/create": [],
+      "/youtubei/v1/playlist/delete": [],
+      "/youtubei/v1/share/get_share_panel": [],
+      "/youtubei/v1/subscription/subscribe": [],
+      "/youtubei/v1/subscription/unsubscribe": []
+    },
+    "markers": {
+      "the start page names its program": true,
+      "the start page says which account of the browser it shows": true
+    },
+    "captured_at": "2026-12-23T23:38:16.965Z"
+  }
+}

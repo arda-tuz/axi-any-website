@@ -1,0 +1,12 @@
+# channel: Channels and subscriptions
+
+| ID | Feature | Where on the page | Command | Status | Evidence |
+|---|---|---|---|---|---|
+| channel-view | See who a channel is | `/@<name>`, the window About | `youtube-axi channel view <channel>` | covered | fixtures: resolve, browse; test: "a channel: who it is, its numbers, its tabs, and the own subscription to this one, not to another"; live: 2026-12-24 |
+| channel-tabs | Go through what a channel published | `/@<name>/videos`, `/shorts`, `/streams`, `/playlists`, `/posts` | `youtube-axi channel videos <channel>`, `youtube-axi channel shorts <channel>`, `youtube-axi channel live <channel>`, `youtube-axi channel playlists <channel>`, `youtube-axi channel posts <channel>` | covered | fixtures: resolve, browse; test: "each tab of a channel, and the word for one that it lacks"; live: 2026-12-23 |
+| channel-lists | See its courses, podcasts and releases | `/@<name>/courses`, `/podcasts`, `/releases` | `youtube-axi channel courses <channel>`, `youtube-axi channel podcasts <channel>`, `youtube-axi channel releases <channel>` | covered | fixtures: resolve, browse; test: "each tab of a channel, and the word for one that it lacks"; live: 2026-12-24 |
+| channel-store | See what a channel sells | `/@<name>/store` | `youtube-axi channel store <channel>` | covered | fixtures: resolve, browse; test: "each tab of a channel, and the word for one that it lacks"; live: 2026-12-24 |
+| channel-search | Search inside a channel | `/@<name>/search?query=` | `youtube-axi channel search <channel> <words>` | covered | fixtures: resolve, browse; test: "search inside a channel, and among the channels one follows"; live: 2026-12-23 |
+| channel-subscribed | See the followed channels | `/feed/channels` | `youtube-axi channel subscribed` | covered | fixtures: browse; test: "search inside a channel, and among the channels one follows"; live: 2026-12-23 |
+| channel-subscribe | Subscribe and leave | `/@<name>`, Subscribe, Unsubscribe | `youtube-axi channel subscribe <channels>`, `youtube-axi channel unsubscribe <channels>` | covered | fixtures: subscribe, unsubscribe, resolve, browse; test: "subscribe, set the bell, leave"; live: 2026-12-24 |
+| channel-bell | Set the bell of a followed channel | `/@<name>`, the bell | `youtube-axi channel bell <channel> <level>` | covered | fixtures: bell, resolve, browse; test: "subscribe, set the bell, leave"; live: 2026-12-24 |

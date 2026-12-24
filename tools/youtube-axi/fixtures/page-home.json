@@ -1,0 +1,31 @@
+{
+ "fixture_version": 1,
+ "id": "page-home",
+ "feature": "the start page: the account that the browser shows, and the name of its program",
+ "captured_at": "2026-12-24T12:00:00.000Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://www.youtube.com",
+  "path": "/",
+  "query": {},
+  "discriminator": null,
+  "headers": [
+   "accept",
+   "cookie"
+  ],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "text/html; charset=utf-8"
+  },
+  "body_kind": "text",
+  "shape": null,
+  "body": "<!DOCTYPE html><html><head><script id=\"base-js\" src=\"https://www.youtube.com/s/_/ytmainappweb/_/js/k=ytmainappweb.base_module_set.en_US.invented.es5.O/d=1/m=base\"></script></head><body><script>ytcfg.set({\"LOGGED_IN\":true,\"SESSION_INDEX\":\"0\",\"INNERTUBE_CLIENT_VERSION\":\"2.20261222.00.00\"});</script></body></html>"
+ }
+}

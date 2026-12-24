@@ -1,0 +1,39 @@
+{
+  "live_check_version": 1,
+  "row": "video-look",
+  "command": [
+    "youtube-axi",
+    "video",
+    "look",
+    "<video>"
+  ],
+  "date": "2026-12-23",
+  "origin": "https://www.youtube.com",
+  "exit_code": 0,
+  "requests": 1,
+  "writes": 0,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 525,
+    "lines": 8,
+    "sha256": "fb4cf892891c2279257e40d5b40c1e30ead3ffb16eed57fea5eb93e9784250f9",
+    "shape": {
+      "video": {
+        "id": "string",
+        "title": "string",
+        "length": "string"
+      },
+      "frames": "string",
+      "sheets": [
+        "string"
+      ],
+      "open_the_sheets": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

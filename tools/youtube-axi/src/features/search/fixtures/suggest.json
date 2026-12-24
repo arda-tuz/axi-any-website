@@ -1,0 +1,53 @@
+{
+ "fixture_version": 1,
+ "id": "suggest",
+ "feature": "what the search box offers",
+ "captured_at": "2026-12-24T12:00:00.000Z",
+ "request": {
+  "method": "GET",
+  "origin": "https://suggestqueries-clients6.youtube.com",
+  "path": "/complete/search",
+  "query": {
+   "client": "string",
+   "ds": "string",
+   "hl": "string",
+   "oe": "string",
+   "xhr": "string",
+   "q": "string"
+  },
+  "discriminator": null,
+  "headers": [
+   "accept"
+  ],
+  "body": {
+   "kind": "none",
+   "shape": null
+  },
+  "effect": "read"
+ },
+ "response": {
+  "status": 200,
+  "headers": {
+   "content-type": "application/json; charset=utf-8"
+  },
+  "body_kind": "json",
+  "shape": [
+   "string|array|object"
+  ],
+  "body": [
+   "text 1",
+   [
+    [
+     "text 2",
+     0,
+     [
+      512
+     ]
+    ]
+   ],
+   {
+    "k": 1
+   }
+  ]
+ }
+}

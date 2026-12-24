@@ -1,0 +1,97 @@
+{
+  "fixture_version": 1,
+  "id": "feedback",
+  "feature": "not interested, no more of this channel, and back",
+  "captured_at": "2026-12-24T12:00:00.000Z",
+  "request": {
+    "method": "POST",
+    "origin": "https://www.youtube.com",
+    "path": "/youtubei/v1/feedback",
+    "query": {
+      "prettyPrint": "string"
+    },
+    "discriminator": null,
+    "headers": [
+      "content-type",
+      "cookie",
+      "authorization",
+      "x-goog-authuser",
+      "x-origin"
+    ],
+    "body": {
+      "kind": "json",
+      "shape": {
+        "context": {
+          "client": {
+            "clientName": "string",
+            "clientVersion": "string",
+            "hl": "string",
+            "gl": "string",
+            "timeZone": "string",
+            "utcOffsetMinutes": "number"
+          },
+          "request?": {
+            "consistencyTokenJars": [
+              {
+                "encryptedTokenJarContents": "string"
+              }
+            ]
+          }
+        },
+        "feedbackTokens": [
+          "string"
+        ],
+        "isFeedbackTokenUnencrypted": "boolean",
+        "shouldMerge": "boolean"
+      }
+    },
+    "effect": "write"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=UTF-8"
+    },
+    "body_kind": "json",
+    "shape": {
+      "responseContext": {
+        "serviceTrackingParams?": [
+          {
+            "service?": "string",
+            "params?": [
+              {
+                "key": "string",
+                "value": "string"
+              }
+            ]
+          }
+        ]
+      },
+      "feedbackResponses?": [
+        {
+          "isProcessed": "boolean"
+        }
+      ]
+    },
+    "body": {
+      "responseContext": {
+        "serviceTrackingParams": [
+          {
+            "service": "GFEEDBACK",
+            "params": [
+              {
+                "key": "logged_in",
+                "value": "1"
+              }
+            ]
+          }
+        ]
+      },
+      "feedbackResponses": [
+        {
+          "isProcessed": true
+        }
+      ]
+    }
+  }
+}

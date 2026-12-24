@@ -1,0 +1,36 @@
+{
+  "live_check_version": 1,
+  "row": "playlist-make",
+  "command": [
+    "youtube-axi",
+    "playlist",
+    "delete",
+    "<playlist>"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://www.youtube.com",
+  "exit_code": 0,
+  "requests": 2,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 247,
+    "lines": 6,
+    "sha256": "2d386f5333414337980efbe19da87ae2c51b3663c1631504a238d7e03c8411cd",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string"
+    }
+  }
+}

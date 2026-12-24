@@ -1,0 +1,41 @@
+{
+  "live_check_version": 1,
+  "row": "channel-bell",
+  "command": [
+    "youtube-axi",
+    "channel",
+    "bell",
+    "<channel>",
+    "<level>"
+  ],
+  "date": "2026-12-24",
+  "origin": "https://www.youtube.com",
+  "exit_code": 0,
+  "requests": 4,
+  "writes": 1,
+  "hosts": [
+    "main"
+  ],
+  "downloads": 0,
+  "output": {
+    "bytes": 307,
+    "lines": 7,
+    "sha256": "46c59425b089d9c845d63aadc053ba1cd1737de87810af6bc6ffc82be7347954",
+    "shape": {
+      "result": "string",
+      "target": "string",
+      "outcome": "string",
+      "changed": [
+        {
+          "what": "string",
+          "before": "string",
+          "after": "string"
+        }
+      ],
+      "as_of": "string",
+      "help": [
+        "string"
+      ]
+    }
+  }
+}

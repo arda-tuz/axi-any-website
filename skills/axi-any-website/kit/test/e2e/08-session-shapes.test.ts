@@ -63,6 +63,28 @@ test("renaming the session cookies in src/site.ts keeps the scaffold's tests wor
   }
 });
 
+test("a token worked out from a cookie with `make`: made anew for each request, never stored, and never printed", { timeout: 120_000 }, async () => {
+  // A site whose page signs each request with a value it derives from a cookie.
+  edit(SITE_TS(), (text) => text.replace(COOKIE_TOKEN, 'csrf: { send: { header: "x-csrf-token" }, on: "writes", refresh: { from: "cookie", cookie: "csrf", make: (value) => `${process.env.SIGN_TIME}.${value.split("").reverse().join("")}` } },'));
+  await rebuild();
+  const { world: w, session } = await world();
+  try {
+    await w.signIn();
+    const cookie = session.csrf;
+    const turned = cookie.split("").reverse().join("");
+    for (const time of ["100", "200"]) {
+      session.csrf = `${time}.${turned}`;
+      const done = await w.run(["books", "rename", "b-110", "--title", `At ${time}`, "--json"], { env: { SIGN_TIME: time } });
+      assert.equal(done.json().outcome, "applied", done.stdout);
+      assert.ok(!done.stdout.includes(turned));
+    }
+    assert.deepEqual(w.fake.sent("book-rename").map((one) => one.headers["x-csrf-token"]), [`100.${turned}`, `200.${turned}`]);
+    assert.ok(!readFileSync(join(w.state, "session.json"), "utf8").includes(turned), "the made value was stored");
+  } finally {
+    await w.close();
+  }
+});
+
 test("a token read from a page: fetched once, stored, renewed and the request resent when the site rejects it", { timeout: 120_000 }, async () => {
   edit(SITE_TS(), (text) =>
     text

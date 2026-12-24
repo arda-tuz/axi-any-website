@@ -192,11 +192,13 @@ tokens: {
 
 `send` is `{ header, prefix? }`, `{ query }` or `{ body }`; `on` is `"all"` (default) or `"writes"`; `hosts` lists
 the host aliases that get it (default: the main origin only); `refresh.from` is `"cookie"` (the value of a
-cookie), `"page"` (a pattern on a page), `"operation"` (a member of an operation's answer) or `"import"` (only
+cookie; `make: (value) => string` works the token out from it, anew for each request, where the page's own program does the same), `"page"` (a pattern on a page), `"operation"` (a member of an operation's answer) or `"import"` (only
 `auth import` can supply it); `ttlSeconds` renews it by age. When the `tokenRejected` hook names a token, it is
 fetched again and the request is sent once more.
 
-A session is taken from a signed-in browser, so nobody types a password:
+A session is taken from a signed-in browser, so nobody types a password. Some sites exchange the cookies in the browser every few
+minutes, and the copy dies. When the site refuses a session that came from a browser, the kit takes it from the same profile once more, checks with
+`whoami` that it is the same person, stores it and sends the request again. A write is sent again only when the site refused it unread.
 
 | Command | Does |
 |---|---|

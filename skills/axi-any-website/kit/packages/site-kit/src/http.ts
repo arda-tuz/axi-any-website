@@ -487,6 +487,41 @@ export class SiteClient {
     return this.session.user;
   }
 
+  private renewal: Promise<boolean> | undefined;
+
+  /**
+   * A browser changes the cookies of its session by itself, some sites every few minutes, and the copy taken from it ends then
+   * although the user is still signed in there. So when the site says that the session is over, take the cookies once more from the
+   * same profile of the same browser. They count only when the site names the same person: a change must never reach another account.
+   */
+  private renewed(): Promise<boolean> {
+    return (this.renewal ??= (async () => {
+      const from = /^(\w+), profile (.+)$/.exec(this.session.via === "import" ? (this.session.source ?? "") : "");
+      const user = this.session.user;
+      if (!this.persist || !from || !user) return false;
+      const { readProfile } = await import("./browser-cookies.ts");
+      const hosts = [...this.credentialedOrigins()].map((origin) => new URL(origin).hostname);
+      for (const cookies of await readProfile(from[1] as string, from[2] as string, [new URL(this.site.origin).hostname, ...hosts])) {
+        const client = SiteClient.withSession(this.site, this.operations, { cookies, via: "import", source: this.session.source });
+        if (client.missing().length) continue;
+        const now = await this.site.hooks.whoami(client).catch((error: unknown) => {
+          if (isAuthRequired(error)) return undefined;
+          throw error;
+        });
+        if (!now || (now.id ?? now.name) !== (user.id ?? user.name)) continue;
+        Object.assign(this.session, client.exportSession(now));
+        this.store();
+        return true;
+      }
+      return false;
+    })());
+  }
+
+  /** Does this answer say that nobody is signed in? */
+  private saysSignedOut(view: ResponseView): boolean {
+    return this.site.hooks.signedOut?.(view) === true || this.site.hooks.errorOf?.(view)?.kind === "auth" || view.status === 401;
+  }
+
   /** Names of the required cookies and import-only tokens the session lacks (names only). */
   missing(): string[] {
     return missingFromSession(this.site, this.session);
@@ -538,7 +573,7 @@ export class SiteClient {
     if (spec.refresh.from === "cookie") {
       const value = this.session.cookies[spec.refresh.cookie];
       if (!value) fail("AUTH_REQUIRED", `the session lacks what the ${name} token is made from`, loginHelp(this.site));
-      return value;
+      return spec.refresh.make ? spec.refresh.make(value) : value;
     }
     const stored = this.session.tokens[name];
     const fresh = stored && (!spec.ttlSeconds || Date.parse(stored.obtainedAt) + spec.ttlSeconds * 1000 > Date.now());
@@ -935,6 +970,8 @@ export class SiteClient {
         forceToken = rejected;
         continue;
       }
+      // Nothing was applied for somebody who is not signed in: with the browser's newer cookies the same request goes out once more.
+      if (prepared.credentials && round === 0 && this.saysSignedOut(view) && (await this.renewed())) continue;
       if (!op.write && limited < 2 && !this.asksAgain(view.status) && !this.site.hooks.signedOut?.(view) && this.site.hooks.errorOf?.(view)?.kind === "rate_limited") {
         const wait = retryAfter ?? backoff(limited);
         if (waited + wait <= this.waitBudgetMs) {
