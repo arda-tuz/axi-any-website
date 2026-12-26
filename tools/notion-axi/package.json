@@ -1,6 +1,6 @@
 {
   "name": "notion-axi",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Agent-facing CLI for Notion, built on axi-site-kit",
   "private": true,
   "type": "module",
@@ -21,7 +21,7 @@
     "check:final": "npm run check && site-kit verify-parity --final"
   },
   "dependencies": {
-    "axi-site-kit": "file:vendor/axi-site-kit-0.10.0.tgz"
+    "axi-site-kit": "file:vendor/axi-site-kit-0.10.1.tgz"
   },
   "devDependencies": {
     "@types/node": "22.20.8",

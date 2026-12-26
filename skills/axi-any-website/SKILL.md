@@ -2,7 +2,7 @@
 name: axi-any-website
 description: Build an agent-facing CLI (an AXI) for any website by working through the whole site in a real browser, capturing the page's own API calls, and re-creating every feature over plain HTTP, with sub-agents building in parallel, a blind adversarial review, drift checks and one generated usage skill that also drives the browser for what HTTP cannot do. Use whenever the user wants a website turned into a CLI or tool for agents, wants "the AXI version" of a site, wants to automate a site that has no official API, or wants to extend or repair a CLI made this way, even if they only say "bu siteyi axi yap", "bu site için CLI çıkar" or "make a tool for this site".
 metadata:
-  version: "0.9.0"
+  version: "0.10.1"
 ---
 
 # axi-any-website

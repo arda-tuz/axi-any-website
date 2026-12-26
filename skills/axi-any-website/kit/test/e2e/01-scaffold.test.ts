@@ -159,7 +159,7 @@ test("the project ignores captures and session files, and carries the phase ledg
   for (const dir of [join(project.root, "fixtures"), join(project.root, "src", "features", "books", "fixtures")]) for (const name of readdirSync(dir)) assert.doesNotMatch(name, /^(session|cookies|settings|storage-state)/);
 
   const phases = [...read("PROGRESS.md").matchAll(/^\| (\d) \| ([^|]+) \|/gm)].map((m) => `${m[1]} ${(m[2] as string).trim()}`);
-  assert.deepEqual(phases, ["0 Scope and scaffold", "1 Foundation and session", "2 Inventory", "3 Build the groups", "4 Remove the example", "5 Stop rule and honesty gates", "6 Drift kit", "7 Install and hand over"]);
+  assert.deepEqual(phases, ["0 Scope and scaffold", "1 Foundation and session", "2 Inventory", "3 Build the groups", "4 Stop rule", "5 Blind adversarial review, once", "6 Drift kit", "7 Install and hand over"]);
   for (const name of ["npm run check:final", "npm run test:group -- <group>", "bookshop-axi auth import --browser any", "bookshop-axi discover --write", "bookshop-axi setup install", "bookshop-axi coverage", "npx site-kit live-check <row id> -- bookshop-axi <command...>"]) assert.ok(read("PROGRESS.md").includes(name), `PROGRESS.md does not name \`${name}\``);
   for (const heading of ["## Purpose", "## Terms", "## Test area"]) assert.ok(read("docs", "scope.md").includes(heading), `docs/scope.md lacks ${heading}`);
   // The whole inventory is the scope: nothing marks a feature as more wanted than another.

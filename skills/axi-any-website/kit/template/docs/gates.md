@@ -1,6 +1,6 @@
 # __SITE_NAME__: honesty gates
 
-The record of phase 5 and phase 6. A gate that was not run stays in the table with "not run" and
+The record of phases 4 to 6. A gate that was not run stays in the table with "not run" and
 the reason; an empty row is not a pass.
 
 | Gate | Date | Who ran it | Tasks or scope | Result | What was fixed |
